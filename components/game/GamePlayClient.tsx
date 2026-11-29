@@ -278,9 +278,10 @@ export function GamePlayClient({ code }: { code: string }) {
       <Dialog>
         <GameOverScreen
           supabase={supabase}
-          roomId={room.id}
+          room={room}
           players={players}
           isHost={playerId === room.host_id}
+          playerName={players.find((p) => p.id === playerId)?.name ?? ""}
           onNewGame={() => router.push("/")}
         />
       </Dialog>
@@ -290,7 +291,11 @@ export function GamePlayClient({ code }: { code: string }) {
   const currentPlayer = players.find((p) => p.id === playerId);
   const narrating = currentPlayer ? isNarrator(currentPlayer, room.narrator_id) : false;
   const isHost = playerId === room.host_id;
-  const isRevealed = room.status === "revealed";
+  // "finished" is the last round's reveal after the host has flagged the
+  // game over (see the effect above) — still a revealed round. Treating it
+  // as unrevealed made the final scoreboard and solution vanish for
+  // everyone a moment after they appeared, and brought the guess forms back.
+  const isRevealed = room.status === "revealed" || room.status === "finished";
   const isSpectator = currentPlayer?.is_spectator ?? false;
   const narratorName = players.find((p) => p.id === room.narrator_id)?.name ?? null;
 
@@ -851,9 +856,10 @@ export function GamePlayClient({ code }: { code: string }) {
         <Dialog>
           <FinalScoreboard
             supabase={supabase}
-            roomId={room.id}
+            room={room}
             players={players}
             isHost={isHost}
+            playerName={currentPlayer?.name ?? ""}
             onPlayAnotherRound={handleNextCase}
             isAdvancing={isAdvancingRound}
             onNewGame={() => router.push("/")}

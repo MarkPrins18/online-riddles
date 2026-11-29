@@ -222,6 +222,47 @@ select {
   }
 }
 
+/* "Case closed" stamp slamming onto the solution card: overshoots big,
+   lands slightly squashed, settles at its final tilt. Starts after the
+   card's redaction bar has lifted (.redact-reveal, ~680ms). */
+@keyframes case-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.6) rotate(-4deg);
+  }
+  60% {
+    opacity: 0.9;
+    transform: scale(0.94) rotate(-13deg);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1) rotate(-12deg);
+  }
+}
+
+.case-stamp {
+  transform: rotate(-12deg);
+  opacity: 0.9;
+  animation: case-stamp 380ms 720ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.typewriter-caret {
+  animation: caret-blink 900ms steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-stamp,
+  .typewriter-caret {
+    animation: none;
+  }
+}
+
 /* Checkboxes and radios in the paperback style: a cream outline that fills
    yellow with an ink mark when checked — same on every screen, instead of
    each browser's own tiny native control. */

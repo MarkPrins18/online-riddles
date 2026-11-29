@@ -130,3 +130,21 @@ export async function advanceRoomRound(
 
   if (error) throw error;
 }
+
+/**
+ * Points a finished room at its rematch room. Host-only via the existing
+ * "host or narrator update rooms" policy; every other client picks the new
+ * code up through the room's realtime UPDATE subscription.
+ */
+export async function setRematchCode(
+  supabase: Client,
+  roomId: string,
+  rematchCode: string
+): Promise<void> {
+  const { error } = await supabase
+    .from("rooms")
+    .update({ rematch_code: rematchCode })
+    .eq("id", roomId);
+
+  if (error) throw error;
+}

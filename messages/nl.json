@@ -79,7 +79,9 @@
     "copyPrompt": "Klik om te kopiëren",
     "shareTitle": "Doe mee met mijn DetectiveNights kamer",
     "shareLink": "Deel uitnodigingslink",
-    "linkCopied": "Link gekopieerd"
+    "linkCopied": "Link gekopieerd",
+    "qrLabel": "QR-code met de uitnodigingslink",
+    "qrCaption": "Scan om mee te doen"
   },
   "LeaveRoomButton": {
     "leaving": "Verlaten...",
@@ -451,7 +453,10 @@
     "caseClosed": "Zaak gesloten",
     "solvedBy": "Opgelost door {name}",
     "nobodySolved": "Niemand loste deze zaak op",
-    "ratePrompt": "Was dit een goede zaak?"
+    "ratePrompt": "Was dit een goede zaak?",
+    "stampSolved": "Zaak gesloten",
+    "stampUnsolved": "Onopgelost",
+    "showAll": "Toon alles"
   },
   "ShareRecapButton": {
     "share": "Deel de avond",
@@ -469,6 +474,17 @@
     "winner": "Winnaar: {name} met {score} punten",
     "playAnotherRound": "Nog een ronde spelen",
     "newGame": "Nieuw spel starten"
+  },
+  "RematchControls": {
+    "start": "Rematch: scores op nul",
+    "starting": "Rematch maken...",
+    "join": "Doe mee met de rematch",
+    "goToRematch": "Naar de rematch",
+    "joining": "Meedoen...",
+    "startError": "Kon geen rematch starten. Probeer het opnieuw.",
+    "joinError": "Kon niet meedoen met de rematch. Probeer het opnieuw.",
+    "roomFull": "De rematch zit vol.",
+    "roomGone": "Deze rematch bestaat niet meer."
   },
   "GameOverScreen": {
     "gameOver": "Game over",

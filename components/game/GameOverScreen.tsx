@@ -3,9 +3,11 @@ import { RevealCard, StandingsList } from "@/components/ui/RevealCard";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 import type { Player } from "@/types/player";
+import type { Room } from "@/types/room";
 import { Button } from "@/components/ui/Button";
 import { SessionRecapPanel } from "./SessionRecapPanel";
 import { ShareRecapButton } from "./ShareRecapButton";
+import { RematchControls } from "./RematchControls";
 
 /**
  * Terminal state when the team's shared lives (Hardcore modus) hit zero —
@@ -14,15 +16,17 @@ import { ShareRecapButton } from "./ShareRecapButton";
  */
 export function GameOverScreen({
   supabase,
-  roomId,
+  room,
   players,
   isHost,
+  playerName,
   onNewGame,
 }: {
   supabase: SupabaseClient<Database>;
-  roomId: string;
+  room: Room;
   players: Player[];
   isHost: boolean;
+  playerName: string;
   onNewGame: () => void;
 }) {
   const ranked = [...players].sort((a, b) => b.score - a.score);
@@ -32,10 +36,16 @@ export function GameOverScreen({
     <RevealCard tone="danger" label={t("gameOver")} title={t("heading")} subtitle={t("subtitle")}>
       <StandingsList players={ranked} />
 
-      <SessionRecapPanel supabase={supabase} roomId={roomId} bare />
+      <SessionRecapPanel supabase={supabase} roomId={room.id} bare />
 
       <div className="mt-8">
-        <ShareRecapButton supabase={supabase} roomId={roomId} players={players} />
+        <ShareRecapButton supabase={supabase} roomId={room.id} players={players} />
+      </div>
+
+      {/* No "another round" here — the lives are gone — so the rematch is
+          the main way to keep playing, and gets the primary button. */}
+      <div className="mt-3">
+        <RematchControls room={room} isHost={isHost} playerName={playerName} variant="primary" />
       </div>
 
       {isHost && (

@@ -20,6 +20,8 @@ export type Room = {
   host_id: string;
   created_at: string;
   revealed_at: string | null;
+  /** Set on a finished room once its host starts a rematch: the new room's code, so the other players can follow. */
+  rematch_code: string | null;
 };
 
 export type RoomSettingsInput = {

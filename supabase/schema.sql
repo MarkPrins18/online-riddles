@@ -39,6 +39,12 @@ alter table rooms add column if not exists hardcore_mode boolean not null defaul
 alter table rooms add column if not exists team_lives_total int;
 alter table rooms add column if not exists team_lives_remaining int;
 alter table rooms add column if not exists saboteur_mode boolean not null default false;
+-- Rematch: when the host of a finished room starts a fresh room with the
+-- same settings, the new room's code is written here so every other client
+-- (already subscribed to this row's UPDATEs) can offer a one-click join.
+-- Plain text, no FK: the new room may be cleaned up independently, and a
+-- stale code simply makes the join fall back to "room not found".
+alter table rooms add column if not exists rematch_code text;
 
 -- Upgrade path: pack_theme_filter used to store theme *names* (free text);
 -- themes are now curated ids (see themes/theme_translations below), so any

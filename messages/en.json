@@ -79,7 +79,9 @@
     "copyPrompt": "Click to copy",
     "shareTitle": "Join my DetectiveNights room",
     "shareLink": "Share invite link",
-    "linkCopied": "Link copied"
+    "linkCopied": "Link copied",
+    "qrLabel": "QR code with the invite link",
+    "qrCaption": "Scan to join"
   },
   "LeaveRoomButton": {
     "leaving": "Leaving...",
@@ -451,7 +453,10 @@
     "caseClosed": "Case closed",
     "solvedBy": "Solved by {name}",
     "nobodySolved": "Nobody solved this case",
-    "ratePrompt": "Was this a good case?"
+    "ratePrompt": "Was this a good case?",
+    "stampSolved": "Case closed",
+    "stampUnsolved": "Unsolved",
+    "showAll": "Show all"
   },
   "ShareRecapButton": {
     "share": "Share the night",
@@ -469,6 +474,17 @@
     "winner": "Winner: {name} with {score} points",
     "playAnotherRound": "Play another round",
     "newGame": "Start a new game"
+  },
+  "RematchControls": {
+    "start": "Rematch: fresh scores",
+    "starting": "Starting rematch...",
+    "join": "Join the rematch",
+    "goToRematch": "Go to the rematch",
+    "joining": "Joining...",
+    "startError": "Couldn't start a rematch. Try again.",
+    "joinError": "Couldn't join the rematch. Try again.",
+    "roomFull": "The rematch is full.",
+    "roomGone": "This rematch no longer exists."
   },
   "GameOverScreen": {
     "gameOver": "Game over",

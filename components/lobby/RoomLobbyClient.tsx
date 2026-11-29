@@ -11,6 +11,7 @@ import { createKickHandler } from "@/lib/game/membership";
 import { Card } from "@/components/ui/Card";
 import { ClaimHostBanner } from "@/components/ClaimHostBanner";
 import { RoomCodeDisplay } from "./RoomCodeDisplay";
+import { DEFAULT_TEAM_LIVES, settingsFromRoom } from "@/lib/game/rematch";
 import { PlayerList } from "./PlayerList";
 import { JoinRoomForm } from "./JoinRoomForm";
 import { StartGameButton } from "./StartGameButton";
@@ -34,10 +35,21 @@ export function RoomLobbyClient({ code }: { code: string }) {
     packThemeFilter: [],
     communityPackIds: null,
     hardcoreMode: false,
-    teamLives: 5,
+    teamLives: DEFAULT_TEAM_LIVES,
     saboteurMode: false,
   });
   const t = useTranslations("RoomLobbyClient");
+
+  // A rematch room already has its settings stored (copied from the finished
+  // room); take them over once, before RoomSettingsForm mounts and reads its
+  // initial value. Adjusting state during render rather than in an effect, so
+  // the form never sees the defaults first.
+  const [seededRoomId, setSeededRoomId] = useState<string | null>(null);
+  if (state.room && seededRoomId !== state.room.id) {
+    setSeededRoomId(state.room.id);
+    const stored = settingsFromRoom(state.room);
+    if (stored) setRoomSettings(stored);
+  }
 
   useEffect(() => {
     if (state.room?.status === "playing" || state.room?.status === "revealed") {

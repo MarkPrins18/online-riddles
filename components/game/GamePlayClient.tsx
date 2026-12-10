@@ -454,28 +454,41 @@ export function GamePlayClient({ code }: { code: string }) {
       </div>
 
       <div className="desk-layout w-full max-w-[1220px]">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 [grid-area:status]">
-          <h2 className="font-display text-[26px] uppercase leading-none">
-            {t("caseOf", { round: room.round + 1 })}
-            {room.max_rounds > 0 && (
-              <span className="text-[#8c8578]"> {t("caseOfTotal", { total: room.max_rounds })}</span>
-            )}
-          </h2>
-          <span className="rounded-md border-2 border-[#3a3a3a] px-2.5 py-0.5 text-[13px] font-extrabold tracking-[0.14em] text-[#cfc7b5]">
-            {room.code}
-          </span>
-          {narrating && <span className="text-sm font-bold text-text-primary">{t("youAreNarrator")}</span>}
-          {isSpectator && <span className="text-sm font-bold text-text-secondary">{t("spectator")}</span>}
-          {narrating && !isRevealed && (
-            <span className="hidden text-sm text-text-secondary sm:inline">
-              {incorrectGuessCount > 0 && (
-                <span className="text-danger">{t("wrongCount", { count: incorrectGuessCount })} · </span>
+        {/* Status bar. Below lg it's two deliberate rows instead of one
+            row that happens to wrap (which left everything bunched on the
+            left with the right half empty): the case number and the timer
+            — what you glance at — on top, at opposite ends; room code,
+            players and corkboard spread across the row beneath. From lg up
+            there's room for everything on one line again. */}
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 pt-1 [grid-area:status] lg:flex lg:flex-wrap lg:gap-y-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
+            <h2 className="font-display text-[26px] uppercase leading-none">
+              {t("caseOf", { round: room.round + 1 })}
+              {room.max_rounds > 0 && (
+                <span className="text-[#8c8578]"> {t("caseOfTotal", { total: room.max_rounds })}</span>
               )}
-              {t("answeredCountLabel", { count: answeredCount })}
+            </h2>
+            <span className="hidden rounded-md border-2 border-[#3a3a3a] px-2.5 py-0.5 text-[13px] font-extrabold tracking-[0.14em] text-[#cfc7b5] lg:inline">
+              {room.code}
             </span>
-          )}
-          <span className="flex-1" />
-          <div className="flex flex-wrap items-center gap-3">
+            {narrating && <span className="text-sm font-bold text-text-primary">{t("youAreNarrator")}</span>}
+            {isSpectator && <span className="text-sm font-bold text-text-secondary">{t("spectator")}</span>}
+            {narrating && !isRevealed && (
+              <span className="hidden text-sm text-text-secondary sm:inline">
+                {incorrectGuessCount > 0 && (
+                  <span className="text-danger">{t("wrongCount", { count: incorrectGuessCount })} · </span>
+                )}
+                {t("answeredCountLabel", { count: answeredCount })}
+              </span>
+            )}
+          </div>
+          <span className="hidden flex-1 lg:block" />
+          <div className="col-span-2 row-start-2 flex flex-wrap items-center justify-between gap-3 lg:justify-start">
+            {/* Room code moves into this row below lg (it's in the title
+                group from lg up), so the top row stays case number + timer. */}
+            <span className="rounded-md border-2 border-[#3a3a3a] px-2.5 py-0.5 text-[13px] font-extrabold tracking-[0.14em] text-[#cfc7b5] lg:hidden">
+              {room.code}
+            </span>
             <div className="xl:hidden">
               <PlayersStrip players={players} narratorId={room.narrator_id} onOpen={() => setPlayersOpen(true)} />
             </div>
@@ -490,14 +503,16 @@ export function GamePlayClient({ code }: { code: string }) {
             {!narrating && !isSpectator && (
               <CorkboardButton onClick={() => setCorkboardOpen(true)} />
             )}
-            {room.round_started_at && (
+          </div>
+          {room.round_started_at && (
+            <div className="col-start-2 row-start-1 justify-self-end">
               <Timer
                 startedAt={room.round_started_at}
                 now={now}
                 durationSeconds={room.round_duration_seconds}
               />
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* "Vast": never grows with the game — the dossier, the private

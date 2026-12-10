@@ -524,14 +524,35 @@ export function GamePlayClient({ code }: { code: string }) {
                 type="button"
                 onClick={() => setDossierOpen((v) => !v)}
                 aria-expanded={dossierOpen}
-                className="relative mt-2 block w-full cursor-pointer text-left"
+                className="group relative mt-2 flex w-full cursor-pointer items-start justify-between gap-4 text-left"
               >
                 <h1
                   key={puzzle.id}
-                  className="title-stamp font-display text-[32px] uppercase leading-[0.95] sm:text-[46px]"
+                  className="title-stamp min-w-0 font-display text-[32px] uppercase leading-[0.95] sm:text-[46px]"
                 >
                   {puzzle.title}
                 </h1>
+                {/* Makes it visible that the dossier folds open and shut —
+                    the whole title row is the button, this is its handle.
+                    Points down when closed, up when open. */}
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#3a3a3a] text-text-secondary transition-colors group-hover:border-accent group-hover:text-accent sm:mt-1.5"
+                >
+                  <svg
+                    viewBox="0 0 12 8"
+                    className={`h-2 w-3 transition-transform duration-200 ${dossierOpen ? "rotate-180" : ""}`}
+                  >
+                    <path
+                      d="M1 1l5 5 5-5"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
               </button>
               {dossierOpen && (
                 <p className="relative mt-3 max-w-[40em] text-base leading-[1.6] text-text-primary/90 sm:text-lg">

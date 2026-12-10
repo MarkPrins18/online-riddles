@@ -79,7 +79,7 @@ export function CommunityPackDetailClient({ packId }: { packId: string }) {
       {sortedPuzzles.length === 0 ? (
         <p className="text-sm text-text-secondary">{t("noPuzzles")}</p>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="stagger-in flex flex-col gap-4">
           {sortedPuzzles.map((puzzle) => (
             <RiddleCard
               key={puzzle.id}

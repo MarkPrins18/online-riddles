@@ -8,6 +8,8 @@ function formatDuration(totalSeconds: number): string {
 }
 
 const LOW_TIME_THRESHOLD_SECONDS = 60;
+// Last stretch: the timer starts beating like a heart.
+const FINAL_COUNTDOWN_SECONDS = 10;
 
 /**
  * Shared round clock, computed from the same server timestamp for every
@@ -38,12 +40,13 @@ export function Timer({
   const remainingSeconds = durationSeconds - elapsedSeconds;
   const isUrgent = remainingSeconds <= LOW_TIME_THRESHOLD_SECONDS;
   const isUp = remainingSeconds <= 0;
+  const isFinalCountdown = !isUp && remainingSeconds <= FINAL_COUNTDOWN_SECONDS;
 
   return (
     <span
       className={`rounded border-2 px-3 font-display text-[26px] tabular-nums ${
         isUrgent ? "border-danger bg-danger text-ink" : "border-[#3a3a3a] text-text-primary"
-      }`}
+      } ${isFinalCountdown ? "heartbeat" : ""}`}
     >
       {/* Urgency isn't color-only: this prefix carries the signal for users
           who can't perceive the change to red. */}

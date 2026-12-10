@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { SplitFlapText } from "@/components/motion/SplitFlapText";
 
 export function RoomCodeDisplay({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
@@ -42,7 +43,9 @@ export function RoomCodeDisplay({ code }: { code: string }) {
         aria-label={t("ariaLabel")}
       >
         <span className="text-sm font-extrabold text-text-secondary">{t("label")}</span>
-        <span className="font-display text-7xl leading-none tracking-[0.08em] sm:text-8xl">{code}</span>
+        <span className="font-display text-7xl leading-none tracking-[0.08em] sm:text-8xl">
+          <SplitFlapText text={code} />
+        </span>
         <span className="text-sm font-bold text-text-secondary underline decoration-2 underline-offset-2 group-hover:text-accent">
           {copied ? t("copied") : t("copyPrompt")}
         </span>

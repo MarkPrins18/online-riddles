@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { RevealCard } from "@/components/ui/RevealCard";
+import { TypewriterText } from "@/components/motion/TypewriterText";
 import { Button } from "@/components/ui/Button";
 
 /**
@@ -31,7 +32,9 @@ export function NarratorBriefingScreen({
 
   return (
     <RevealCard label={t("newCase")} title={title}>
-      <p className="text-lg leading-relaxed text-text-primary/90">{scenario}</p>
+      <p className="text-lg leading-relaxed text-text-primary/90">
+        <TypewriterText text={scenario} startDelayMs={700} />
+      </p>
 
       <div className="mt-6 rounded-[10px] border-[3px] border-ink bg-paper p-5 text-ink">
         <p className="text-sm font-extrabold">{t("onlyForYou")}</p>

@@ -59,6 +59,11 @@ import { PlayersDrawer } from "./PlayersDrawer";
 import { PlayersStrip } from "./PlayersStrip";
 import { SolutionReveal } from "./SolutionReveal";
 import { Timer } from "./Timer";
+import { TypewriterText } from "@/components/motion/TypewriterText";
+
+// A case counts as "just arrived" (so its scenario gets the typewriter) for
+// this long after its round started — past that, a refresh shows it at once.
+const TYPEWRITER_FRESH_MS = 45 * 1000;
 
 // How long the Verteller must be continuously offline (per Presence) before
 // the game reassigns the role automatically — long enough that a closed
@@ -100,6 +105,9 @@ export function GamePlayClient({ code }: { code: string }) {
   // state during render" pattern, not an effect, so it can't cascade).
   const [dossierOpen, setDossierOpen] = useState(true);
   const [dossierPuzzleId, setDossierPuzzleId] = useState<string | undefined>(undefined);
+  // The scenario types itself out once per case: not again when the dossier
+  // is collapsed and re-opened, and not after a refresh deep into a round.
+  const [typedPuzzleId, setTypedPuzzleId] = useState<string | undefined>(undefined);
   const advancingToNextRoundRef = useRef(false);
   // Mirrors advancingToNextRoundRef into render-visible state purely to
   // disable the "next case" buttons while a round-advance is in flight —
@@ -518,11 +526,26 @@ export function GamePlayClient({ code }: { code: string }) {
                 aria-expanded={dossierOpen}
                 className="relative mt-2 block w-full cursor-pointer text-left"
               >
-                <h1 className="font-display text-[32px] uppercase leading-[0.95] sm:text-[46px]">{puzzle.title}</h1>
+                <h1
+                  key={puzzle.id}
+                  className="title-stamp font-display text-[32px] uppercase leading-[0.95] sm:text-[46px]"
+                >
+                  {puzzle.title}
+                </h1>
               </button>
               {dossierOpen && (
                 <p className="relative mt-3 max-w-[40em] text-base leading-[1.6] text-text-primary/90 sm:text-lg">
-                  {puzzle.scenario}
+                  <TypewriterText
+                    key={puzzle.id}
+                    text={puzzle.scenario}
+                    animate={
+                      puzzle.id !== typedPuzzleId &&
+                      (!room.round_started_at ||
+                        now - new Date(room.round_started_at).getTime() < TYPEWRITER_FRESH_MS)
+                    }
+                    startDelayMs={450}
+                    onDone={() => setTypedPuzzleId(puzzle.id)}
+                  />
                 </p>
               )}
             </div>

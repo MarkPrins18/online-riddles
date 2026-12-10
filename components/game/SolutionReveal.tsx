@@ -54,6 +54,15 @@ export function SolutionReveal({
       title={puzzle.title}
       subtitle={solverName ? t("solvedBy", { name: solverName }) : t("nobodySolved")}
     >
+      {/* Slammed onto the file once the redaction bar has lifted (delay is
+          in .big-stamp). Decorative: the subtitle already says who solved it. */}
+      <span
+        aria-hidden="true"
+        className={`big-stamp text-[30px] sm:text-[44px] ${solverName ? "text-paper" : "text-danger"}`}
+        style={{ left: "calc(100% - 140px)", top: "62px" }}
+      >
+        {solverName ? t("stampSolved") : t("stampUnsolved")}
+      </span>
       <p className="text-lg leading-relaxed text-text-primary/90">{puzzle.solution}</p>
       {voteState && (
         <div className="mt-5 flex flex-col gap-3 border-t-2 border-dashed border-[#3a3a3a] pt-4 sm:flex-row sm:items-center sm:justify-between">

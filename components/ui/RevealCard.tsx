@@ -1,3 +1,4 @@
+import { CountUp } from "@/components/motion/CountUp";
 import type { CSSProperties, ReactNode } from "react";
 
 type RevealTone = "accent" | "danger";
@@ -53,6 +54,11 @@ export function RevealCard({
   );
 }
 
+// Standings rise last place first, so the winner arrives at the end;
+// the first row waits for the card's own redaction reveal to finish.
+const STANDINGS_START_MS = 600;
+const STANDINGS_STEP_MS = 220;
+
 /** Ranked standings row list shared by the end screens. */
 export function StandingsList({
   players,
@@ -61,19 +67,37 @@ export function StandingsList({
 }) {
   return (
     <ol className="flex flex-col divide-y divide-dashed divide-[#3a3a3a]">
-      {players.map((player, index) => (
-        <li key={player.id} className="flex items-baseline gap-3 py-3 text-lg">
-          <span
-            className={`w-6 shrink-0 font-display ${
-              index === 0 ? "text-text-primary" : "text-[#8c8578]"
-            }`}
+      {players.map((player, index) => {
+        const delay = STANDINGS_START_MS + (players.length - 1 - index) * STANDINGS_STEP_MS;
+        return (
+          <li
+            key={player.id}
+            className="podium-rise flex items-baseline gap-3 py-3 text-lg"
+            style={{ animationDelay: `${delay}ms` }}
           >
-            {index + 1}
-          </span>
-          <span className={`min-w-0 flex-1 truncate ${index === 0 ? "font-extrabold" : ""}`}>{player.name}</span>
-          <span className="font-extrabold tabular-nums">{player.score}</span>
-        </li>
-      ))}
+            <span
+              className={`w-6 shrink-0 font-display ${
+                index === 0 ? "text-text-primary" : "text-[#8c8578]"
+              }`}
+            >
+              {index + 1}
+            </span>
+            <span className={`min-w-0 flex-1 truncate ${index === 0 ? "font-extrabold" : ""}`}>{player.name}</span>
+            {index === 0 && (
+              <span
+                aria-hidden="true"
+                className="answer-stamp bg-paper px-2 py-px font-display text-sm uppercase tracking-[0.04em] text-ink [--stamp-rotate:-6deg]"
+                style={{ animationDelay: `${delay + 450}ms` }}
+              >
+                ★
+              </span>
+            )}
+            <span className="font-extrabold tabular-nums">
+              <CountUp value={player.score} delayMs={delay} durationMs={900} />
+            </span>
+          </li>
+        );
+      })}
     </ol>
   );
 }

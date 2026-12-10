@@ -6,6 +6,7 @@ import { CreateRoomForm } from "@/components/lobby/CreateRoomForm";
 import { SiteHeader } from "@/components/SiteHeader";
 import { LocalizedLanguageSwitcher } from "@/components/LocalizedLanguageSwitcher";
 import { isLocale } from "@/lib/i18n/locales";
+import { TypingSpeechBubble } from "@/components/motion/TypingSpeechBubble";
 
 // No title/description override — the root layout's default ("DetectiveNights"
 // / the tagline) already fits the homepage; only the canonical needs to be
@@ -57,30 +58,53 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
                 anchored to the drawing's top edge, so it never covers it. */}
             <div className="relative w-full max-w-[440px]">
               <svg aria-hidden="true" viewBox="0 0 400 400" className="block h-auto w-full max-w-[440px]">
-                <g transform="rotate(-8 200 200)">
-                  <path
-                    d="M120 210 L134 120 Q142 94 180 98 Q200 112 220 98 Q258 94 266 120 L280 210 Z"
-                    fill="var(--text-primary)"
-                  />
-                  <path d="M126 172 L274 172 L278 200 L122 200 Z" fill="var(--bg-primary)" />
-                  <ellipse cx="200" cy="212" rx="150" ry="26" fill="var(--text-primary)" />
+                <defs>
+                  <clipPath id="lens-clip">
+                    <circle cx="290" cy="270" r="46" />
+                  </clipPath>
+                </defs>
+                {/* Ground shadow: shrinks as the props rise (float-shadow). */}
+                <ellipse className="float-shadow" cx="215" cy="384" rx="120" ry="9" fill="#000" />
+                {/* The outer <g> carries the CSS float; the inner one keeps
+                    the static tilt — a CSS transform would replace the SVG
+                    transform attribute if they were on the same element. */}
+                <g className="float-hat">
+                  <g transform="rotate(-8 200 200)">
+                    <path
+                      d="M120 210 L134 120 Q142 94 180 98 Q200 112 220 98 Q258 94 266 120 L280 210 Z"
+                      fill="var(--text-primary)"
+                    />
+                    <path d="M126 172 L274 172 L278 200 L122 200 Z" fill="var(--bg-primary)" />
+                    <ellipse cx="200" cy="212" rx="150" ry="26" fill="var(--text-primary)" />
+                  </g>
                 </g>
-                <g transform="rotate(35 290 300)">
-                  <circle cx="290" cy="270" r="46" fill="rgba(243, 233, 210, 0.08)" />
-                  <circle cx="290" cy="270" r="54" fill="none" stroke="var(--text-primary)" strokeWidth="16" />
-                  <rect x="280" y="324" width="20" height="74" rx="8" fill="var(--text-primary)" />
+                <g className="float-glass">
+                  <g transform="rotate(35 290 300)">
+                    <circle cx="290" cy="270" r="46" fill="rgba(243, 233, 210, 0.08)" />
+                    <g clipPath="url(#lens-clip)">
+                      <rect className="lens-glint" x="272" y="210" width="22" height="120" fill="rgba(243, 233, 210, 0.35)" />
+                    </g>
+                    <circle cx="290" cy="270" r="54" fill="none" stroke="var(--text-primary)" strokeWidth="16" />
+                    <rect x="280" y="324" width="20" height="74" rx="8" fill="var(--text-primary)" />
+                  </g>
                 </g>
               </svg>
-              <p className="absolute left-0 top-[8%] max-w-[258px] -translate-y-1/2 rounded-[18px] border-2 border-border bg-bg-primary px-4 py-3 text-base font-bold text-text-primary">
-                {t("exampleQuote")}
-              </p>
+              <div className="absolute left-0 top-[8%] max-w-[258px] -translate-y-1/2">
+                <TypingSpeechBubble
+                  quote={t("exampleQuote")}
+                  examples={t.raw("exampleQuestions")}
+                  yesLabel={t("exampleAnswerYes")}
+                  noLabel={t("exampleAnswerNo")}
+                  className="w-[258px] rounded-[18px] border-2 border-border bg-bg-primary px-4 py-3 text-base font-bold text-text-primary [animation:rise-in_500ms_600ms_cubic-bezier(0.16,1,0.3,1)_both]"
+                />
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5">
+        <section className="stagger-in mt-10 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5">
           {steps.map((step) => (
-            <div key={step.title} className="rounded-[10px] border-2 border-border bg-bg-secondary px-5 py-[18px]">
+            <div key={step.title} className="pinned-hover rounded-[10px] border-2 border-border bg-bg-secondary px-5 py-[18px]">
               <h2 className="font-display text-[22px] uppercase text-text-primary">{step.title}</h2>
               <p className="mt-1.5 text-base leading-normal text-[#cfc7b5]">{step.body}</p>
             </div>

@@ -24,7 +24,9 @@ export function PlayerList({
       {players.map((player) => (
         <li
           key={player.id}
-          className="flex items-center justify-between py-2.5"
+          // A new detective slides into the list (keyed by id, so the ones
+          // already there don't replay it).
+          className="slide-in-left flex items-center justify-between py-2.5"
         >
           <span className="flex items-center gap-2.5 text-base text-text-primary">
             {onlinePlayerIds && (

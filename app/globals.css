@@ -54,6 +54,12 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-primary);
   font-family: var(--font-sans), system-ui, sans-serif;
+  /* Player-typed text (questions, chat, clues, guesses, board notes) can
+     hold one long word or a URL with no spaces; without this it runs out
+     of its card instead of wrapping. `break-word` (not `anywhere`) only
+     kicks in when a word truly doesn't fit, and leaves min-content sizing
+     alone, so normal labels and buttons are unaffected. */
+  overflow-wrap: break-word;
 }
 
 ::selection {
@@ -90,7 +96,7 @@ select {
 .game-layout {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "header"
     "dossier"
@@ -133,7 +139,10 @@ select {
 .desk-layout {
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: 1fr;
+  /* minmax(0, …), not plain 1fr: a 1fr track can't shrink below its
+     content's min-content width, so one long unbroken word in a question
+     or chat message stretched the whole page wider than a phone screen. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   grid-template-areas:
     "status"

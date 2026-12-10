@@ -500,9 +500,26 @@ export function GamePlayClient({ code }: { code: string }) {
                 cards and connector-drag targets have room) and a plain
                 tap-friendly list (below xl) — so the button stays visible
                 at every size instead of the feature disappearing on phones. */}
-            {!narrating && !isSpectator && (
-              <CorkboardButton onClick={() => setCorkboardOpen(true)} />
-            )}
+            <div className="flex items-center gap-2">
+              {!narrating && !isSpectator && (
+                <CorkboardButton onClick={() => setCorkboardOpen(true)} />
+              )}
+              {/* Overleg shortcut below xl (xl+ has a permanent chat
+                  column). Lives here, next to the corkboard, rather than on
+                  a row of its own in the column below, where it cost a
+                  whole line of a phone screen for one small button. */}
+              {!isRevealed && (
+                <ChatIconButton
+                  compact
+                  className="xl:hidden"
+                  onClick={() => {
+                    setChatDrawerOpen(true);
+                    setChatSeenCount(chatMessages.length);
+                  }}
+                  unreadCount={unreadChatCount}
+                />
+              )}
+            </div>
           </div>
           {room.round_started_at && (
             <div className="col-start-2 row-start-1 justify-self-end">
@@ -597,25 +614,6 @@ export function GamePlayClient({ code }: { code: string }) {
               >
                 {t("caseAndSolution")}
               </Button>
-            </div>
-          )}
-
-          {/* Overleg shortcut for narrow screens: xl+ has a permanent chat
-              column, but below xl it's buried at the bottom of a tab strip
-              shared with Postvak/Verhoor/etc. This opens it directly from
-              the vast column instead. Raders get it inline in the
-              Stel-een-vraag/Los-de-zaak-op tab bar just below (via `trailing`)
-              so it doesn't cost its own row — narrator and spectator have no
-              such tab bar here, so they keep the standalone row. */}
-          {!isRevealed && (
-            <div className="flex justify-end xl:hidden">
-              <ChatIconButton
-                onClick={() => {
-                  setChatDrawerOpen(true);
-                  setChatSeenCount(chatMessages.length);
-                }}
-                unreadCount={unreadChatCount}
-              />
             </div>
           )}
 

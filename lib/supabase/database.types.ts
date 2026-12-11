@@ -31,6 +31,15 @@ import type { Hint } from "@/types/hint";
 import type { PlayerStats } from "@/types/playerStats";
 import type { SnipperAttempt, SnipperFragment, SnipperLieFlag, SnipperOptions } from "@/types/snippers";
 
+type PuzzleFragmentRow = {
+  puzzle_id: string;
+  locale: string;
+  position: number;
+  text: string;
+  options: string[];
+  correct_option: number;
+};
+
 type TableShape<Row, Insert, Update> = {
   Row: Row;
   Insert: Insert;
@@ -179,6 +188,14 @@ export type Database = {
           is_community?: boolean;
         },
         Partial<{ category_id: string | null; difficulty: PuzzleDifficulty; is_community: boolean }>
+      >;
+      // Snippers: the 6 secret fragments per puzzle and locale. No client
+      // policies at all — only the admin import script writes them, and
+      // players read them through get_snippers/get_snippers_options.
+      puzzle_fragments: TableShape<
+        PuzzleFragmentRow,
+        PuzzleFragmentRow,
+        Partial<Omit<PuzzleFragmentRow, "puzzle_id" | "locale" | "position">>
       >;
       puzzle_translations: TableShape<
         PuzzleTranslation,

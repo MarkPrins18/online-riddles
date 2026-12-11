@@ -1,0 +1,473 @@
+{
+  "pack": "mystery-originals-vol1",
+  "puzzles": [
+    {
+      "title": "Hetzelfde boek, vijf verschillende afzenders",
+      "fragments": {
+        "nl": [
+          {
+            "text": "Binnen een jaar krijgt een man vijf keer dezelfde roman toegestuurd, telkens tweedehands en zonder briefje.",
+            "options": [
+              "Vijf verschillende boeken van dezelfde schrijver",
+              "Vijf keer dezelfde tweedehands roman, zonder briefje",
+              "Eén nieuw boek met vijf briefjes erin"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Elke afzender is een ander, en geen van hen kent hij.",
+            "options": [
+              "Steeds dezelfde anonieme afzender",
+              "Vijf oude schoolvrienden",
+              "Vijf verschillende onbekende afzenders"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Maanden eerder gaf hij een interview over zijn herstel van een moeilijke periode.",
+            "options": [
+              "Hij gaf een interview over zijn herstel",
+              "Hij won een schrijfwedstrijd",
+              "Hij plaatste een zoekertje"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Daarin noemde hij terloops die roman als het boek dat hem erdoorheen had geholpen.",
+            "options": [
+              "Hij noemde het boek dat hem erdoorheen hielp",
+              "Hij zei dat hij het boek kwijt was",
+              "Hij kraakte het boek af"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Leden van een online lotgenotengroep zagen dat interview.",
+            "options": [
+              "Zijn uitgever zag het",
+              "Een boekhandel zag het",
+              "Een online lotgenotengroep zag het"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Ze stuurden hem los van elkaar hun eigen exemplaar, zonder te weten dat anderen hetzelfde deden.",
+            "options": [
+              "Ze spraken het samen af als grap",
+              "Ze stuurden los van elkaar hun eigen exemplaar",
+              "Eén persoon stuurde ze onder vijf namen"
+            ],
+            "correct": 1
+          }
+        ],
+        "en": [
+          {
+            "text": "Within a year a man is sent the same novel five times, always second-hand and without a note.",
+            "options": [
+              "Five different books by the same author",
+              "The same second-hand novel five times, no note",
+              "One new book with five notes inside"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Each sender is different, and he knows none of them.",
+            "options": [
+              "Always the same anonymous sender",
+              "Five old school friends",
+              "Five different unknown senders"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Months earlier he gave an interview about recovering from a difficult period.",
+            "options": [
+              "He gave an interview about his recovery",
+              "He won a writing contest",
+              "He placed a classified ad"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "In it he mentioned that novel in passing as the book that had got him through.",
+            "options": [
+              "He named the book that got him through",
+              "He said he had lost the book",
+              "He trashed the book"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Members of an online support group saw the interview.",
+            "options": [
+              "His publisher saw it",
+              "A bookshop saw it",
+              "An online support group saw it"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Independently, they each sent him their own copy, not knowing others did the same.",
+            "options": [
+              "They planned it together as a joke",
+              "They independently sent their own copies",
+              "One person sent them under five names"
+            ],
+            "correct": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "De vuilnisbakken die zichzelf verplaatsten",
+      "fragments": {
+        "nl": [
+          {
+            "text": "Elke zondagochtend staan alle vuilnisbakken leeg en schoongespoeld bij de deur van elke bewoner.",
+            "options": [
+              "Elke zondag leeg en schoon bij elke deur",
+              "Elke maandag omgegooid op straat",
+              "Alleen de bak van de huismeester is schoon"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Niemand geeft toe het te doen, en de gemeente doet het zeker niet.",
+            "options": [
+              "Niemand zegt het te doen, ook de gemeente niet",
+              "De gemeente doet het als proef",
+              "De huismeester krijgt er geld voor"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Een oudere bewoonster was vroeger jarenlang verpleegkundige met een vaste vroege dienst.",
+            "options": [
+              "Een oudere bewoonster was verpleegkundige met vroege diensten",
+              "Een jonge student werkt 's nachts",
+              "Een buurjongen verdient zakgeld"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Ze is nog altijd om vijf uur wakker en kan niet stilzitten.",
+            "options": [
+              "Ze is om vijf uur wakker en kan niet stilzitten",
+              "Ze slaapt slecht door lawaai",
+              "Ze wacht op haar zoon"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Ze zet de bakken buiten en wacht de ophaaldienst af.",
+            "options": [
+              "Ze leegt de bakken zelf in een container",
+              "Ze zet de bakken buiten en wacht op de ophaaldienst",
+              "Ze laat ze ophalen door een privébedrijf"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Daarna spoelt ze ze schoon, zet ze terug bij elke deur en vertelt het nooit, omdat ze het niets bijzonders vindt.",
+            "options": [
+              "Ze zwijgt omdat ze geen ruzie wil",
+              "Ze spoelt ze en zwijgt omdat ze het niets bijzonders vindt",
+              "Ze zwijgt omdat het eigenlijk verboden is"
+            ],
+            "correct": 1
+          }
+        ],
+        "en": [
+          {
+            "text": "Every Sunday morning all the bins stand empty and rinsed at each resident's door.",
+            "options": [
+              "Every Sunday, empty and clean at every door",
+              "Every Monday, knocked over in the street",
+              "Only the caretaker's bin is clean"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Nobody admits doing it, and the council certainly doesn't.",
+            "options": [
+              "Nobody claims it, not the council either",
+              "The council does it as a trial",
+              "The caretaker gets paid for it"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "An elderly resident used to be a nurse on a fixed early shift for many years.",
+            "options": [
+              "An elderly resident was a nurse on early shifts",
+              "A young student works nights",
+              "A neighbour's boy earns pocket money"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "She still wakes at five and can't sit still.",
+            "options": [
+              "She wakes at five and can't sit still",
+              "She sleeps badly because of noise",
+              "She's waiting up for her son"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "She puts the bins out and waits for the collection.",
+            "options": [
+              "She empties them into a skip herself",
+              "She puts them out and waits for collection",
+              "A private company collects them"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Then she rinses them, returns them to every door, and never mentions it because she thinks it's nothing special.",
+            "options": [
+              "She keeps quiet to avoid arguments",
+              "She rinses them and keeps quiet because it's nothing special",
+              "She keeps quiet because it's actually forbidden"
+            ],
+            "correct": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Verse bloemen in een leeg appartement",
+      "fragments": {
+        "nl": [
+          {
+            "text": "De bovenbuurwoning staat al een half jaar leeg; de vorige huurder verhuisde naar het buitenland.",
+            "options": [
+              "Leeg sinds de huurder overleed",
+              "Leeg sinds een brand",
+              "Half jaar leeg, huurder naar het buitenland"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Toch staan er elke week verse bloemen op de vensterbank, goed zichtbaar vanaf de straat.",
+            "options": [
+              "Elke dag brandt er een lamp",
+              "Elke week verse bloemen op de vensterbank",
+              "Er hangt een nieuw gordijn"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Niemand in de buurt heeft de voordeur ooit open zien gaan.",
+            "options": [
+              "De buren zien elke dag iemand naar binnen gaan",
+              "De deur staat altijd op een kier",
+              "Niemand ziet de deur opengaan"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Een makelaar probeert de woning nog steeds te verkopen.",
+            "options": [
+              "De gemeente wil de woning slopen",
+              "De oude huurder wil terugkomen",
+              "Een makelaar probeert de woning te verkopen"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Voor elke bezichtiging ververst ze de bloemen, zodat de woning er verkoopklaar uitziet.",
+            "options": [
+              "Ze brengt bloemen ter nagedachtenis",
+              "De bloemen zijn nep",
+              "Ze ververst de bloemen voor bezichtigingen"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Ze komt steeds buiten de gewone buurttijden, met de reservesleutel van de vorige eigenaar.",
+            "options": [
+              "Buiten de buurttijden, met de reservesleutel",
+              "Via de brandtrap, 's nachts",
+              "Via de achterdeur van de buren"
+            ],
+            "correct": 0
+          }
+        ],
+        "en": [
+          {
+            "text": "The upstairs apartment has been empty for six months since the tenant moved abroad.",
+            "options": [
+              "Empty since the tenant died",
+              "Empty since a fire",
+              "Empty six months, tenant moved abroad"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Yet every week there are fresh flowers on the windowsill, clearly visible from the street.",
+            "options": [
+              "A lamp is on every day",
+              "Fresh flowers on the sill every week",
+              "There's a new curtain"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Nobody in the neighbourhood has ever seen the front door open.",
+            "options": [
+              "Neighbours see someone go in every day",
+              "The door is always ajar",
+              "Nobody sees the door open"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "An estate agent is still trying to sell the apartment.",
+            "options": [
+              "The council wants to demolish it",
+              "The old tenant wants to return",
+              "An agent is trying to sell it"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "She refreshes the flowers before every viewing so the place looks ready to sell.",
+            "options": [
+              "She brings flowers in memory of someone",
+              "The flowers are fake",
+              "She refreshes them for viewings"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "She always comes outside the neighbours' usual hours, using the previous owner's spare key.",
+            "options": [
+              "Outside the usual hours, with the spare key",
+              "Via the fire escape, at night",
+              "Through the neighbours' back door"
+            ],
+            "correct": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "De stoel die nooit bezet raakt",
+      "fragments": {
+        "nl": [
+          {
+            "text": "In een overvolle spitstrein ligt elke ochtend op dezelfde plek een handgeschreven bordje 'gereserveerd'.",
+            "options": [
+              "Elke ochtend een handgeschreven bordje op dezelfde plek",
+              "Een officieel gedrukt reserveringskaartje",
+              "Alleen op vrijdag een bordje"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Volgens de conducteur is er officieel nooit iets gereserveerd.",
+            "options": [
+              "Officieel is er niets gereserveerd",
+              "Het is een vaste reservering van de spoorwegen",
+              "Het is een plek voor invaliden"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Een vaste reiziger maakte deze rit dertig jaar lang samen met zijn vrouw.",
+            "options": [
+              "Een man reisde er dertig jaar met zijn vrouw",
+              "Een man reisde er dertig jaar alleen",
+              "Een vrouw reisde er met haar hond"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Vorig jaar is zijn vrouw overleden.",
+            "options": [
+              "Zijn vrouw is met pensioen",
+              "Zijn vrouw overleed vorig jaar",
+              "Zijn vrouw rijdt nu met de auto"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "De conducteur kent het stel al die jaren.",
+            "options": [
+              "De conducteur is nieuw op deze lijn",
+              "De conducteur kent hen al jaren",
+              "De conducteur is hun zoon"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Hij legt het bordje neer voordat de man instapt, zodat de plek naast hem leeg blijft zonder dat hij erom hoeft te vragen.",
+            "options": [
+              "De man legt het zelf neer",
+              "De conducteur legt het neer zodat de man niets hoeft te vragen",
+              "Het bordje ligt er al sinds de dood van zijn vrouw"
+            ],
+            "correct": 1
+          }
+        ],
+        "en": [
+          {
+            "text": "In a packed rush-hour train, a handwritten 'reserved' sign lies in the same spot every morning.",
+            "options": [
+              "A handwritten sign in the same spot every morning",
+              "An official printed reservation card",
+              "A sign on Fridays only"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "According to the conductor, nothing is ever officially reserved.",
+            "options": [
+              "Officially nothing is reserved",
+              "It's a standing railway reservation",
+              "It's a seat for disabled passengers"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "A regular passenger made this trip with his wife for thirty years.",
+            "options": [
+              "A man rode it thirty years with his wife",
+              "A man rode it thirty years alone",
+              "A woman rode it with her dog"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "His wife died last year.",
+            "options": [
+              "His wife retired",
+              "His wife died last year",
+              "His wife drives now"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "The conductor has known the couple all those years.",
+            "options": [
+              "The conductor is new on this line",
+              "The conductor has known them for years",
+              "The conductor is their son"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "He puts the sign down before the man boards, so the seat beside him stays empty without him ever having to ask.",
+            "options": [
+              "The man places it himself",
+              "The conductor places it so the man never has to ask",
+              "It has lain there since his wife's death"
+            ],
+            "correct": 1
+          }
+        ]
+      }
+    }
+  ]
+}

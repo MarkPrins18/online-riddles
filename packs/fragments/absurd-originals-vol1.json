@@ -1,0 +1,473 @@
+{
+  "pack": "absurd-originals-vol1",
+  "puzzles": [
+    {
+      "title": "Vijf minuten dicht, midden op de dag",
+      "fragments": {
+        "nl": [
+          {
+            "text": "Het bordje gaat elke dag om klokslag twaalf uur op 'gesloten', precies vijf minuten lang.",
+            "options": [
+              "Alleen op maandag, een half uur",
+              "Elke dag om twaalf uur, vijf minuten",
+              "Op wisselende momenten, als het rustig is"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Al die tijd blijft de winkelier gewoon achter zijn eigen toonbank staan.",
+            "options": [
+              "Hij gaat naar het magazijn achterin",
+              "Hij loopt even naar de buurman",
+              "Hij blijft achter de toonbank"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Die vijf minuten zijn zijn lunchpauze.",
+            "options": [
+              "Het is zijn lunchpauze",
+              "Hij telt dan de kassa",
+              "Hij belt dan zijn leverancier"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Hij eet in die tijd een boterham.",
+            "options": [
+              "Hij drinkt een kop thee",
+              "Hij doet een dutje op een stoel",
+              "Hij eet een boterham"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Hij vindt het vreselijk als klanten naar hem kijken terwijl hij kauwt.",
+            "options": [
+              "Hij is bang dat klanten iets stelen",
+              "Hij wil niet bekeken worden tijdens het kauwen",
+              "Van de verzekering mag hij in zijn pauze niemand helpen"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Meer zit er niet achter: het is gewoon een eigenaardigheid.",
+            "options": [
+              "Het is een eerbetoon aan zijn vader",
+              "Het is een afspraak met de winkel ernaast",
+              "Er zit verder niets achter"
+            ],
+            "correct": 2
+          }
+        ],
+        "en": [
+          {
+            "text": "Every day at exactly noon the sign turns to 'closed', for precisely five minutes.",
+            "options": [
+              "Only on Mondays, for half an hour",
+              "Every day at noon, for five minutes",
+              "At random times, whenever it's quiet"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "The whole time, the shopkeeper simply stays behind his own counter.",
+            "options": [
+              "He goes to the stockroom at the back",
+              "He pops over to the neighbour's",
+              "He stays behind the counter"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Those five minutes are his lunch break.",
+            "options": [
+              "It's his lunch break",
+              "He counts the till",
+              "He calls his supplier"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "During that time he eats a sandwich.",
+            "options": [
+              "He drinks a cup of tea",
+              "He naps in a chair",
+              "He eats a sandwich"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "He hates customers watching him while he chews.",
+            "options": [
+              "He's afraid customers will steal something",
+              "He doesn't want to be watched while chewing",
+              "His insurance forbids serving anyone on his break"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "There's nothing more to it: it's just a quirk.",
+            "options": [
+              "It's a tribute to his father",
+              "It's a deal with the shop next door",
+              "There's nothing more to it"
+            ],
+            "correct": 2
+          }
+        ]
+      }
+    },
+    {
+      "title": "Een uur per week in een lege opslagbox",
+      "fragments": {
+        "nl": [
+          {
+            "text": "Hij huurt al een jaar een opslagbox aan de andere kant van de stad.",
+            "options": [
+              "Sinds kort, in zijn eigen straat",
+              "Al een jaar, aan de andere kant van de stad",
+              "Al tien jaar, bij zijn werk"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Elke zondag brengt hij er precies een uur door.",
+            "options": [
+              "Elke avond een kwartier",
+              "Elke zondag een uur",
+              "Eén keer per maand een hele dag"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Hij draagt nooit iets naar binnen of naar buiten.",
+            "options": [
+              "Hij brengt elke keer een doos weg",
+              "Hij haalt elke keer iets op",
+              "Hij neemt nooit iets mee in of uit"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "In de box staat een drumstel.",
+            "options": [
+              "Er staat een oude motor",
+              "Er staat een drumstel",
+              "Er staat een schildersezel"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Thuis zou hij met drummen de buren gek maken.",
+            "options": [
+              "Thuis zouden de buren klagen over het lawaai",
+              "Zijn vrouw mag niet weten dat hij speelt",
+              "Het past niet door zijn voordeur"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Het stel steeds in- en uitpakken zou zijn enige vrije uur opeten, dus het blijft gewoon staan.",
+            "options": [
+              "Inpakken zou zijn vrije uur kosten, dus het blijft staan",
+              "Het is te zwaar om te verplaatsen",
+              "Het is van een vriend die het komt ophalen"
+            ],
+            "correct": 0
+          }
+        ],
+        "en": [
+          {
+            "text": "For a year he has rented a storage unit on the other side of town.",
+            "options": [
+              "Recently, on his own street",
+              "For a year, across town",
+              "For ten years, near his work"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Every Sunday he spends exactly one hour there.",
+            "options": [
+              "Fifteen minutes every evening",
+              "One hour every Sunday",
+              "One whole day a month"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "He never carries anything in or out.",
+            "options": [
+              "He drops off a box each time",
+              "He picks something up each time",
+              "He never takes anything in or out"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Inside the unit stands a drum kit.",
+            "options": [
+              "An old motorbike",
+              "A drum kit",
+              "A painter's easel"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Drumming at home would drive his neighbours mad.",
+            "options": [
+              "At home the neighbours would complain about the noise",
+              "His wife mustn't know he plays",
+              "It doesn't fit through his front door"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Packing and unpacking the kit would eat his one free hour, so it just stays there.",
+            "options": [
+              "Packing up would cost his free hour, so it stays",
+              "It's too heavy to move",
+              "It belongs to a friend who'll collect it"
+            ],
+            "correct": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Nooit een vergadering van precies een half uur",
+      "fragments": {
+        "nl": [
+          {
+            "text": "Elke vergadering die hij plant duurt precies negenenveertig minuten.",
+            "options": [
+              "Altijd negenenveertig minuten",
+              "Altijd elf minuten",
+              "Altijd precies een uur"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Als iemand vraagt waarom, weigert hij het uit te leggen.",
+            "options": [
+              "Hij weigert het uit te leggen",
+              "Hij zegt dat het bijgeloof is",
+              "Hij verwijst naar de directie"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "De vergaderzalen worden geboekt via een systeem dat per aangebroken kwartier rekent.",
+            "options": [
+              "Zalen zijn gratis tot één uur",
+              "Zalen worden per persoon afgerekend",
+              "Zalen worden per aangebroken kwartier afgerekend"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Hij is de enige die de afrondingsregel van dat systeem echt doorheeft.",
+            "options": [
+              "Iedereen kent de regel",
+              "Alleen hij snapt de afrondingsregel",
+              "De regel staat op elke deur"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Negenenveertig minuten is het langst dat kan zonder in het duurdere tarief te vallen.",
+            "options": [
+              "Het is de kortste vergadering die mag",
+              "Zo valt hij net in de korting voor lange vergaderingen",
+              "Het is het langst zonder duurder tarief"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Hij bespaart er wekelijks een paar euro mee en vindt dat te onbenullig om uit te leggen.",
+            "options": [
+              "Een paar euro per week, te onbenullig om uit te leggen",
+              "Duizenden euro's, maar hij wil de eer niet",
+              "Niets, het is een weddenschap"
+            ],
+            "correct": 0
+          }
+        ],
+        "en": [
+          {
+            "text": "Every meeting he schedules lasts exactly forty-nine minutes.",
+            "options": [
+              "Always forty-nine minutes",
+              "Always eleven minutes",
+              "Always exactly an hour"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "When anyone asks why, he refuses to explain.",
+            "options": [
+              "He refuses to explain",
+              "He says it's superstition",
+              "He points to management"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Meeting rooms are booked through a system that charges per started quarter hour.",
+            "options": [
+              "Rooms are free up to one hour",
+              "Rooms are charged per person",
+              "Rooms are charged per started quarter hour"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "He is the only one who has really figured out that system's rounding rule.",
+            "options": [
+              "Everyone knows the rule",
+              "Only he understands the rounding rule",
+              "The rule is posted on every door"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Forty-nine minutes is the longest a meeting can run without hitting the higher rate.",
+            "options": [
+              "It's the shortest meeting allowed",
+              "It just qualifies for the long-meeting discount",
+              "It's the longest without the higher rate"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "It saves a few euros a week, which he finds too trivial to explain.",
+            "options": [
+              "A few euros a week, too trivial to explain",
+              "Thousands of euros, but he wants no credit",
+              "Nothing, it's a bet"
+            ],
+            "correct": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Altijd de neus naar de uitgang",
+      "fragments": {
+        "nl": [
+          {
+            "text": "Ze parkeert haar auto altijd met de neus naar de uitgang.",
+            "options": [
+              "Altijd zo dicht mogelijk bij de deur",
+              "Altijd op de hoek, nooit in het midden",
+              "Altijd met de neus naar de uitgang"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Dat doet ze zelfs op een doodlopende oprit waar niemand ooit haast heeft.",
+            "options": [
+              "Zelfs op een doodlopende oprit",
+              "Alleen op drukke parkeerterreinen",
+              "Alleen 's nachts"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Haar vader werkte jarenlang op de meldkamer van de ambulancedienst.",
+            "options": [
+              "Haar vader was rij-instructeur",
+              "Haar vader was autodief",
+              "Haar vader werkte op de meldkamer van de ambulance"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Hij hamerde erop dat een auto die klaarstaat om weg te rijden in een noodgeval seconden scheelt.",
+            "options": [
+              "Achteruit inparkeren is veiliger voor kinderen",
+              "Klaarstaan scheelt seconden in een noodgeval",
+              "Zo zie je dieven aankomen"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Zelf heeft ze nooit een noodgeval meegemaakt waarbij het nodig was.",
+            "options": [
+              "Het heeft haar ooit het leven gered",
+              "Ze werkt zelf bij de ambulance",
+              "Ze heeft het zelf nooit nodig gehad"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "De gewoonte is gebleven, ook al is de reden naar de achtergrond geraakt.",
+            "options": [
+              "De gewoonte bleef, de reden vervaagde",
+              "Ze doet het om haar vader te ergeren",
+              "Ze is bang om achteruit te rijden"
+            ],
+            "correct": 0
+          }
+        ],
+        "en": [
+          {
+            "text": "She always parks her car nose-out, facing the exit.",
+            "options": [
+              "Always as close to the door as possible",
+              "Always in a corner, never the middle",
+              "Always nose-out toward the exit"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "She does it even on a dead-end driveway where nobody is ever in a hurry.",
+            "options": [
+              "Even on a dead-end driveway",
+              "Only in busy car parks",
+              "Only at night"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Her father worked for years as an ambulance dispatcher.",
+            "options": [
+              "Her father was a driving instructor",
+              "Her father was a car thief",
+              "Her father was an ambulance dispatcher"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "He drilled into her that a car ready to drive off can save seconds in an emergency.",
+            "options": [
+              "Reversing in is safer for children",
+              "Being ready saves seconds in an emergency",
+              "That way you see thieves coming"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "She herself has never had an emergency where it mattered.",
+            "options": [
+              "It once saved her life",
+              "She works for the ambulance service herself",
+              "She has never actually needed it"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "The habit stuck, even though the reason faded into the background.",
+            "options": [
+              "The habit stuck, the reason faded",
+              "She does it to annoy her father",
+              "She's afraid of reversing"
+            ],
+            "correct": 0
+          }
+        ]
+      }
+    }
+  ]
+}

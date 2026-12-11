@@ -1,0 +1,473 @@
+{
+  "pack": "scifi-originals-vol1",
+  "puzzles": [
+    {
+      "title": "Drie seconden ruis, aan het begin van elk bericht",
+      "fragments": {
+        "nl": [
+          {
+            "text": "Elk bericht van het ruimtestation naar de aarde begint met precies drie seconden ruis.",
+            "options": [
+              "Elk bericht eindigt met een piep",
+              "Alleen nachtberichten hebben ruis",
+              "Elk bericht begint met drie seconden ruis"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Het maakt niet uit wie het bericht inspreekt of vanuit welke ruimte.",
+            "options": [
+              "Alleen bij één bemanningslid",
+              "Wie of waar maakt niet uit",
+              "Alleen vanuit de brug"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Alle berichten gaan via de communicatieofficier de deur uit.",
+            "options": [
+              "Alles gaat via de communicatieofficier",
+              "Elk bemanningslid verstuurt zelf",
+              "Een computer verstuurt ze automatisch"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Hij tikt uit gewoonte altijd twee keer op de microfoon voor hij begint.",
+            "options": [
+              "Hij tikt twee keer op de microfoon",
+              "Hij schraapt drie keer zijn keel",
+              "Hij draait een knop om"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Die tic komt uit zijn tijd bij een grondstation, waar je zo de zender moest wekken.",
+            "options": [
+              "Zijn vader deed het ook altijd",
+              "Op zijn oude grondstation moest je zo de zender wekken",
+              "Het is een geheim signaal"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Op het station is het allang niet meer nodig, maar niemand vraagt er nog naar.",
+            "options": [
+              "Het is verplicht volgens het protocol",
+              "Het is niet meer nodig, niemand vraagt ernaar",
+              "Het beschermt tegen afluisteren"
+            ],
+            "correct": 1
+          }
+        ],
+        "en": [
+          {
+            "text": "Every message from the space station to Earth starts with exactly three seconds of static.",
+            "options": [
+              "Every message ends with a beep",
+              "Only night messages have static",
+              "Every message opens with three seconds of static"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "It doesn't matter who records it or from which room on board.",
+            "options": [
+              "Only one crew member's",
+              "Who or where doesn't matter",
+              "Only from the bridge"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "All messages go out through the communications officer.",
+            "options": [
+              "Everything goes through the comms officer",
+              "Each crew member sends their own",
+              "A computer sends them automatically"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Out of habit he always taps the microphone twice before he starts.",
+            "options": [
+              "He taps the microphone twice",
+              "He clears his throat three times",
+              "He flips a switch"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "The tic is from his ground station days, where that was how you woke the transmitter.",
+            "options": [
+              "His father always did it too",
+              "At his old ground station it woke the transmitter",
+              "It's a secret signal"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "On the station it's long unnecessary, but nobody asks about it anymore.",
+            "options": [
+              "Protocol requires it",
+              "It's not needed, nobody asks",
+              "It protects against eavesdropping"
+            ],
+            "correct": 1
+          }
+        ]
+      }
+    },
+    {
+      "title": "Koffie die elke week een beetje kouder wordt",
+      "fragments": {
+        "nl": [
+          {
+            "text": "Het koffiezetapparaat aan boord zet elke week een fractie koudere koffie.",
+            "options": [
+              "Elke week een beetje kouder",
+              "Elke dag ineens ijskoud",
+              "Steeds sterker van smaak"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Het apparaat meldt geen storing en de verwarmingselementen werken bij controle prima.",
+            "options": [
+              "Het apparaat geeft een foutcode",
+              "Geen storing, verwarming werkt prima",
+              "Het verwarmingselement is kapot"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Er is onlangs een nieuwe onderzoeksmodule in gebruik genomen.",
+            "options": [
+              "Er is een nieuwe onderzoeksmodule",
+              "Er is een nieuw bemanningslid",
+              "Er is een nieuw koffiemerk"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Die module trekt op piekmomenten steeds meer stroom.",
+            "options": [
+              "De module koelt het hele station",
+              "De module trekt op piekmomenten meer stroom",
+              "De module zendt straling uit"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Het koffiezetapparaat zit op dezelfde stroomkring als die module.",
+            "options": [
+              "Ze delen een stroomkring",
+              "Ze staan in dezelfde ruimte",
+              "Ze delen een waterleiding"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "De krimpende spanningsmarge laat het verwarmingselement net iets minder hard werken; de oorzaak zit in het stroombudget, niet in het apparaat.",
+            "options": [
+              "Iemand zet stiekem de thermostaat lager",
+              "Het water komt steeds kouder binnen",
+              "Minder spanning, oorzaak in het stroombudget"
+            ],
+            "correct": 2
+          }
+        ],
+        "en": [
+          {
+            "text": "The coffee machine on board makes coffee a fraction colder every week.",
+            "options": [
+              "A little colder each week",
+              "Suddenly ice-cold one day",
+              "Stronger tasting over time"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "The machine reports no fault and the heating elements check out fine.",
+            "options": [
+              "The machine shows an error code",
+              "No fault, heating works fine",
+              "The heating element is broken"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "A new research module was recently brought online.",
+            "options": [
+              "There's a new research module",
+              "There's a new crew member",
+              "There's a new coffee brand"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "That module draws more and more power at peak times.",
+            "options": [
+              "The module cools the whole station",
+              "The module draws more power at peaks",
+              "The module emits radiation"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "The coffee machine shares a power circuit with that module.",
+            "options": [
+              "They share a power circuit",
+              "They're in the same room",
+              "They share a water line"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "The shrinking voltage margin makes the heater work slightly less hard; the cause is the power budget, not the machine.",
+            "options": [
+              "Someone secretly lowers the thermostat",
+              "The water comes in colder each week",
+              "Less voltage, cause is the power budget"
+            ],
+            "correct": 2
+          }
+        ]
+      }
+    },
+    {
+      "title": "Een ster die knippert in een verdacht regelmatig patroon",
+      "fragments": {
+        "nl": [
+          {
+            "text": "De helderheid van een verre ster flikkert in een opvallend regelmatig ritme.",
+            "options": [
+              "Een ster verdwijnt plotseling",
+              "Een ster flikkert in een regelmatig ritme",
+              "Een ster verandert van kleur"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Even hopen de sterrenkundigen op een buitenaards signaal.",
+            "options": [
+              "Ze denken aan een supernova",
+              "Ze denken aan een planeet",
+              "Ze hopen op een buitenaards signaal"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Op de steunarm van de telescoop werkt sinds kort een nieuw onderhoudsrobotje.",
+            "options": [
+              "Er is een nieuwe lens geplaatst",
+              "Er is een nieuw onderhoudsrobotje op de telescoop",
+              "Er nestelt een vogel op de telescoop"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Het robotje rijdt een vaste schoonmaakroute.",
+            "options": [
+              "Het rijdt een vaste schoonmaakroute",
+              "Het wordt met de hand bestuurd",
+              "Het staat meestal stil"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Op die route passeert het steeds even een deel van de opening van de telescoop.",
+            "options": [
+              "Het reflecteert zonlicht in de lens",
+              "Het passeert periodiek de opening",
+              "Het verstoort de radio-ontvanger"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Het signaal kwam dus niet van de ster, maar van het observatorium zelf.",
+            "options": [
+              "Het signaal kwam van het observatorium zelf",
+              "Het kwam van een satelliet",
+              "Het kwam echt van de ster"
+            ],
+            "correct": 0
+          }
+        ],
+        "en": [
+          {
+            "text": "A distant star's brightness flickers in a strikingly regular rhythm.",
+            "options": [
+              "A star suddenly vanishes",
+              "A star flickers in a regular rhythm",
+              "A star changes colour"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "For a moment the astronomers hope for an alien signal.",
+            "options": [
+              "They suspect a supernova",
+              "They suspect a planet",
+              "They hope for an alien signal"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "A new maintenance robot recently started working on the telescope's support arm.",
+            "options": [
+              "A new lens was fitted",
+              "There's a new maintenance robot on the telescope",
+              "A bird is nesting on the telescope"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "The robot follows a fixed cleaning route.",
+            "options": [
+              "It follows a fixed cleaning route",
+              "It's operated by hand",
+              "It's mostly parked"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "On that route it periodically passes across part of the telescope's opening.",
+            "options": [
+              "It reflects sunlight into the lens",
+              "It periodically passes the opening",
+              "It disturbs the radio receiver"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "So the signal didn't come from the star, but from the observatory itself.",
+            "options": [
+              "The signal came from the observatory itself",
+              "It came from a satellite",
+              "It really came from the star"
+            ],
+            "correct": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ze antwoordt voor haar naam wordt genoemd",
+      "fragments": {
+        "nl": [
+          {
+            "text": "Bij de dagelijkse hoofdtelling aan boord zegt een bemanningslid al 'aanwezig' voor haar naam valt.",
+            "options": [
+              "Ze zegt nooit 'aanwezig'",
+              "Ze zegt 'aanwezig' voor haar naam valt",
+              "Ze antwoordt voor iemand anders"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Ze is steeds precies twee seconden te vroeg, elke dag opnieuw.",
+            "options": [
+              "Soms te vroeg, soms te laat",
+              "Alleen op maandag",
+              "Elke dag twee seconden te vroeg"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "De hoofdtelling gaat elke dag in dezelfde volgorde.",
+            "options": [
+              "De volgorde is elke dag willekeurig",
+              "De computer kiest wie geteld wordt",
+              "De volgorde is elke dag hetzelfde"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Ze zit al jaren in dienst.",
+            "options": [
+              "Ze is net aan boord",
+              "Ze is een tijdelijke gast",
+              "Ze is al jaren in dienst"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Ze kent de volgorde uit haar hoofd en weet precies wanneer haar naam komt.",
+            "options": [
+              "Ze leest stiekem mee op de lijst",
+              "Ze kan gedachten lezen",
+              "Ze kent de volgorde uit haar hoofd"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Ze antwoordt uit pure gewoonte te vroeg; er is niets vreemds aan de hand.",
+            "options": [
+              "Ze is een androïde",
+              "Pure gewoonte, niets vreemds",
+              "Ze komt uit de toekomst"
+            ],
+            "correct": 1
+          }
+        ],
+        "en": [
+          {
+            "text": "At the daily roll call on board, one crew member says 'present' before her name is called.",
+            "options": [
+              "She never says 'present'",
+              "She says 'present' before her name",
+              "She answers for someone else"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "She is always exactly two seconds early, every single day.",
+            "options": [
+              "Sometimes early, sometimes late",
+              "Only on Mondays",
+              "Two seconds early every day"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "The roll call follows the same order every day.",
+            "options": [
+              "The order is random every day",
+              "A computer picks who is counted",
+              "The order is the same every day"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "She has served for years.",
+            "options": [
+              "She's just come aboard",
+              "She's a temporary guest",
+              "She has served for years"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "She knows the order by heart and knows exactly when her name is coming.",
+            "options": [
+              "She secretly reads the list",
+              "She can read minds",
+              "She knows the order by heart"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "She answers early out of pure habit; nothing strange is going on.",
+            "options": [
+              "She's an android",
+              "Pure habit, nothing strange",
+              "She's from the future"
+            ],
+            "correct": 1
+          }
+        ]
+      }
+    }
+  ]
+}

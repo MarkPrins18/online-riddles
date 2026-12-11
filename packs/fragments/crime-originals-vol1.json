@@ -1,0 +1,473 @@
+{
+  "pack": "crime-originals-vol1",
+  "puzzles": [
+    {
+      "title": "Precies hetzelfde tekort, elke donderdag",
+      "fragments": {
+        "nl": [
+          {
+            "text": "De kassa van de boekwinkel klopt alleen op donderdag niet, en dan altijd met precies hetzelfde kleine bedrag.",
+            "options": [
+              "Elke dag, steeds een ander bedrag",
+              "Alleen op zaterdag, steeds een groot bedrag",
+              "Alleen op donderdag, steeds hetzelfde kleine bedrag"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Bij de ochtendtelling op donderdag klopt alles nog gewoon.",
+            "options": [
+              "'s Ochtends klopt de kassa nog",
+              "'s Ochtends is er al een tekort",
+              "Op donderdag wordt er niet geteld"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Er werkt een parttimer die alleen op donderdag dienst heeft.",
+            "options": [
+              "Een parttimer werkt alleen op donderdag",
+              "De eigenaar is op donderdag altijd weg",
+              "Op donderdag komt de schoonmaker"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "In een hoekje van de winkel staan versnaperingen, zoals koffie.",
+            "options": [
+              "Er staat een kauwgomautomaat",
+              "Er is een hoekje met koffie en versnaperingen",
+              "Er is een kassa voor tweedehands boeken"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "De parttimer neemt daar elke dienst een koffie zonder die aan te slaan.",
+            "options": [
+              "Hij geeft klanten te veel wisselgeld",
+              "Hij neemt koffie zonder af te rekenen",
+              "Hij leent geld uit de kassa voor de bus"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Hij is steeds van plan het later bij te leggen, maar vergeet het elke keer.",
+            "options": [
+              "Hij wil het terugleggen maar vergeet het",
+              "Hij steelt het bewust",
+              "De eigenaar weet het en vindt het goed"
+            ],
+            "correct": 0
+          }
+        ],
+        "en": [
+          {
+            "text": "The bookshop's till is off only on Thursdays, and always by exactly the same small amount.",
+            "options": [
+              "Every day, a different amount each time",
+              "Only Saturdays, always a large amount",
+              "Only Thursdays, always the same small amount"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "The Thursday morning count is always correct.",
+            "options": [
+              "In the morning the till still adds up",
+              "In the morning it's already short",
+              "There's no count on Thursdays"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "A part-timer works there only on Thursdays.",
+            "options": [
+              "A part-timer works only on Thursdays",
+              "The owner is always away on Thursdays",
+              "The cleaner comes on Thursdays"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "In one corner of the shop there's a little snack and coffee stand.",
+            "options": [
+              "There's a gumball machine",
+              "There's a corner with coffee and snacks",
+              "There's a till for second-hand books"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Every shift, the part-timer takes a coffee there without ringing it up.",
+            "options": [
+              "He gives customers too much change",
+              "He takes a coffee without paying",
+              "He borrows bus fare from the till"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "He always means to pay it back later, and always forgets.",
+            "options": [
+              "He means to pay it back but forgets",
+              "He steals it on purpose",
+              "The owner knows and is fine with it"
+            ],
+            "correct": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Een handtekening, drie dagen na zijn overlijden",
+      "fragments": {
+        "nl": [
+          {
+            "text": "Een goed doel krijgt al tien jaar elk jaar dezelfde donatiebrief van een rijke schenker.",
+            "options": [
+              "Tien jaar lang elk jaar dezelfde brief",
+              "Eén keer, een heel grote donatie",
+              "Elke maand een andere brief"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Dit jaar is de brief verstuurd drie dagen nadat de schenker overleed.",
+            "options": [
+              "Verstuurd drie dagen voor zijn dood",
+              "Verstuurd drie dagen na zijn dood",
+              "Nooit aangekomen"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "De schenker wist dat zijn gezondheid achteruitging.",
+            "options": [
+              "Hij wist dat hij ziek werd",
+              "Hij stierf volkomen onverwacht",
+              "Hij leefde nog en had zich dood gemeld"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Jaren geleden ondertekende en dateerde hij samen met zijn advocaat een hele stapel brieven vooraf.",
+            "options": [
+              "Zijn advocaat vervalste de handtekening",
+              "Zijn kleinzoon schreef de brieven over",
+              "Hij tekende jaren vooruit een stapel brieven, met zijn advocaat"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "De brieven gaan elk jaar automatisch de deur uit, wat er ook met hem gebeurt.",
+            "options": [
+              "Ze worden automatisch elk jaar verstuurd",
+              "Iemand vindt ze toevallig terug",
+              "Ze moeten elk jaar door hem worden goedgekeurd"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "De handtekening is echt, alleen jaren ouder dan de postdatum doet vermoeden.",
+            "options": [
+              "De handtekening is echt maar jaren oud",
+              "De handtekening is een stempel",
+              "De handtekening is van zijn tweelingbroer"
+            ],
+            "correct": 0
+          }
+        ],
+        "en": [
+          {
+            "text": "For ten years a charity has received the same yearly donation letter from a wealthy donor.",
+            "options": [
+              "The same letter every year for ten years",
+              "One single, very large donation",
+              "A different letter every month"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "This year, the letter was sent three days after the donor died.",
+            "options": [
+              "Sent three days before his death",
+              "Sent three days after his death",
+              "Never arrived"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "The donor knew his health was declining.",
+            "options": [
+              "He knew he was getting ill",
+              "He died completely unexpectedly",
+              "He was alive and faked his death"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Years ago, together with his lawyer, he signed and dated a whole stack of letters in advance.",
+            "options": [
+              "His lawyer forged the signature",
+              "His grandson copied the letters",
+              "He pre-signed a stack of letters years ahead, with his lawyer"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "The letters go out automatically every year, no matter what happens to him.",
+            "options": [
+              "They're sent automatically every year",
+              "Someone found them by chance",
+              "He had to approve them every year"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "The signature is real, just years older than the postmark suggests.",
+            "options": [
+              "The signature is real but years old",
+              "The signature is a stamp",
+              "The signature is his twin brother's"
+            ],
+            "correct": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Geen slot geforceerd, toch ingebroken",
+      "fragments": {
+        "nl": [
+          {
+            "text": "Er is ingebroken zonder dat er een slot is geforceerd.",
+            "options": [
+              "De achterdeur is opengebroken",
+              "Geen slot geforceerd",
+              "Er is een raam ingegooid"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "De slotenmaker zette vorige maand de sloten om en gaf alleen de bewoner zelf een sleutel.",
+            "options": [
+              "Alleen de bewoner kreeg een sleutel van de slotenmaker",
+              "De slotenmaker gaf drie sleutels af",
+              "De slotenmaker hield zelf een sleutel"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "De tienerzoon van de bewoner liet stiekem een reservesleutel bijmaken bij een bouwmarkt.",
+            "options": [
+              "De zoon liet stiekem een sleutel bijmaken",
+              "De buurvrouw had nog een oude sleutel",
+              "De dochter gaf haar sleutel aan een vriend"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Die sleutel raakte hij kwijt op een feestje.",
+            "options": [
+              "Hij raakte hem kwijt op een feestje",
+              "Hij verkocht hem voor geld",
+              "Hij verstopte hem onder de deurmat"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Aan de sleutelhanger zat een labeltje met het huisadres erop.",
+            "options": [
+              "Aan de sleutelhanger hing een label met het adres",
+              "Er zat een GPS-tracker aan",
+              "Er hing alleen een flesopener aan"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Wie de sleutel vond, wist zo precies welke deur hij opende.",
+            "options": [
+              "De vinder wist meteen bij welk huis hij hoorde",
+              "De dief moest alle huizen in de straat proberen",
+              "De zoon gaf de dief zelf het adres"
+            ],
+            "correct": 0
+          }
+        ],
+        "en": [
+          {
+            "text": "Someone broke in without forcing any lock.",
+            "options": [
+              "The back door was broken open",
+              "No lock was forced",
+              "A window was smashed"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Last month the locksmith changed the locks and gave a key only to the resident.",
+            "options": [
+              "The locksmith gave a key only to the resident",
+              "The locksmith handed out three keys",
+              "The locksmith kept a key himself"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "The resident's teenage son secretly had a spare key cut at a hardware store.",
+            "options": [
+              "The son secretly had a spare cut",
+              "The neighbour still had an old key",
+              "The daughter lent her key to a friend"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "He lost that key at a party.",
+            "options": [
+              "He lost it at a party",
+              "He sold it for cash",
+              "He hid it under the doormat"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "The key ring had a tag with the home address on it.",
+            "options": [
+              "The key ring had a tag with the address",
+              "It had a GPS tracker attached",
+              "It only had a bottle opener on it"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "Whoever found the key knew exactly which door it opened.",
+            "options": [
+              "The finder knew straight away which house it was for",
+              "The thief had to try every house on the street",
+              "The son gave the thief the address himself"
+            ],
+            "correct": 0
+          }
+        ]
+      }
+    },
+    {
+      "title": "Jarenlang dezelfde ronde bedragen voor 'kantoorbenodigdheden'",
+      "fragments": {
+        "nl": [
+          {
+            "text": "Controleurs vinden jarenlang verdacht ronde, bijna gelijke uitgaven voor 'kantoorbenodigdheden'.",
+            "options": [
+              "Jarenlang ronde, bijna gelijke bedragen",
+              "Eén enorme uitgave in één jaar",
+              "Bedragen die elk jaar verdubbelen"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "De ondernemer zweert dat hij de meeste van die facturen nooit zelf heeft ingediend.",
+            "options": [
+              "Hij geeft toe dat hij ze vervalste",
+              "Hij heeft de meeste facturen niet zelf ingediend",
+              "Zijn vrouw heeft ze ingediend"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "Zijn boekhouder verduistert al jaren geld bij meerdere kleine klanten tegelijk.",
+            "options": [
+              "De boekhouder maakte een rekenfout",
+              "Een collega van de ondernemer steelt geld",
+              "De boekhouder verduistert bij meerdere klanten"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Bij elke klant verhoogt de boekhouder de post kantoorbenodigdheden elke maand met een klein bedrag.",
+            "options": [
+              "Eén keer per jaar een groot bedrag bij reiskosten",
+              "Hij laat facturen dubbel betalen",
+              "Elke maand een klein bedrag extra bij kantoorbenodigdheden"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Het verschil sluist hij via een tussenrekening naar zichzelf.",
+            "options": [
+              "Contant uit de kluis",
+              "Via cadeaukaarten",
+              "Via een tussenrekening naar zichzelf"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Pas een nieuwe controleur die meerdere klanten naast elkaar legde, zag het identieke patroon.",
+            "options": [
+              "Een nieuwe controleur vergeleek meerdere klanten",
+              "Een klant betrapte hem op heterdaad",
+              "De bank sloeg alarm"
+            ],
+            "correct": 0
+          }
+        ],
+        "en": [
+          {
+            "text": "For years, auditors find suspiciously round, near-identical 'office supplies' expenses.",
+            "options": [
+              "Round, near-identical amounts for years",
+              "One huge expense in a single year",
+              "Amounts that double every year"
+            ],
+            "correct": 0
+          },
+          {
+            "text": "The business owner swears he never submitted most of those invoices himself.",
+            "options": [
+              "He admits he forged them",
+              "He didn't submit most of the invoices himself",
+              "His wife submitted them"
+            ],
+            "correct": 1
+          },
+          {
+            "text": "His accountant has been embezzling from several small clients at once for years.",
+            "options": [
+              "The accountant made a calculation error",
+              "A colleague of the owner steals money",
+              "The accountant embezzles from several clients"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "For each client, the accountant bumps office supplies up by a modest amount every month.",
+            "options": [
+              "One large amount a year on travel",
+              "He has invoices paid twice",
+              "A small extra amount on office supplies each month"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "He funnels the difference to himself through an intermediate account.",
+            "options": [
+              "In cash from the safe",
+              "Through gift cards",
+              "Through an intermediate account to himself"
+            ],
+            "correct": 2
+          },
+          {
+            "text": "Only when a new auditor compared several of his clients side by side did the identical pattern show.",
+            "options": [
+              "A new auditor compared several clients",
+              "A client caught him red-handed",
+              "The bank raised the alarm"
+            ],
+            "correct": 0
+          }
+        ]
+      }
+    }
+  ]
+}

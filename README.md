@@ -41,6 +41,17 @@ duplicate `(pack, title)` pairs are skipped.
 npm run puzzles:import -- packs/example-pack.json
 ```
 
+**Snippers fragments** (needed before a puzzle can be dealt in Snippers
+mode; the pack must already be imported):
+
+```bash
+npm run fragments:import -- packs/fragments/*.json
+```
+
+Each file in `packs/fragments/` gives 6 fragments per puzzle (matched by
+its Dutch title), per locale, each with 3 solve-screen options and the
+index of the right one.
+
 **API** (`POST /api/admin/puzzles`, needs `ADMIN_IMPORT_SECRET` in
 `.env.local`):
 

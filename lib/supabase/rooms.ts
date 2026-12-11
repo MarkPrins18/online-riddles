@@ -100,6 +100,7 @@ export async function updateRoomSettings(
       team_lives_remaining: settings.hardcoreMode ? settings.teamLives : null,
       saboteur_mode: settings.saboteurMode,
       coins_mode: settings.coinsMode,
+      game_mode: settings.gameMode,
     })
     .eq("id", roomId);
 

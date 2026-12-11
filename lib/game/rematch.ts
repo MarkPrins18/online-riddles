@@ -25,5 +25,6 @@ export function settingsFromRoom(room: Room): RoomSettingsInput | null {
     teamLives: room.team_lives_total ?? DEFAULT_TEAM_LIVES,
     saboteurMode: room.saboteur_mode,
     coinsMode: room.coins_mode,
+    gameMode: room.game_mode,
   };
 }

@@ -25,6 +25,7 @@ function makeRoom(overrides: Partial<Room> = {}): Room {
     revealed_at: null,
     rematch_code: null,
     coins_mode: true,
+    game_mode: "snippers",
     ...overrides,
   };
 }
@@ -40,6 +41,7 @@ describe("settingsFromRoom", () => {
       teamLives: 3,
       saboteurMode: true,
       coinsMode: true,
+      gameMode: "snippers",
     });
   });
 

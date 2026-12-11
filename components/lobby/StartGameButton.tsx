@@ -11,6 +11,8 @@ import { getRandomPuzzle } from "@/lib/supabase/puzzles";
 import { setNarrator } from "@/lib/supabase/players";
 import { setRoomPuzzle, updateRoomSettings } from "@/lib/supabase/rooms";
 import { assignSaboteur } from "@/lib/supabase/roundSecrets";
+import { startSnippersRound } from "@/lib/supabase/snippers";
+import { MIN_PLAYERS_FOR_SNIPPERS } from "@/lib/game/snippers";
 import { resolveNarrator, canAssignSaboteur, pickSaboteur, type NarratorSelection } from "@/lib/game/roles";
 import { targetDifficultyForRound } from "@/lib/game/difficulty";
 import { getErrorMessage } from "@/lib/errors";
@@ -43,10 +45,33 @@ export function StartGameButton({
   const hasCommunitySelection =
     roomSettings.communityPackIds === null || roomSettings.communityPackIds.length > 0;
   const settingsIncomplete = roomSettings.packThemeFilter.length === 0 && !hasCommunitySelection;
+  const isSnippers = roomSettings.gameMode === "snippers";
+  const minPlayers = isSnippers ? MIN_PLAYERS_FOR_SNIPPERS : 2;
 
   async function handleStart() {
     setIsStarting(true);
     setError(null);
+
+    if (isSnippers) {
+      try {
+        await updateRoomSettings(supabase, roomId, roomSettings);
+        const puzzle = await getRandomPuzzle(
+          supabase,
+          locale,
+          playedPuzzleIds,
+          roomSettings.packThemeFilter,
+          roomSettings.communityPackIds,
+          targetDifficultyForRound(0, roomSettings.maxRounds),
+          true
+        );
+        await startSnippersRound(supabase, roomId, puzzle.id, 0);
+        router.push(`/room/${roomCode}/play`);
+      } catch (err) {
+        setError(getErrorMessage(err, t("error")));
+        setIsStarting(false);
+      }
+      return;
+    }
 
     const narrator = resolveNarrator(narratorSelection, players, null);
     if (!narrator) {
@@ -86,12 +111,12 @@ export function StartGameButton({
       {error && <p className="text-sm text-danger">{error}</p>}
       <Button
         onClick={handleStart}
-        disabled={isStarting || players.length < 2 || settingsIncomplete}
+        disabled={isStarting || players.length < minPlayers || settingsIncomplete}
         className="w-full py-4 text-[26px]"
       >
         {isStarting
           ? t("starting")
-          : players.length < 2
+          : players.length < minPlayers
             ? t("waitingForPlayers")
             : settingsIncomplete
               ? t("chooseThemeOrPack")

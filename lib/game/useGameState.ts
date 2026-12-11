@@ -24,6 +24,7 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
   const [supabase] = useState(() => createClient());
   const currentPuzzleIdRef = useRef<string | null>(null);
   const currentRoundRef = useRef<number | null>(null);
+  const currentStatusRef = useRef<Room["status"] | null>(null);
   const channelRef = useRef<RealtimeChannel | null>(null);
   const trackedPlayerIdRef = useRef<string | null>(null);
   // Set once the channel has reached SUBSCRIBED for the first time — after
@@ -77,6 +78,7 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
 
         currentPuzzleIdRef.current = room.current_puzzle_id;
         currentRoundRef.current = room.round;
+        currentStatusRef.current = room.status;
 
         dispatch({
           type: "HYDRATE",
@@ -106,6 +108,7 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
         function resyncRoom(freshRoom: Room) {
           currentPuzzleIdRef.current = freshRoom.current_puzzle_id;
           currentRoundRef.current = freshRoom.round;
+          currentStatusRef.current = freshRoom.status;
           Promise.all([
             getPlayersInRoom(supabase, freshRoom.id),
             freshRoom.current_puzzle_id ? getRoomPuzzle(supabase, freshRoom.id, locale) : null,
@@ -169,6 +172,8 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
 
         function handleRoomUpdate(updated: Room) {
           dispatch({ type: "ROOM_UPDATED", payload: updated });
+          const wasPlaying = currentStatusRef.current === "playing";
+          currentStatusRef.current = updated.status;
 
           // A new round started (host/narrator advanced to a fresh
           // puzzle) — the puzzle, questions and guesses in state are all
@@ -202,6 +207,19 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
                   type: "ERROR",
                   payload: getErrorMessage(error, "Kon de nieuwe zaak niet laden."),
                 });
+              });
+          } else if (wasPlaying && (updated.status === "revealed" || updated.status === "finished")) {
+            // Same puzzle, but the round just closed: get_room_puzzle only
+            // hands the solution to non-narrators once the room is revealed,
+            // so the copy in state (fetched while playing) has none yet.
+            // Without this, everyone but the Verteller saw the reveal card
+            // with an empty solution.
+            getRoomPuzzle(supabase, updated.id, locale)
+              .then((revealedPuzzle) => {
+                if (revealedPuzzle) dispatch({ type: "PUZZLE_LOADED", payload: revealedPuzzle });
+              })
+              .catch(() => {
+                // Best-effort — a refocus/reconnect resync fetches it again.
               });
           }
         }

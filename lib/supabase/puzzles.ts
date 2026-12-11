@@ -45,7 +45,9 @@ export async function getRandomPuzzle(
   excludeIds: string[] = [],
   officialThemeIds: string[] = [],
   communityPackIds: string[] | null = null,
-  preferredDifficulty?: PuzzleDifficulty
+  preferredDifficulty?: PuzzleDifficulty,
+  /** Snippers mode: only puzzles that have all 6 fragments are playable at all (a hard filter, not a preference). */
+  requireFragments = false
 ): Promise<PuzzlePreview> {
   const { data, error } = await supabase.rpc("get_published_puzzle_candidates");
 
@@ -54,7 +56,10 @@ export async function getRandomPuzzle(
     throw new Error("Geen gepubliceerde puzzels beschikbaar.");
   }
 
-  const puzzles = data as PuzzleCandidate[];
+  const puzzles = (data as PuzzleCandidate[]).filter((p) => !requireFragments || p.has_fragments);
+  if (puzzles.length === 0) {
+    throw new Error("Nog geen raadsels met snippers beschikbaar.");
+  }
   const themeFiltered = puzzles.filter((p) =>
     p.is_community
       ? communityPackIds === null || communityPackIds.includes(p.pack_id)

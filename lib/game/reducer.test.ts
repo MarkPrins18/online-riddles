@@ -34,6 +34,8 @@ function makeQuestion(overrides: Partial<Question>): Question {
     custom_response: null,
     is_best_question: false,
     refund_blocked: false,
+    target_player_id: null,
+    lie_confirmed: false,
     round: 1,
     created_at: "2026-01-01T00:00:00.000Z",
     ...overrides,

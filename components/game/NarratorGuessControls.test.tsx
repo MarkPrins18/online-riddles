@@ -116,6 +116,8 @@ describe("NarratorGuessControls — correct-guess scoring", () => {
         custom_response: null,
         is_best_question: true,
         refund_blocked: false,
+        target_player_id: null,
+        lie_confirmed: false,
         round: 1,
         created_at: "2026-01-01T00:00:00.000Z",
       },

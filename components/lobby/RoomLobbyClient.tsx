@@ -38,6 +38,7 @@ export function RoomLobbyClient({ code }: { code: string }) {
     teamLives: DEFAULT_TEAM_LIVES,
     saboteurMode: false,
     coinsMode: false,
+    gameMode: "classic",
   });
   const t = useTranslations("RoomLobbyClient");
 
@@ -111,13 +112,16 @@ export function RoomLobbyClient({ code }: { code: string }) {
         {playerId ? (
           isHost ? (
             <>
-              <Card>
-                <NarratorPicker
-                  players={state.players}
-                  selection={narratorSelection}
-                  onChange={setNarratorSelection}
-                />
-              </Card>
+              {/* Snippers has no Verteller to pick. */}
+              {roomSettings.gameMode === "classic" && (
+                <Card>
+                  <NarratorPicker
+                    players={state.players}
+                    selection={narratorSelection}
+                    onChange={setNarratorSelection}
+                  />
+                </Card>
+              )}
               <Card>
                 <RoomSettingsForm
                   supabase={supabase}

@@ -1,5 +1,8 @@
 export type RoomStatus = "lobby" | "playing" | "revealed" | "finished";
 
+/** "classic": one Verteller answers everyone. "snippers": every player holds part of the solution. */
+export type GameMode = "classic" | "snippers";
+
 export type Room = {
   id: string;
   code: string;
@@ -24,6 +27,7 @@ export type Room = {
   rematch_code: string | null;
   /** Coins mode: a question costs a coin (see lib/game/coins.ts). */
   coins_mode: boolean;
+  game_mode: GameMode;
 };
 
 export type RoomSettingsInput = {
@@ -36,4 +40,5 @@ export type RoomSettingsInput = {
   teamLives: number;
   saboteurMode: boolean;
   coinsMode: boolean;
+  gameMode: GameMode;
 };

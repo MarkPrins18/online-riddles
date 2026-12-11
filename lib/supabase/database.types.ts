@@ -29,6 +29,7 @@ import type { PuzzleVote, PuzzleVoteTotals, VoteValue } from "@/types/vote";
 import type { PackFavorite } from "@/types/packFavorite";
 import type { Hint } from "@/types/hint";
 import type { PlayerStats } from "@/types/playerStats";
+import type { SnipperAttempt, SnipperFragment, SnipperLieFlag, SnipperOptions } from "@/types/snippers";
 
 type TableShape<Row, Insert, Update> = {
   Row: Row;
@@ -67,6 +68,30 @@ export type Database = {
       };
       claim_narrator: {
         Args: { room_id_input: string; new_narrator_id: string };
+        Returns: void;
+      };
+      start_snippers_round: {
+        Args: { room_id_input: string; puzzle_id_input: string; round_input: number };
+        Returns: void;
+      };
+      get_snippers: {
+        Args: { room_id_input: string; locale_input?: string };
+        Returns: SnipperFragment[];
+      };
+      get_snippers_options: {
+        Args: { room_id_input: string; locale_input?: string };
+        Returns: SnipperOptions[];
+      };
+      expire_snippers_question: {
+        Args: { question_id_input: string };
+        Returns: void;
+      };
+      submit_snippers_solution: {
+        Args: { player_id_input: string; locale_input: string; choices_input: number[] };
+        Returns: number;
+      };
+      flag_snippers_lie: {
+        Args: { question_id_input: string; voter_id_input: string };
         Returns: void;
       };
       give_coin: {
@@ -248,6 +273,10 @@ export type Database = {
         Partial<RoundSecret> & { room_id: string; round: number; saboteur_id: string },
         Partial<RoundSecret>
       >;
+      // Snippers: only ever written by RPCs (submit_snippers_solution,
+      // flag_snippers_lie), read directly for the in-room feed.
+      snipper_attempts: TableShape<SnipperAttempt, Record<string, never>, Record<string, never>>;
+      snipper_lie_flags: TableShape<SnipperLieFlag, Record<string, never>, Record<string, never>>;
       round_accusations: TableShape<
         RoundAccusation,
         Partial<RoundAccusation> & {

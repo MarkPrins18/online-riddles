@@ -59,6 +59,8 @@ export type PuzzleCandidate = {
   theme_id: string;
   difficulty: PuzzleDifficulty;
   is_community: boolean;
+  /** Whether all 6 Snippers fragments exist, i.e. it can be played in Snippers mode. */
+  has_fragments: boolean;
 };
 
 /**

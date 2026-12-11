@@ -51,6 +51,17 @@ alter table rooms add column if not exists rematch_code text;
 -- whether the rules apply in this room. Host-set in the lobby like the
 -- other modes.
 alter table rooms add column if not exists coins_mode boolean not null default false;
+-- 'classic': one Verteller answers everyone. 'snippers': no Verteller —
+-- every player holds part of the solution and answers questions about it
+-- (see the Snippers section near the end of this file).
+alter table rooms add column if not exists game_mode text not null default 'classic';
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'rooms_game_mode_check') then
+    alter table rooms add constraint rooms_game_mode_check check (game_mode in ('classic', 'snippers'));
+  end if;
+end;
+$$;
 
 -- Upgrade path: pack_theme_filter used to store theme *names* (free text);
 -- themes are now curated ids (see themes/theme_translations below), so any
@@ -659,10 +670,39 @@ create table if not exists admins (
 -- Explicit drop first: Postgres refuses `create or replace` when a
 -- function's return row shape changes column types (here: theme text ->
 -- theme_id uuid), only when column names/count change.
+-- Snippers mode (see the "Snippers mode" section near the end of this
+-- file): each puzzle's solution cut into 6 numbered fragments per locale,
+-- each with 3 answer options of which one is right. Entirely secret — no
+-- select policy at all, so the only way in is through the security-definer
+-- RPCs that hand a player their own fragments, the options without the
+-- right answer, and a server-side check of a solve attempt. Defined here,
+-- ahead of get_published_puzzle_candidates, because that (language sql)
+-- function's body is validated against puzzle_has_fragments at create time.
+create table if not exists puzzle_fragments (
+  puzzle_id uuid not null references puzzles (id) on delete cascade,
+  locale text not null,
+  position int not null check (position between 1 and 6),
+  text text not null,
+  options text[] not null check (array_length(options, 1) = 3),
+  correct_option int not null check (correct_option between 0 and 2),
+  primary key (puzzle_id, locale, position)
+);
+
+alter table puzzle_fragments enable row level security;
+
+-- Whether a puzzle can be played in Snippers mode at all. Security definer
+-- because callers (get_published_puzzle_candidates runs as the invoker)
+-- can't see puzzle_fragments themselves.
+create or replace function puzzle_has_fragments(puzzle_id_input uuid) returns boolean
+language sql stable security definer as $$
+  select count(distinct position) = 6 from puzzle_fragments where puzzle_id = puzzle_id_input;
+$$;
+
 drop function if exists get_published_puzzle_candidates();
 create or replace function get_published_puzzle_candidates()
 returns table (
-  id uuid, pack_id uuid, theme_id uuid, difficulty text, is_community boolean
+  id uuid, pack_id uuid, theme_id uuid, difficulty text, is_community boolean,
+  has_fragments boolean
 )
 language sql stable
 as $$
@@ -678,7 +718,8 @@ as $$
   -- is_published gate this query already applies. theme_id, not the
   -- translated name: getRandomPuzzle only ever compares this against a
   -- room's pack_theme_filter (also ids), never displays it.
-  select p.id, p.pack_id, sp.theme_id, p.difficulty, p.is_community
+  select p.id, p.pack_id, sp.theme_id, p.difficulty, p.is_community,
+    puzzle_has_fragments(p.id)
   from puzzles p
   join story_packs sp on sp.id = p.pack_id
   where sp.is_published = true
@@ -755,6 +796,18 @@ create index if not exists questions_room_id_created_at_idx on questions (room_i
 -- questions (see "narrator answers questions"), so only they can set it.
 alter table questions add column if not exists refund_blocked boolean not null default false;
 
+-- Snippers mode: a question goes to one specific player (who answers it
+-- from their own fragments), may be answered "not in my fragments", and
+-- expires back to the asker if the target never answers. lie_confirmed is
+-- set once a majority flagged the answer as a lie after the reveal.
+alter table questions add column if not exists target_player_id uuid references players (id) on delete cascade;
+alter table questions add column if not exists lie_confirmed boolean not null default false;
+create index if not exists questions_target_player_id_idx on questions (target_player_id)
+  where target_player_id is not null;
+alter table questions drop constraint if exists questions_answer_check;
+alter table questions add constraint questions_answer_check
+  check (answer in ('yes', 'no', 'irrelevant', 'custom', 'not_mine', 'expired'));
+
 -- "narrator answers questions" below has no `with check`, so it defaults
 -- to reusing `using` — restricting *who* (the narrator) but not *which*
 -- columns, letting a narrator rewrite text/player_id/player_name on
@@ -774,6 +827,11 @@ begin
   new.text := old.text;
   new.round := old.round;
   new.created_at := old.created_at;
+  new.target_player_id := old.target_player_id;
+  -- Only flag_snippers_lie may confirm a lie (it sets this flag first).
+  if current_setting('app.question_privileged_update', true) is distinct from 'on' then
+    new.lie_confirmed := old.lie_confirmed;
+  end if;
   return new;
 end;
 $$;
@@ -1443,8 +1501,10 @@ as $$
 declare
   can_see_solution boolean;
 begin
+  -- 'finished' too: that's the last round's reveal (see GamePlayClient),
+  -- and a page loaded after it would otherwise never get the solution.
   select is_room_narrator(room_id_input) or exists (
-    select 1 from rooms where rooms.id = room_id_input and status = 'revealed'
+    select 1 from rooms where rooms.id = room_id_input and status in ('revealed', 'finished')
   ) into can_see_solution;
 
   return query
@@ -1721,7 +1781,7 @@ declare
   coins_on boolean;
   balance int;
 begin
-  select coins_mode into coins_on from rooms where id = new.room_id;
+  select coins_mode and game_mode = 'classic' into coins_on from rooms where id = new.room_id;
   if not coalesce(coins_on, false) then
     return new;
   end if;
@@ -1759,7 +1819,7 @@ begin
     return new;
   end if;
 
-  select coins_mode into coins_on from rooms where id = new.room_id;
+  select coins_mode and game_mode = 'classic' into coins_on from rooms where id = new.room_id;
   if not coalesce(coins_on, false) then
     return new;
   end if;
@@ -1788,9 +1848,14 @@ language plpgsql
 security definer
 as $$
 begin
-  if new.coins_mode and new.current_puzzle_id is distinct from old.current_puzzle_id then
+  if (new.coins_mode or new.game_mode = 'snippers')
+     and new.current_puzzle_id is distinct from old.current_puzzle_id then
     perform set_config('app.player_privileged_update', 'on', true);
-    update players set coins = 4, coins_refilled_at = now()
+    -- Snippers starts at 5 and never refills: coins only move between
+    -- players there (see the Snippers section).
+    update players
+    set coins = case when new.game_mode = 'snippers' then 5 else 4 end,
+        coins_refilled_at = now()
     where room_id = new.id;
   end if;
   return new;
@@ -1831,7 +1896,7 @@ begin
   end if;
   if not exists (
     select 1 from rooms
-    where id = from_room and coins_mode and narrator_id is distinct from to_player_id
+    where id = from_room and coins_mode and game_mode = 'classic' and narrator_id is distinct from to_player_id
   ) then
     raise exception 'Coins cannot be given here';
   end if;
@@ -2842,3 +2907,534 @@ create policy "creators write own community puzzle translations" on puzzle_trans
       where p.id = puzzle_id and p.created_by = auth.uid() and p.is_community
     )
   );
+
+-- === Snippers mode ==========================================================
+-- No Verteller. Each round the puzzle's solution is cut into 6 fragments
+-- (puzzle_fragments, near the puzzles table) and dealt out over the players.
+-- A player asks one specific player a question, paying a coin that goes to
+-- whoever answers; the answer is yes / no / "not in my fragments". The
+-- first to pick the right option for all 6 fragments wins the round. After
+-- the reveal everyone sees every fragment next to every answer, and a
+-- majority can flag an answer as a lie (penalty for the liar).
+--
+-- Trust model: same "the group trusts the group" stance as the rest of the
+-- app for *answers* (nothing can check a free-text question against a
+-- fragment), but everything that can be checked is checked here: who may
+-- ask whom, the coin flow, the deal, and the solve attempt, which is graded
+-- server-side so the right options never reach a client.
+
+-- Who holds which fragment this round. No select policy: a player reads
+-- their own fragments through get_snippers, which only widens to everyone's
+-- once the round is revealed.
+create table if not exists snipper_assignments (
+  room_id uuid not null references rooms (id) on delete cascade,
+  round int not null,
+  position int not null check (position between 1 and 6),
+  player_id uuid not null references players (id) on delete cascade,
+  primary key (room_id, round, position)
+);
+
+create index if not exists snipper_assignments_player_id_idx on snipper_assignments (player_id);
+alter table snipper_assignments enable row level security;
+
+-- Every solve attempt, right or wrong — public within the room on purpose:
+-- "Daan tried: 4 of 6" is information the others can use.
+create table if not exists snipper_attempts (
+  id uuid primary key default gen_random_uuid(),
+  room_id uuid not null references rooms (id) on delete cascade,
+  round int not null,
+  player_id uuid not null references players (id) on delete cascade,
+  correct_count int not null check (correct_count between 0 and 6),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists snipper_attempts_room_id_round_idx on snipper_attempts (room_id, round);
+create index if not exists snipper_attempts_player_id_idx on snipper_attempts (player_id);
+alter table snipper_attempts enable row level security;
+drop policy if exists "members read snipper attempts" on snipper_attempts;
+create policy "members read snipper attempts" on snipper_attempts for select
+  using (is_room_member(room_id));
+
+-- "Gelogen!" flags, one per voter per answer.
+create table if not exists snipper_lie_flags (
+  question_id uuid not null references questions (id) on delete cascade,
+  voter_id uuid not null references players (id) on delete cascade,
+  room_id uuid not null references rooms (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (question_id, voter_id)
+);
+
+create index if not exists snipper_lie_flags_room_id_idx on snipper_lie_flags (room_id);
+create index if not exists snipper_lie_flags_voter_id_idx on snipper_lie_flags (voter_id);
+alter table snipper_lie_flags enable row level security;
+drop policy if exists "members read snipper lie flags" on snipper_lie_flags;
+create policy "members read snipper lie flags" on snipper_lie_flags for select
+  using (is_room_member(room_id));
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'snipper_attempts'
+  ) then
+    alter publication supabase_realtime add table snipper_attempts;
+  end if;
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'snipper_lie_flags'
+  ) then
+    alter publication supabase_realtime add table snipper_lie_flags;
+  end if;
+end;
+$$;
+
+-- Score change from inside the database (no narrator/host to call
+-- increment_player_score in this mode). Same lifetime-stats bookkeeping as
+-- increment_player_score. Internal: revoked from clients below.
+create or replace function award_player_score(player_id_input uuid, amount_input int)
+returns void
+language plpgsql
+security definer
+as $$
+declare
+  target_user_id uuid;
+begin
+  perform set_config('app.player_privileged_update', 'on', true);
+  update players set score = greatest(0, score + amount_input)
+  where id = player_id_input
+  returning user_id into target_user_id;
+
+  if target_user_id is not null and not is_anonymous_user(target_user_id) then
+    insert into player_stats (user_id, lifetime_score)
+    values (target_user_id, amount_input)
+    on conflict (user_id) do update
+      set lifetime_score = player_stats.lifetime_score + excluded.lifetime_score,
+          updated_at = now();
+  end if;
+end;
+$$;
+
+-- The locale a room's fragments are read in: the asked one when the puzzle
+-- has all 6 fragments in it, Dutch otherwise (same fallback as the puzzle
+-- text itself).
+create or replace function snippers_locale(puzzle_id_input uuid, locale_input text)
+returns text
+language sql stable security definer as $$
+  select case
+    when (select count(*) from puzzle_fragments where puzzle_id = puzzle_id_input and locale = locale_input) = 6
+      then locale_input
+    else 'nl'
+  end;
+$$;
+
+-- Deals the current round's fragments: positions shuffled, then handed out
+-- round-robin over the shuffled non-spectator players, so with 4 players
+-- two get 2 and two get 1. Idempotent per round (re-dealing replaces).
+-- Internal — called by start_snippers_round, revoked from clients below.
+create or replace function deal_snippers(room_id_input uuid)
+returns void
+language plpgsql
+security definer
+as $$
+declare
+  r rooms%rowtype;
+  player_ids uuid[];
+  positions int[];
+  i int;
+begin
+  select * into r from rooms where id = room_id_input;
+  if r.game_mode <> 'snippers' or r.current_puzzle_id is null then
+    raise exception 'Not a Snippers round';
+  end if;
+  if not puzzle_has_fragments(r.current_puzzle_id) then
+    raise exception 'This puzzle has no fragments';
+  end if;
+
+  select array_agg(id order by random()) into player_ids
+  from players where room_id = room_id_input and not is_spectator;
+  if coalesce(array_length(player_ids, 1), 0) < 2 then
+    raise exception 'Not enough players';
+  end if;
+
+  select array_agg(n order by random()) into positions from generate_series(1, 6) n;
+
+  delete from snipper_assignments where room_id = room_id_input and round = r.round;
+  for i in 1..6 loop
+    insert into snipper_assignments (room_id, round, position, player_id)
+    values (room_id_input, r.round, positions[i], player_ids[1 + (i - 1) % array_length(player_ids, 1)]);
+  end loop;
+end;
+$$;
+
+-- Host starts a Snippers round: the same room fields setRoomPuzzle and
+-- advanceRoomRound write for a classic round, plus the deal — in one
+-- transaction, so by the time any client sees the new round in realtime,
+-- its fragments already exist.
+create or replace function start_snippers_round(room_id_input uuid, puzzle_id_input uuid, round_input int)
+returns void
+language plpgsql
+security definer
+as $$
+begin
+  if not is_room_host(room_id_input) then
+    raise exception 'Only the host can start a round';
+  end if;
+  if not exists (select 1 from rooms where id = room_id_input and game_mode = 'snippers') then
+    raise exception 'Not a Snippers room';
+  end if;
+
+  update rooms
+  set current_puzzle_id = puzzle_id_input,
+      status = 'playing',
+      round = round_input,
+      round_started_at = now(),
+      played_puzzle_ids = array_append(played_puzzle_ids, puzzle_id_input)
+  where id = room_id_input;
+
+  perform deal_snippers(room_id_input);
+end;
+$$;
+
+-- My fragments this round — or, once the round is revealed, everyone's
+-- (with who held them), for the lie check.
+create or replace function get_snippers(room_id_input uuid, locale_input text default 'nl')
+returns table (pos int, fragment_text text, holder_id uuid)
+language plpgsql
+security definer
+as $$
+declare
+  r rooms%rowtype;
+  fragment_locale text;
+begin
+  if not is_room_member(room_id_input) then
+    raise exception 'Not a member of this room';
+  end if;
+
+  select * into r from rooms where id = room_id_input;
+  fragment_locale := snippers_locale(r.current_puzzle_id, locale_input);
+
+  return query
+  select a.position, f.text, a.player_id
+  from snipper_assignments a
+  join puzzle_fragments f
+    on f.puzzle_id = r.current_puzzle_id and f.locale = fragment_locale and f.position = a.position
+  where a.room_id = room_id_input
+    and a.round = r.round
+    and (r.status in ('revealed', 'finished') or is_own_player(a.player_id))
+  order by a.position;
+end;
+$$;
+
+-- The 3 options per fragment for the solve screen — never which one is right.
+create or replace function get_snippers_options(room_id_input uuid, locale_input text default 'nl')
+returns table (pos int, choices text[])
+language plpgsql
+security definer
+as $$
+declare
+  puzzle uuid;
+begin
+  if not is_room_member(room_id_input) then
+    raise exception 'Not a member of this room';
+  end if;
+
+  select current_puzzle_id into puzzle from rooms where id = room_id_input;
+
+  return query
+  select f.position, f.options
+  from puzzle_fragments f
+  where f.puzzle_id = puzzle and f.locale = snippers_locale(puzzle, locale_input)
+  order by f.position;
+end;
+$$;
+
+-- Asking: who may ask whom, one open question at a time, and the coin goes
+-- into escrow (taken now, paid to the target on answer, refunded on
+-- expiry). Classic rooms: a target is meaningless, so it's cleared.
+create or replace function snippers_question_rules()
+returns trigger
+language plpgsql
+security definer
+as $$
+declare
+  mode text;
+  target_room uuid;
+  target_spectator boolean;
+  balance int;
+begin
+  select game_mode into mode from rooms where id = new.room_id;
+  if mode is distinct from 'snippers' then
+    new.target_player_id := null;
+    return new;
+  end if;
+
+  if new.target_player_id is null or new.target_player_id = new.player_id then
+    raise exception 'Choose another player to ask';
+  end if;
+  select room_id, is_spectator into target_room, target_spectator
+  from players where id = new.target_player_id;
+  if target_room is distinct from new.room_id or target_spectator then
+    raise exception 'That player is not playing this round';
+  end if;
+  if (select is_spectator from players where id = new.player_id) then
+    raise exception 'Spectators cannot ask';
+  end if;
+
+  if exists (
+    select 1 from questions
+    where room_id = new.room_id and round = new.round
+      and player_id = new.player_id and answer is null
+  ) then
+    raise exception 'Wait for your open question first' using errcode = 'SN001';
+  end if;
+
+  select coins into balance from players where id = new.player_id for update;
+  if coalesce(balance, 0) < 1 then
+    raise exception 'No coins left' using errcode = 'CN001';
+  end if;
+
+  perform set_config('app.player_privileged_update', 'on', true);
+  update players set coins = coins - 1 where id = new.player_id;
+  return new;
+end;
+$$;
+
+drop trigger if exists snippers_question_rules on questions;
+create trigger snippers_question_rules
+  before insert on questions
+  for each row execute function snippers_question_rules();
+
+-- Answers are final in Snippers (the lie check after the reveal compares
+-- them to the fragments, so they can't be quietly corrected afterwards).
+create or replace function snippers_freeze_answer()
+returns trigger
+language plpgsql
+security definer
+as $$
+begin
+  if old.target_player_id is not null and old.answer is not null then
+    new.answer := old.answer;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists snippers_freeze_answer on questions;
+create trigger snippers_freeze_answer
+  before update on questions
+  for each row execute function snippers_freeze_answer();
+
+-- Releases the escrowed coin: to the target once they answer, back to the
+-- asker if the question expired.
+create or replace function snippers_settle_question_coin()
+returns trigger
+language plpgsql
+security definer
+as $$
+begin
+  if new.target_player_id is null or old.answer is not null or new.answer is null then
+    return new;
+  end if;
+
+  perform set_config('app.player_privileged_update', 'on', true);
+  if new.answer = 'expired' then
+    update players set coins = coins + 1 where id = new.player_id;
+  else
+    update players set coins = coins + 1 where id = new.target_player_id;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists snippers_settle_question_coin on questions;
+create trigger snippers_settle_question_coin
+  after update of answer on questions
+  for each row execute function snippers_settle_question_coin();
+
+-- The target answers from their own fragments. 'irrelevant'/'custom' are
+-- classic-mode answers and not offered here.
+drop policy if exists "target answers snippers question" on questions;
+create policy "target answers snippers question" on questions for update
+  using (target_player_id is not null and is_own_player(target_player_id))
+  with check (answer is null or answer in ('yes', 'no', 'not_mine'));
+
+-- An unanswered question older than 30 seconds can be taken back by its
+-- asker, refunding the coin (see snippers_settle_question_coin).
+create or replace function expire_snippers_question(question_id_input uuid)
+returns void
+language plpgsql
+security definer
+as $$
+declare
+  q questions%rowtype;
+begin
+  select * into q from questions where id = question_id_input for update;
+  if not found or q.target_player_id is null or not is_own_player(q.player_id) then
+    raise exception 'Not your question';
+  end if;
+  if q.answer is not null then
+    return;
+  end if;
+  if q.created_at > now() - interval '30 seconds' then
+    raise exception 'Give them a moment to answer' using errcode = 'SN002';
+  end if;
+
+  update questions set answer = 'expired', answered_at = now() where id = question_id_input;
+end;
+$$;
+
+-- A solve attempt: one option index (0-2) per fragment, graded here. All 6
+-- right wins the round on the spot (+100, logged, revealed); anything less
+-- costs the attempt a coin. Locks the room row so two simultaneous winning
+-- attempts can't both win.
+create or replace function submit_snippers_solution(
+  player_id_input uuid, locale_input text, choices_input int[]
+)
+returns int
+language plpgsql
+security definer
+as $$
+declare
+  r rooms%rowtype;
+  me players%rowtype;
+  fragment_locale text;
+  correct int;
+  puzzle_title text;
+  puzzle_difficulty text;
+begin
+  if not is_own_player(player_id_input) then
+    raise exception 'Can only solve as yourself';
+  end if;
+  if coalesce(array_length(choices_input, 1), 0) <> 6 then
+    raise exception 'Pick an option for every fragment';
+  end if;
+
+  select * into me from players where id = player_id_input for update;
+  select * into r from rooms where id = me.room_id for update;
+  if r.game_mode <> 'snippers' or r.status <> 'playing' then
+    raise exception 'This round is not open';
+  end if;
+  if me.is_spectator then
+    raise exception 'Spectators cannot solve';
+  end if;
+  if me.coins < 1 then
+    raise exception 'No coins left' using errcode = 'CN001';
+  end if;
+
+  fragment_locale := snippers_locale(r.current_puzzle_id, locale_input);
+  select count(*) into correct
+  from puzzle_fragments f
+  where f.puzzle_id = r.current_puzzle_id and f.locale = fragment_locale
+    and f.correct_option = choices_input[f.position];
+
+  insert into snipper_attempts (room_id, round, player_id, correct_count)
+  values (r.id, r.round, player_id_input, correct);
+
+  if correct < 6 then
+    perform set_config('app.player_privileged_update', 'on', true);
+    update players set coins = coins - 1 where id = player_id_input;
+    return correct;
+  end if;
+
+  perform award_player_score(player_id_input, 100);
+
+  select coalesce(pt.title, pt_nl.title), p.difficulty into puzzle_title, puzzle_difficulty
+  from puzzles p
+  left join puzzle_translations pt on pt.puzzle_id = p.id and pt.locale = locale_input
+  left join puzzle_translations pt_nl on pt_nl.puzzle_id = p.id and pt_nl.locale = 'nl'
+  where p.id = r.current_puzzle_id;
+
+  insert into case_log (
+    room_id, round, puzzle_title, difficulty, outcome, solver_name, solver_user_id, questions_asked
+  )
+  values (
+    r.id, r.round, coalesce(puzzle_title, ''), puzzle_difficulty, 'solved', me.name, me.user_id,
+    (select count(*) from questions where room_id = r.id and round = r.round and answer is distinct from 'expired')
+  )
+  on conflict (room_id, round) do nothing;
+
+  update rooms set status = 'revealed' where id = r.id;
+  return correct;
+end;
+$$;
+
+-- When a Snippers round closes (solved or out of time), every coin still
+-- in a purse is worth 5 points — being asked a lot pays off even if
+-- someone else solved it.
+create or replace function snippers_coin_bonus()
+returns trigger
+language plpgsql
+security definer
+as $$
+declare
+  p record;
+begin
+  if new.game_mode = 'snippers' and old.status = 'playing' and new.status = 'revealed' then
+    for p in select id, coins from players where room_id = new.id and not is_spectator and coins > 0 loop
+      perform award_player_score(p.id, p.coins * 5);
+    end loop;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists snippers_coin_bonus on rooms;
+create trigger snippers_coin_bonus
+  after update on rooms
+  for each row execute function snippers_coin_bonus();
+
+-- "Gelogen!": after the reveal, flag an answer that contradicts the
+-- answerer's fragment. Once more than half of the other (non-spectator)
+-- players flagged it, the lie is confirmed and the answerer loses 50.
+create or replace function flag_snippers_lie(question_id_input uuid, voter_id_input uuid)
+returns void
+language plpgsql
+security definer
+as $$
+declare
+  q questions%rowtype;
+  r rooms%rowtype;
+  flags int;
+  voters int;
+begin
+  if not is_own_player(voter_id_input) then
+    raise exception 'Can only flag as yourself';
+  end if;
+
+  select * into q from questions where id = question_id_input for update;
+  if not found or q.target_player_id is null then
+    raise exception 'Not a Snippers answer';
+  end if;
+  select * into r from rooms where id = q.room_id;
+  if r.status not in ('revealed', 'finished') or q.round <> r.round then
+    raise exception 'Lies can only be flagged right after the reveal';
+  end if;
+  if q.answer not in ('yes', 'no', 'not_mine') or q.target_player_id = voter_id_input then
+    raise exception 'This answer cannot be flagged';
+  end if;
+  if not player_belongs_to_room(voter_id_input, q.room_id) then
+    raise exception 'Not a member of this room';
+  end if;
+
+  insert into snipper_lie_flags (question_id, voter_id, room_id)
+  values (question_id_input, voter_id_input, q.room_id)
+  on conflict do nothing;
+
+  if q.lie_confirmed then
+    return;
+  end if;
+
+  select count(*) into flags from snipper_lie_flags where question_id = question_id_input;
+  select count(*) into voters from players
+  where room_id = q.room_id and not is_spectator and id <> q.target_player_id;
+
+  if flags * 2 > voters then
+    perform set_config('app.question_privileged_update', 'on', true);
+    update questions set lie_confirmed = true where id = question_id_input;
+    perform award_player_score(q.target_player_id, -50);
+  end if;
+end;
+$$;
+
+revoke execute on function award_player_score(uuid, int) from public, anon, authenticated;
+revoke execute on function deal_snippers(uuid) from public, anon, authenticated;

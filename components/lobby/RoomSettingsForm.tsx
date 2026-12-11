@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
-import type { RoomSettingsInput } from "@/types/room";
+import type { GameMode, RoomSettingsInput } from "@/types/room";
 import type { Theme } from "@/types/puzzle";
 import { listOfficialThemeOptions } from "@/lib/supabase/themes";
 import { countPublishedCommunityPacks } from "@/lib/supabase/communityPacks";
 import { listFavoritePackIds } from "@/lib/supabase/packFavorites";
 import { ensureAnonymousSession } from "@/lib/supabase/authSession";
 import { MIN_PLAYERS_FOR_SABOTEUR_MODE } from "@/lib/game/roles";
+import { MIN_PLAYERS_FOR_SNIPPERS } from "@/lib/game/snippers";
 
 type CommunityMode = "off" | "all" | "favorites";
 
@@ -109,8 +110,59 @@ export function RoomSettingsForm({
   const groupLegendClass = "mb-3 font-display text-xl uppercase text-text-primary";
   const fieldLegendClass = "mb-2 text-sm font-bold text-text-primary";
 
+  // Snippers has no Verteller, so the classic-only modes (hardcore lives,
+  // saboteur, coins) don't apply — coins are built into Snippers itself.
+  function setGameMode(gameMode: GameMode) {
+    onChange(
+      gameMode === "snippers"
+        ? { ...value, gameMode, hardcoreMode: false, saboteurMode: false, coinsMode: false }
+        : { ...value, gameMode }
+    );
+  }
+
+  const gameModes: Array<{ mode: GameMode; title: string; body: string }> = [
+    { mode: "classic", title: t("modeClassicTitle"), body: t("modeClassicBody") },
+    { mode: "snippers", title: t("modeSnippersTitle"), body: t("modeSnippersBody") },
+  ];
+
   return (
     <div className="flex flex-col gap-6">
+      {/* Bottom border, not a top one on the next group: a fieldset's top
+          border runs through its legend. */}
+      <fieldset className="border-b-2 border-dashed border-[#3a3a3a] pb-5">
+        <legend className={groupLegendClass}>{t("gameModeLegend")}</legend>
+        <div className="flex flex-col gap-2.5 sm:flex-row">
+          {gameModes.map(({ mode, title, body }) => (
+            <label
+              key={mode}
+              className={`flex flex-1 cursor-pointer gap-3 rounded-lg border-2 p-3.5 ${
+                value.gameMode === mode ? "border-accent" : "border-border hover:border-text-secondary"
+              }`}
+            >
+              <input
+                type="radio"
+                name="game-mode"
+                aria-label={title}
+                className="mt-1 accent-accent"
+                checked={value.gameMode === mode}
+                onChange={() => setGameMode(mode)}
+              />
+              <span>
+                <span className="block font-display text-lg uppercase tracking-[0.03em] text-text-primary">
+                  {title}
+                </span>
+                <span className="mt-1 block text-sm text-text-secondary">{body}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+        {value.gameMode === "snippers" && playerCount !== undefined && playerCount < MIN_PLAYERS_FOR_SNIPPERS && (
+          <p className="mt-2 text-sm text-danger">
+            {t("snippersNeedsMorePlayers", { count: MIN_PLAYERS_FOR_SNIPPERS })}
+          </p>
+        )}
+      </fieldset>
+
       <fieldset>
         <legend className={groupLegendClass}>{t("roundsLegend")}</legend>
         <div className="flex flex-col gap-3">
@@ -259,81 +311,83 @@ export function RoomSettingsForm({
         </fieldset>
       </div>
 
-      <div className="border-t-2 border-dashed border-[#3a3a3a] pt-4">
-        <fieldset>
-          <legend className={groupLegendClass}>{t("modesLegend")}</legend>
-          <div className="flex flex-col divide-y divide-dashed divide-[#3a3a3a]">
-            <div className="pb-3">
-              <label className="flex cursor-pointer items-center gap-2.5 text-base text-text-primary">
-                <input
-                  type="checkbox"
-                  className="accent-accent"
-                  checked={value.hardcoreMode}
-                  onChange={(e) => onChange({ ...value, hardcoreMode: e.target.checked })}
-                />
-                {t("hardcoreToggle")}
-              </label>
-              <p className="mt-2 text-base text-text-secondary">{t("hardcoreHint")}</p>
+      {value.gameMode === "classic" && (
+        <div className="border-t-2 border-dashed border-[#3a3a3a] pt-4">
+          <fieldset>
+            <legend className={groupLegendClass}>{t("modesLegend")}</legend>
+            <div className="flex flex-col divide-y divide-dashed divide-[#3a3a3a]">
+              <div className="pb-3">
+                <label className="flex cursor-pointer items-center gap-2.5 text-base text-text-primary">
+                  <input
+                    type="checkbox"
+                    className="accent-accent"
+                    checked={value.hardcoreMode}
+                    onChange={(e) => onChange({ ...value, hardcoreMode: e.target.checked })}
+                  />
+                  {t("hardcoreToggle")}
+                </label>
+                <p className="mt-2 text-base text-text-secondary">{t("hardcoreHint")}</p>
 
-              {value.hardcoreMode && (
-                <div className="mt-3">
-                  <label
-                    htmlFor="team-lives"
-                    className="mb-1 block text-sm font-bold text-text-secondary"
-                  >
-                    {t("teamLivesLabel")}
-                  </label>
-                  <select
-                    id="team-lives"
-                    value={value.teamLives}
-                    onChange={(e) => onChange({ ...value, teamLives: Number(e.target.value) })}
-                    className="w-full rounded-lg border-2 border-border bg-bg-primary px-3 py-2 text-base text-text-primary focus:border-accent"
-                  >
-                    {TEAM_LIVES_OPTIONS.map((count) => (
-                      <option key={count} value={count}>
-                        {t("teamLivesOption", { count })}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-            </div>
-
-            <div className="py-3">
-              <label className="flex cursor-pointer items-center gap-2.5 text-base text-text-primary">
-                <input
-                  type="checkbox"
-                  className="accent-accent"
-                  checked={value.saboteurMode}
-                  onChange={(e) => onChange({ ...value, saboteurMode: e.target.checked })}
-                />
-                {t("saboteurToggle")}
-              </label>
-              <p className="mt-2 text-base text-text-secondary">{t("saboteurHint")}</p>
-              {value.saboteurMode &&
-                playerCount !== undefined &&
-                playerCount < MIN_PLAYERS_FOR_SABOTEUR_MODE && (
-                  <p className="mt-1 text-sm text-danger">
-                    {t("saboteurNeedsMorePlayers", { count: MIN_PLAYERS_FOR_SABOTEUR_MODE })}
-                  </p>
+                {value.hardcoreMode && (
+                  <div className="mt-3">
+                    <label
+                      htmlFor="team-lives"
+                      className="mb-1 block text-sm font-bold text-text-secondary"
+                    >
+                      {t("teamLivesLabel")}
+                    </label>
+                    <select
+                      id="team-lives"
+                      value={value.teamLives}
+                      onChange={(e) => onChange({ ...value, teamLives: Number(e.target.value) })}
+                      className="w-full rounded-lg border-2 border-border bg-bg-primary px-3 py-2 text-base text-text-primary focus:border-accent"
+                    >
+                      {TEAM_LIVES_OPTIONS.map((count) => (
+                        <option key={count} value={count}>
+                          {t("teamLivesOption", { count })}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 )}
-            </div>
+              </div>
 
-            <div className="pt-3">
-              <label className="flex cursor-pointer items-center gap-2.5 text-base text-text-primary">
-                <input
-                  type="checkbox"
-                  className="accent-accent"
-                  checked={value.coinsMode}
-                  onChange={(e) => onChange({ ...value, coinsMode: e.target.checked })}
-                />
-                {t("coinsToggle")}
-              </label>
-              <p className="mt-2 text-base text-text-secondary">{t("coinsHint")}</p>
+              <div className="py-3">
+                <label className="flex cursor-pointer items-center gap-2.5 text-base text-text-primary">
+                  <input
+                    type="checkbox"
+                    className="accent-accent"
+                    checked={value.saboteurMode}
+                    onChange={(e) => onChange({ ...value, saboteurMode: e.target.checked })}
+                  />
+                  {t("saboteurToggle")}
+                </label>
+                <p className="mt-2 text-base text-text-secondary">{t("saboteurHint")}</p>
+                {value.saboteurMode &&
+                  playerCount !== undefined &&
+                  playerCount < MIN_PLAYERS_FOR_SABOTEUR_MODE && (
+                    <p className="mt-1 text-sm text-danger">
+                      {t("saboteurNeedsMorePlayers", { count: MIN_PLAYERS_FOR_SABOTEUR_MODE })}
+                    </p>
+                  )}
+              </div>
+
+              <div className="pt-3">
+                <label className="flex cursor-pointer items-center gap-2.5 text-base text-text-primary">
+                  <input
+                    type="checkbox"
+                    className="accent-accent"
+                    checked={value.coinsMode}
+                    onChange={(e) => onChange({ ...value, coinsMode: e.target.checked })}
+                  />
+                  {t("coinsToggle")}
+                </label>
+                <p className="mt-2 text-base text-text-secondary">{t("coinsHint")}</p>
+              </div>
             </div>
-          </div>
-        </fieldset>
-      </div>
+          </fieldset>
+        </div>
+      )}
     </div>
   );
 }

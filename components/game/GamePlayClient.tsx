@@ -59,6 +59,9 @@ import { PlayersDrawer } from "./PlayersDrawer";
 import { PlayersStrip } from "./PlayersStrip";
 import { SolutionReveal } from "./SolutionReveal";
 import { Timer } from "./Timer";
+import { SnippersPlayClient } from "@/components/snippers/SnippersPlayClient";
+import { snippersNextRoundAnchor } from "@/lib/game/snippers";
+import { startSnippersRound } from "@/lib/supabase/snippers";
 
 // How long the Verteller must be continuously offline (per Presence) before
 // the game reassigns the role automatically — long enough that a closed
@@ -198,7 +201,10 @@ export function GamePlayClient({ code }: { code: string }) {
     if (playerId !== room.host_id) return;
     if (autoAdvanceHandledForRoundRef.current === room.round) return;
     const saboteurRoundApplies = state.roundSecret !== null && room.saboteur_mode;
-    const anchor = nextRoundCountdownAnchor(room.revealed_at, saboteurRoundApplies);
+    const anchor =
+      room.game_mode === "snippers"
+        ? snippersNextRoundAnchor(room.revealed_at)
+        : nextRoundCountdownAnchor(room.revealed_at, saboteurRoundApplies);
     if (!isNextRoundTimeUp(anchor, now)) return;
 
     autoAdvanceHandledForRoundRef.current = room.round;
@@ -337,6 +343,34 @@ export function GamePlayClient({ code }: { code: string }) {
   async function handleNextCase() {
     const currentRoom = state.room;
     if (!currentRoom || advancingToNextRoundRef.current) return;
+
+    // Snippers has no Verteller to rotate: pick a puzzle that has fragments
+    // and let the database set the round and deal in one go.
+    if (currentRoom.game_mode === "snippers") {
+      advancingToNextRoundRef.current = true;
+      setIsAdvancingRound(true);
+      setNextCaseError(null);
+      try {
+        const nextRound = nextRoundNumber(currentRoom.round);
+        const nextPuzzle = await getRandomPuzzle(
+          supabase,
+          locale,
+          currentRoom.played_puzzle_ids,
+          currentRoom.pack_theme_filter ?? [],
+          currentRoom.community_pack_ids,
+          targetDifficultyForRound(nextRound, currentRoom.max_rounds),
+          true
+        );
+        await startSnippersRound(supabase, currentRoom.id, nextPuzzle.id, nextRound);
+      } catch (error) {
+        setNextCaseError(getErrorMessage(error, t("nextCaseError")));
+      } finally {
+        advancingToNextRoundRef.current = false;
+        setIsAdvancingRound(false);
+      }
+      return;
+    }
+
     const narrator = pickNextNarrator(state.players, currentRoom.narrator_id);
     if (!narrator) return;
 
@@ -405,6 +439,21 @@ export function GamePlayClient({ code }: { code: string }) {
     } finally {
       setIsSkippingPuzzle(false);
     }
+  }
+
+  if (room.game_mode === "snippers") {
+    return (
+      <SnippersPlayClient
+        supabase={supabase}
+        state={state}
+        playerId={playerId}
+        locale={locale}
+        now={now}
+        onNextCase={handleNextCase}
+        isAdvancingRound={isAdvancingRound}
+        nextCaseError={nextCaseError}
+      />
+    );
   }
 
   return (

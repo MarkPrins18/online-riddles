@@ -102,6 +102,13 @@ export function HowToPlayButton({
             </section>
 
             <section>
+              <h3 className="font-display text-xl uppercase tracking-wide text-text-primary">{t("snippersTitle")}</h3>
+              <p className="mt-1.5 text-base leading-relaxed text-text-primary/90">
+                {t("snippersBody")}
+              </p>
+            </section>
+
+            <section>
               <h3 className="font-display text-xl uppercase tracking-wide text-text-primary">{t("coinsTitle")}</h3>
               <p className="mt-1.5 text-base leading-relaxed text-text-primary/90">
                 {t("coinsBody")}

@@ -24,6 +24,7 @@ function makeRoom(overrides: Partial<Room> = {}): Room {
     created_at: "2026-01-01T00:00:00.000Z",
     revealed_at: null,
     rematch_code: null,
+    coins_mode: true,
     ...overrides,
   };
 }
@@ -38,6 +39,7 @@ describe("settingsFromRoom", () => {
       hardcoreMode: true,
       teamLives: 3,
       saboteurMode: true,
+      coinsMode: true,
     });
   });
 

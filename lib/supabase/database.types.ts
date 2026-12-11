@@ -69,6 +69,10 @@ export type Database = {
         Args: { room_id_input: string; new_narrator_id: string };
         Returns: void;
       };
+      give_coin: {
+        Args: { from_player_id: string; to_player_id: string };
+        Returns: void;
+      };
       close_accusation_vote: {
         Args: { room_id_input: string; round_input: number };
         Returns: void;

@@ -79,12 +79,15 @@ export function QuestionCard({
   round,
   question,
   narrating,
+  coinsMode = false,
 }: {
   supabase: SupabaseClient<Database>;
   roomId: string;
   round: number;
   question: Question;
   narrating: boolean;
+  /** Offers the narrator "yes, already known": a yes that keeps the asker's coin spent. */
+  coinsMode?: boolean;
 }) {
   const [customDraft, setCustomDraft] = useState("");
   const [isWritingCustom, setIsWritingCustom] = useState(false);
@@ -92,8 +95,8 @@ export function QuestionCard({
 
   const isAnswered = question.answer !== null;
 
-  async function handleQuickAnswer(answer: "yes" | "no" | "irrelevant") {
-    await answerQuestion(supabase, question.id, answer);
+  async function handleQuickAnswer(answer: "yes" | "no" | "irrelevant", refundBlocked = false) {
+    await answerQuestion(supabase, question.id, answer, { refundBlocked });
   }
 
   async function handleCustomSubmit(event: React.FormEvent) {
@@ -131,6 +134,9 @@ export function QuestionCard({
         ) : (
           <Star isBest={question.is_best_question} />
         )}
+        {question.answer === "yes" && question.refund_blocked && (
+          <span className="shrink-0 text-[13px] text-text-secondary">{t("alreadyKnown")}</span>
+        )}
         {isAnswered && question.answer !== "custom" && (
           <AnswerBadge answer={question.answer as "yes" | "no" | "irrelevant"} />
         )}
@@ -158,6 +164,15 @@ export function QuestionCard({
             <Button variant="fact" onClick={() => handleQuickAnswer("yes")}>
               {t("quickYes")}
             </Button>
+            {coinsMode && (
+              <Button
+                variant="secondary"
+                onClick={() => handleQuickAnswer("yes", true)}
+                title={t("quickYesKnownHint")}
+              >
+                {t("quickYesKnown")}
+              </Button>
+            )}
             <Button variant="danger" onClick={() => handleQuickAnswer("no")}>
               {t("quickNo")}
             </Button>

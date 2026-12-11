@@ -5,6 +5,9 @@ import { useTranslations } from "next-intl";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 import type { Guess } from "@/types/guess";
+import type { Player } from "@/types/player";
+import { coinBalanceFromPlayer, settleCoins } from "@/lib/game/coins";
+import { CoinPurse } from "./CoinPurse";
 import { QuestionForm } from "./QuestionForm";
 import { GuessForm } from "./GuessForm";
 import { MyGuessFeedback } from "./MyGuessFeedback";
@@ -25,6 +28,7 @@ export function CaseActionBar({
   playerName,
   round,
   guesses,
+  coins,
 }: {
   supabase: SupabaseClient<Database>;
   roomId: string;
@@ -33,18 +37,23 @@ export function CaseActionBar({
   playerName: string;
   round: number;
   guesses: Guess[];
+  /** Set in coins mode: my own row, who I can give a coin to, and the shared clock. */
+  coins?: { me: Player; teammates: Player[]; now: number };
 }) {
   const [mode, setMode] = useState<"ask" | "solve">("ask");
   const t = useTranslations("GamePlayClient");
   const formProps = { supabase, roomId, puzzleId, playerId, playerName };
+  const outOfCoins = coins ? settleCoins(coinBalanceFromPlayer(coins.me), coins.now).coins < 1 : false;
 
   return (
     <div className="flex flex-col gap-2">
+      {coins && <CoinPurse supabase={supabase} me={coins.me} teammates={coins.teammates} now={coins.now} />}
       {mode === "ask" ? (
         <QuestionForm
           {...formProps}
           round={round}
           variant="bar"
+          outOfCoins={outOfCoins}
           trailing={
             <button
               type="button"

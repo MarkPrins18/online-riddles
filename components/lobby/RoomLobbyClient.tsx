@@ -37,6 +37,7 @@ export function RoomLobbyClient({ code }: { code: string }) {
     hardcoreMode: false,
     teamLives: DEFAULT_TEAM_LIVES,
     saboteurMode: false,
+    coinsMode: false,
   });
   const t = useTranslations("RoomLobbyClient");
 

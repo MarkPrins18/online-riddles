@@ -63,6 +63,8 @@
     "hardcoreBody": "Optional, set by the host: every wrong guess costs the whole team 1 life. At 0 lives, it's game over for the whole session.",
     "saboteurTitle": "Saboteur mode",
     "saboteurBody": "Optional, set by the host, needs at least 4 players. Each round, one rader is secretly the Saboteur and quietly tries to steer the group toward the wrong answer. After the reveal, everyone votes on who they think it was. Guess right and the group gets a bonus; accuse the wrong player and it costs points.",
+    "coinsTitle": "Coins",
+    "coinsBody": "Optional, set by the host. Everyone starts each round with 4 coins and a question costs 1. A “yes” gives your coin back, unless the Verteller marks it as already known. A new coin comes in every 90 seconds, up to 6, and you can give a coin to a teammate.",
     "corkboardTitle": "Corkboard",
     "corkboardBody": "A shared board to pin clues and theories and connect them with threads. Desktop/tablet only, not available on phones."
   },
@@ -150,7 +152,9 @@
     "teamLivesOption": "{count} lives",
     "saboteurToggle": "Saboteur mode",
     "saboteurHint": "Each round, one rader secretly knows the solution and tries to steer the team wrong. After the reveal, everyone votes on who they suspect.",
-    "saboteurNeedsMorePlayers": "Not enough players yet (minimum {count})."
+    "saboteurNeedsMorePlayers": "Not enough players yet (minimum {count}).",
+    "coinsToggle": "Coins",
+    "coinsHint": "Every question costs a coin. A “yes” gives it back, and a new coin comes in every 90 seconds (up to 6). You can give a coin to a teammate."
   },
   "RoomLobbyClient": {
     "errorPrefix": "Something went wrong: {error}",
@@ -313,7 +317,19 @@
     "placeholder": "Ask a yes/no question...",
     "ariaLabel": "Yes/no question",
     "submit": "Ask",
-    "error": "Couldn't send your question. Please try again."
+    "error": "Couldn't send your question. Please try again.",
+    "noCoins": "No coins left. Wait for the next one, or ask a teammate to give you one."
+  },
+  "CoinPurse": {
+    "label": "Coins",
+    "count": "{count} of {max} coins",
+    "nextCoin": "Next coin in {time}",
+    "full": "Purse full",
+    "giveTo": "Give a coin to…",
+    "give": "Give",
+    "noCoinsToGive": "You have no coins to give.",
+    "recipientFull": "{name} already has the maximum.",
+    "giveError": "Couldn't give the coin. Please try again."
   },
   "ChatForm": {
     "placeholder": "Share a theory with the team...",
@@ -501,12 +517,15 @@
     "bestQuestionToggleOff": "Mark as best question",
     "answerHeading": "Answer",
     "quickYes": "Yes",
+    "quickYesKnown": "Yes, already known",
+    "quickYesKnownHint": "A yes the group already knew: the asker doesn't get their coin back.",
     "quickNo": "No",
     "quickIrrelevant": "N/A",
     "customAnswer": "Custom answer",
     "customPlaceholder": "Type a nuanced answer...",
     "customAriaLabel": "Nuanced answer",
-    "submit": "Send"
+    "submit": "Send",
+    "alreadyKnown": "already known"
   },
   "ChatThread": {
     "empty": "Nobody's said anything yet. Share the first theory."

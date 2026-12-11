@@ -28,6 +28,7 @@ export function NarratorInbox({
   playerName,
   hardcoreMode,
   teamLivesRemaining,
+  coinsMode = false,
 }: {
   supabase: SupabaseClient<Database>;
   roomId: string;
@@ -41,6 +42,7 @@ export function NarratorInbox({
   playerName: string;
   hardcoreMode: boolean;
   teamLivesRemaining: number | null;
+  coinsMode?: boolean;
 }) {
   const unanswered = [...questions.filter((q) => q.answer === null)].reverse();
   const t = useTranslations("NarratorInbox");
@@ -95,6 +97,7 @@ export function NarratorInbox({
                 round={round}
                 question={question}
                 narrating
+                coinsMode={coinsMode}
               />
             ))}
           </div>

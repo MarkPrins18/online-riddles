@@ -51,6 +51,8 @@ function makePlayer(overrides: Partial<Player>): Player {
     is_host: false,
     is_spectator: false,
     joined_at: "2026-01-01T00:00:00.000Z",
+    coins: 4,
+    coins_refilled_at: "2026-01-01T00:00:00.000Z",
     ...overrides,
   };
 }
@@ -113,6 +115,7 @@ describe("NarratorGuessControls — correct-guess scoring", () => {
         answered_at: "2026-01-01T00:00:00.000Z",
         custom_response: null,
         is_best_question: true,
+        refund_blocked: false,
         round: 1,
         created_at: "2026-01-01T00:00:00.000Z",
       },

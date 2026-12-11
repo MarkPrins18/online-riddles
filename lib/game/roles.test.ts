@@ -20,6 +20,8 @@ function makePlayer(overrides: Partial<Player>): Player {
     is_host: false,
     is_spectator: false,
     joined_at: "2026-01-01T00:00:00.000Z",
+    coins: 4,
+    coins_refilled_at: "2026-01-01T00:00:00.000Z",
     ...overrides,
   };
 }

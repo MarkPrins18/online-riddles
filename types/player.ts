@@ -8,6 +8,9 @@ export type Player = {
   is_host: boolean;
   is_spectator: boolean;
   joined_at: string;
+  /** Coins mode balance as last written — settle it with lib/game/coins.ts before showing it. */
+  coins: number;
+  coins_refilled_at: string;
 };
 
 export type PlayerPresence = {

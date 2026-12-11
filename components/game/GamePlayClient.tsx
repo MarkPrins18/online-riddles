@@ -625,6 +625,17 @@ export function GamePlayClient({ code }: { code: string }) {
                 playerName={currentPlayer?.name ?? ""}
                 round={room.round}
                 guesses={guesses}
+                coins={
+                  room.coins_mode && currentPlayer
+                    ? {
+                        me: currentPlayer,
+                        teammates: players.filter(
+                          (p) => p.id !== currentPlayer.id && p.id !== room.narrator_id && !p.is_spectator
+                        ),
+                        now,
+                      }
+                    : undefined
+                }
               />
             )
           )}
@@ -669,6 +680,7 @@ export function GamePlayClient({ code }: { code: string }) {
                         playerName={currentPlayer?.name ?? ""}
                         hardcoreMode={room.hardcore_mode}
                         teamLivesRemaining={room.team_lives_remaining}
+                        coinsMode={room.coins_mode}
                       />
                     ),
                   },
@@ -749,6 +761,7 @@ export function GamePlayClient({ code }: { code: string }) {
                         playerName={currentPlayer?.name ?? ""}
                         hardcoreMode={room.hardcore_mode}
                         teamLivesRemaining={room.team_lives_remaining}
+                        coinsMode={room.coins_mode}
                       />
                     ),
                   },

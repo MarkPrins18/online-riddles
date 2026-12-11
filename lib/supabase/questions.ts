@@ -33,14 +33,25 @@ export async function askQuestion(
   return data as Question;
 }
 
+/**
+ * `refundBlocked` is coins mode's "already known": a "yes" that keeps the
+ * asker's coin spent (the refund itself happens in the database, see
+ * refund_question_coin in schema.sql). Ignored outside coins mode.
+ */
 export async function answerQuestion(
   supabase: Client,
   questionId: string,
-  answer: Exclude<QuestionAnswer, "custom">
+  answer: Exclude<QuestionAnswer, "custom">,
+  { refundBlocked = false }: { refundBlocked?: boolean } = {}
 ): Promise<Question> {
   const { data, error } = await supabase
     .from("questions")
-    .update({ answer, custom_response: null, answered_at: new Date().toISOString() })
+    .update({
+      answer,
+      custom_response: null,
+      answered_at: new Date().toISOString(),
+      refund_blocked: refundBlocked,
+    })
     .eq("id", questionId)
     .select()
     .single();

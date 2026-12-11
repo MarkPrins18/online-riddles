@@ -24,5 +24,6 @@ export function settingsFromRoom(room: Room): RoomSettingsInput | null {
     hardcoreMode: room.hardcore_mode,
     teamLives: room.team_lives_total ?? DEFAULT_TEAM_LIVES,
     saboteurMode: room.saboteur_mode,
+    coinsMode: room.coins_mode,
   };
 }

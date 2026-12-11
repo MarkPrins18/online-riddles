@@ -45,6 +45,12 @@ alter table rooms add column if not exists saboteur_mode boolean not null defaul
 -- Plain text, no FK: the new room may be cleaned up independently, and a
 -- stale code simply makes the join fall back to "room not found".
 alter table rooms add column if not exists rematch_code text;
+-- Coins mode (see lib/game/coins.ts): asking a question costs a coin, a
+-- "yes" gives it back, and coins trickle in over time. The balance itself
+-- lives on players (coins/coins_refilled_at below); this flag only says
+-- whether the rules apply in this room. Host-set in the lobby like the
+-- other modes.
+alter table rooms add column if not exists coins_mode boolean not null default false;
 
 -- Upgrade path: pack_theme_filter used to store theme *names* (free text);
 -- themes are now curated ids (see themes/theme_translations below), so any
@@ -67,6 +73,12 @@ create table if not exists players (
 );
 
 alter table players add column if not exists is_spectator boolean not null default false;
+-- Coins mode balance (see rooms.coins_mode). The refill is computed lazily —
+-- settle_player_coins works out how many coins the elapsed time is worth the
+-- moment a balance is read for a write — so no scheduled job touches every
+-- player row. Defaults match COINS_START in lib/game/coins.ts.
+alter table players add column if not exists coins int not null default 4;
+alter table players add column if not exists coins_refilled_at timestamptz not null default now();
 
 -- Covers both a fresh install (column already exists from the create table
 -- above, this is a no-op) and migrating an existing database (adds the
@@ -184,6 +196,8 @@ begin
   new.is_spectator := old.is_spectator;
   new.score := old.score;
   new.joined_at := old.joined_at;
+  new.coins := old.coins;
+  new.coins_refilled_at := old.coins_refilled_at;
   return new;
 end;
 $$;
@@ -734,6 +748,12 @@ create table if not exists questions (
 -- players_room_id_user_id_idx above. Same pattern repeats below for every
 -- other room-scoped table a client fetches "everything in this room" from.
 create index if not exists questions_room_id_created_at_idx on questions (room_id, created_at);
+
+-- Coins mode: the narrator's "already known" — a "yes" that does NOT hand
+-- the asker's coin back, so re-asking something the group already knows
+-- can't be farmed for free questions. Only the narrator can update
+-- questions (see "narrator answers questions"), so only they can set it.
+alter table questions add column if not exists refund_blocked boolean not null default false;
 
 -- "narrator answers questions" below has no `with check`, so it defaults
 -- to reusing `using` — restricting *who* (the narrator) but not *which*
@@ -1617,6 +1637,229 @@ drop trigger if exists moderate_guesses on guesses;
 create trigger moderate_guesses
   before insert on guesses
   for each row execute function enforce_chat_moderation();
+
+-- === Coins mode =============================================================
+-- Every rule below mirrors lib/game/coins.ts (COINS_START 4, COINS_MAX 6, one
+-- coin per 90 seconds below the cap). The client only *displays* balances;
+-- these triggers are the only thing that changes them, so a raw REST call
+-- can't skip paying (guard_player_privileged_columns reverts any direct
+-- write to coins/coins_refilled_at).
+
+-- Applies the refill a balance has earned since coins_refilled_at, writes it
+-- back, and returns the settled balance — called right before every coin
+-- write so each one starts from an up-to-date number. Locks the row so two
+-- concurrent questions from the same player can't both spend the last coin.
+-- Not meant to be called by clients (harmless if they do: it only ever
+-- grants what the clock already owes).
+create or replace function settle_player_coins(player_id_input uuid)
+returns int
+language plpgsql
+security definer
+as $$
+declare
+  current_coins int;
+  refilled_at timestamptz;
+  gained int;
+  new_coins int;
+  new_refilled_at timestamptz;
+begin
+  select coins, coins_refilled_at into current_coins, refilled_at
+  from players where id = player_id_input
+  for update;
+
+  if not found then
+    return null;
+  end if;
+
+  if current_coins >= 6 then
+    new_coins := current_coins;
+    new_refilled_at := now();
+  else
+    gained := floor(extract(epoch from (now() - refilled_at)) / 90)::int;
+    if gained <= 0 then
+      return current_coins;
+    end if;
+    new_coins := least(6, current_coins + gained);
+    new_refilled_at := case
+      when new_coins >= 6 then now()
+      else refilled_at + make_interval(secs => gained * 90)
+    end;
+  end if;
+
+  perform set_config('app.player_privileged_update', 'on', true);
+  update players set coins = new_coins, coins_refilled_at = new_refilled_at
+  where id = player_id_input;
+  return new_coins;
+end;
+$$;
+
+-- Takes one coin from a player. Leaving the cap starts the refill clock
+-- now, so the first trickle coin comes a full interval after spending.
+create or replace function take_player_coin(player_id_input uuid)
+returns void
+language plpgsql
+security definer
+as $$
+begin
+  perform set_config('app.player_privileged_update', 'on', true);
+  update players
+  set coins = greatest(0, coins - 1),
+      coins_refilled_at = case when coins >= 6 then now() else coins_refilled_at end
+  where id = player_id_input;
+end;
+$$;
+
+-- Pay for a question. Runs after moderate_questions/rate_limit_questions
+-- (triggers fire in name order), so a question those reject never costs
+-- anything — and if this one raises, the whole insert is rolled back.
+create or replace function spend_question_coin()
+returns trigger
+language plpgsql
+security definer
+as $$
+declare
+  coins_on boolean;
+  balance int;
+begin
+  select coins_mode into coins_on from rooms where id = new.room_id;
+  if not coalesce(coins_on, false) then
+    return new;
+  end if;
+
+  balance := settle_player_coins(new.player_id);
+  if balance is null or balance < 1 then
+    raise exception 'No coins left' using errcode = 'CN001';
+  end if;
+
+  perform take_player_coin(new.player_id);
+  return new;
+end;
+$$;
+
+drop trigger if exists spend_question_coin on questions;
+create trigger spend_question_coin
+  before insert on questions
+  for each row execute function spend_question_coin();
+
+-- A "yes" hands the coin back unless the narrator marked it "already known"
+-- (refund_blocked). Compares the refund state before and after, so changing
+-- an answer, or toggling refund_blocked afterwards, gives or takes back
+-- exactly one coin instead of paying out twice.
+create or replace function refund_question_coin()
+returns trigger
+language plpgsql
+security definer
+as $$
+declare
+  coins_on boolean;
+  was_refunded boolean := coalesce(old.answer = 'yes' and not old.refund_blocked, false);
+  is_refunded boolean := coalesce(new.answer = 'yes' and not new.refund_blocked, false);
+begin
+  if was_refunded = is_refunded then
+    return new;
+  end if;
+
+  select coins_mode into coins_on from rooms where id = new.room_id;
+  if not coalesce(coins_on, false) then
+    return new;
+  end if;
+
+  perform settle_player_coins(new.player_id);
+  if is_refunded then
+    perform set_config('app.player_privileged_update', 'on', true);
+    update players set coins = least(6, coins + 1) where id = new.player_id;
+  else
+    perform take_player_coin(new.player_id);
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists refund_question_coin on questions;
+create trigger refund_question_coin
+  after update of answer, refund_blocked on questions
+  for each row execute function refund_question_coin();
+
+-- Every new puzzle starts everyone on a fresh COINS_START balance — same
+-- "new round" signal as promote_spectators_on_new_round.
+create or replace function reset_coins_on_new_round()
+returns trigger
+language plpgsql
+security definer
+as $$
+begin
+  if new.coins_mode and new.current_puzzle_id is distinct from old.current_puzzle_id then
+    perform set_config('app.player_privileged_update', 'on', true);
+    update players set coins = 4, coins_refilled_at = now()
+    where room_id = new.id;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists reset_coins_on_new_round on rooms;
+create trigger reset_coins_on_new_round
+  after update on rooms
+  for each row execute function reset_coins_on_new_round();
+
+-- Hand one of your own coins to a teammate ("I've got a good question, give
+-- me one"). Not to the narrator (they never ask) and not past the cap.
+-- Both rows are locked in id order so two players giving to each other at
+-- the same moment can't deadlock.
+create or replace function give_coin(from_player_id uuid, to_player_id uuid)
+returns void
+language plpgsql
+security definer
+as $$
+declare
+  from_room uuid;
+  to_room uuid;
+  from_balance int;
+  to_balance int;
+begin
+  if not is_own_player(from_player_id) then
+    raise exception 'Can only give your own coins';
+  end if;
+  if from_player_id = to_player_id then
+    raise exception 'Cannot give a coin to yourself';
+  end if;
+
+  select room_id into from_room from players where id = from_player_id;
+  select room_id into to_room from players where id = to_player_id;
+  if to_room is null or to_room is distinct from from_room then
+    raise exception 'Target player not in this room';
+  end if;
+  if not exists (
+    select 1 from rooms
+    where id = from_room and coins_mode and narrator_id is distinct from to_player_id
+  ) then
+    raise exception 'Coins cannot be given here';
+  end if;
+
+  perform 1 from players
+  where id in (from_player_id, to_player_id)
+  order by id
+  for update;
+
+  from_balance := settle_player_coins(from_player_id);
+  to_balance := settle_player_coins(to_player_id);
+  if from_balance < 1 then
+    raise exception 'No coins left' using errcode = 'CN001';
+  end if;
+  if to_balance >= 6 then
+    raise exception 'Recipient already has the maximum' using errcode = 'CN002';
+  end if;
+
+  perform take_player_coin(from_player_id);
+  perform set_config('app.player_privileged_update', 'on', true);
+  update players set coins = coins + 1 where id = to_player_id;
+end;
+$$;
+
+-- Internal helpers: only the triggers/give_coin above call them (as their
+-- security-definer owner, which keeps execute regardless of these revokes).
+revoke execute on function settle_player_coins(uuid) from public, anon, authenticated;
+revoke execute on function take_player_coin(uuid) from public, anon, authenticated;
 
 -- === Cleanup: stale rooms ===================================================
 -- A room older than 24h is stale regardless of status — nobody leaves a

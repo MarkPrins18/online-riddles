@@ -15,6 +15,8 @@ function makePlayer(overrides: Partial<Player>): Player {
     is_host: false,
     is_spectator: false,
     joined_at: "2026-01-01T00:00:00.000Z",
+    coins: 4,
+    coins_refilled_at: "2026-01-01T00:00:00.000Z",
     ...overrides,
   };
 }
@@ -31,6 +33,7 @@ function makeQuestion(overrides: Partial<Question>): Question {
     answered_at: null,
     custom_response: null,
     is_best_question: false,
+    refund_blocked: false,
     round: 1,
     created_at: "2026-01-01T00:00:00.000Z",
     ...overrides,

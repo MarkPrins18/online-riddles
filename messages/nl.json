@@ -63,6 +63,8 @@
     "hardcoreBody": "Optioneel, door de host in te stellen: elke foute gok kost het hele team 1 leven. Op 0 levens is het game over voor de hele sessie.",
     "saboteurTitle": "Saboteur modus",
     "saboteurBody": "Optioneel, door de host in te stellen, minimaal 4 spelers nodig. Elke ronde is één rader in het geheim de Saboteur en probeert de groep stiekem richting het verkeerde antwoord te sturen. Na de onthulling stemt iedereen op wie het volgens hen was. Goed geraden levert de groep een bonus op, een verkeerde beschuldiging kost punten.",
+    "coinsTitle": "Munten",
+    "coinsBody": "Optioneel, door de host in te stellen. Iedereen begint elke ronde met 4 munten, en een vraag kost 1 munt. Een “ja” geeft je munt terug, tenzij de Verteller hem als al bekend markeert. Elke 90 seconden komt er een munt bij, tot 6, en je kunt een munt aan een teamgenoot geven.",
     "corkboardTitle": "Prikbord",
     "corkboardBody": "Een gedeeld bord om aanwijzingen en theorieën op vast te pinnen en met draadjes te verbinden. Alleen op een groter scherm (desktop/tablet), niet op de telefoon."
   },
@@ -150,7 +152,9 @@
     "teamLivesOption": "{count} levens",
     "saboteurToggle": "Saboteur-modus",
     "saboteurHint": "Elke ronde kent één rader stiekem de oplossing en probeert het team op het verkeerde spoor te zetten. Na de onthulling stemt iedereen op wie ze verdenken.",
-    "saboteurNeedsMorePlayers": "Nog niet genoeg spelers (minimaal {count})."
+    "saboteurNeedsMorePlayers": "Nog niet genoeg spelers (minimaal {count}).",
+    "coinsToggle": "Munten",
+    "coinsHint": "Elke vraag kost een munt. Een “ja” geeft hem terug, en elke 90 seconden komt er een munt bij (tot 6). Je kunt een munt aan een teamgenoot geven."
   },
   "RoomLobbyClient": {
     "errorPrefix": "Er ging iets mis: {error}",
@@ -313,7 +317,19 @@
     "placeholder": "Stel een ja/nee-vraag...",
     "ariaLabel": "Ja/nee-vraag",
     "submit": "Vraag",
-    "error": "Kon je vraag niet versturen. Probeer het opnieuw."
+    "error": "Kon je vraag niet versturen. Probeer het opnieuw.",
+    "noCoins": "Geen munten meer. Wacht op de volgende, of vraag een teamgenoot om er één te geven."
+  },
+  "CoinPurse": {
+    "label": "Munten",
+    "count": "{count} van {max} munten",
+    "nextCoin": "Volgende munt over {time}",
+    "full": "Beurs vol",
+    "giveTo": "Geef een munt aan…",
+    "give": "Geef",
+    "noCoinsToGive": "Je hebt geen munten om te geven.",
+    "recipientFull": "{name} heeft al het maximum.",
+    "giveError": "Kon de munt niet geven. Probeer het opnieuw."
   },
   "ChatForm": {
     "placeholder": "Deel een theorie met het team...",
@@ -501,12 +517,15 @@
     "bestQuestionToggleOff": "Markeer als beste vraag",
     "answerHeading": "Antwoord",
     "quickYes": "Ja",
+    "quickYesKnown": "Ja, al bekend",
+    "quickYesKnownHint": "Een ja die de groep al wist: de vrager krijgt de munt niet terug.",
     "quickNo": "Nee",
     "quickIrrelevant": "N.v.t.",
     "customAnswer": "Eigen antwoord",
     "customPlaceholder": "Typ een genuanceerd antwoord...",
     "customAriaLabel": "Genuanceerd antwoord",
-    "submit": "Versturen"
+    "submit": "Versturen",
+    "alreadyKnown": "al bekend"
   },
   "ChatThread": {
     "empty": "Nog niemand heeft iets gezegd. Deel de eerste theorie."

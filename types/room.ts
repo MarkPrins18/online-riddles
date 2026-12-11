@@ -22,6 +22,8 @@ export type Room = {
   revealed_at: string | null;
   /** Set on a finished room once its host starts a rematch: the new room's code, so the other players can follow. */
   rematch_code: string | null;
+  /** Coins mode: a question costs a coin (see lib/game/coins.ts). */
+  coins_mode: boolean;
 };
 
 export type RoomSettingsInput = {
@@ -33,4 +35,5 @@ export type RoomSettingsInput = {
   hardcoreMode: boolean;
   teamLives: number;
   saboteurMode: boolean;
+  coinsMode: boolean;
 };

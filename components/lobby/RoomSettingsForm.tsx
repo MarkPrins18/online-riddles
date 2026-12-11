@@ -299,7 +299,7 @@ export function RoomSettingsForm({
               )}
             </div>
 
-            <div className="pt-3">
+            <div className="py-3">
               <label className="flex cursor-pointer items-center gap-2.5 text-base text-text-primary">
                 <input
                   type="checkbox"
@@ -317,6 +317,19 @@ export function RoomSettingsForm({
                     {t("saboteurNeedsMorePlayers", { count: MIN_PLAYERS_FOR_SABOTEUR_MODE })}
                   </p>
                 )}
+            </div>
+
+            <div className="pt-3">
+              <label className="flex cursor-pointer items-center gap-2.5 text-base text-text-primary">
+                <input
+                  type="checkbox"
+                  className="accent-accent"
+                  checked={value.coinsMode}
+                  onChange={(e) => onChange({ ...value, coinsMode: e.target.checked })}
+                />
+                {t("coinsToggle")}
+              </label>
+              <p className="mt-2 text-base text-text-secondary">{t("coinsHint")}</p>
             </div>
           </div>
         </fieldset>

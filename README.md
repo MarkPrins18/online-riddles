@@ -128,3 +128,24 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Optional Google Analytics 4
+
+Create a Web data stream for your canonical production domain. In the stream,
+copy its Measurement ID and create a Measurement Protocol API secret. Set
+`GA4_MEASUREMENT_ID` and `GA4_API_SECRET` as production-only server variables,
+and set `NEXT_PUBLIC_SITE_URL` to the canonical production origin. Leave the
+variables unset to keep analytics disabled. Never commit the secret.
+
+Only visits to the homepage and community index are counted, after opting in.
+No Google scripts are loaded in the browser, and no visit URLs with paths
+outside the allowlist, query strings, hashes, room data, or user information
+are forwarded. This basic server-side page counting does not provide full GA4
+browser attribution or campaign tracking. Leave Google Signals and advertising
+features off. Review the stream's data retention in GA4.
+
+Before production rollout, use a test stream: verify that no page-view request
+is made when declining, one request is made after accepting on a public page,
+no request is made on a private page, and no further requests are made after
+withdrawing consent from the footer. Confirm the test public page shows in
+GA4 Realtime; an HTTP 204 alone does not prove a report received an event.

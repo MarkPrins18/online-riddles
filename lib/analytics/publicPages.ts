@@ -6,9 +6,7 @@ const publicTitles = new Map([
   ["/nl/community", "Community (NL)"],
 ]);
 
-export const analyticsChoiceKey = "ors-analytics-choice";
-export const analyticsClientKey = "ors-analytics-client";
-export const analyticsSessionKey = "ors-analytics-session";
+export const analyticsChoiceKey = "ors-google-tag-choice-v1";
 
 export function publicPage(path: unknown) {
   if (typeof path !== "string") return null;

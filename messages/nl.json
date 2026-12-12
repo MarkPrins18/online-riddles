@@ -691,7 +691,7 @@
   },
   "Privacy": {
     "analyticsHeading": "Optionele bezoekersstatistieken",
-    "analyticsBody": "Als je analytics toestaat, bewaren we een willekeurige bezoekerscode en tijdelijke sessiecode in je browser. Onze server stuurt die met de naam en het adres van de openbare pagina naar Google Analytics. Geen kamercodes, chatberichten of accountgegevens. Via Cookie-instellingen onderaan de site kun je je toestemming intrekken. Dan stoppen nieuwe metingen en wissen we de lokale bezoekerscode.",
+    "analyticsBody": "Als je analytics toestaat, gebruikt Google Analytics cookies om bezoeken aan de homepage en het communityoverzicht te meten. We meten ook of er vanuit de homepage een spel is aangemaakt. We sturen geen kamercodes, chatberichten of accountgegevens mee. Via Cookie-instellingen onderaan de site kun je je toestemming intrekken. Dan stoppen nieuwe metingen en verwijderen we de analytische cookies van deze site.",
     "title": "Privacy & cookies",
     "intro": "Deze pagina legt in gewone taal uit wat DetectiveNights verzamelt, waarom, en hoelang.",
     "dataHeading": "Wat we verzamelen",

@@ -131,21 +131,24 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Optional Google Analytics 4
 
-Create a Web data stream for your canonical production domain. In the stream,
-copy its Measurement ID and create a Measurement Protocol API secret. Set
-`GA4_MEASUREMENT_ID` and `GA4_API_SECRET` as production-only server variables,
-and set `NEXT_PUBLIC_SITE_URL` to the canonical production origin. Leave the
-variables unset to keep analytics disabled. Never commit the secret.
+Set `NEXT_PUBLIC_GA4_MEASUREMENT_ID` to the GA4 Web stream's `G-…` ID at build
+time. Leave it unset to keep analytics off. No GTM container or Measurement
+Protocol API secret is used. **Before rollout, turn off Enhanced measurement
+in GA4's Web stream**, and leave Google Signals and advertising off: this
+integration sends its own page views and one aggregate `create_room` event
+after a successful room creation. Visits with query parameters or fragments
+are not tracked on initial load. Only the external referring site's origin
+is sent, so URL-level campaign attribution is intentionally limited.
 
-Only visits to the homepage and community index are counted, after opting in.
-No Google scripts are loaded in the browser, and no visit URLs with paths
-outside the allowlist, query strings, hashes, room data, or user information
-are forwarded. This basic server-side page counting does not provide full GA4
-browser attribution or campaign tracking. Leave Google Signals and advertising
-features off. Review the stream's data retention in GA4.
+The tag isn't loaded until consent. Next's separate root layouts isolate the
+tracked homepage/community index from the game, profile, and other routes:
+switching roots loads a fresh document. GA events use only the allowlisted
+page URL (no query or hash), static title and external referrer origin. Room
+codes, player details, and chat are not included. Ensure the site’s privacy
+notice and deployment settings match the GA4 stream before activation.
 
-Before production rollout, use a test stream: verify that no page-view request
-is made when declining, one request is made after accepting on a public page,
-no request is made on a private page, and no further requests are made after
-withdrawing consent from the footer. Confirm the test public page shows in
-GA4 Realtime; an HTTP 204 alone does not prove a report received an event.
+Test with a separate web stream: confirm no Google requests before consent,
+after rejecting and after withdrawal; confirm one page view per measured
+navigation after accepting; create a test room and verify one `create_room`
+without any room data; verify the room loads as a distinct document without
+Google requests, and verify an event in GA4 Realtime. Repeat for both languages.

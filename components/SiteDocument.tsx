@@ -6,7 +6,7 @@ import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { CookieNoticeBanner } from "@/components/CookieNoticeBanner";
 import { PublicAnalytics } from "@/components/PublicAnalytics";
 import { Link } from "@/i18n/navigation";
-import "./globals.css";
+import "@/app/globals.css";
 
 // Anton: condensed paperback-cover display face, for headings and the big
 // action buttons only. Figtree: everything people actually read.
@@ -86,16 +86,19 @@ export const viewport: Viewport = {
   themeColor: "#111111",
 };
 
-export default async function RootLayout({
+export async function SiteDocument({
   children,
+  allowAnalytics = false,
 }: Readonly<{
   children: React.ReactNode;
+  allowAnalytics?: boolean;
 }>) {
   const locale = await getLocale();
   const t = await getTranslations("RootLayout");
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
-  const analyticsEnabled = Boolean(/^G-[A-Z0-9]+$/.test(process.env.GA4_MEASUREMENT_ID ?? "") && process.env.GA4_API_SECRET && process.env.NEXT_PUBLIC_SITE_URL);
+  const measurementId = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID;
+  const analyticsEnabled = /^G-[A-Z0-9]+$/.test(measurementId ?? "");
 
   return (
     <html
@@ -123,7 +126,7 @@ export default async function RootLayout({
             <Link href="/privacy" className="underline decoration-accent/60 hover:text-accent">
               {t("privacyLink")}
             </Link>
-            {analyticsEnabled && <PublicAnalytics />}
+            {analyticsEnabled && <PublicAnalytics measurementId={measurementId ?? ""} allowTracking={allowAnalytics} />}
           </footer>
           <ServiceWorkerRegister />
           {!analyticsEnabled && <CookieNoticeBanner />}

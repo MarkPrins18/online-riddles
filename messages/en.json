@@ -691,7 +691,7 @@
   },
   "Privacy": {
     "analyticsHeading": "Optional audience statistics",
-    "analyticsBody": "If you allow analytics, we store a random visitor ID and a temporary session ID in your browser. Our server sends them with the public page name and address to Google Analytics. No room codes, chat messages or account details are sent. Withdraw consent under Cookie settings in the footer to stop new collection and remove your local visitor ID.",
+    "analyticsBody": "If you allow analytics, Google Analytics uses cookies to measure visits to the homepage and community index. We also count rooms created from the homepage without sending room codes, chats, or account details. Withdraw consent under Cookie settings in the footer to stop new collection and remove this site’s analytics cookies.",
     "title": "Privacy & cookies",
     "intro": "This page explains what DetectiveNights collects, why, and for how long, in plain language.",
     "dataHeading": "What we collect",

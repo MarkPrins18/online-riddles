@@ -22,6 +22,17 @@ export default async function NotFound() {
   return (
     <main id="main-content" className="flex min-h-[60vh] flex-1 items-center justify-center p-6">
       <Card tone="case" className="max-w-lg text-center">
+        {/* A magnifying glass still searching the page for the case. */}
+        <div aria-hidden="true" className="mx-auto mb-4 flex h-28 w-48 items-center justify-center">
+          <svg viewBox="0 0 100 100" className="search-around h-20 w-20">
+            <circle cx="42" cy="42" r="24" fill="rgba(243, 233, 210, 0.08)" />
+            <circle cx="42" cy="42" r="27" fill="none" stroke="var(--text-primary)" strokeWidth="8" />
+            <rect x="60" y="64" width="11" height="32" rx="4" fill="var(--text-primary)" transform="rotate(-45 65 80)" />
+            <text x="42" y="52" textAnchor="middle" fontSize="28" fontFamily="var(--font-display)" fill="var(--accent)">
+              ?
+            </text>
+          </svg>
+        </div>
         <h1 className="font-display text-4xl uppercase leading-none text-text-primary">{t("title")}</h1>
         <p className="mt-3 text-base text-text-primary/90">{t("description")}</p>
         <Link

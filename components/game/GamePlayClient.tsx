@@ -62,6 +62,11 @@ import { Timer } from "./Timer";
 import { SnippersPlayClient } from "@/components/snippers/SnippersPlayClient";
 import { snippersNextRoundAnchor } from "@/lib/game/snippers";
 import { startSnippersRound } from "@/lib/supabase/snippers";
+import { TypewriterText } from "@/components/motion/TypewriterText";
+
+// A case counts as "just arrived" (so its scenario gets the typewriter) for
+// this long after its round started — past that, a refresh shows it at once.
+const TYPEWRITER_FRESH_MS = 45 * 1000;
 
 // How long the Verteller must be continuously offline (per Presence) before
 // the game reassigns the role automatically — long enough that a closed
@@ -103,6 +108,9 @@ export function GamePlayClient({ code }: { code: string }) {
   // state during render" pattern, not an effect, so it can't cascade).
   const [dossierOpen, setDossierOpen] = useState(true);
   const [dossierPuzzleId, setDossierPuzzleId] = useState<string | undefined>(undefined);
+  // The scenario types itself out once per case: not again when the dossier
+  // is collapsed and re-opened, and not after a refresh deep into a round.
+  const [typedPuzzleId, setTypedPuzzleId] = useState<string | undefined>(undefined);
   const advancingToNextRoundRef = useRef(false);
   // Mirrors advancingToNextRoundRef into render-visible state purely to
   // disable the "next case" buttons while a round-advance is in flight —
@@ -500,28 +508,41 @@ export function GamePlayClient({ code }: { code: string }) {
       </div>
 
       <div className="desk-layout w-full max-w-[1220px]">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 [grid-area:status]">
-          <h2 className="font-display text-[26px] uppercase leading-none">
-            {t("caseOf", { round: room.round + 1 })}
-            {room.max_rounds > 0 && (
-              <span className="text-[#8c8578]"> {t("caseOfTotal", { total: room.max_rounds })}</span>
-            )}
-          </h2>
-          <span className="rounded-md border-2 border-[#3a3a3a] px-2.5 py-0.5 text-[13px] font-extrabold tracking-[0.14em] text-[#cfc7b5]">
-            {room.code}
-          </span>
-          {narrating && <span className="text-sm font-bold text-text-primary">{t("youAreNarrator")}</span>}
-          {isSpectator && <span className="text-sm font-bold text-text-secondary">{t("spectator")}</span>}
-          {narrating && !isRevealed && (
-            <span className="hidden text-sm text-text-secondary sm:inline">
-              {incorrectGuessCount > 0 && (
-                <span className="text-danger">{t("wrongCount", { count: incorrectGuessCount })} · </span>
+        {/* Status bar. Below lg it's two deliberate rows instead of one
+            row that happens to wrap (which left everything bunched on the
+            left with the right half empty): the case number and the timer
+            — what you glance at — on top, at opposite ends; room code,
+            players and corkboard spread across the row beneath. From lg up
+            there's room for everything on one line again. */}
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 pt-1 [grid-area:status] lg:flex lg:flex-wrap lg:gap-y-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
+            <h2 className="font-display text-[26px] uppercase leading-none">
+              {t("caseOf", { round: room.round + 1 })}
+              {room.max_rounds > 0 && (
+                <span className="text-[#8c8578]"> {t("caseOfTotal", { total: room.max_rounds })}</span>
               )}
-              {t("answeredCountLabel", { count: answeredCount })}
+            </h2>
+            <span className="hidden rounded-md border-2 border-[#3a3a3a] px-2.5 py-0.5 text-[13px] font-extrabold tracking-[0.14em] text-[#cfc7b5] lg:inline">
+              {room.code}
             </span>
-          )}
-          <span className="flex-1" />
-          <div className="flex flex-wrap items-center gap-3">
+            {narrating && <span className="text-sm font-bold text-text-primary">{t("youAreNarrator")}</span>}
+            {isSpectator && <span className="text-sm font-bold text-text-secondary">{t("spectator")}</span>}
+            {narrating && !isRevealed && (
+              <span className="hidden text-sm text-text-secondary sm:inline">
+                {incorrectGuessCount > 0 && (
+                  <span className="text-danger">{t("wrongCount", { count: incorrectGuessCount })} · </span>
+                )}
+                {t("answeredCountLabel", { count: answeredCount })}
+              </span>
+            )}
+          </div>
+          <span className="hidden flex-1 lg:block" />
+          <div className="col-span-2 row-start-2 flex flex-wrap items-center justify-between gap-3 lg:justify-start">
+            {/* Room code moves into this row below lg (it's in the title
+                group from lg up), so the top row stays case number + timer. */}
+            <span className="rounded-md border-2 border-[#3a3a3a] px-2.5 py-0.5 text-[13px] font-extrabold tracking-[0.14em] text-[#cfc7b5] lg:hidden">
+              {room.code}
+            </span>
             <div className="xl:hidden">
               <PlayersStrip players={players} narratorId={room.narrator_id} onOpen={() => setPlayersOpen(true)} />
             </div>
@@ -533,17 +554,36 @@ export function GamePlayClient({ code }: { code: string }) {
                 cards and connector-drag targets have room) and a plain
                 tap-friendly list (below xl) — so the button stays visible
                 at every size instead of the feature disappearing on phones. */}
-            {!narrating && !isSpectator && (
-              <CorkboardButton onClick={() => setCorkboardOpen(true)} />
-            )}
-            {room.round_started_at && (
+            <div className="flex items-center gap-2">
+              {!narrating && !isSpectator && (
+                <CorkboardButton onClick={() => setCorkboardOpen(true)} />
+              )}
+              {/* Overleg shortcut below xl (xl+ has a permanent chat
+                  column). Lives here, next to the corkboard, rather than on
+                  a row of its own in the column below, where it cost a
+                  whole line of a phone screen for one small button. */}
+              {!isRevealed && (
+                <ChatIconButton
+                  compact
+                  className="xl:hidden"
+                  onClick={() => {
+                    setChatDrawerOpen(true);
+                    setChatSeenCount(chatMessages.length);
+                  }}
+                  unreadCount={unreadChatCount}
+                />
+              )}
+            </div>
+          </div>
+          {room.round_started_at && (
+            <div className="col-start-2 row-start-1 justify-self-end">
               <Timer
                 startedAt={room.round_started_at}
                 now={now}
                 durationSeconds={room.round_duration_seconds}
               />
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* "Vast": never grows with the game — the dossier, the private
@@ -570,13 +610,49 @@ export function GamePlayClient({ code }: { code: string }) {
                 type="button"
                 onClick={() => setDossierOpen((v) => !v)}
                 aria-expanded={dossierOpen}
-                className="relative mt-2 block w-full cursor-pointer text-left"
+                className="group relative mt-2 flex w-full cursor-pointer items-start justify-between gap-4 text-left"
               >
-                <h1 className="font-display text-[32px] uppercase leading-[0.95] sm:text-[46px]">{puzzle.title}</h1>
+                <h1
+                  key={puzzle.id}
+                  className="title-stamp min-w-0 font-display text-[32px] uppercase leading-[0.95] sm:text-[46px]"
+                >
+                  {puzzle.title}
+                </h1>
+                {/* Makes it visible that the dossier folds open and shut —
+                    the whole title row is the button, this is its handle.
+                    Points down when closed, up when open. */}
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#3a3a3a] text-text-secondary transition-colors group-hover:border-accent group-hover:text-accent sm:mt-1.5"
+                >
+                  <svg
+                    viewBox="0 0 12 8"
+                    className={`h-2 w-3 transition-transform duration-200 ${dossierOpen ? "rotate-180" : ""}`}
+                  >
+                    <path
+                      d="M1 1l5 5 5-5"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
               </button>
               {dossierOpen && (
                 <p className="relative mt-3 max-w-[40em] text-base leading-[1.6] text-text-primary/90 sm:text-lg">
-                  {puzzle.scenario}
+                  <TypewriterText
+                    key={puzzle.id}
+                    text={puzzle.scenario}
+                    animate={
+                      puzzle.id !== typedPuzzleId &&
+                      (!room.round_started_at ||
+                        now - new Date(room.round_started_at).getTime() < TYPEWRITER_FRESH_MS)
+                    }
+                    startDelayMs={450}
+                    onDone={() => setTypedPuzzleId(puzzle.id)}
+                  />
                 </p>
               )}
             </div>
@@ -592,25 +668,6 @@ export function GamePlayClient({ code }: { code: string }) {
               >
                 {t("caseAndSolution")}
               </Button>
-            </div>
-          )}
-
-          {/* Overleg shortcut for narrow screens: xl+ has a permanent chat
-              column, but below xl it's buried at the bottom of a tab strip
-              shared with Postvak/Verhoor/etc. This opens it directly from
-              the vast column instead. Raders get it inline in the
-              Stel-een-vraag/Los-de-zaak-op tab bar just below (via `trailing`)
-              so it doesn't cost its own row — narrator and spectator have no
-              such tab bar here, so they keep the standalone row. */}
-          {!isRevealed && (
-            <div className="flex justify-end xl:hidden">
-              <ChatIconButton
-                onClick={() => {
-                  setChatDrawerOpen(true);
-                  setChatSeenCount(chatMessages.length);
-                }}
-                unreadCount={unreadChatCount}
-              />
             </div>
           )}
 

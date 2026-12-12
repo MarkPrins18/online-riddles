@@ -41,7 +41,12 @@ export function BoardNote({
       role="button"
       aria-label={item.text ?? ""}
       className={`absolute w-[180px] -translate-x-1/2 -translate-y-1/2 touch-none select-none rounded-md p-3 text-[#12141c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${connecting ? "ring-2 ring-accent" : ""}`}
-      style={{ left: `${x * 100}%`, top: `${y * 100}%`, backgroundColor: NOTE_COLORS[item.color] }}
+      style={{
+        left: `${x * 100}%`,
+        top: `${y * 100}%`,
+        backgroundColor: NOTE_COLORS[item.color],
+        animation: "pin-in 360ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards",
+      }}
       onPointerDown={onPointerDown}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}

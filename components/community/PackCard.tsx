@@ -20,7 +20,7 @@ export function PackCard({
 
   return (
     <Link href={`/community/${pack.id}`}>
-      <Card tone="case" className="flex flex-col gap-2 transition-[transform,border-color] hover:-translate-y-0.5 hover:border-accent">
+      <Card tone="case" className="pinned-hover flex flex-col gap-2 hover:border-accent">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-display text-2xl uppercase leading-tight text-text-primary">{pack.name}</h3>
           <div className="flex shrink-0 items-center gap-2">

@@ -44,7 +44,23 @@
     "step3Title": "3. Close the case",
     "step3Body": "First to guess it scores. Then someone else narrates.",
     "communityLink": "Riddles",
-    "profileLink": "Stats"
+    "profileLink": "Stats",
+    "exampleQuestions": [
+      {
+        "q": "Is the storage unit his?",
+        "a": "no"
+      },
+      {
+        "q": "Is something hidden inside?",
+        "a": "no"
+      },
+      {
+        "q": "Is he meeting someone there?",
+        "a": "yes"
+      }
+    ],
+    "exampleAnswerYes": "Yes",
+    "exampleAnswerNo": "No"
   },
   "HowToPlay": {
     "trigger": "How to play",
@@ -478,9 +494,8 @@
     "solvedBy": "Solved by {name}",
     "nobodySolved": "Nobody solved this case",
     "ratePrompt": "Was this a good case?",
-    "stampSolved": "Case closed",
-    "stampUnsolved": "Unsolved",
-    "showAll": "Show all"
+    "stampSolved": "Solved",
+    "stampUnsolved": "Unsolved"
   },
   "ShareRecapButton": {
     "share": "Share the night",

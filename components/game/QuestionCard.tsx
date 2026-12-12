@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/Button";
 // Anton label, as on a paperback cover: yellow for yes, red for no, an
 // outline for "not relevant". The word itself always carries the meaning,
 // never the color alone.
-function AnswerBadge({ answer }: { answer: "yes" | "no" | "irrelevant" }) {
+function AnswerBadge({ answer, stamp }: { answer: "yes" | "no" | "irrelevant"; stamp: boolean }) {
   const t = useTranslations("QuestionCard");
   const styles: Record<typeof answer, string> = {
     yes: "bg-paper px-2.5 py-[3px] text-ink",
@@ -30,7 +30,9 @@ function AnswerBadge({ answer }: { answer: "yes" | "no" | "irrelevant" }) {
   };
   return (
     <span
-      className={`shrink-0 font-display text-[15px] uppercase tracking-[0.04em] ${styles[answer]}`}
+      className={`shrink-0 font-display text-[15px] uppercase tracking-[0.04em] ${styles[answer]} ${
+        stamp ? "answer-stamp [--stamp-rotate:0deg]" : ""
+      }`}
     >
       {labels[answer]}
     </span>
@@ -94,6 +96,9 @@ export function QuestionCard({
   const t = useTranslations("QuestionCard");
 
   const isAnswered = question.answer !== null;
+  // Only an answer that arrives while you're watching gets stamped on —
+  // not every already-answered question when the page (re)loads.
+  const [answeredAtMount] = useState(isAnswered);
 
   async function handleQuickAnswer(answer: "yes" | "no" | "irrelevant", refundBlocked = false) {
     await answerQuestion(supabase, question.id, answer, { refundBlocked });
@@ -138,7 +143,7 @@ export function QuestionCard({
           <span className="shrink-0 text-[13px] text-text-secondary">{t("alreadyKnown")}</span>
         )}
         {isAnswered && question.answer !== "custom" && (
-          <AnswerBadge answer={question.answer as "yes" | "no" | "irrelevant"} />
+          <AnswerBadge answer={question.answer as "yes" | "no" | "irrelevant"} stamp={!answeredAtMount} />
         )}
         {!isAnswered && (
           <span className="shrink-0 border-2 border-dashed border-[#5a5a5a] px-2 py-px font-display text-[15px] text-text-secondary">

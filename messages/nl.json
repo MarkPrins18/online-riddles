@@ -44,7 +44,23 @@
     "step3Title": "3. Sluit de zaak",
     "step3Body": "Wie het eerst raadt, scoort. Daarna vertelt een ander.",
     "communityLink": "Raadsels",
-    "profileLink": "Statistieken"
+    "profileLink": "Statistieken",
+    "exampleQuestions": [
+      {
+        "q": "Is de opslagbox van hem?",
+        "a": "no"
+      },
+      {
+        "q": "Ligt er iets verstopt?",
+        "a": "no"
+      },
+      {
+        "q": "Spreekt hij daar iemand af?",
+        "a": "yes"
+      }
+    ],
+    "exampleAnswerYes": "Ja",
+    "exampleAnswerNo": "Nee"
   },
   "HowToPlay": {
     "trigger": "Spelregels",
@@ -478,9 +494,8 @@
     "solvedBy": "Opgelost door {name}",
     "nobodySolved": "Niemand loste deze zaak op",
     "ratePrompt": "Was dit een goede zaak?",
-    "stampSolved": "Zaak gesloten",
-    "stampUnsolved": "Onopgelost",
-    "showAll": "Toon alles"
+    "stampSolved": "Opgelost",
+    "stampUnsolved": "Onopgelost"
   },
   "ShareRecapButton": {
     "share": "Deel de avond",

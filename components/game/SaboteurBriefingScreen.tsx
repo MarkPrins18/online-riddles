@@ -21,7 +21,13 @@ export function SaboteurBriefingScreen({
   const t = useTranslations("SaboteurBriefingScreen");
 
   return (
-    <RevealCard tone="danger" label={t("label")} title={t("heading")}>
+    <RevealCard
+      tone="danger"
+      label={t("label")}
+      title={t("heading")}
+      // A red glitch in place of the usual fade: a classified file decrypting.
+      style={{ animation: "glitch-in 700ms steps(1, end) both" }}
+    >
       <p className="text-lg leading-relaxed text-text-primary/90">{t("instructions")}</p>
 
       <div className="mt-6 rounded-[10px] border-[3px] border-ink bg-paper p-5 text-ink">

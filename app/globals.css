@@ -54,6 +54,12 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-primary);
   font-family: var(--font-sans), system-ui, sans-serif;
+  /* Player-typed text (questions, chat, clues, guesses, board notes) can
+     hold one long word or a URL with no spaces; without this it runs out
+     of its card instead of wrapping. `break-word` (not `anywhere`) only
+     kicks in when a word truly doesn't fit, and leaves min-content sizing
+     alone, so normal labels and buttons are unaffected. */
+  overflow-wrap: break-word;
 }
 
 ::selection {
@@ -90,7 +96,7 @@ select {
 .game-layout {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "header"
     "dossier"
@@ -133,7 +139,10 @@ select {
 .desk-layout {
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: 1fr;
+  /* minmax(0, …), not plain 1fr: a 1fr track can't shrink below its
+     content's min-content width, so one long unbroken word in a question
+     or chat message stretched the whole page wider than a phone screen. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   grid-template-areas:
     "status"
@@ -311,4 +320,430 @@ input[type="checkbox"]:disabled,
 input[type="radio"]:disabled {
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+/* ------------------------------------------------------------------
+ * Motion: the detective office. Every effect below borrows from that
+ * world (a typewriter, rubber stamps, a pinboard, a neon sign, a
+ * split-flap board) instead of generic bounces. All of them switch off
+ * under prefers-reduced-motion (see the block at the end); the JS-driven
+ * ones (typewriter, flap board, count-up, shake) check the same query
+ * through lib/a11y/usePrefersReducedMotion.ts.
+ * ------------------------------------------------------------------ */
+
+/* Home: fedora and magnifying glass drift on their own, out-of-phase
+   rhythms, so they never read as one block moving. */
+@keyframes float-hat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-2.5deg);
+  }
+}
+
+@keyframes float-glass {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-6px, -10px) rotate(4deg);
+  }
+}
+
+/* The shadow under the props shrinks as they rise, which is what sells
+   the "floating" instead of "sliding up and down". */
+@keyframes float-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleX(0.82);
+    opacity: 0.3;
+  }
+}
+
+/* A glint sweeping across the lens, then a long pause. */
+@keyframes lens-glint {
+  0%,
+  70% {
+    transform: translateX(-120px) skewX(-20deg);
+  }
+  85%,
+  100% {
+    transform: translateX(120px) skewX(-20deg);
+  }
+}
+
+.float-hat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float-hat 6s ease-in-out infinite;
+}
+
+.float-glass {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float-glass 4.6s ease-in-out infinite;
+  animation-delay: -1.2s;
+}
+
+.float-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float-shadow 6s ease-in-out infinite;
+}
+
+.lens-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lens-glint 5.5s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+/* Logo: "Nights" stutters on once like a neon sign, then keeps a soft glow. */
+@keyframes neon-on {
+  0%,
+  8%,
+  14%,
+  30% {
+    opacity: 0.15;
+    text-shadow: none;
+  }
+  6%,
+  10%,
+  22%,
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 14px rgba(246, 195, 38, 0.45);
+  }
+}
+
+.neon-flicker {
+  animation: neon-on 1.4s 300ms linear both;
+}
+
+/* Generic entrance: paper sliding up onto the desk. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Children of .stagger-in rise in one after another. Only the first
+   twelve are delayed, so items appended later ("Meer laden") appear at once. */
+/* `backwards`, not `both`: once finished the animation must let go of
+   `transform`, or it would override hover effects like .pinned-hover. */
+.stagger-in > * {
+  animation: rise-in 480ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.stagger-in > :nth-child(2) { animation-delay: 70ms; }
+.stagger-in > :nth-child(3) { animation-delay: 140ms; }
+.stagger-in > :nth-child(4) { animation-delay: 210ms; }
+.stagger-in > :nth-child(5) { animation-delay: 280ms; }
+.stagger-in > :nth-child(6) { animation-delay: 350ms; }
+.stagger-in > :nth-child(7) { animation-delay: 420ms; }
+.stagger-in > :nth-child(8) { animation-delay: 490ms; }
+.stagger-in > :nth-child(9) { animation-delay: 560ms; }
+.stagger-in > :nth-child(10) { animation-delay: 630ms; }
+.stagger-in > :nth-child(11) { animation-delay: 700ms; }
+.stagger-in > :nth-child(12) { animation-delay: 770ms; }
+
+/* A card pinned to a corkboard: tilts a little when you pick it up. */
+.pinned-hover {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms;
+}
+.pinned-hover:hover {
+  transform: translateY(-3px) rotate(-1.2deg);
+}
+.pinned-hover:nth-child(even):hover {
+  transform: translateY(-3px) rotate(1.2deg);
+}
+
+/* Typewriter caret. */
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: caret-blink 900ms step-end infinite;
+}
+
+/* Case title slammed down like a stamp on a file. */
+@keyframes title-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-3deg);
+    filter: blur(2px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.97) rotate(0.5deg);
+    filter: blur(0);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.title-stamp {
+  transform-origin: left center;
+  animation: title-stamp 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* Yes/No answers hit the question like a rubber stamp (answer-stamp above). */
+.answer-stamp {
+  display: inline-block;
+  animation: answer-stamp 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* Big "SOLVED" stamp across the solution card. */
+@keyframes big-stamp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6) rotate(-24deg);
+  }
+  45% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.92) rotate(-11deg);
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.04) rotate(-12deg);
+  }
+  100% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1) rotate(-12deg);
+  }
+}
+
+.big-stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  white-space: nowrap;
+  border: 5px solid currentColor;
+  border-radius: 8px;
+  padding: 0.1em 0.45em;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  mix-blend-mode: screen;
+  animation: big-stamp 600ms 650ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+/* Timer in the last ten seconds: a heartbeat. */
+@keyframes heartbeat {
+  0%,
+  40%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.14);
+  }
+  28% {
+    transform: scale(1.04);
+  }
+}
+
+.heartbeat {
+  display: inline-block;
+  animation: heartbeat 1s ease-in-out infinite;
+}
+
+/* "No": a wrong guess shakes its head. */
+@keyframes head-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15%,
+  55% {
+    transform: translateX(-7px);
+  }
+  35%,
+  75% {
+    transform: translateX(7px);
+  }
+}
+
+.head-shake {
+  display: inline-block;
+  animation: head-shake 480ms ease-in-out both;
+}
+
+/* Next-round countdown: each number drops in with a tick. */
+@keyframes tick-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scale(1.3);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(2px) scale(0.96);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tick-drop {
+  display: inline-block;
+  animation: tick-drop 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* Saboteur briefing: a red glitch, like a classified file decrypting. */
+@keyframes glitch-in {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-6px, 2px);
+    clip-path: inset(10% 0 60% 0);
+    filter: drop-shadow(4px 0 0 var(--danger)) drop-shadow(-4px 0 0 #3ec7e5);
+  }
+  20% {
+    transform: translate(5px, -2px);
+    clip-path: inset(50% 0 20% 0);
+  }
+  30% {
+    transform: translate(-3px, 0);
+    clip-path: inset(0 0 0 0);
+  }
+  40% {
+    transform: translate(3px, 1px);
+    filter: drop-shadow(3px 0 0 var(--danger)) drop-shadow(-3px 0 0 #3ec7e5);
+  }
+  55% {
+    transform: translate(0, 0);
+    filter: none;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+    clip-path: inset(0 0 0 0);
+    filter: none;
+  }
+}
+
+/* Lobby players and standings rows. */
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-left {
+  animation: slide-in-left 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Final standings: rows rise from the bottom of the podium. */
+@keyframes podium-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scaleY(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) scaleY(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.podium-rise {
+  transform-origin: bottom;
+  animation: podium-rise 520ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+/* 404: a magnifying glass searching around the page. */
+@keyframes search-around {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+  25% {
+    transform: translate(46px, -18px) rotate(6deg);
+  }
+  50% {
+    transform: translate(10px, 22px) rotate(-2deg);
+  }
+  75% {
+    transform: translate(-42px, -6px) rotate(-14deg);
+  }
+}
+
+.search-around {
+  animation: search-around 7s ease-in-out infinite;
+}
+
+/* Split-flap room code: each letter flips down into place. */
+@keyframes flap-down {
+  0% {
+    transform: perspective(300px) rotateX(-90deg);
+    opacity: 0;
+  }
+  60% {
+    transform: perspective(300px) rotateX(12deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(300px) rotateX(0deg);
+  }
+}
+
+.flap-char {
+  display: inline-block;
+  transform-origin: top;
+  animation: flap-down 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* Players who asked their OS for less motion get the end state straight
+   away: entrance animations jump to their final frame (all use `both`),
+   loops stop. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

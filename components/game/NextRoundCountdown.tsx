@@ -23,7 +23,9 @@ export function NextRoundCountdown({ seconds }: { seconds: number }) {
             live-region announcement every second — the static heading above
             already tells screen-reader users what's happening once. */}
         <p aria-hidden="true" className="mt-1 font-display text-5xl text-text-primary">
-          {seconds}
+          <span key={seconds} className="tick-drop">
+            {seconds}
+          </span>
         </p>
       </div>
     </div>

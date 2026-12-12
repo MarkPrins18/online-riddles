@@ -221,6 +221,16 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
               .catch(() => {
                 // Best-effort — a refocus/reconnect resync fetches it again.
               });
+            // Snippers whispers (🤫 card) only become readable to everyone
+            // at the reveal, and Realtime never delivers rows that only
+            // just became visible — so refetch the questions once here.
+            if (updated.game_mode === "snippers" && updated.current_puzzle_id) {
+              getQuestionsForPuzzle(supabase, updated.id, updated.current_puzzle_id)
+                .then((revealedQuestions) => dispatch({ type: "QUESTIONS_RELOADED", payload: revealedQuestions }))
+                .catch(() => {
+                  // Best-effort, same as above.
+                });
+            }
           }
         }
 

@@ -9,11 +9,12 @@ import type { Question } from "@/types/question";
 import { askSnippersQuestion, expireSnippersQuestion } from "@/lib/supabase/snippers";
 import { secondsUntilExpirable } from "@/lib/game/snippers";
 import { COIN_ERROR_NO_COINS, coinErrorCode } from "@/lib/game/coins";
+import {
+  SNIPPERS_ERROR_CARD_PLAYED,
+  SNIPPERS_ERROR_FROZEN,
+  snippersErrorCode as errorCode,
+} from "@/lib/game/snippersCards";
 import { getErrorMessage } from "@/lib/errors";
-
-function errorCode(err: unknown): string | null {
-  return err && typeof err === "object" && "code" in err ? String((err as { code: unknown }).code) : null;
-}
 
 /**
  * Put a question to one player, paying a coin that goes to them when they
@@ -29,6 +30,10 @@ export function SnippersAskForm({
   others,
   openQuestion,
   now,
+  whisperArmed,
+  whisperCost,
+  onWhisperDone,
+  frozenSeconds,
 }: {
   supabase: SupabaseClient<Database>;
   roomId: string;
@@ -39,6 +44,14 @@ export function SnippersAskForm({
   others: Player[];
   openQuestion: Question | null;
   now: number;
+  /** 🤫 card armed: the next question is a whisper. */
+  whisperArmed: boolean;
+  /** Coins a whisper takes in total: the card (0 if free) plus the question's own coin. */
+  whisperCost: number;
+  /** Disarm the whisper (sent, or cancelled). */
+  onWhisperDone: () => void;
+  /** Seconds left of a 🧊 freeze on me (0 = not frozen). */
+  frozenSeconds: number;
 }) {
   const [targetId, setTargetId] = useState("");
   const [text, setText] = useState("");
@@ -47,7 +60,8 @@ export function SnippersAskForm({
   const t = useTranslations("Snippers");
 
   const target = others.find((p) => p.id === targetId) ?? null;
-  const outOfCoins = me.coins < 1;
+  const outOfCoins = me.coins < (whisperArmed ? whisperCost : 1);
+  const frozen = frozenSeconds > 0;
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -64,15 +78,22 @@ export function SnippersAskForm({
         targetPlayerId: target.id,
         text: text.trim(),
         round,
+        isWhisper: whisperArmed,
       });
       setText("");
+      if (whisperArmed) onWhisperDone();
     } catch (err) {
+      const code = errorCode(err);
       setError(
         coinErrorCode(err) === COIN_ERROR_NO_COINS
           ? t("askNoCoins")
-          : errorCode(err) === "SN001"
+          : code === "SN001"
             ? t("askWaitOpen")
-            : getErrorMessage(err, t("askError"))
+            : code === SNIPPERS_ERROR_FROZEN
+              ? t("askFrozenError")
+              : code === SNIPPERS_ERROR_CARD_PLAYED
+                ? t("cardAlreadyPlayed")
+                : getErrorMessage(err, t("askError"))
       );
     }
     setIsBusy(false);
@@ -94,7 +115,10 @@ export function SnippersAskForm({
     const wait = secondsUntilExpirable(openQuestion, now);
     return (
       <div className="rounded-[10px] border-2 border-dashed border-[#5a5a5a] px-4 py-3.5">
-        <p className="text-sm font-bold text-text-secondary">{t("waitingFor", { name: targetName })}</p>
+        <p className="text-sm font-bold text-text-secondary">
+          {openQuestion.is_whisper && <span aria-hidden="true">🤫 </span>}
+          {t("waitingFor", { name: targetName })}
+        </p>
         <p className="mt-1 text-base text-text-primary">{openQuestion.text}</p>
         <div className="mt-2.5 flex flex-wrap items-center gap-3">
           {wait > 0 ? (
@@ -121,6 +145,23 @@ export function SnippersAskForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-wrap gap-3">
+      {frozen && (
+        <p role="status" className="basis-full rounded-lg border-2 border-[#7cc4e8] px-3 py-2 font-bold text-[#7cc4e8]">
+          {t("askFrozen", { seconds: frozenSeconds })}
+        </p>
+      )}
+      {whisperArmed && (
+        <div className="flex basis-full flex-wrap items-center gap-3 rounded-lg border-2 border-dashed border-accent px-3 py-2">
+          <p className="text-sm font-bold text-accent">{t("whisperArmed")}</p>
+          <button
+            type="button"
+            onClick={onWhisperDone}
+            className="cursor-pointer text-sm font-bold text-text-secondary underline underline-offset-2"
+          >
+            {t("cardCancel")}
+          </button>
+        </div>
+      )}
       <label htmlFor="snippers-target" className="sr-only">
         {t("askTo")}
       </label>
@@ -147,12 +188,14 @@ export function SnippersAskForm({
       />
       <button
         type="submit"
-        disabled={isBusy || !target || !text.trim() || outOfCoins}
-        className={`cursor-pointer rounded-[10px] border-[3px] border-accent bg-accent px-6 py-[11px] font-display text-[22px] uppercase tracking-[0.03em] text-ink disabled:cursor-not-allowed ${outOfCoins ? "opacity-50" : ""}`}
+        disabled={isBusy || !target || !text.trim() || outOfCoins || frozen}
+        className={`cursor-pointer rounded-[10px] border-[3px] border-accent bg-accent px-6 py-[11px] font-display text-[22px] uppercase tracking-[0.03em] text-ink disabled:cursor-not-allowed ${outOfCoins || frozen ? "opacity-50" : ""}`}
       >
-        {t("askSubmit")}
+        {whisperArmed ? t("askWhisperSubmit", { count: whisperCost }) : t("askSubmit")}
       </button>
-      <p className="basis-full text-sm text-text-secondary">{outOfCoins ? t("askNoCoins") : t("askCost")}</p>
+      <p className="basis-full text-sm text-text-secondary">
+        {outOfCoins ? t("askNoCoins") : whisperArmed ? t("askWhisperCost") : t("askCost")}
+      </p>
       {error && (
         <p role="alert" className="basis-full text-sm text-danger">
           {error}

@@ -804,6 +804,25 @@ alter table questions add column if not exists target_player_id uuid references 
 alter table questions add column if not exists lie_confirmed boolean not null default false;
 create index if not exists questions_target_player_id_idx on questions (target_player_id)
   where target_player_id is not null;
+
+-- Snippers chaos card "Fluistervraag": a whispered question (and its
+-- answer) is hidden from everyone but asker and target until the round is
+-- revealed — the log shows just "Sanne → Daan: 🔒" (from
+-- snipper_card_plays). Set on insert only; the guard below keeps it.
+alter table questions add column if not exists is_whisper boolean not null default false;
+
+-- Whether a whispered question of `round_input` may be read by everyone:
+-- once that round is revealed, or once the room has moved past it.
+-- Security definer so the questions policy doesn't depend on rooms' RLS.
+create or replace function snippers_whisper_public(room_id_input uuid, round_input int)
+returns boolean
+language sql stable security definer as $$
+  select exists (
+    select 1 from rooms
+    where id = room_id_input
+      and (round > round_input or status in ('revealed', 'finished'))
+  );
+$$;
 alter table questions drop constraint if exists questions_answer_check;
 alter table questions add constraint questions_answer_check
   check (answer in ('yes', 'no', 'irrelevant', 'custom', 'not_mine', 'expired'));
@@ -828,6 +847,7 @@ begin
   new.round := old.round;
   new.created_at := old.created_at;
   new.target_player_id := old.target_player_id;
+  new.is_whisper := old.is_whisper;
   -- Only flag_snippers_lie may confirm a lie (it sets this flag first).
   if current_setting('app.question_privileged_update', true) is distinct from 'on' then
     new.lie_confirmed := old.lie_confirmed;
@@ -2189,7 +2209,12 @@ drop policy if exists "read own admin row" on admins;
 create policy "read own admin row" on admins for select using (id = auth.uid());
 
 drop policy if exists "public read questions" on questions;
-create policy "public read questions" on questions for select using (true);
+create policy "public read questions" on questions for select using (
+  not is_whisper
+  or is_own_player(player_id)
+  or is_own_player(target_player_id)
+  or snippers_whisper_public(room_id, round)
+);
 drop policy if exists "ask as self" on questions;
 create policy "ask as self" on questions for insert with check (is_own_player(player_id));
 drop policy if exists "narrator answers questions" on questions;
@@ -2988,6 +3013,140 @@ begin
 end;
 $$;
 
+-- Snippers chaos cards. Four cards, each playable once per player per
+-- round, paid with coins (burned, not paid to anyone — every coin is worth
+-- 5 points at the end, so a card is a real trade-off), unless it's the free
+-- card everyone is dealt at the start of the round:
+--   whisper  (1)  ask a question only asker and target can read until the reveal
+--   burglary (3)  see one random fragment of another player, no question asked
+--   freeze   (2)  another player can't ask anything for 30 seconds
+--   cheat    (2)  one wrong option struck out on your solve screen
+create or replace function snippers_card_price(card_input text)
+returns int
+language sql immutable as $$
+  select case card_input
+    when 'whisper' then 1
+    when 'burglary' then 3
+    when 'freeze' then 2
+    when 'cheat' then 2
+  end;
+$$;
+
+-- My free card this round. Private: nobody else knows what you're holding.
+create table if not exists snipper_card_hands (
+  room_id uuid not null references rooms (id) on delete cascade,
+  round int not null,
+  player_id uuid not null references players (id) on delete cascade,
+  card text not null check (card in ('whisper', 'burglary', 'freeze', 'cheat')),
+  used boolean not null default false,
+  primary key (room_id, round, player_id)
+);
+
+create index if not exists snipper_card_hands_player_id_idx on snipper_card_hands (player_id);
+alter table snipper_card_hands enable row level security;
+drop policy if exists "own snipper card hand" on snipper_card_hands;
+create policy "own snipper card hand" on snipper_card_hands for select
+  using (is_own_player(player_id));
+
+-- Every card played — public within the room on purpose: the big "SANNE
+-- FREEZES DAAN!" moment is the fun. What a card *revealed* (which fragment
+-- a burglary found, which option a cheat struck) lives in the private
+-- tables below, never here.
+create table if not exists snipper_card_plays (
+  id uuid primary key default gen_random_uuid(),
+  room_id uuid not null references rooms (id) on delete cascade,
+  round int not null,
+  player_id uuid not null references players (id) on delete cascade,
+  card text not null check (card in ('whisper', 'burglary', 'freeze', 'cheat')),
+  target_player_id uuid references players (id) on delete cascade,
+  -- The whispered question. No foreign key: the play is written by the
+  -- question's own before-insert trigger, before the question row exists.
+  question_id uuid,
+  was_free boolean not null default false,
+  created_at timestamptz not null default now(),
+  unique (room_id, round, player_id, card)
+);
+
+create index if not exists snipper_card_plays_player_id_idx on snipper_card_plays (player_id);
+create index if not exists snipper_card_plays_target_player_id_idx on snipper_card_plays (target_player_id)
+  where target_player_id is not null;
+alter table snipper_card_plays enable row level security;
+drop policy if exists "members read snipper card plays" on snipper_card_plays;
+create policy "members read snipper card plays" on snipper_card_plays for select
+  using (is_room_member(room_id));
+
+-- Fragments a player got by burglary (read through get_snippers). No
+-- policies: clients never read this directly.
+create table if not exists snipper_peeks (
+  room_id uuid not null references rooms (id) on delete cascade,
+  round int not null,
+  player_id uuid not null references players (id) on delete cascade,
+  position int not null check (position between 1 and 6),
+  primary key (room_id, round, player_id, position)
+);
+
+create index if not exists snipper_peeks_player_id_idx on snipper_peeks (player_id);
+alter table snipper_peeks enable row level security;
+
+-- The fragment a cheat card struck an option on (read through
+-- get_snippers_options). `seed` picks which of the two wrong options, so
+-- the struck one is wrong in every locale even if the right answer sits in
+-- a different slot there. No policies: clients never read this directly.
+create table if not exists snipper_cheats (
+  room_id uuid not null references rooms (id) on delete cascade,
+  round int not null,
+  player_id uuid not null references players (id) on delete cascade,
+  position int not null check (position between 1 and 6),
+  seed int not null check (seed in (0, 1)),
+  primary key (room_id, round, player_id)
+);
+
+create index if not exists snipper_cheats_player_id_idx on snipper_cheats (player_id);
+alter table snipper_cheats enable row level security;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'snipper_card_plays'
+  ) then
+    alter publication supabase_realtime add table snipper_card_plays;
+  end if;
+end;
+$$;
+
+-- Pays for a card: uses the free card if it's this one and still unused,
+-- otherwise takes the price in coins (CN001 when short). `reserve` coins
+-- must stay in the purse on top (a whisper still needs its question's
+-- escrow coin). The caller has locked the player row. Returns whether it
+-- was free. Internal: revoked from clients below.
+create or replace function pay_for_snippers_card(
+  room_id_input uuid, round_input int, player_id_input uuid, card_input text, reserve int default 0
+)
+returns boolean
+language plpgsql
+security definer
+as $$
+declare
+  balance int;
+begin
+  update snipper_card_hands set used = true
+  where room_id = room_id_input and round = round_input and player_id = player_id_input
+    and card = card_input and not used;
+  if found then
+    return true;
+  end if;
+
+  select coins into balance from players where id = player_id_input;
+  if coalesce(balance, 0) < snippers_card_price(card_input) + reserve then
+    raise exception 'Not enough coins for this card' using errcode = 'CN001';
+  end if;
+  perform set_config('app.player_privileged_update', 'on', true);
+  update players set coins = coins - snippers_card_price(card_input) where id = player_id_input;
+  return false;
+end;
+$$;
+
 -- Score change from inside the database (no narrator/host to call
 -- increment_player_score in this mode). Same lifetime-stats bookkeeping as
 -- increment_player_score. Internal: revoked from clients below.
@@ -3063,6 +3222,17 @@ begin
     insert into snipper_assignments (room_id, round, position, player_id)
     values (room_id_input, r.round, positions[i], player_ids[1 + (i - 1) % array_length(player_ids, 1)]);
   end loop;
+
+  -- Chaos cards: a fresh random free card for everyone playing.
+  delete from snipper_card_hands where room_id = room_id_input and round = r.round;
+  delete from snipper_card_plays where room_id = room_id_input and round = r.round;
+  delete from snipper_peeks where room_id = room_id_input and round = r.round;
+  delete from snipper_cheats where room_id = room_id_input and round = r.round;
+  insert into snipper_card_hands (room_id, round, player_id, card)
+  select room_id_input, r.round, p.id,
+    (array['whisper', 'burglary', 'freeze', 'cheat'])[1 + floor(random() * 4)::int]
+  from players p
+  where p.room_id = room_id_input and not p.is_spectator;
 end;
 $$;
 
@@ -3120,28 +3290,46 @@ begin
     on f.puzzle_id = r.current_puzzle_id and f.locale = fragment_locale and f.position = a.position
   where a.room_id = room_id_input
     and a.round = r.round
-    and (r.status in ('revealed', 'finished') or is_own_player(a.player_id))
+    and (
+      r.status in ('revealed', 'finished')
+      or is_own_player(a.player_id)
+      or exists (
+        select 1 from snipper_peeks pk
+        where pk.room_id = room_id_input and pk.round = r.round
+          and pk.position = a.position and is_own_player(pk.player_id)
+      )
+    )
   order by a.position;
 end;
 $$;
 
 -- The 3 options per fragment for the solve screen — never which one is right.
+-- (Return type grew a column for the cheat card: create or replace can't
+-- change that, so drop first.)
+drop function if exists get_snippers_options(uuid, text);
 create or replace function get_snippers_options(room_id_input uuid, locale_input text default 'nl')
-returns table (pos int, choices text[])
+returns table (pos int, choices text[], struck int)
 language plpgsql
 security definer
 as $$
 declare
   puzzle uuid;
+  current_round int;
 begin
   if not is_room_member(room_id_input) then
     raise exception 'Not a member of this room';
   end if;
 
-  select current_puzzle_id into puzzle from rooms where id = room_id_input;
+  select current_puzzle_id, round into puzzle, current_round from rooms where id = room_id_input;
 
+  -- struck: the wrong option my cheat card crossed out, if it's on this fragment.
   return query
-  select f.position, f.options
+  select f.position, f.options,
+    (select (f.correct_option + 1 + c.seed) % 3
+     from snipper_cheats c
+     where c.room_id = room_id_input and c.round = current_round
+       and c.position = f.position and is_own_player(c.player_id)
+     limit 1)
   from puzzle_fragments f
   where f.puzzle_id = puzzle and f.locale = snippers_locale(puzzle, locale_input)
   order by f.position;
@@ -3165,6 +3353,7 @@ begin
   select game_mode into mode from rooms where id = new.room_id;
   if mode is distinct from 'snippers' then
     new.target_player_id := null;
+    new.is_whisper := false;
     return new;
   end if;
 
@@ -3188,9 +3377,33 @@ begin
     raise exception 'Wait for your open question first' using errcode = 'SN001';
   end if;
 
+  -- Chaos card "freeze": no asking for 30 seconds.
+  if exists (
+    select 1 from snipper_card_plays
+    where room_id = new.room_id and round = new.round and card = 'freeze'
+      and target_player_id = new.player_id and created_at > now() - interval '30 seconds'
+  ) then
+    raise exception 'You are frozen' using errcode = 'SN003';
+  end if;
+
   select coins into balance from players where id = new.player_id for update;
   if coalesce(balance, 0) < 1 then
     raise exception 'No coins left' using errcode = 'CN001';
+  end if;
+
+  -- Chaos card "whisper": paid on top of the question's own escrow coin.
+  if new.is_whisper then
+    if exists (
+      select 1 from snipper_card_plays
+      where room_id = new.room_id and round = new.round and player_id = new.player_id and card = 'whisper'
+    ) then
+      raise exception 'Card already played this round' using errcode = 'SN004';
+    end if;
+    insert into snipper_card_plays (room_id, round, player_id, card, target_player_id, question_id, was_free)
+    values (
+      new.room_id, new.round, new.player_id, 'whisper', new.target_player_id, new.id,
+      pay_for_snippers_card(new.room_id, new.round, new.player_id, 'whisper', 1)
+    );
   end if;
 
   perform set_config('app.player_privileged_update', 'on', true);
@@ -3438,3 +3651,79 @@ $$;
 
 revoke execute on function award_player_score(uuid, int) from public, anon, authenticated;
 revoke execute on function deal_snippers(uuid) from public, anon, authenticated;
+
+-- Plays a chaos card that isn't tied to a question (whisper is played by
+-- asking with is_whisper, see snippers_question_rules).
+create or replace function play_snippers_card(
+  player_id_input uuid, card_input text, target_player_id_input uuid default null
+)
+returns void
+language plpgsql
+security definer
+as $$
+declare
+  me players%rowtype;
+  r rooms%rowtype;
+  target players%rowtype;
+  stolen int;
+  free boolean;
+begin
+  if not is_own_player(player_id_input) then
+    raise exception 'Can only play cards as yourself';
+  end if;
+  if card_input not in ('burglary', 'freeze', 'cheat') then
+    raise exception 'Unknown card';
+  end if;
+
+  select * into me from players where id = player_id_input for update;
+  select * into r from rooms where id = me.room_id;
+  if r.game_mode <> 'snippers' or r.status <> 'playing' then
+    raise exception 'This round is not open';
+  end if;
+  if me.is_spectator then
+    raise exception 'Spectators cannot play cards';
+  end if;
+  if exists (
+    select 1 from snipper_card_plays
+    where room_id = r.id and round = r.round and player_id = me.id and card = card_input
+  ) then
+    raise exception 'Card already played this round' using errcode = 'SN004';
+  end if;
+
+  if card_input in ('burglary', 'freeze') then
+    select * into target from players where id = target_player_id_input;
+    if not found or target.room_id <> r.id or target.is_spectator or target.id = me.id then
+      raise exception 'Choose another player';
+    end if;
+  end if;
+
+  if card_input = 'burglary' then
+    select a.position into stolen
+    from snipper_assignments a
+    where a.room_id = r.id and a.round = r.round and a.player_id = target.id
+      and not exists (
+        select 1 from snipper_peeks pk
+        where pk.room_id = r.id and pk.round = r.round and pk.player_id = me.id and pk.position = a.position
+      )
+    order by random()
+    limit 1;
+    if stolen is null then
+      raise exception 'Nothing left to steal from this player' using errcode = 'SN005';
+    end if;
+  end if;
+
+  free := pay_for_snippers_card(r.id, r.round, me.id, card_input);
+
+  insert into snipper_card_plays (room_id, round, player_id, card, target_player_id, was_free)
+  values (r.id, r.round, me.id, card_input, case when card_input = 'cheat' then null else target.id end, free);
+
+  if card_input = 'burglary' then
+    insert into snipper_peeks (room_id, round, player_id, position) values (r.id, r.round, me.id, stolen);
+  elsif card_input = 'cheat' then
+    insert into snipper_cheats (room_id, round, player_id, position, seed)
+    values (r.id, r.round, me.id, 1 + floor(random() * 6)::int, floor(random() * 2)::int);
+  end if;
+end;
+$$;
+
+revoke execute on function pay_for_snippers_card(uuid, int, uuid, text, int) from public, anon, authenticated;

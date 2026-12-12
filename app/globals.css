@@ -796,3 +796,40 @@ input[type="radio"]:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Chaos-card announcement: slams in big, shakes, then fades out. */
+@keyframes snippers-chaos {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-8deg);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-2deg);
+  }
+  16% {
+    transform: scale(1.03) rotate(-3deg) translateX(-6px);
+  }
+  20% {
+    transform: scale(1) rotate(-2deg) translateX(5px);
+  }
+  24%,
+  85% {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) rotate(-2deg) translateY(-20px);
+  }
+}
+
+.snippers-chaos {
+  animation: snippers-chaos 3200ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snippers-chaos {
+    animation: none;
+  }
+}

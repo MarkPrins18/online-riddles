@@ -6,7 +6,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 import type { Player } from "@/types/player";
 import type { Question } from "@/types/question";
-import type { SnipperLieFlag } from "@/types/snippers";
+import type { SnipperCardPlay, SnipperLieFlag } from "@/types/snippers";
 import { flagSnippersLie } from "@/lib/supabase/snippers";
 import { isFlaggableAnswer, lieFlagsNeeded } from "@/lib/game/snippers";
 import { getErrorMessage } from "@/lib/errors";
@@ -17,6 +17,9 @@ import { SnippersAnswerBadge } from "./SnippersAnswerBadge";
  * is public on purpose: you can listen in on what others learn. After the
  * reveal it doubles as the lie check — anyone can flag an answer that
  * contradicts the fragments, and a majority makes it stick (−50 points).
+ * 🤫 whispers are the exception: until the reveal, only asker and target
+ * can read them (the database hides the row); everyone else sees a locked
+ * line built from the public card play.
  */
 export function SnippersLog({
   supabase,
@@ -26,6 +29,7 @@ export function SnippersLog({
   isRevealed,
   canFlag,
   flags,
+  plays,
 }: {
   supabase: SupabaseClient<Database>;
   questions: Question[];
@@ -35,6 +39,7 @@ export function SnippersLog({
   /** False for spectators: they don't vote. */
   canFlag: boolean;
   flags: SnipperLieFlag[];
+  plays: SnipperCardPlay[];
 }) {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -42,7 +47,16 @@ export function SnippersLog({
 
   const nameOf = (id: string | null) => players.find((p) => p.id === id)?.name ?? "?";
   const needed = lieFlagsNeeded(players.filter((p) => !p.is_spectator).length);
-  const ordered = [...questions].sort((a, b) => a.created_at.localeCompare(b.created_at)).reverse();
+  type Row = { kind: "question"; question: Question; at: string } | { kind: "whisper"; play: SnipperCardPlay; at: string };
+  const visibleIds = new Set(questions.map((q) => q.id));
+  const ordered: Row[] = [
+    ...questions.map((question): Row => ({ kind: "question", question, at: question.created_at })),
+    ...plays
+      .filter((p) => p.card === "whisper" && p.question_id !== null && !visibleIds.has(p.question_id))
+      .map((play): Row => ({ kind: "whisper", play, at: play.created_at })),
+  ]
+    .sort((a, b) => a.at.localeCompare(b.at))
+    .reverse();
 
   async function handleFlag(question: Question) {
     setBusyId(question.id);
@@ -63,7 +77,18 @@ export function SnippersLog({
     <div>
       {isRevealed && <p className="mb-2 text-sm text-text-secondary">{t("flagIntro", { needed })}</p>}
       <ul className="flex flex-col">
-        {ordered.map((question) => {
+        {ordered.map((row) => {
+          if (row.kind === "whisper") {
+            return (
+              <li key={row.play.id} className="flex flex-col gap-1.5 border-b border-dashed border-[#3a3a3a] py-2.5 last:border-b-0">
+                <p className="text-[13px] font-bold text-text-secondary">
+                  {t("logRoute", { asker: nameOf(row.play.player_id), target: nameOf(row.play.target_player_id) })}
+                </p>
+                <p className="text-base italic text-text-secondary">{t("logWhisperHidden")}</p>
+              </li>
+            );
+          }
+          const question = row.question;
           const questionFlags = flags.filter((f) => f.question_id === question.id);
           const iFlagged = questionFlags.some((f) => f.voter_id === playerId);
           const showFlag =
@@ -77,6 +102,7 @@ export function SnippersLog({
             <li key={question.id} className="flex flex-col gap-1.5 border-b border-dashed border-[#3a3a3a] py-2.5 last:border-b-0">
               <p className="text-[13px] font-bold text-text-secondary">
                 {t("logRoute", { asker: question.player_name, target: nameOf(question.target_player_id) })}
+                {question.is_whisper && <span className="ml-1.5 text-accent">{t("logWhisperTag")}</span>}
               </p>
               <div className="flex items-start justify-between gap-3">
                 <p className="text-base text-text-primary">{question.text}</p>

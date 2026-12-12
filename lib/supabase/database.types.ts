@@ -29,7 +29,14 @@ import type { PuzzleVote, PuzzleVoteTotals, VoteValue } from "@/types/vote";
 import type { PackFavorite } from "@/types/packFavorite";
 import type { Hint } from "@/types/hint";
 import type { PlayerStats } from "@/types/playerStats";
-import type { SnipperAttempt, SnipperFragment, SnipperLieFlag, SnipperOptions } from "@/types/snippers";
+import type {
+  SnipperAttempt,
+  SnipperCardHand,
+  SnipperCardPlay,
+  SnipperFragment,
+  SnipperLieFlag,
+  SnipperOptions,
+} from "@/types/snippers";
 
 type PuzzleFragmentRow = {
   puzzle_id: string;
@@ -101,6 +108,10 @@ export type Database = {
       };
       flag_snippers_lie: {
         Args: { question_id_input: string; voter_id_input: string };
+        Returns: void;
+      };
+      play_snippers_card: {
+        Args: { player_id_input: string; card_input: string; target_player_id_input?: string | null };
         Returns: void;
       };
       give_coin: {
@@ -294,6 +305,10 @@ export type Database = {
       // flag_snippers_lie), read directly for the in-room feed.
       snipper_attempts: TableShape<SnipperAttempt, Record<string, never>, Record<string, never>>;
       snipper_lie_flags: TableShape<SnipperLieFlag, Record<string, never>, Record<string, never>>;
+      // Chaos cards: written only by play_snippers_card / the question
+      // trigger, read directly (own hand; everyone's plays).
+      snipper_card_hands: TableShape<SnipperCardHand, Record<string, never>, Record<string, never>>;
+      snipper_card_plays: TableShape<SnipperCardPlay, Record<string, never>, Record<string, never>>;
       round_accusations: TableShape<
         RoundAccusation,
         Partial<RoundAccusation> & {

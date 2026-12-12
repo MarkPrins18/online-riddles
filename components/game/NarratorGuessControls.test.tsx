@@ -118,6 +118,7 @@ describe("NarratorGuessControls — correct-guess scoring", () => {
         refund_blocked: false,
         target_player_id: null,
         lie_confirmed: false,
+    is_whisper: false,
         round: 1,
         created_at: "2026-01-01T00:00:00.000Z",
       },

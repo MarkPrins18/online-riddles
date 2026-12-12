@@ -20,4 +20,6 @@ export type Question = {
   target_player_id: string | null;
   /** Snippers mode: a majority flagged this answer as a lie after the reveal. */
   lie_confirmed: boolean;
+  /** Snippers "Fluistervraag": hidden from everyone but asker and target until the reveal. */
+  is_whisper: boolean;
 };

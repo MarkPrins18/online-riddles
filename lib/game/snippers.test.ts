@@ -25,6 +25,7 @@ function makeQuestion(overrides: Partial<Question> = {}): Question {
     refund_blocked: false,
     target_player_id: "daan",
     lie_confirmed: false,
+    is_whisper: false,
     ...overrides,
   };
 }

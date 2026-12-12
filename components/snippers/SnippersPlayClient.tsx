@@ -36,6 +36,9 @@ import { SnippersRevealFragments } from "./SnippersRevealFragments";
 import { SnippersSolvePanel } from "./SnippersSolvePanel";
 import { SnippersStandings } from "./SnippersStandings";
 import { SnippersIntro } from "./SnippersIntro";
+import { SnippersCards } from "./SnippersCards";
+import { SnippersCardToast } from "./SnippersCardToast";
+import { cardCost, secondsFrozen } from "@/lib/game/snippersCards";
 import { usePrefersReducedMotion } from "@/lib/a11y/usePrefersReducedMotion";
 
 // The cutting intro only plays for a round that has just started: someone
@@ -82,12 +85,14 @@ export function SnippersPlayClient({
   const reducedMotion = usePrefersReducedMotion();
   const [isSkipping, setIsSkipping] = useState(false);
   const [skipError, setSkipError] = useState<string | null>(null);
+  // Round the 🤫 card was armed in, so it never carries over to the next one.
+  const [whisperRound, setWhisperRound] = useState<string | null>(null);
 
   // GamePlayClient only renders this once room and puzzle are loaded.
   const room = state.room!;
   const puzzle = state.puzzle!;
   const { players, chatMessages } = state;
-  const snippers = useSnippersData(supabase, room, locale);
+  const snippers = useSnippersData(supabase, room, locale, playerId);
 
   const me = players.find((p) => p.id === playerId);
   const isHost = playerId === room.host_id;
@@ -104,6 +109,7 @@ export function SnippersPlayClient({
   // Decide once per round, as soon as my hand is known (the intro needs it
   // to know which pieces fly to me).
   const roundKey = `${room.id}:${room.round}:${puzzle.id}`;
+  const whisperArmed = whisperRound === roundKey;
   if (snippers.fragmentsLoaded && introRoundKey !== roundKey) {
     setIntroRoundKey(roundKey);
     setIntroOpen(
@@ -150,6 +156,10 @@ export function SnippersPlayClient({
 
   return (
     <>
+      {!isRevealed && (
+        <SnippersCardToast live={snippers.latestPlay} players={players} playerId={playerId} now={now} />
+      )}
+
       {introOpen && (
         <SnippersIntro
           key={roundKey}
@@ -259,7 +269,12 @@ export function SnippersPlayClient({
                 />
               ) : (
                 <>
-                  <SnippersHand fragments={snippers.fragments} loaded={snippers.fragmentsLoaded} />
+                  <SnippersHand
+                    fragments={snippers.fragments}
+                    loaded={snippers.fragmentsLoaded}
+                    playerId={playerId}
+                    players={players}
+                  />
                   <section aria-labelledby="snippers-ask-heading" className="flex flex-col gap-3">
                     <div className="flex flex-wrap items-baseline justify-between gap-3">
                       <h2 id="snippers-ask-heading" className="font-display text-xl uppercase text-text-primary">
@@ -282,8 +297,23 @@ export function SnippersPlayClient({
                       others={others}
                       openQuestion={openQuestion}
                       now={now}
+                      whisperArmed={whisperArmed}
+                      whisperCost={cardCost(snippers.hand, "whisper") + 1}
+                      onWhisperDone={() => setWhisperRound(null)}
+                      frozenSeconds={secondsFrozen(snippers.plays, playerId, now)}
                     />
                   </section>
+                  <SnippersCards
+                    supabase={supabase}
+                    me={me}
+                    others={others}
+                    hand={snippers.hand}
+                    plays={snippers.plays}
+                    whisperArmed={whisperArmed}
+                    canWhisper={!openQuestion}
+                    onToggleWhisper={() => setWhisperRound(whisperArmed ? null : roundKey)}
+                    onPlayed={snippers.refreshCards}
+                  />
                 </>
               )}
             </>
@@ -306,6 +336,7 @@ export function SnippersPlayClient({
               isRevealed={isRevealed}
               canFlag={!isSpectator && !!me}
               flags={snippers.flags}
+              plays={snippers.plays}
             />
             <SnippersAttempts attempts={snippers.attempts} players={players} />
           </section>

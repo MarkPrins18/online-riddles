@@ -9,6 +9,33 @@ export type SnipperFragment = {
 export type SnipperOptions = {
   pos: number;
   choices: string[];
+  /** The wrong option my "Spiekbriefje" crossed out on this fragment, if any. */
+  struck: number | null;
+};
+
+/** Chaos cards (see supabase/schema.sql: snipper_card_plays). */
+export type SnipperCard = "whisper" | "burglary" | "freeze" | "cheat";
+
+/** My free card this round — private, only ever my own row. */
+export type SnipperCardHand = {
+  room_id: string;
+  round: number;
+  player_id: string;
+  card: SnipperCard;
+  used: boolean;
+};
+
+/** A card someone played — public within the room. */
+export type SnipperCardPlay = {
+  id: string;
+  room_id: string;
+  round: number;
+  player_id: string;
+  card: SnipperCard;
+  target_player_id: string | null;
+  question_id: string | null;
+  was_free: boolean;
+  created_at: string;
 };
 
 export type SnipperAttempt = {

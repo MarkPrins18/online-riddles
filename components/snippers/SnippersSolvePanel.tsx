@@ -76,26 +76,43 @@ export function SnippersSolvePanel({
                 {t("solveFragment", { pos: option.pos })}
               </legend>
               <div className="flex flex-col gap-1.5">
-                {option.choices.map((choice, index) => (
-                  <label
-                    key={index}
-                    className={`flex cursor-pointer items-start gap-2.5 rounded-lg border-2 px-3 py-2 text-base ${
-                      choices[option.pos] === index ? "border-accent text-text-primary" : "border-border text-text-primary/90"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name={`fragment-${option.pos}`}
-                      className="mt-1 accent-accent"
-                      checked={choices[option.pos] === index}
-                      onChange={() => {
-                        setChoices((prev) => ({ ...prev, [option.pos]: index }));
-                        setResult(null);
-                      }}
-                    />
-                    {choice}
-                  </label>
-                ))}
+                {option.choices.map((choice, index) => {
+                  // 📝 cheat card: this one is certainly wrong.
+                  const struck = option.struck === index;
+                  return (
+                    <label
+                      key={index}
+                      className={`flex items-start gap-2.5 rounded-lg border-2 px-3 py-2 text-base ${
+                        struck
+                          ? "cursor-not-allowed border-dashed border-border text-text-secondary line-through opacity-60"
+                          : choices[option.pos] === index
+                            ? "cursor-pointer border-accent text-text-primary"
+                            : "cursor-pointer border-border text-text-primary/90"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name={`fragment-${option.pos}`}
+                        className="mt-1 accent-accent"
+                        disabled={struck}
+                        checked={choices[option.pos] === index}
+                        onChange={() => {
+                          setChoices((prev) => ({ ...prev, [option.pos]: index }));
+                          setResult(null);
+                        }}
+                      />
+                      <span>
+                        {struck && <span className="sr-only">{t("solveStruck")} </span>}
+                        {choice}
+                        {struck && (
+                          <span aria-hidden="true" className="ml-1.5 inline-block no-underline">
+                            📝
+                          </span>
+                        )}
+                      </span>
+                    </label>
+                  );
+                })}
               </div>
             </fieldset>
           ))}

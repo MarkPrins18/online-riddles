@@ -51,6 +51,7 @@ export function SnippersInbox({
         {questions.map((question) => (
           <li key={question.id} className="flex flex-col gap-2">
             <p className="text-base text-text-primary">
+              {question.is_whisper && <span className="mr-1.5 text-[13px] font-bold text-accent">{t("logWhisperTag")}</span>}
               {question.text} <span className="text-[13px] text-[#8c8578]">— {question.player_name}</span>
             </p>
             <div className="flex flex-wrap gap-2">

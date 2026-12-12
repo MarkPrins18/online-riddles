@@ -1,7 +1,15 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./database.types";
 import type { Question } from "@/types/question";
-import type { SnipperAttempt, SnipperFragment, SnipperLieFlag, SnipperOptions } from "@/types/snippers";
+import type {
+  SnipperAttempt,
+  SnipperCard,
+  SnipperCardHand,
+  SnipperCardPlay,
+  SnipperFragment,
+  SnipperLieFlag,
+  SnipperOptions,
+} from "@/types/snippers";
 
 type Client = SupabaseClient<Database>;
 
@@ -47,6 +55,8 @@ export async function askSnippersQuestion(
     targetPlayerId: string;
     text: string;
     round: number;
+    /** 🤫 card: only asker and target see question and answer until the reveal. */
+    isWhisper?: boolean;
   }
 ): Promise<Question> {
   const { data, error } = await supabase
@@ -60,6 +70,7 @@ export async function askSnippersQuestion(
       text: params.text,
       round: params.round,
       answer: null,
+      is_whisper: params.isWhisper ?? false,
     })
     .select()
     .single();
@@ -126,4 +137,46 @@ export async function flagSnippersLie(supabase: Client, questionId: string, vote
     voter_id_input: voterId,
   });
   if (error) throw error;
+}
+
+/** Burglary, freeze or cheat. Whispers are played by asking with isWhisper. Payment happens in the database. */
+export async function playSnippersCard(
+  supabase: Client,
+  playerId: string,
+  card: Exclude<SnipperCard, "whisper">,
+  targetPlayerId?: string
+): Promise<void> {
+  const { error } = await supabase.rpc("play_snippers_card", {
+    player_id_input: playerId,
+    card_input: card,
+    target_player_id_input: targetPlayerId,
+  });
+  if (error) throw error;
+}
+
+/** My free card this round (only my own row is readable). */
+export async function getMyCardHand(
+  supabase: Client,
+  roomId: string,
+  round: number
+): Promise<SnipperCardHand | null> {
+  const { data, error } = await supabase
+    .from("snipper_card_hands")
+    .select("*")
+    .eq("room_id", roomId)
+    .eq("round", round)
+    .maybeSingle();
+  if (error) throw error;
+  return (data ?? null) as SnipperCardHand | null;
+}
+
+export async function getCardPlays(supabase: Client, roomId: string, round: number): Promise<SnipperCardPlay[]> {
+  const { data, error } = await supabase
+    .from("snipper_card_plays")
+    .select("*")
+    .eq("room_id", roomId)
+    .eq("round", round)
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  return (data ?? []) as SnipperCardPlay[];
 }

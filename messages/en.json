@@ -80,11 +80,11 @@
     "saboteurTitle": "Saboteur mode",
     "saboteurBody": "Optional, set by the host, needs at least 4 players. Each round, one rader is secretly the Saboteur and quietly tries to steer the group toward the wrong answer. After the reveal, everyone votes on who they think it was. Guess right and the group gets a bonus; accuse the wrong player and it costs points.",
     "coinsTitle": "Coins",
-    "coinsBody": "Optional, set by the host. Everyone starts each round with 4 coins and a question costs 1. A “yes” gives your coin back, unless the Verteller marks it as already known. A new coin comes in every 90 seconds, up to 6, and you can give a coin to a teammate.",
+    "coinsBody": "Optional, set by the host. Everyone starts each round with 4 coins and a question costs 1. A “yes” gives your coin back, unless the Narrator marks it as already known. A new coin comes in every 90 seconds, up to 6, and you can give a coin to a teammate.",
     "corkboardTitle": "Corkboard",
     "corkboardBody": "A shared board to pin clues and theories and connect them with threads. Desktop/tablet only, not available on phones.",
     "snippersTitle": "Snippers mode",
-    "snippersBody": "A separate game mode without a Verteller, for 3 or more players. The story is cut into 6 secret fragments, dealt across the players. You ask one player a yes/no question at a time and pay them 1 coin; they answer from their own fragments only. Think you know all six? Pick the right version of each fragment: all six right wins the round (+100), anything less costs a coin. Leftover coins are worth 5 points each. After the reveal everyone sees who held what, and a majority can mark an answer as a lie (−50 for the liar)."
+    "snippersBody": "A separate game mode without a Narrator, for 3 or more players. The story is cut into 6 secret fragments, dealt across the players. You ask one player a yes/no question at a time and pay them 1 coin; they answer from their own fragments only. Think you know all six? Pick the right version of each fragment: all six right wins the round (+100), anything less costs a coin. Leftover coins are worth 5 points each. After the reveal everyone sees who held what, and a majority can mark an answer as a lie (−50 for the liar)."
   },
   "ClaimHostBanner": {
     "message": "The host appears offline. You've been here the longest of the rest. Take over the role?",
@@ -175,9 +175,9 @@
     "coinsHint": "Every question costs a coin. A “yes” gives it back, and a new coin comes in every 90 seconds (up to 6). You can give a coin to a teammate.",
     "gameModeLegend": "Game mode",
     "modeClassicTitle": "Classic",
-    "modeClassicBody": "One player is the Verteller and knows the solution. The rest ask yes/no questions.",
+    "modeClassicBody": "One player is the Narrator and knows the solution. The rest ask yes/no questions.",
     "modeSnippersTitle": "Snippers",
-    "modeSnippersBody": "No Verteller. Everyone holds a few secret pieces of the story and buys answers from each other with coins. First to rebuild all six pieces wins.",
+    "modeSnippersBody": "No Narrator. Everyone holds a few secret pieces of the story and buys answers from each other with coins. First to rebuild all six pieces wins.",
     "snippersNeedsMorePlayers": "Snippers needs at least {count} players."
   },
   "RoomLobbyClient": {
@@ -772,5 +772,18 @@
     "standingsHeading": "Standings",
     "standingsYou": "(you)",
     "standingsCoins": "{count, plural, one {# coin} other {# coins}}"
+  },
+  "RecapImage": {
+    "mvpNarratorLabel": "MVP NARRATOR",
+    "mvpNarrator": "{name} ({count}x solved)",
+    "fastestLabel": "FASTEST SOLVE",
+    "fastest": "{name} solved \"{title}\" in {count, plural, one {# question} other {# questions}}",
+    "bestQuestionLabel": "BEST QUESTION",
+    "wallOfShameLabel": "WALL OF SHAME",
+    "wallOfShame": "{name} guessed wrong {count}x",
+    "stamp": "Case closed",
+    "points": "{count, plural, one {# point} other {# points}}",
+    "otherDetectives": "+ {count, plural, one {# other detective} other {# other detectives}}",
+    "tagline": "A LATERAL THINKING INTERROGATION FOR GROUPS"
   }
 }

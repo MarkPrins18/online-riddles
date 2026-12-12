@@ -772,5 +772,18 @@
     "standingsHeading": "Stand",
     "standingsYou": "(jij)",
     "standingsCoins": "{count, plural, one {# munt} other {# munten}}"
+  },
+  "RecapImage": {
+    "mvpNarratorLabel": "MVP VERTELLER",
+    "mvpNarrator": "{name} ({count}x opgelost)",
+    "fastestLabel": "SNELSTE OPLOSSING",
+    "fastest": "{name} loste \"{title}\" op in {count, plural, one {# vraag} other {# vragen}}",
+    "bestQuestionLabel": "BESTE VRAAG",
+    "wallOfShameLabel": "WALL OF SHAME",
+    "wallOfShame": "{name} gokte {count}x mis",
+    "stamp": "Zaak gesloten",
+    "points": "{count, plural, one {# punt} other {# punten}}",
+    "otherDetectives": "+ {count, plural, one {# andere rechercheur} other {# andere rechercheurs}}",
+    "tagline": "EEN LATERAL THINKING VERHOOR VOOR GROEPEN"
   }
 }

@@ -71,30 +71,49 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number
   return lines;
 }
 
-function buildHighlightLines(recap: SessionRecap | null): HighlightLine[] {
+/** Every word drawn on the card, in the viewer's language (see messages: RecapImage). */
+export type RecapImageText = {
+  mvpNarratorLabel: string;
+  mvpNarrator: (name: string, count: number) => string;
+  fastestLabel: string;
+  fastest: (name: string, title: string, count: number) => string;
+  bestQuestionLabel: string;
+  wallOfShameLabel: string;
+  wallOfShame: (name: string, count: number) => string;
+  stamp: string;
+  points: (count: number) => string;
+  otherDetectives: (count: number) => string;
+  tagline: string;
+};
+
+function buildHighlightLines(recap: SessionRecap | null, text: RecapImageText): HighlightLine[] {
   const lines: HighlightLine[] = [];
   if (recap?.mvpNarrator) {
     lines.push({
-      label: "MVP VERTELLER",
-      text: `${recap.mvpNarrator.name} (${recap.mvpNarrator.solvedCount}x opgelost)`,
+      label: text.mvpNarratorLabel,
+      text: text.mvpNarrator(recap.mvpNarrator.name, recap.mvpNarrator.solvedCount),
       color: COLORS.textPrimary,
     });
   }
   if (recap?.fastestSolve) {
     lines.push({
-      label: "SNELSTE OPLOSSING",
-      text: `${recap.fastestSolve.solverName} loste "${recap.fastestSolve.puzzleTitle}" op in ${recap.fastestSolve.questionsAsked} vragen`,
+      label: text.fastestLabel,
+      text: text.fastest(
+        recap.fastestSolve.solverName,
+        recap.fastestSolve.puzzleTitle,
+        recap.fastestSolve.questionsAsked
+      ),
       color: COLORS.textPrimary,
     });
   }
   if (recap?.bestQuestions.length) {
     const q = recap.bestQuestions[0];
-    lines.push({ label: "BESTE VRAAG", text: `"${q.text}" · ${q.playerName}`, color: COLORS.textPrimary });
+    lines.push({ label: text.bestQuestionLabel, text: `"${q.text}" · ${q.playerName}`, color: COLORS.textPrimary });
   }
   if (recap?.mostWrongGuesses) {
     lines.push({
-      label: "WALL OF SHAME",
-      text: `${recap.mostWrongGuesses.playerName} gokte ${recap.mostWrongGuesses.count}x mis`,
+      label: text.wallOfShameLabel,
+      text: text.wallOfShame(recap.mostWrongGuesses.playerName, recap.mostWrongGuesses.count),
       color: COLORS.danger,
     });
   }
@@ -114,7 +133,8 @@ function buildHighlightLines(recap: SessionRecap | null): HighlightLine[] {
  */
 export async function generateRecapImage(
   players: Player[],
-  recap: SessionRecap | null
+  recap: SessionRecap | null,
+  text: RecapImageText
 ): Promise<Blob | null> {
   const measureCanvas = document.createElement("canvas");
   const mctx = measureCanvas.getContext("2d");
@@ -124,7 +144,7 @@ export async function generateRecapImage(
   const ranked = [...players].sort((a, b) => b.score - a.score);
   const winner = ranked[0];
   const maxTextWidth = WIDTH - PAD * 2;
-  const highlightLines = buildHighlightLines(recap);
+  const highlightLines = buildHighlightLines(recap, text);
 
   // --- Pass 1: measure, no drawing --------------------------------------
   let y = PAD + 280;
@@ -183,7 +203,7 @@ export async function generateRecapImage(
   ctx.fillStyle = COLORS.accent;
   ctx.font = `400 44px ${display}`;
   ctx.textBaseline = "middle";
-  ctx.fillText("Zaak gesloten", 0, 2);
+  ctx.fillText(text.stamp, 0, 2);
   ctx.restore();
   ctx.textBaseline = "alphabetic";
 
@@ -200,7 +220,7 @@ export async function generateRecapImage(
     y += 44;
     ctx.fillStyle = COLORS.textPrimary;
     ctx.font = `400 26px ${body}`;
-    ctx.fillText(`${winner.score} punten`, WIDTH / 2, y);
+    ctx.fillText(text.points(winner.score), WIDTH / 2, y);
     y += 64;
   }
 
@@ -227,7 +247,7 @@ export async function generateRecapImage(
   if (ranked.length > MAX_SCOREBOARD_ROWS) {
     ctx.fillStyle = COLORS.textSecondary;
     ctx.font = `400 24px ${body}`;
-    ctx.fillText(`+ ${ranked.length - MAX_SCOREBOARD_ROWS} andere rechercheurs`, PAD, y);
+    ctx.fillText(text.otherDetectives(ranked.length - MAX_SCOREBOARD_ROWS), PAD, y);
     y += 48;
   }
   y += 24;
@@ -259,7 +279,7 @@ export async function generateRecapImage(
   ctx.textAlign = "center";
   ctx.fillStyle = COLORS.accentMuted;
   ctx.font = `700 20px ${body}`;
-  ctx.fillText("EEN LATERAL THINKING VERHOOR VOOR GROEPEN", WIDTH / 2, HEIGHT - PAD);
+  ctx.fillText(text.tagline, WIDTH / 2, HEIGHT - PAD);
 
   return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), "image/png"));
 }

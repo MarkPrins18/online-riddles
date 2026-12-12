@@ -36,6 +36,7 @@ export function ShareRecapButton({
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [imageBlob, setImageBlob] = useState<Blob | null>(null);
   const t = useTranslations("ShareRecapButton");
+  const tImage = useTranslations("RecapImage");
 
   // Revokes the previous object URL whenever a new one replaces it (or the
   // component unmounts) — otherwise each generated image leaks.
@@ -51,7 +52,19 @@ export function ShareRecapButton({
     setError(null);
     try {
       const recap = await getSessionRecap(supabase, roomId);
-      const blob = await generateRecapImage(players, recap);
+      const blob = await generateRecapImage(players, recap, {
+        mvpNarratorLabel: tImage("mvpNarratorLabel"),
+        mvpNarrator: (name, count) => tImage("mvpNarrator", { name, count }),
+        fastestLabel: tImage("fastestLabel"),
+        fastest: (name, title, count) => tImage("fastest", { name, title, count }),
+        bestQuestionLabel: tImage("bestQuestionLabel"),
+        wallOfShameLabel: tImage("wallOfShameLabel"),
+        wallOfShame: (name, count) => tImage("wallOfShame", { name, count }),
+        stamp: tImage("stamp"),
+        points: (count) => tImage("points", { count }),
+        otherDetectives: (count) => tImage("otherDetectives", { count }),
+        tagline: tImage("tagline"),
+      });
       if (!blob) throw new Error(t("generateError"));
       setImageBlob(blob);
       setImageUrl((prev) => {

@@ -777,7 +777,11 @@
     "introCutting": "Het verhaal wordt in snippers geknipt...",
     "introYours": "{count, plural, one {# snipper is van jou} other {# snippers zijn van jou}}",
     "introNone": "Deze ronde geen snippers voor jou",
-    "introSkip": "Overslaan"
+    "introSkip": "Overslaan",
+    "skipRound": "Sla deze zaak over",
+    "skipping": "Bezig...",
+    "skipConfirm": "Deze zaak overslaan? De ronde eindigt zonder winnaar en iedereen ziet alle snippers.",
+    "skipError": "Kon de zaak niet overslaan. Probeer het opnieuw."
   },
   "RecapImage": {
     "mvpNarratorLabel": "MVP VERTELLER",

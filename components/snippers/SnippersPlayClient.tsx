@@ -10,6 +10,9 @@ import { useSnippersData } from "@/lib/game/useSnippersData";
 import { myOpenQuestion, snippersNextRoundAnchor } from "@/lib/game/snippers";
 import { hasMoreRounds, secondsUntilNextRound } from "@/lib/game/rounds";
 import { createKickHandler } from "@/lib/game/membership";
+import { logCaseOutcome } from "@/lib/supabase/caseLog";
+import { updateRoomStatus } from "@/lib/supabase/rooms";
+import { getErrorMessage } from "@/lib/errors";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Dialog } from "@/components/ui/Dialog";
@@ -77,6 +80,8 @@ export function SnippersPlayClient({
   const [introRoundKey, setIntroRoundKey] = useState<string | null>(null);
   const [introOpen, setIntroOpen] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
+  const [isSkipping, setIsSkipping] = useState(false);
+  const [skipError, setSkipError] = useState<string | null>(null);
 
   // GamePlayClient only renders this once room and puzzle are loaded.
   const room = state.room!;
@@ -112,6 +117,31 @@ export function SnippersPlayClient({
   // Leaving the solve screen open into the next round would show a stale
   // form over a new hand.
   if (isRevealed && solveOpen) setSolveOpen(false);
+
+  // Host-only way out of a round nobody can crack: it ends like a round
+  // whose time ran out — no winner, everyone sees all fragments, then the
+  // lie check and the next round as usual.
+  async function handleSkipRound() {
+    if (isSkipping || !window.confirm(t("skipConfirm"))) return;
+    setIsSkipping(true);
+    setSkipError(null);
+    try {
+      await logCaseOutcome(supabase, {
+        roomId: room.id,
+        round: room.round,
+        puzzleTitle: puzzle.title,
+        difficulty: puzzle.difficulty,
+        outcome: "unsolved",
+        solverName: null,
+        narratorName: null,
+        questionsAsked: questions.length,
+      });
+      await updateRoomStatus(supabase, room.id, "revealed");
+    } catch (err) {
+      setSkipError(getErrorMessage(err, t("skipError")));
+    }
+    setIsSkipping(false);
+  }
 
   const openChat = () => {
     setChatDrawerOpen(true);
@@ -163,6 +193,23 @@ export function SnippersPlayClient({
               <Timer startedAt={room.round_started_at} now={now} durationSeconds={room.round_duration_seconds} />
             )}
           </div>
+          {isHost && !isRevealed && (
+            <div className="flex basis-full flex-wrap items-center justify-end gap-3">
+              {skipError && (
+                <p role="alert" className="text-sm text-danger">
+                  {skipError}
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={handleSkipRound}
+                disabled={isSkipping}
+                className="cursor-pointer text-sm font-bold text-text-secondary underline underline-offset-2 hover:text-danger disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isSkipping ? t("skipping") : t("skipRound")}
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-4 [grid-area:vast] sm:gap-5">

@@ -12,7 +12,7 @@ export function SnippersStandings({ players, playerId }: { players: Player[]; pl
   const ranked = players.filter((p) => !p.is_spectator).sort((a, b) => b.score - a.score);
 
   return (
-    <section className="rounded-[10px] border-2 border-border bg-bg-secondary px-5 py-[18px]">
+    <section data-snippers-players className="rounded-[10px] border-2 border-border bg-bg-secondary px-5 py-[18px]">
       <h2 className="mb-2.5 font-display text-xl uppercase text-text-primary">{t("standingsHeading")}</h2>
       <ul className="flex flex-col gap-1.5">
         {ranked.map((player) => (

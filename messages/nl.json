@@ -771,7 +771,13 @@
     "lieStamp": "Leugen",
     "standingsHeading": "Stand",
     "standingsYou": "(jij)",
-    "standingsCoins": "{count, plural, one {# munt} other {# munten}}"
+    "standingsCoins": "{count, plural, one {# munt} other {# munten}}",
+    "introLabel": "De zaak",
+    "introQuestion": "Wat is er gebeurd?",
+    "introCutting": "Het verhaal wordt in snippers geknipt...",
+    "introYours": "{count, plural, one {# snipper is van jou} other {# snippers zijn van jou}}",
+    "introNone": "Deze ronde geen snippers voor jou",
+    "introSkip": "Overslaan"
   },
   "RecapImage": {
     "mvpNarratorLabel": "MVP VERTELLER",

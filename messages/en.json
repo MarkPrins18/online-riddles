@@ -771,7 +771,13 @@
     "lieStamp": "Lie",
     "standingsHeading": "Standings",
     "standingsYou": "(you)",
-    "standingsCoins": "{count, plural, one {# coin} other {# coins}}"
+    "standingsCoins": "{count, plural, one {# coin} other {# coins}}",
+    "introLabel": "The case",
+    "introQuestion": "What happened?",
+    "introCutting": "Cutting the story into snippers...",
+    "introYours": "{count, plural, one {# snipper is yours} other {# snippers are yours}}",
+    "introNone": "No snippers for you this round",
+    "introSkip": "Skip"
   },
   "RecapImage": {
     "mvpNarratorLabel": "MVP NARRATOR",

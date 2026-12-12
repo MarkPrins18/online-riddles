@@ -32,6 +32,12 @@ import { SnippersLog } from "./SnippersLog";
 import { SnippersRevealFragments } from "./SnippersRevealFragments";
 import { SnippersSolvePanel } from "./SnippersSolvePanel";
 import { SnippersStandings } from "./SnippersStandings";
+import { SnippersIntro } from "./SnippersIntro";
+import { usePrefersReducedMotion } from "@/lib/a11y/usePrefersReducedMotion";
+
+// The cutting intro only plays for a round that has just started: someone
+// refreshing or joining halfway through goes straight to the game.
+const INTRO_FRESH_MS = 20 * 1000;
 
 type GameState = ReturnType<typeof useGameState>["state"];
 
@@ -68,6 +74,9 @@ export function SnippersPlayClient({
   const [playersOpen, setPlayersOpen] = useState(false);
   const [chatDrawerOpen, setChatDrawerOpen] = useState(false);
   const [chatSeenCount, setChatSeenCount] = useState(() => state.chatMessages.length);
+  const [introRoundKey, setIntroRoundKey] = useState<string | null>(null);
+  const [introOpen, setIntroOpen] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
 
   // GamePlayClient only renders this once room and puzzle are loaded.
   const room = state.room!;
@@ -87,6 +96,19 @@ export function SnippersPlayClient({
   const unreadChatCount = Math.max(0, chatMessages.length - chatSeenCount);
   const moreRounds = hasMoreRounds(room.round, room.max_rounds);
 
+  // Decide once per round, as soon as my hand is known (the intro needs it
+  // to know which pieces fly to me).
+  const roundKey = `${room.id}:${room.round}:${puzzle.id}`;
+  if (snippers.fragmentsLoaded && introRoundKey !== roundKey) {
+    setIntroRoundKey(roundKey);
+    setIntroOpen(
+      !isRevealed &&
+        !reducedMotion &&
+        room.round_started_at !== null &&
+        now - new Date(room.round_started_at).getTime() < INTRO_FRESH_MS
+    );
+  }
+
   // Leaving the solve screen open into the next round would show a stale
   // form over a new hand.
   if (isRevealed && solveOpen) setSolveOpen(false);
@@ -98,6 +120,15 @@ export function SnippersPlayClient({
 
   return (
     <>
+      {introOpen && (
+        <SnippersIntro
+          key={roundKey}
+          title={puzzle.title}
+          myPositions={isSpectator ? [] : snippers.fragments.map((f) => f.pos)}
+          onDone={() => setIntroOpen(false)}
+        />
+      )}
+
       <div className="mb-4 flex w-full max-w-[1220px] flex-col gap-3">
         <ClaimHostBanner
           supabase={supabase}
@@ -125,7 +156,7 @@ export function SnippersPlayClient({
           <span className="flex-1" />
           <div className="flex flex-wrap items-center gap-3">
             {me && !isSpectator && <CoinDots coins={me.coins} />}
-            <div className="xl:hidden">
+            <div className="xl:hidden" data-snippers-players>
               <PlayersStrip players={players} narratorId={null} onOpen={() => setPlayersOpen(true)} />
             </div>
             {room.round_started_at && (

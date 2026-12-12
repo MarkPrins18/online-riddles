@@ -12,7 +12,7 @@ export function SnippersHand({ fragments, loaded }: { fragments: SnipperFragment
   const t = useTranslations("Snippers");
 
   return (
-    <section aria-labelledby="snippers-hand-heading">
+    <section aria-labelledby="snippers-hand-heading" data-snippers-hand>
       <div className="mb-2.5 flex items-baseline justify-between gap-3">
         <h2 id="snippers-hand-heading" className="font-display text-xl uppercase text-text-primary">
           {t("handHeading")}

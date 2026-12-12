@@ -338,7 +338,13 @@ export function SnippersPlayClient({
       </div>
 
       {isRevealed && moreRounds && room.revealed_at && (
-        <NextRoundCountdown seconds={secondsUntilNextRound(snippersNextRoundAnchor(room.revealed_at), now) ?? 0} />
+        <NextRoundCountdown
+          seconds={secondsUntilNextRound(snippersNextRoundAnchor(room.revealed_at), now) ?? 0}
+          heading={t("countdownLieCheck")}
+          action={
+            isHost ? { label: tGame("nextCase"), onClick: onNextCase, disabled: isAdvancingRound } : undefined
+          }
+        />
       )}
 
       {isRevealed && !moreRounds && (

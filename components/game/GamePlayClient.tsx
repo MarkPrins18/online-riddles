@@ -968,6 +968,11 @@ export function GamePlayClient({ code }: { code: string }) {
           seconds={
             secondsUntilNextRound(nextRoundCountdownAnchor(room.revealed_at, accusationApplies), now) ?? 0
           }
+          action={
+            isHost
+              ? { label: t("nextCase"), onClick: handleNextCase, disabled: !nextNarrator || isAdvancingRound }
+              : undefined
+          }
         />
       )}
 

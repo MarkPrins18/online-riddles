@@ -781,7 +781,8 @@
     "skipRound": "Sla deze zaak over",
     "skipping": "Bezig...",
     "skipConfirm": "Deze zaak overslaan? De ronde eindigt zonder winnaar en iedereen ziet alle snippers.",
-    "skipError": "Kon de zaak niet overslaan. Probeer het opnieuw."
+    "skipError": "Kon de zaak niet overslaan. Probeer het opnieuw.",
+    "countdownLieCheck": "Leugencheck · volgende zaak over"
   },
   "RecapImage": {
     "mvpNarratorLabel": "MVP VERTELLER",

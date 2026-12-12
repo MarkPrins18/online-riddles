@@ -781,7 +781,8 @@
     "skipRound": "Skip this case",
     "skipping": "Skipping...",
     "skipConfirm": "Skip this case? The round ends without a winner and everyone sees all the snippers.",
-    "skipError": "Could not skip this case. Try again."
+    "skipError": "Could not skip this case. Try again.",
+    "countdownLieCheck": "Lie check · next case in"
   },
   "RecapImage": {
     "mvpNarratorLabel": "MVP NARRATOR",

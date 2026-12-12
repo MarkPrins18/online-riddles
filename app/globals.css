@@ -599,11 +599,11 @@ input[type="radio"]:disabled {
 }
 
 .scissors-blade-top {
-  animation: snip-top 260ms ease-in-out infinite;
+  animation: snip-top 130ms ease-in-out infinite;
 }
 
 .scissors-blade-bottom {
-  animation: snip-bottom 260ms ease-in-out infinite;
+  animation: snip-bottom 130ms ease-in-out infinite;
 }
 
 /* Timer in the last ten seconds: a heartbeat. */

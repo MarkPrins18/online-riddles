@@ -14,21 +14,31 @@ type Phase = "enter" | "cutH" | "cutV1" | "cutV2" | "split" | "fly" | "out";
 
 // When each phase starts, in ms after the intro mounts.
 const TIMELINE: [Phase, number][] = [
-  ["cutH", 900],
-  ["cutV1", 1750],
-  ["cutV2", 2350],
-  ["split", 2950],
-  ["fly", 3700],
-  ["out", 4700],
+  ["cutH", 700],
+  ["cutV1", 1250],
+  ["cutV2", 1650],
+  ["split", 2100],
+  ["fly", 2700],
+  ["out", 3600],
 ];
-const DONE_AT_MS = 5100;
+const DONE_AT_MS = 3950;
+
+// How far the paper springs apart on each side of a cut, in px.
+const CUT_GAP = 5;
 
 // Where the scissors travel during each cut, as fractions of the card.
 const CUTS: Record<"cutH" | "cutV1" | "cutV2", { from: [number, number]; to: [number, number]; ms: number }> = {
-  cutH: { from: [-0.06, 0.5], to: [1.06, 0.5], ms: 750 },
-  cutV1: { from: [1 / 3, -0.08], to: [1 / 3, 1.08], ms: 520 },
-  cutV2: { from: [2 / 3, -0.08], to: [2 / 3, 1.08], ms: 520 },
+  cutH: { from: [-0.06, 0.5], to: [1.06, 0.5], ms: 450 },
+  cutV1: { from: [1 / 3, -0.08], to: [1 / 3, 1.08], ms: 300 },
+  cutV2: { from: [2 / 3, -0.08], to: [2 / 3, 1.08], ms: 300 },
 };
+
+/** When the scissors (moving linearly along `cut`) reach `fraction` of the way across the card. */
+function reachMs(cut: { from: [number, number]; to: [number, number]; ms: number }, axis: 0 | 1, fraction: number) {
+  const start = cut.from[axis];
+  const end = cut.to[axis];
+  return Math.max(0, ((fraction - start) / (end - start)) * cut.ms);
+}
 
 function phaseIndex(phase: Phase): number {
   return ["enter", ...TIMELINE.map(([p]) => p)].indexOf(phase);
@@ -133,19 +143,34 @@ export function SnippersIntro({
       </p>
 
       <div className="snippers-card-in relative" style={{ width: size.w, height: size.h }} aria-hidden="true">
+        {/* Shows through the cuts while the paper parts; gone once the
+            pieces fly, so they leave nothing behind. */}
+        <div
+          className="absolute inset-0 rounded-md bg-[#0b0b0b] transition-opacity duration-200"
+          style={{ opacity: step >= phaseIndex("fly") ? 0 : 1 }}
+        />
+
         {Array.from({ length: SNIPPERS_FRAGMENT_COUNT }, (_, i) => {
           const col = i % COLS;
           const row = Math.floor(i / COLS);
           const mine = myPositions.includes(i + 1);
           const split = step >= phaseIndex("split");
-          // Pieces drift away from the centre a little once cut.
-          const driftX = split ? (col - 1) * 10 : 0;
-          const driftY = split ? (row - 0.5) * 12 : 0;
-          const tilt = split ? ((i * 37) % 7) - 3 : 0;
           const flight = step >= phaseIndex("fly") && flights ? flights[i] : null;
-          const transform = flight
-            ? `translate(${flight.dx}px, ${flight.dy}px) scale(${mine ? 0.35 : 0.2}) rotate(${tilt * 3}deg)`
-            : `translate(${driftX}px, ${driftY}px) rotate(${tilt}deg)`;
+
+          // The paper parts right where the scissors are: each piece moves
+          // the moment the blades pass its middle, not all at once after.
+          const cutH = step >= phaseIndex("cutH");
+          const cutV1 = step >= phaseIndex("cutV1");
+          const cutV2 = step >= phaseIndex("cutV2");
+          const offsetY = cutH ? (row === 0 ? -CUT_GAP : CUT_GAP) : 0;
+          const offsetX = (cutV1 && col === 0 ? -CUT_GAP * 1.6 : 0) + (cutV2 && col === 2 ? CUT_GAP * 1.6 : 0);
+          const delayY = step === phaseIndex("cutH") ? reachMs(CUTS.cutH, 0, (col + 0.5) / COLS) : 0;
+          const vCut = col === 0 ? CUTS.cutV1 : CUTS.cutV2;
+          const delayX = step === phaseIndex(col === 0 ? "cutV1" : "cutV2") ? reachMs(vCut, 1, (row + 0.5) / ROWS) : 0;
+          // After the last cut the pieces fall slightly apart.
+          const driftX = split ? (col - 1) * 8 : 0;
+          const driftY = split ? (row - 0.5) * 10 : 0;
+          const tilt = split ? ((i * 37) % 7) - 3 : 0;
 
           return (
             <div
@@ -153,35 +178,55 @@ export function SnippersIntro({
               ref={(el) => {
                 pieceRefs.current[i] = el;
               }}
-              className="absolute overflow-hidden"
+              className="absolute"
               style={{
                 left: col * pieceW,
                 top: row * pieceH,
                 width: pieceW,
                 height: pieceH,
-                transform,
+                transform: flight
+                  ? `translate(${flight.dx}px, ${flight.dy}px) scale(${mine ? 0.35 : 0.2}) rotate(${tilt * 3}deg)`
+                  : "none",
                 opacity: flight && !mine ? 0 : 1,
                 transition: flight
-                  ? `transform 750ms cubic-bezier(0.55, 0, 0.3, 1) ${i * 60}ms, opacity 450ms ease-in ${300 + i * 60}ms`
-                  : "transform 450ms cubic-bezier(0.2, 0.9, 0.3, 1.2)",
+                  ? `transform 650ms cubic-bezier(0.55, 0, 0.3, 1) ${i * 50}ms, opacity 400ms ease-in ${250 + i * 50}ms`
+                  : "none",
               }}
             >
-              {/* The whole card, shifted so this piece shows its own slice. */}
               <div
-                className="absolute"
-                style={{ width: size.w, height: size.h, left: -col * pieceW, top: -row * pieceH }}
+                className="h-full w-full"
+                style={{
+                  transform: `translateY(${offsetY}px)`,
+                  transition: `transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.4) ${delayY}ms`,
+                }}
               >
-                <CardFace title={title} question={t("introQuestion")} label={t("introLabel")} />
-              </div>
-              {split && (
                 <div
-                  className={`absolute inset-0 flex items-center justify-center transition-colors duration-300 ${
-                    mine ? "bg-accent/90" : "bg-ink/55"
-                  }`}
+                  className="relative h-full w-full overflow-hidden"
+                  style={{
+                    transform: `translate(${offsetX + driftX}px, ${driftY}px) rotate(${tilt}deg)`,
+                    transition: split
+                      ? "transform 380ms cubic-bezier(0.2, 0.9, 0.3, 1.2)"
+                      : `transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.4) ${delayX}ms`,
+                  }}
                 >
-                  {mine && <span className="font-display text-5xl text-ink">#{i + 1}</span>}
+                  {/* The whole card, shifted so this piece shows its own slice. */}
+                  <div
+                    className="absolute"
+                    style={{ width: size.w, height: size.h, left: -col * pieceW, top: -row * pieceH }}
+                  >
+                    <CardFace title={title} question={t("introQuestion")} label={t("introLabel")} />
+                  </div>
+                  {split && (
+                    <div
+                      className={`absolute inset-0 flex items-center justify-center transition-colors duration-300 ${
+                        mine ? "bg-accent/90" : "bg-ink/55"
+                      }`}
+                    >
+                      {mine && <span className="font-display text-5xl text-ink">#{i + 1}</span>}
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
             </div>
           );
         })}
@@ -229,22 +274,17 @@ function CutLine({ orientation, at, cut, ms }: { orientation: "h" | "v"; at: num
     ? { left: 0, right: 0, top: `calc(${at * 100}% - 1px)`, height: 2 }
     : { top: 0, bottom: 0, left: `calc(${at * 100}% - 1px)`, width: 2 };
   return (
-    <div className="pointer-events-none absolute" style={position}>
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `repeating-linear-gradient(${horizontal ? "90deg" : "180deg"}, rgba(17,17,17,0.55) 0 8px, transparent 8px 14px)`,
-        }}
-      />
-      <div
-        className="absolute inset-0 bg-bg-primary"
-        style={{
-          transformOrigin: horizontal ? "left center" : "center top",
-          transform: cut ? "scale(1)" : horizontal ? "scaleX(0)" : "scaleY(0)",
-          transition: `transform ${ms}ms linear`,
-        }}
-      />
-    </div>
+    <div
+      className="pointer-events-none absolute"
+      style={{
+        ...position,
+        backgroundImage: `repeating-linear-gradient(${horizontal ? "90deg" : "180deg"}, rgba(17,17,17,0.55) 0 8px, transparent 8px 14px)`,
+        // The dashes disappear behind the scissors: from there on it's a
+        // real cut (the paper itself parts, see the pieces above).
+        clipPath: cut ? (horizontal ? "inset(0 0 0 100%)" : "inset(100% 0 0 0)") : "inset(0 0 0 0)",
+        transition: `clip-path ${ms}ms linear`,
+      }}
+    />
   );
 }
 

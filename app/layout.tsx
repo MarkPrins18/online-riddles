@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { CookieNoticeBanner } from "@/components/CookieNoticeBanner";
+import { PublicAnalytics } from "@/components/PublicAnalytics";
 import { Link } from "@/i18n/navigation";
 import "./globals.css";
 
@@ -94,6 +95,8 @@ export default async function RootLayout({
   const t = await getTranslations("RootLayout");
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
+  const analyticsEnabled = Boolean(/^G-[A-Z0-9]+$/.test(process.env.GA4_MEASUREMENT_ID ?? "") && process.env.GA4_API_SECRET && process.env.NEXT_PUBLIC_SITE_URL);
+
   return (
     <html
       lang={locale}
@@ -120,9 +123,10 @@ export default async function RootLayout({
             <Link href="/privacy" className="underline decoration-accent/60 hover:text-accent">
               {t("privacyLink")}
             </Link>
+            {analyticsEnabled && <PublicAnalytics />}
           </footer>
           <ServiceWorkerRegister />
-          <CookieNoticeBanner />
+          {!analyticsEnabled && <CookieNoticeBanner />}
         </NextIntlClientProvider>
       </body>
     </html>

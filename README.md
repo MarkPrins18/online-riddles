@@ -128,3 +128,27 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Optional Google Analytics 4
+
+Set `NEXT_PUBLIC_GA4_MEASUREMENT_ID` to the GA4 Web stream's `G-…` ID at build
+time. Leave it unset to keep analytics off. No GTM container or Measurement
+Protocol API secret is used. **Before rollout, turn off Enhanced measurement
+in GA4's Web stream**, and leave Google Signals and advertising off: this
+integration sends its own page views and one aggregate `create_room` event
+after a successful room creation. Visits with query parameters or fragments
+are not tracked on initial load. Only the external referring site's origin
+is sent, so URL-level campaign attribution is intentionally limited.
+
+The tag isn't loaded until consent. Next's separate root layouts isolate the
+tracked homepage/community index from the game, profile, and other routes:
+switching roots loads a fresh document. GA events use only the allowlisted
+page URL (no query or hash), static title and external referrer origin. Room
+codes, player details, and chat are not included. Ensure the site’s privacy
+notice and deployment settings match the GA4 stream before activation.
+
+Test with a separate web stream: confirm no Google requests before consent,
+after rejecting and after withdrawal; confirm one page view per measured
+navigation after accepting; create a test room and verify one `create_room`
+without any room data; verify the room loads as a distinct document without
+Google requests, and verify an event in GA4 Realtime. Repeat for both languages.

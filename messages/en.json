@@ -690,6 +690,8 @@
     "noStatsYet": "No games completed since your account yet. Play one out to see your first stats."
   },
   "Privacy": {
+    "analyticsHeading": "Optional audience statistics",
+    "analyticsBody": "If you allow analytics, Google Analytics uses cookies to measure visits to the homepage and community index. We also count rooms created from the homepage without sending room codes, chats, or account details. Withdraw consent under Cookie settings in the footer to stop new collection and remove this site’s analytics cookies.",
     "title": "Privacy & cookies",
     "intro": "This page explains what DetectiveNights collects, why, and for how long, in plain language.",
     "dataHeading": "What we collect",
@@ -699,14 +701,18 @@
     "retentionHeading": "How long we keep it",
     "retentionBody": "A room and everything in it (players, questions, guesses, hints, chat) is automatically deleted about 24 hours after it's created. Account data (email, stats) is kept until you delete your account. Note that there is currently no self-service way to delete an account; contact us if you want yours removed.",
     "cookiesHeading": "Cookies",
-    "cookiesBody": "We use two cookies, both strictly necessary for the app to work: one that keeps you signed in (including anonymous play), and one that remembers your language choice. Neither requires consent under GDPR, and we don't set any advertising or analytics cookies.",
+    "cookiesBody": "We use two cookies, both strictly necessary for the app to work: one that keeps you signed in (including anonymous play), and one that remembers your language choice. Neither requires consent under GDPR.",
     "thirdPartyHeading": "Third parties",
-    "thirdPartyBody": "We don't use any advertising or analytics trackers. Your data is stored and processed by Supabase (our database, authentication, and realtime provider) and, for login-code emails, Resend (our email delivery provider). Both are used strictly to run the app, never for advertising or analytics. We use Sentry for error monitoring: when something crashes, diagnostic information such as a stack trace and the page URL is sent to Sentry so we can fix it. Sentry also receives lightweight performance data (page load timing) for a random sample of sessions, for the same purpose.",
+    "thirdPartyBody": "Your data is stored and processed by Supabase (our database, authentication, and realtime provider) and, for login-code emails, Resend (our email delivery provider). Both are used strictly to run the app, never for advertising or analytics. We use Sentry for error monitoring: when something crashes, diagnostic information such as a stack trace and the page URL is sent to Sentry so we can fix it. Sentry also receives lightweight performance data (page load timing) for a random sample of sessions, for the same purpose.",
     "contactHeading": "Contact",
     "contactBody": "Questions about this page or your data? Email markus.mp40@gmail.com.",
     "backLink": "← Back to home"
   },
   "CookieNoticeBanner": {
+    "settings": "Cookie settings",
+    "analyticsMessage": "With your permission, we count visits to public pages with Google Analytics. Private rooms and game chats are not measured.",
+    "reject": "Essential only",
+    "accept": "Allow analytics",
     "message": "This app uses only functionally necessary cookies (session and language). No tracking.",
     "linkLabel": "Read more",
     "dismiss": "Got it",

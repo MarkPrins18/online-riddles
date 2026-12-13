@@ -690,6 +690,8 @@
     "noStatsYet": "Nog geen potjes voltooid sinds je account. Speel een potje uit om je eerste statistieken te zien."
   },
   "Privacy": {
+    "analyticsHeading": "Optionele bezoekersstatistieken",
+    "analyticsBody": "Als je analytics toestaat, gebruikt Google Analytics cookies om bezoeken aan de homepage en het communityoverzicht te meten. We meten ook of er vanuit de homepage een spel is aangemaakt. We sturen geen kamercodes, chatberichten of accountgegevens mee. Via Cookie-instellingen onderaan de site kun je je toestemming intrekken. Dan stoppen nieuwe metingen en verwijderen we de analytische cookies van deze site.",
     "title": "Privacy & cookies",
     "intro": "Deze pagina legt in gewone taal uit wat DetectiveNights verzamelt, waarom, en hoelang.",
     "dataHeading": "Wat we verzamelen",
@@ -699,14 +701,18 @@
     "retentionHeading": "Hoelang we het bewaren",
     "retentionBody": "Een kamer en alles daarin (spelers, vragen, gokken, hints, chat) wordt automatisch verwijderd ongeveer 24 uur na aanmaak. Accountgegevens (e-mail, statistieken) blijven bestaan tot je je account verwijdert. Let op: er is nu nog geen self-service manier om een account te verwijderen; neem contact op als je je gegevens verwijderd wilt hebben.",
     "cookiesHeading": "Cookies",
-    "cookiesBody": "We gebruiken twee cookies, allebei functioneel noodzakelijk om de app te laten werken: één die je ingelogd houdt (ook bij anoniem spelen), en één die je taalkeuze onthoudt. Voor geen van beide is toestemming vereist onder de AVG, en we plaatsen geen advertentie- of analytics-cookies.",
+    "cookiesBody": "We gebruiken twee cookies, allebei functioneel noodzakelijk om de app te laten werken: één die je ingelogd houdt (ook bij anoniem spelen), en één die je taalkeuze onthoudt. Voor geen van beide is toestemming vereist onder de AVG.",
     "thirdPartyHeading": "Derde partijen",
-    "thirdPartyBody": "We gebruiken geen advertentie- of analytics-trackers. Je gegevens worden opgeslagen en verwerkt door Supabase (onze database-, authenticatie- en realtime-provider) en, voor inlogcode-mails, Resend (onze e-mailprovider). Beide worden uitsluitend gebruikt om de app te laten werken, nooit voor advertenties of analytics. We gebruiken Sentry voor foutmonitoring: als er iets crasht, wordt diagnostische informatie zoals een stack trace en de pagina-URL naar Sentry gestuurd zodat we het kunnen oplossen. Sentry ontvangt ook lichte performance-data (laadtijden) voor een willekeurige steekproef van sessies, met hetzelfde doel.",
+    "thirdPartyBody": "Je gegevens worden opgeslagen en verwerkt door Supabase (onze database-, authenticatie- en realtime-provider) en, voor inlogcode-mails, Resend (onze e-mailprovider). Beide worden uitsluitend gebruikt om de app te laten werken, nooit voor advertenties of analytics. We gebruiken Sentry voor foutmonitoring: als er iets crasht, wordt diagnostische informatie zoals een stack trace en de pagina-URL naar Sentry gestuurd zodat we het kunnen oplossen. Sentry ontvangt ook lichte performance-data (laadtijden) voor een willekeurige steekproef van sessies, met hetzelfde doel.",
     "contactHeading": "Contact",
     "contactBody": "Vragen over deze pagina of je gegevens? Mail naar markus.mp40@gmail.com.",
     "backLink": "← Terug naar home"
   },
   "CookieNoticeBanner": {
+    "settings": "Cookie-instellingen",
+    "analyticsMessage": "Met jouw toestemming tellen we bezoeken aan openbare pagina’s met Google Analytics. We meten geen privékamers of spelgesprekken.",
+    "reject": "Alleen noodzakelijke",
+    "accept": "Analytics toestaan",
     "message": "Deze app gebruikt alleen functioneel noodzakelijke cookies (sessie en taal). Geen tracking.",
     "linkLabel": "Meer lezen",
     "dismiss": "Begrepen",

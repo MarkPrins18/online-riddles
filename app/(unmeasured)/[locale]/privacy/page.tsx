@@ -53,6 +53,9 @@ export default async function PrivacyPage({
           <Section heading={t("purposeHeading")} body={t("purposeBody")} />
           <Section heading={t("retentionHeading")} body={t("retentionBody")} />
           <Section heading={t("cookiesHeading")} body={t("cookiesBody")} />
+          {/^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ?? "") && (
+            <Section heading={t("analyticsHeading")} body={t("analyticsBody")} />
+          )}
           <Section heading={t("thirdPartyHeading")} body={t("thirdPartyBody")} />
           <Section heading={t("contactHeading")} body={t("contactBody")} />
 

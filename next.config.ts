@@ -4,6 +4,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  experimental: { globalNotFound: true },
   async headers() {
     return [
       {
@@ -16,8 +17,8 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           // Room codes appear in the path (/room/ABC123) — this keeps them
           // out of the Referer header sent to third-party resources on
-          // outbound navigation.
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // outbound navigation, including links to public pages on this site.
+          { key: "Referrer-Policy", value: "strict-origin" },
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",

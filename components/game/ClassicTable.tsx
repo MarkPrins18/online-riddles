@@ -20,6 +20,7 @@ import { InterrogationLog } from "./InterrogationLog";
 import { KnownCaseControl } from "./KnownCaseControl";
 import { NarratorBriefingScreen } from "./NarratorBriefingScreen";
 import { NarratorDesk } from "./NarratorDesk";
+import { NarratorGoneBanner } from "./NarratorGoneBanner";
 import { PlayFrame } from "./PlayFrame";
 import { SaboteurBriefingScreen } from "./SaboteurBriefingScreen";
 import { TimeUpBar } from "./TimeUpBar";
@@ -64,7 +65,7 @@ export function ClassicTable({
   const isHost = me.id === room.host_id;
   const isSaboteur = state.roundSecret?.saboteur_id === me.id;
   const narratorName = state.players.find((p) => p.id === room.narrator_id)?.name ?? null;
-  const helpers = state.players.filter((p) => p.id !== room.narrator_id && isCoNarrator(p, room)).map((p) => p.name);
+  const helpers = state.players.filter((p) => p.id !== room.narrator_id && isCoNarrator(p, room) && state.onlinePlayerIds.has(p.id)).map((p) => p.name);
   const teller = narratorName
     ? helpers.length > 0
       ? t("narratorsAre", { name: narratorName, helpers: helpers.join(", ") })
@@ -107,6 +108,7 @@ export function ClassicTable({
         </Dialog>
       )}
 
+      <NarratorGoneBanner supabase={supabase} room={room} players={state.players} onlinePlayerIds={state.onlinePlayerIds} isHost={isHost} />
       <TimeUpBar supabase={supabase} room={room} puzzleId={puzzle.id} now={now} canDecide={narrating || isHost} narratorName={narratorName} />
       {error && <p role="alert" className="text-sm font-bold text-danger">{error}</p>}
 

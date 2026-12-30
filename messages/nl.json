@@ -519,7 +519,8 @@
     "summary": "Verteller afwezig?",
     "switching": "Bezig...",
     "switchTo": "Wissel naar {name}",
-    "note": "Huidige vragen en gokken blijven staan."
+    "note": "Huidige vragen en gokken blijven staan.",
+    "error": "Wisselen lukte niet. Probeer het nog eens."
   },
   "PlayersDrawer": {
     "title": "Spelers"
@@ -1155,5 +1156,10 @@
     "forget": "Vergeet ze allemaal",
     "confirm": "Alles vergeten? Je kunt daarna zaken krijgen die je al kent.",
     "error": "Dat lukte niet. Probeer het nog eens."
+  },
+  "NarratorGone": {
+    "heading": "{name} is weg.",
+    "choose": "Wie vertelt verder? Diegene krijgt de oplossing te zien.",
+    "wait": "De host kiest zo wie er verder vertelt. Je vragen blijven staan."
   }
 }

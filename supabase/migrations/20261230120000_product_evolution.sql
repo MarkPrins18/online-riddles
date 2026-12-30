@@ -757,6 +757,23 @@ end $$;
 
 -- Same vote as before, but it only moves points when the group plays for
 -- points, and it can't be closed before the case itself is.
+
+-- Before this, only the saboteur could vote: the old insert policy looked up
+-- round_secrets under the voter's own rights, and nobody else may read that
+-- table before the vote closes. rooms.round_has_saboteur says the same thing
+-- without giving anything away.
+drop policy if exists "vote as self" on round_accusations;
+create policy "vote as self" on round_accusations for insert with check (
+  is_own_player(voter_id)
+  and player_belongs_to_room(voter_id, room_id)
+  and player_belongs_to_room(target_id, room_id)
+  and exists (
+    select 1 from rooms r
+    where r.id = round_accusations.room_id and r.round = round_accusations.round and r.round_has_saboteur
+      and r.status in ('revealed', 'finished') and r.narrator_id is distinct from voter_id
+  )
+);
+
 create or replace function close_accusation_vote(room_id_input uuid, round_input int) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare

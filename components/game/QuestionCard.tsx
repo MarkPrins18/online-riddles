@@ -45,6 +45,7 @@ export function QuestionCard({
   question,
   narrating,
   coinsMode = false,
+  onAnswered,
 }: {
   supabase: SupabaseClient<Database>;
   roomId: string;
@@ -53,6 +54,8 @@ export function QuestionCard({
   narrating: boolean;
   /** Offers the narrator "yes, already known": a yes that keeps the asker's coin spent. */
   coinsMode?: boolean;
+  /** The saved row, a moment before it arrives over the live connection. */
+  onAnswered?: (question: Question) => void;
 }) {
   const [customDraft, setCustomDraft] = useState("");
   const [isWritingCustom, setIsWritingCustom] = useState(false);
@@ -71,7 +74,8 @@ export function QuestionCard({
     setIsSaving(true);
     setError(null);
     try {
-      await action();
+      const saved = await action();
+      if (saved) onAnswered?.(saved as Question);
       setIsCorrecting(false);
       setIsWritingCustom(false);
       setCustomDraft("");

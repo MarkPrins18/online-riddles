@@ -5,12 +5,14 @@ import userEvent from "@testing-library/user-event";
 import { renderWithIntl } from "@/lib/i18n/testUtils";
 import { makePlayer, makeQuestion, makeRoom } from "@/lib/testing/fixtures";
 import { rejectGuess, resolveCase, setFactFound } from "@/lib/supabase/caseFlow";
+import { answerQuestion } from "@/lib/supabase/questions";
 import type { CaseProgress } from "@/types/case";
 import type { Guess } from "@/types/guess";
 import type { Puzzle } from "@/types/puzzle";
 import { NarratorDesk } from "./NarratorDesk";
 
 vi.mock("@/lib/supabase/caseFlow", () => ({ resolveCase: vi.fn(), rejectGuess: vi.fn(), setFactFound: vi.fn() }));
+vi.mock("@/lib/supabase/questions", () => ({ answerQuestion: vi.fn(), answerQuestionCustom: vi.fn(), markBestQuestion: vi.fn(), unmarkBestQuestion: vi.fn() }));
 vi.mock("@/lib/supabase/hints", () => ({ sendHint: vi.fn() }));
 
 const puzzle = { id: "case-1", title: "The lamp", scenario: "...", solution: "It was her husband." } as Puzzle;
@@ -76,6 +78,16 @@ describe("NarratorDesk", () => {
     await userEvent.click(box);
     await waitFor(() => expect(box).not.toBeChecked());
     expect(screen.getByRole("alert")).toBeInTheDocument();
+  });
+
+  it("moves on to the next question as soon as an answer is saved", async () => {
+    const first = makeQuestion({ id: "q1", text: "First?" });
+    vi.mocked(answerQuestion).mockResolvedValueOnce({ ...first, answer: "yes" });
+    renderDesk({ questions: [first, makeQuestion({ id: "q2", text: "Second?" })] });
+    await userEvent.click(screen.getAllByRole("button", { name: "Yes" })[0]);
+    expect(await screen.findByText("Answered (1)")).toBeInTheDocument();
+    await userEvent.click(screen.getAllByRole("button", { name: "Yes" })[0]);
+    expect(answerQuestion).toHaveBeenLastCalledWith(expect.anything(), "q2", "yes", expect.anything());
   });
 
   it("only suggests a hint after a real silence", () => {

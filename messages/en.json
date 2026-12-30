@@ -519,7 +519,8 @@
     "summary": "Narrator absent?",
     "switching": "Working...",
     "switchTo": "Switch to {name}",
-    "note": "Current questions and guesses stay as they are."
+    "note": "Current questions and guesses stay as they are.",
+    "error": "Couldn't switch. Try again."
   },
   "PlayersDrawer": {
     "title": "Players"
@@ -1155,5 +1156,10 @@
     "forget": "Forget them all",
     "confirm": "Forget everything? You may get cases you already know.",
     "error": "That didn't work. Try again."
+  },
+  "NarratorGone": {
+    "heading": "{name} is gone.",
+    "choose": "Who takes over? They will see the solution.",
+    "wait": "The host will pick who takes over. Your questions stay."
   }
 }

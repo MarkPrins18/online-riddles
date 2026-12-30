@@ -7,7 +7,7 @@ const PAD = 90;
 // Same palette as app/globals.css — canvas can't read CSS variables.
 const COLORS = {
   bg: "#111111", card: "#1c1c1c", border: "#333333", accent: "#f6c326",
-  paper: "#f3e9d2", grey: "#b9b2a2", danger: "#e5533f",
+  paper: "#f3e9d2", grey: "#b9b2a2",
 };
 
 async function resolveFonts(): Promise<{ display: string; body: string }> {
@@ -105,7 +105,7 @@ export async function generateRecapImage(recap: EveningRecap, text: RecapImageTe
     ctx.font = `400 30px ${display}`;
     const label = solved ? text.solved : text.unsolved;
     const labelWidth = ctx.measureText(label).width + 28;
-    ctx.fillStyle = solved ? COLORS.paper : COLORS.danger;
+    ctx.fillStyle = solved ? COLORS.paper : COLORS.grey;
     ctx.fillRect(WIDTH - PAD - labelWidth, y - 32, labelWidth, 46);
     ctx.fillStyle = COLORS.bg;
     ctx.fillText(label, WIDTH - PAD - labelWidth + 14, y + 2);

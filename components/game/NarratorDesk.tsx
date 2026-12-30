@@ -62,8 +62,14 @@ export function NarratorDesk({
   // Ticks show at once; the server's version replaces them a moment later.
   const [pendingFacts, setPendingFacts] = useState<Record<number, boolean>>({});
 
-  const waiting = questions.filter((q) => q.answer === null);
-  const answered = questions.filter((q) => q.answer !== null).reverse();
+  // Leaves the queue the moment it's saved. Otherwise a quick second tap hits
+  // the same question again instead of the next one.
+  const [justAnswered, setJustAnswered] = useState<Record<string, Question>>({});
+  const current = questions.map((q) => (q.answer === null ? (justAnswered[q.id] ?? q) : q));
+  const handleAnswered = (question: Question) => setJustAnswered((rows) => ({ ...rows, [question.id]: question }));
+
+  const waiting = current.filter((q) => q.answer === null);
+  const answered = current.filter((q) => q.answer !== null).reverse();
   const theories = guesses.filter((g) => g.status === "pending");
   const facts = progress?.puzzleId === puzzle.id ? progress.facts : [];
   const isFound = (f: { position: number; found: boolean }) => pendingFacts[f.position] ?? f.found;
@@ -166,7 +172,7 @@ export function NarratorDesk({
             </p>
           ) : (
             waiting.map((question) => (
-              <QuestionCard key={question.id} supabase={supabase} roomId={room.id} round={room.round} question={question} narrating coinsMode={room.coins_mode} />
+              <QuestionCard key={question.id} supabase={supabase} roomId={room.id} round={room.round} question={question} narrating coinsMode={room.coins_mode} onAnswered={handleAnswered} />
             ))
           )}
           {quiet && waiting.length === 0 && theories.length === 0 && nextHint && (
@@ -182,7 +188,7 @@ export function NarratorDesk({
           <details className="rounded-[10px] border-2 border-border bg-bg-secondary px-4 py-3">
             <summary className="min-h-8 cursor-pointer text-base font-bold">{t("answered", { count: answered.length })}</summary>
             {answered.map((question) => (
-              <QuestionCard key={question.id} supabase={supabase} roomId={room.id} round={room.round} question={question} narrating coinsMode={room.coins_mode} />
+              <QuestionCard key={question.id} supabase={supabase} roomId={room.id} round={room.round} question={question} narrating coinsMode={room.coins_mode} onAnswered={handleAnswered} />
             ))}
           </details>
         )}

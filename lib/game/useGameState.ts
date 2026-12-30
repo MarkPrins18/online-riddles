@@ -13,6 +13,8 @@ import { getCaseLogForRoom } from "@/lib/supabase/caseLog";
 import { getRoundSecret } from "@/lib/supabase/roundSecrets";
 import { getRoundAccusations } from "@/lib/supabase/roundAccusations";
 import { subscribeToRoom, unsubscribeFromRoom, trackPresence } from "@/lib/realtime/room-channel";
+import { createLiveBuffer } from "./liveBuffer";
+import { createPresenceGrace } from "@/lib/realtime/presenceGrace";
 import { getErrorMessage } from "@/lib/errors";
 import type { Room } from "@/types/room";
 import type { RoundSecret } from "@/types/roundSecret";
@@ -104,81 +106,56 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
           },
         });
 
-        // Full resync for a room whose id we already know: re-fetches
-        // everything realtime could have silently missed rows for while
-        // disconnected (postgres_changes only pushes events while the
-        // socket is actually open — a dropped connection never replays what
-        // happened during the gap). Deliberately refetches players and chat
-        // too, not just the current round's puzzle/questions/guesses,
-        // because *any* table's insert/update could have been the one that
-        // got lost, not only questions.
-        function resyncRoom(freshRoom: Room) {
-          currentPuzzleIdRef.current = freshRoom.current_puzzle_id;
-          currentRoundRef.current = freshRoom.round;
-          currentStatusRef.current = freshRoom.status;
-          Promise.all([
-            getPlayersInRoom(supabase, freshRoom.id),
-            freshRoom.current_puzzle_id ? getRoomPuzzle(supabase, freshRoom.id, locale) : null,
-            freshRoom.current_puzzle_id
-              ? getQuestionsForPuzzle(supabase, freshRoom.id, freshRoom.current_puzzle_id)
-              : [],
-            freshRoom.current_puzzle_id
-              ? getGuessesForPuzzle(supabase, freshRoom.id, freshRoom.current_puzzle_id)
-              : [],
-            freshRoom.current_puzzle_id
-              ? getHintsForPuzzle(supabase, freshRoom.id, freshRoom.current_puzzle_id)
-              : [],
-            getChatMessages(supabase, freshRoom.id),
-            getChatMessageReactions(supabase, freshRoom.id),
-            getCaseLogForRoom(supabase, freshRoom.id),
-            freshRoom.current_puzzle_id
-              ? getRoundSecret(supabase, freshRoom.id, freshRoom.round)
-              : null,
-            freshRoom.current_puzzle_id
-              ? getRoundAccusations(supabase, freshRoom.id, freshRoom.round)
-              : [],
-          ])
-            .then(
-              ([
-                freshPlayers,
-                freshPuzzle,
-                freshQuestions,
-                freshGuesses,
-                freshHints,
-                freshChatMessages,
-                freshChatReactions,
-                freshCaseLog,
-                freshRoundSecret,
-                freshRoundAccusations,
-              ]) => {
-                dispatch({
-                  type: "HYDRATE",
-                  payload: {
-                    room: freshRoom,
-                    players: freshPlayers,
-                    puzzle: freshPuzzle ?? undefined,
-                    questions: freshQuestions,
-                    guesses: freshGuesses,
-                    hints: freshHints,
-                    chatMessages: freshChatMessages,
-                    chatReactions: freshChatReactions,
-                    caseLog: freshCaseLog,
-                    roundSecret: freshRoundSecret,
-                    roundAccusations: freshRoundAccusations,
-                  },
-                });
-              }
-            )
-            .catch((error) => {
-              dispatch({
-                type: "ERROR",
-                payload: getErrorMessage(error, "Kon de kamer niet opnieuw synchroniseren."),
-              });
+        const buffer = createLiveBuffer(dispatch, (puzzleId) => puzzleId === currentPuzzleIdRef.current);
+
+        // Full resync: re-fetches everything realtime could have silently
+        // missed while disconnected (a dropped connection never replays what
+        // happened during the gap). Players and chat too, because *any*
+        // table's change could have been the one that got lost. If the room
+        // moves on to another case while this is loading, the copy is about
+        // the wrong case by the time it lands, so start over.
+        async function fetchSnapshot() {
+          const fresh = await getRoomByCode(supabase, roomCode);
+          if (!fresh) return null;
+          const caseId = fresh.current_puzzle_id;
+          const [players, puzzle, questions, guesses, hints, chatMessages, chatReactions, caseLog, roundSecret, roundAccusations] =
+            await Promise.all([
+              getPlayersInRoom(supabase, fresh.id),
+              caseId ? getRoomPuzzle(supabase, fresh.id, locale) : null,
+              caseId ? getQuestionsForPuzzle(supabase, fresh.id, caseId) : [],
+              caseId ? getGuessesForPuzzle(supabase, fresh.id, caseId) : [],
+              caseId ? getHintsForPuzzle(supabase, fresh.id, caseId) : [],
+              getChatMessages(supabase, fresh.id),
+              getChatMessageReactions(supabase, fresh.id),
+              getCaseLogForRoom(supabase, fresh.id),
+              caseId ? getRoundSecret(supabase, fresh.id, fresh.round) : null,
+              caseId ? getRoundAccusations(supabase, fresh.id, fresh.round) : [],
+            ]);
+          return { room: fresh, players, puzzle: puzzle ?? undefined, questions, guesses, hints, chatMessages, chatReactions, caseLog, roundSecret, roundAccusations };
+        }
+        function resync() {
+          if (cancelled) return;
+          const caseBefore = currentPuzzleIdRef.current;
+          let movedOn = false;
+          buffer
+            .load(fetchSnapshot(), (snapshot) => {
+              if (!snapshot || cancelled) return;
+              movedOn = currentPuzzleIdRef.current !== caseBefore && currentPuzzleIdRef.current !== snapshot.room.current_puzzle_id;
+              if (movedOn) return;
+              currentPuzzleIdRef.current = snapshot.room.current_puzzle_id;
+              currentRoundRef.current = snapshot.room.round;
+              currentStatusRef.current = snapshot.room.status;
+              dispatch({ type: "HYDRATE", payload: snapshot });
+            })
+            .then(() => movedOn && resync())
+            .catch(() => {
+              // Best-effort: the live connection stays the main source, and
+              // the next focus or reconnect tries again.
             });
         }
 
         function handleRoomUpdate(updated: Room) {
-          dispatch({ type: "ROOM_UPDATED", payload: updated });
+          buffer.live({ type: "ROOM_UPDATED", payload: updated });
           const wasPlaying = currentStatusRef.current === "playing";
           currentStatusRef.current = updated.status;
 
@@ -191,15 +168,14 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
           if (updated.current_puzzle_id && updated.current_puzzle_id !== currentPuzzleIdRef.current) {
             currentPuzzleIdRef.current = updated.current_puzzle_id;
             currentRoundRef.current = updated.round;
-            Promise.all([
+            buffer.load(Promise.all([
               getRoomPuzzle(supabase, updated.id, locale),
               getQuestionsForPuzzle(supabase, updated.id, updated.current_puzzle_id),
               getGuessesForPuzzle(supabase, updated.id, updated.current_puzzle_id),
               getHintsForPuzzle(supabase, updated.id, updated.current_puzzle_id),
               getRoundSecret(supabase, updated.id, updated.round),
               getRoundAccusations(supabase, updated.id, updated.round),
-            ])
-              .then(
+            ]),
                 ([newPuzzle, newQuestions, newGuesses, newHints, newRoundSecret, newRoundAccusations]) => {
                   if (newPuzzle) dispatch({ type: "PUZZLE_LOADED", payload: newPuzzle });
                   dispatch({ type: "QUESTIONS_RELOADED", payload: newQuestions });
@@ -248,7 +224,7 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
         // them explicitly instead of waiting for events that will never
         // come.
         function handleRoundSecretUpdate(secret: RoundSecret) {
-          dispatch({ type: "ROUND_SECRET_RECEIVED", payload: secret });
+          buffer.live({ type: "ROUND_SECRET_RECEIVED", payload: secret });
           if (!secret.revealed) return;
           getRoundAccusations(supabase, secret.room_id, secret.round)
             .then((accusations) => {
@@ -270,14 +246,7 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
         // requiring a reload.
         function handleVisibilityChange() {
           if (document.visibilityState !== "visible") return;
-          getRoomByCode(supabase, roomCode)
-            .then((freshRoom) => {
-              if (freshRoom) resyncRoom(freshRoom);
-            })
-            .catch(() => {
-              // Best-effort — the realtime subscription remains the
-              // primary source of truth, this is only a fallback.
-            });
+          resync();
         }
         document.addEventListener("visibilitychange", handleVisibilityChange);
         window.addEventListener("focus", handleVisibilityChange);
@@ -290,14 +259,7 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
         let streamingTimer: ReturnType<typeof setTimeout> | undefined;
         function resyncNow() {
           clearTimeout(streamingTimer);
-          if (cancelled) return;
-          getRoomByCode(supabase, roomCode)
-            .then((freshRoom) => {
-              if (freshRoom && !cancelled) resyncRoom(freshRoom);
-            })
-            .catch(() => {
-              // Best-effort — same fallback rationale as handleVisibilityChange.
-            });
+          resync();
         }
         function handleStatusChange(status: REALTIME_SUBSCRIBE_STATES) {
           clearTimeout(streamingTimer);
@@ -314,29 +276,28 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
 
         const channel = subscribeToRoom(supabase, room.id, {
           onRoomUpdate: handleRoomUpdate,
-          onPlayerJoin: (player) => dispatch({ type: "PLAYER_JOINED", payload: player }),
-          onPlayerUpdate: (player) => dispatch({ type: "PLAYER_UPDATED", payload: player }),
-          onPlayerLeave: (playerId) => dispatch({ type: "PLAYER_LEFT", payload: { playerId } }),
-          onQuestionInsert: (question) => dispatch({ type: "QUESTION_ASKED", payload: question }),
-          onQuestionUpdate: (question) => dispatch({ type: "QUESTION_ANSWERED", payload: question }),
-          onGuessInsert: (guess) => dispatch({ type: "GUESS_SUBMITTED", payload: guess }),
-          onGuessUpdate: (guess) => dispatch({ type: "GUESS_UPDATED", payload: guess }),
-          onHintInsert: (hint) => dispatch({ type: "HINT_SENT", payload: hint }),
-          onChatMessageInsert: (message) => dispatch({ type: "CHAT_MESSAGE_SENT", payload: message }),
+          onPlayerJoin: (player) => buffer.live({ type: "PLAYER_JOINED", payload: player }),
+          onPlayerUpdate: (player) => buffer.live({ type: "PLAYER_UPDATED", payload: player }),
+          onPlayerLeave: (playerId) => buffer.live({ type: "PLAYER_LEFT", payload: { playerId } }),
+          onQuestionInsert: (question) => buffer.live({ type: "QUESTION_ASKED", payload: question }),
+          onQuestionUpdate: (question) => buffer.live({ type: "QUESTION_ANSWERED", payload: question }),
+          onGuessInsert: (guess) => buffer.live({ type: "GUESS_SUBMITTED", payload: guess }),
+          onGuessUpdate: (guess) => buffer.live({ type: "GUESS_UPDATED", payload: guess }),
+          onHintInsert: (hint) => buffer.live({ type: "HINT_SENT", payload: hint }),
+          onChatMessageInsert: (message) => buffer.live({ type: "CHAT_MESSAGE_SENT", payload: message }),
           onChatReactionInsert: (reaction) =>
-            dispatch({ type: "CHAT_REACTION_ADDED", payload: reaction }),
+            buffer.live({ type: "CHAT_REACTION_ADDED", payload: reaction }),
           onChatReactionDelete: (reactionId) =>
-            dispatch({ type: "CHAT_REACTION_REMOVED", payload: { reactionId } }),
-          onCaseLogInsert: (entry) => dispatch({ type: "CASE_LOGGED", payload: entry }),
+            buffer.live({ type: "CHAT_REACTION_REMOVED", payload: { reactionId } }),
+          onCaseLogInsert: (entry) => buffer.live({ type: "CASE_LOGGED", payload: entry }),
           onRoundSecretInsert: (secret) =>
-            dispatch({ type: "ROUND_SECRET_RECEIVED", payload: secret }),
+            buffer.live({ type: "ROUND_SECRET_RECEIVED", payload: secret }),
           onRoundSecretUpdate: handleRoundSecretUpdate,
           onRoundAccusationInsert: (accusation) =>
-            dispatch({ type: "ROUND_ACCUSATION_RECEIVED", payload: accusation }),
+            buffer.live({ type: "ROUND_ACCUSATION_RECEIVED", payload: accusation }),
           onRoundAccusationUpdate: (accusation) =>
-            dispatch({ type: "ROUND_ACCUSATION_RECEIVED", payload: accusation }),
-          onPresenceSync: (players) =>
-            dispatch({ type: "PRESENCE_SYNCED", payload: new Set(players.map((p) => p.player_id)) }),
+            buffer.live({ type: "ROUND_ACCUSATION_RECEIVED", payload: accusation }),
+          onPresenceSync: (players) => presence.update(players.map((p) => p.player_id)),
           onStatusChange: handleStatusChange,
           onStreaming: resyncNow,
         });
@@ -351,10 +312,14 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
       }
     }
 
+    const presence = createPresenceGrace((online) => {
+      if (!cancelled) dispatch({ type: "PRESENCE_SYNCED", payload: online });
+    });
     const setupPromise = hydrate();
 
     return () => {
       cancelled = true;
+      presence.stop();
       setupPromise.then((setup) => {
         if (!setup) return;
         unsubscribeFromRoom(setup.channel);

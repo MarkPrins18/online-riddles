@@ -78,16 +78,28 @@ export type GameAction =
   | { type: "PRESENCE_SYNCED"; payload: Set<string> }
   | { type: "ERROR"; payload: string };
 
+/**
+ * A copy loaded just before the reveal has no solution yet. If it lands just
+ * after, it must not take the solution off the screen again.
+ */
+function keepSolution(current: Puzzle | null | undefined, next: Puzzle): Puzzle {
+  return current?.id === next.id && current.solution && !next.solution ? current : next;
+}
+
 export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case "HYDRATE":
-      return { ...state, ...action.payload };
+      return {
+        ...state,
+        ...action.payload,
+        ...(action.payload.puzzle && { puzzle: keepSolution(state.puzzle, action.payload.puzzle) }),
+      };
 
     case "ROOM_UPDATED":
       return { ...state, room: action.payload };
 
     case "PUZZLE_LOADED":
-      return { ...state, puzzle: action.payload };
+      return { ...state, puzzle: keepSolution(state.puzzle, action.payload) };
 
     // Dispatched when the room moves to a new round (current_puzzle_id
     // changes) — replaces the accumulated list instead of appending, since
@@ -120,6 +132,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
 
     case "QUESTION_ASKED":
+      if (state.questions.some((q) => q.id === action.payload.id)) return state;
       return { ...state, questions: [...state.questions, action.payload] };
 
     case "QUESTION_ANSWERED":
@@ -131,6 +144,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
 
     case "GUESS_SUBMITTED":
+      if (state.guesses.some((g) => g.id === action.payload.id)) return state;
       return { ...state, guesses: [...state.guesses, action.payload] };
 
     case "GUESS_UPDATED":
@@ -151,6 +165,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case "CHAT_MESSAGE_SENT":
+      if (state.chatMessages.some((m) => m.id === action.payload.id)) return state;
       return { ...state, chatMessages: [...state.chatMessages, action.payload] };
 
     case "CHAT_REACTION_ADDED": {

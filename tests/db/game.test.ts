@@ -4,6 +4,7 @@ import { getRoomPuzzle } from "@/lib/supabase/puzzles";
 import { askQuestion, answerQuestion } from "@/lib/supabase/questions";
 import { submitGuess } from "@/lib/supabase/guesses";
 import { claimNarrator, joinRoom, leaveRoom } from "@/lib/supabase/players";
+import { castAccusationVote } from "@/lib/supabase/roundAccusations";
 import { admin, enabled, newCase, newRoom, newUser, readRoom, testTheme, type Seat } from "./helpers";
 
 const locale = "nl";
@@ -20,6 +21,20 @@ describe.skipIf(!enabled)("a classic evening", () => {
     const room = await readRoom(roomId);
     return { room, narrator: seats.find((s) => s.playerId === room.narrator_id)!, raders: seats.filter((s) => s.playerId !== room.narrator_id) };
   };
+
+  it("lets every detective vote on the saboteur after the reveal, and nobody before it", async () => {
+    const { room, seats } = await newRoom(["Ann", "Bo", "Cis", "Dex"], { ...filter(), saboteurMode: true });
+    await beginCase(seats[0].db, room.id, "start");
+    const { room: now, narrator, raders } = await narratorOf(room.id, seats);
+    expect(now.round_has_saboteur).toBe(true);
+    const vote = (seat: Seat, target: Seat) => castAccusationVote(seat.db, { roomId: room.id, round: 0, voterId: seat.playerId, targetId: target.playerId });
+    await expect(vote(raders[0], raders[1])).rejects.toBeTruthy();
+    await resolveCase(narrator.db, { roomId: room.id, puzzleId: now.current_puzzle_id!, solved: true, locale });
+    for (const [i, seat] of raders.entries()) await vote(seat, raders[(i + 1) % 3]);
+    await expect(vote(narrator, raders[0])).rejects.toBeTruthy();
+    const { count } = await admin.from("round_accusations").select("*", { count: "exact", head: true }).eq("room_id", room.id);
+    expect(count).toBe(3);
+  });
 
   it("never repeats a case for the same people, not even in a new room", async () => {
     const { room, seats } = await newRoom(["Ann", "Bo"], filter());

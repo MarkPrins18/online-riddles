@@ -1,0 +1,995 @@
+[
+  {
+    "slug": "de-gouden-pompoen",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 15,
+    "familyFriendly": true,
+    "tags": [],
+    "nl": {
+      "title": "De gouden pompoen",
+      "scenario": "Morgen opent het oogstfeest, maar de gouden pompoen is weg. Hij lag te pronken in de feesttent: zo rond als een strandbal en zo glanzend als een munt. Vier mensen hebben een sleutel: de bakker, de burgemeester, de tuinvrouw die hem kweekte en de dirigent van de fanfare. Het slot is heel. In het stro zit alleen nog een kuiltje.",
+      "solution": "Toen de dirigent de instrumenten uit de tent haalde, keek hij nog even naar dat gaatje. Hij hield zijn oor ertegen en hoorde gesnurk. In de gouden pompoen had een egel zich ingericht voor de winter. Op een feest vol hoempapa zou die geen oog dichtdoen. Dus ging de pompoen, met egel en al, in de grote trom. Zo marcheerde de fanfare langs de poort: poef, in plaats van boem. De egel slaapt nu in een donker schuurtje, met de eerste prijs voor de deur. Wekken mag in maart.",
+      "statements": [
+        {
+          "role": "De kaartjesverkoper",
+          "text": "Om tien uur telde ik naast de tent mijn kaartjes en zag ik de pompoen nog glimmen. Daarna gingen alleen de bakker, de tuinvrouw en de dirigent naar binnen. De burgemeester lag thuis te snurken. Dat hoorde het hele plein."
+        },
+        {
+          "role": "De tuinvrouw",
+          "text": "Ik wenste mijn pompoen welterusten en liep samen met de bakker de tent uit. Die had zijn taart neergezet en droeg niets meer. Achter ons lag mijn schat nog op het stro. Daarna zaten wij tot één uur in de herberg."
+        },
+        {
+          "role": "De poortwachter",
+          "text": "Na elven kwam alleen de fanfare nog door mijn poort, spelend en wel. Wat ze bij zich hadden, droegen ze zelf. Geen kar, geen kruiwagen, niet eens een step. De mars klonk trouwens een beetje verkouden."
+        },
+        {
+          "role": "De terreinknecht",
+          "text": "Het gras rond de tent is één grote wirwar van wielsporen, daar word je niet wijzer van. Maar het tentdoek zat rondom vast met haringen, daar krijg je nog geen knikker onderdoor. Ik kan het weten, ik heb ze er zelf in geslagen."
+        },
+        {
+          "role": "De instrumentenmaker",
+          "text": "De tuba van de fanfare ligt bij mij op de werkbank, met een deuk als een soepbord. De koffer staat ernaast, vol met mijn gereedschap. Ze moesten het gisteravond dus zonder doen. Volgende week is hij klaar, zeg ik al drie weken."
+        },
+        {
+          "role": "Het jurylid",
+          "text": "Op onze tafel lag een briefje zonder naam. 'Geef de eerste prijs maar aan de tuinvrouw, want haar pompoen is veruit de mooiste. En wees gerust: er komt geen soep van.' Ik jureer al dertig jaar, maar dit had ik nog nooit."
+        },
+        {
+          "role": "Het jongste kind van het dorp",
+          "text": "Ik zit precies op pompoenhoogte. Achterin, vlak bij het stro, zat een gaatje zo groot als mijn vuist, met heel nette randjes. Papa zei dat hij rot was, maar hij rook juist lekker. Eén groot mens ging wel op zijn knieën kijken."
+        },
+        {
+          "role": "De herbergier",
+          "text": "Vannacht huurde iemand mijn oude schuurtje, tot en met maart en vooraf betaald. De deur moet dicht blijven, de lamp moet uit en niemand mag komen kijken. 'Ook niet heel even?' vroeg ik. Ook niet heel even."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Wie haalde de pompoen uit de tent?",
+          "options": [
+            "De bakker",
+            "De burgemeester",
+            "De dirigent",
+            "De tuinvrouw"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Hoe kwam de pompoen ongezien naar buiten?",
+          "options": [
+            "In een kruiwagen, onder een zeil",
+            "In de grote trom van de fanfare",
+            "In de koffer van de tuba",
+            "Rollend, onder het tentdoek door"
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Waarom moest de pompoen weg?",
+          "options": [
+            "Er was een dier in gaan wonen",
+            "Hij begon van binnen te rotten",
+            "Een ander moest de eerste prijs winnen",
+            "Hij was nodig als versiering op een podium"
+          ],
+          "correct": 0
+        }
+      ],
+      "hints": [
+        "Zet eerst op een rij wie er na tien uur nog in de tent was, en wie er samen weer uit kwam.",
+        "Een gaatje met nette randjes, en een plek waar het tot maart donker en stil moet blijven. Voor wie zou dat fijn zijn?"
+      ]
+    },
+    "en": {
+      "title": "The Golden Pumpkin",
+      "scenario": "The harvest fair opens tomorrow, but the golden pumpkin is gone. It had pride of place in the big tent: round as a beach ball and shiny as a new coin. Four people have a key: the baker, the mayor, the gardener who grew it and the leader of the brass band. The lock is untouched. All that's left is a dent in the straw.",
+      "solution": "When the bandleader went in to fetch the instruments, he took one more look at that little hole. He put his ear to it and heard snoring. A hedgehog had moved into the golden pumpkin for the winter, and it wouldn't get a wink of sleep at a fair full of oompah. So into the big bass drum it went, pumpkin, hedgehog and all, and the band marched past the gate going 'poof' instead of 'boom'. The hedgehog now sleeps in a dark shed with first prize propped against the door. Wake-up call: March.",
+      "statements": [
+        {
+          "role": "The ticket seller",
+          "text": "At ten I was counting my tickets beside the tent and could still see the pumpkin shining. After that only the baker, the gardener and the bandleader went in. The mayor was at home, snoring. The whole square could hear it."
+        },
+        {
+          "role": "The gardener",
+          "text": "I said goodnight to my pumpkin and walked out of the tent with the baker, who had dropped off a cake and was empty-handed. Behind us my treasure was still lying on its straw. Then the two of us sat in the inn till one."
+        },
+        {
+          "role": "The gatekeeper",
+          "text": "After eleven the only thing through my gate was the brass band, playing as they went. Whatever they had, they were carrying themselves. No cart, no wheelbarrow, not so much as a scooter. The march did sound as if it had a cold, mind you."
+        },
+        {
+          "role": "The groundsman",
+          "text": "The grass around the tent is one big tangle of wheel tracks, so that won't tell you a thing. But the canvas was pegged down all the way round. You couldn't get a marble under there. I should know, I hammered in every last peg."
+        },
+        {
+          "role": "The instrument maker",
+          "text": "The band's tuba is on my workbench with a dent in it the size of a soup plate. Its case is right beside it, full of my tools. They had to manage without last night. Ready next week, as I've been saying for three weeks."
+        },
+        {
+          "role": "The judge",
+          "text": "There was an unsigned note on our table. 'Do give first prize to the gardener, hers is the finest by a mile. And don't worry, nobody is making soup.' Thirty years I've been judging vegetables, and that was a first."
+        },
+        {
+          "role": "The youngest child in the village",
+          "text": "I'm exactly pumpkin height. Round the back, down by the straw, there was a hole as big as my fist with really neat edges. Dad said it was rotten, but it smelled nice. One grown-up did get down on their knees to look."
+        },
+        {
+          "role": "The innkeeper",
+          "text": "Last night somebody rented my old shed, right through to the end of March, paid in advance. Door shut, lamp off, and nobody is to come and look. 'Not even a peek?' I asked. Not even a peek."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Who took the pumpkin out of the tent?",
+          "options": [
+            "The baker",
+            "The mayor",
+            "The bandleader",
+            "The gardener"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "How did it get out without being seen?",
+          "options": [
+            "In a wheelbarrow, under a sheet",
+            "In the band's big bass drum",
+            "In the tuba case",
+            "Rolled out under the canvas"
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Why did the pumpkin have to go?",
+          "options": [
+            "An animal had moved into it",
+            "It was starting to rot inside",
+            "Somebody else was meant to win first prize",
+            "It was needed to decorate a stage"
+          ],
+          "correct": 0
+        }
+      ],
+      "hints": [
+        "Start by working out who was in the tent after ten, and who came out again together.",
+        "A hole with neat edges, and a place that has to stay dark and quiet until spring. Who would enjoy that?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "proof": "Q1 bandleader: 1 limits the visitors after ten to baker, gardener and bandleader (kills mayor); 2 has baker and gardener leave together while the pumpkin is still there (kills both). Q2 bass drum: 3 leaves only the band and what its members carried (kills wheelbarrow), 4 kills rolling under the canvas, 5 kills the tuba case; the march that 'has a cold' (3) fits the muffled drum. Q3 animal: 6 kills the rival, 8 kills decoration (nobody may see it), 7 kills rot (it smelled nice); the neat hole (7) plus 8 (dark and undisturbed through March) point to a hibernating animal.",
+      "traps": "Without 2 the baker or gardener seems just as likely. Without 5 everyone picks the tuba case. Without 6 it looks like sabotage of the contest. Without 7 the pumpkin may simply have been rotting, and the shed looks like a thief's hiding place. Without 8 the hole looks like damage, or the pumpkin could be a decoration."
+    }
+  },
+  {
+    "slug": "de-aardbei-van-station-madelief",
+    "theme": "Sci-Fi",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 20,
+    "familyFriendly": true,
+    "tags": [],
+    "nl": {
+      "title": "De aardbei van station Madelief",
+      "scenario": "Op ruimtestation Madelief rijpte de allereerste ruimteaardbei. Vrijdag om twaalf uur zou ze voor de camera worden geplukt, met een half miljoen kijkers. Donderdagavond om elf uur glansde er op het livebeeld nog iets roods tussen de bladeren. Vrijdagochtend om zeven uur hing er niets meer. Aan boord: acht bemanningsleden die al maanden geen vers fruit hebben geproefd, een onderzoeksslak, een 3D-printer, een kist boetseerklei, een vriezer en een schoonmaakrobot. Eens per week vertrekt er een capsule naar de aarde.",
+      "solution": "De wereld heeft vier dagen lang naar een stukje plastic gekeken. Zondagavond ontsnapte slak Turbo, en die at de beroemdste aardbei van het heelal op. Zijn verzorger durfde het niemand te vertellen, printte 's nachts een dubbelganger en hing die tussen de bladeren. Dat ging goed tot donderdagnacht, toen de schoonmaakrobot aan de kas toe was. Van een echte aardbei was hij keurig afgebleven. Maar los plastic, dat ruimt hij op. Wie het filmpje terugkijkt, ziet een half miljoen mensen hartjes sturen naar veertig gram printdraad.",
+      "statements": [
+        {
+          "role": "De technicus",
+          "text": "Onze schoonmaakrobot kent één opdracht: los plastic opruimen. Van eten blijft hij af, sinds het incident met mijn verjaardagstaart. Elke nacht krijgt een andere ruimte een beurt, tot en met het plafond. Donderdagnacht was dat de kas. Een trouwe ziel, maar geen denker."
+        },
+        {
+          "role": "De boordcomputer",
+          "text": "Ik registreer alles. Tussen elf en zeven is er geen enkele mensendeur opengegaan. Alleen het servicedeurtje van de kas klapte om 03.12 uur open en dicht. Dat is veertig centimeter hoog. Niemand heeft mij ernaar gevraagd. Dat registreer ik ook."
+        },
+        {
+          "role": "De fotografe",
+          "text": "Elke dag nam ik één foto van de aardbei. Tot en met zondag werd ze steeds een beetje dikker. Vanaf maandag zijn alle foto's precies gelijk: zelfde glans, zelfde puntje, geen haar verschil. Zo'n geduldig model heb ik nooit eerder gehad."
+        },
+        {
+          "role": "De magazijnmeester",
+          "text": "Ik tel, dus ik besta. Sinds maandag mis ik veertig gram rood draad voor de 3D-printer, en niemand heeft ervoor getekend. De boetseerklei voor de schoolles zit nog keurig dicht in het folie. Aan mijn administratie ligt het dus niet."
+        },
+        {
+          "role": "De slakkenverzorger",
+          "text": "Zondagavond was Turbo twee uur zoek. Ik vond hem in de gang bij de kas. Zijn komkommer liet hij daarna twee dagen liggen. Sindsdien slaapt hij naast mijn bed, in een bakje met een slotje. Ook afgelopen nacht, ik hoorde hem kauwen."
+        },
+        {
+          "role": "De scheepsarts",
+          "text": "Van één hapje aardbei krijgt de piloot bulten zo groot als druiven. Ik zag die huid deze week elke dag: glad als een appel. En mijn vriezer is al twee weken kapot en dichtgeplakt. Daar ligt niets in, behalve een sok."
+        },
+        {
+          "role": "De piloot",
+          "text": "De laatste capsule naar de aarde heb ik zelf uitgezwaaid, en dat was een week geleden. Donderdagavond zette ik in de kas alle ventilatoren uit, tegen het gezoem. Het was er daarna zo stil dat zelfs een pluisje bleef hangen waar het hing."
+        },
+        {
+          "role": "De kok",
+          "text": "Ik beken: woensdag heb ik stiekem aan de aardbei gezeten. Eén tikje met mijn nagel. Het klonk als een lepeltje tegen een beker. En ze rook nergens naar, terwijl ik een radijsje ruik door drie dichte deuren heen."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Wat hing er donderdagavond tussen de bladeren?",
+          "options": [
+            "De echte aardbei",
+            "Een namaakaardbei van klei",
+            "Een namaakaardbei uit de 3D-printer",
+            "Een bijgewerkt radijsje"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Wat is er met de echte aardbei gebeurd?",
+          "options": [
+            "De piloot heeft haar opgegeten",
+            "Ze is met een capsule naar de aarde gegaan",
+            "Ze ligt ingevroren in het lab",
+            "De slak heeft haar opgegeten"
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "Wie of wat haalde het rode ding donderdagnacht weg?",
+          "options": [
+            "De slak",
+            "De schoonmaakrobot",
+            "Een bemanningslid",
+            "Niemand, het zweefde vanzelf weg"
+          ],
+          "correct": 1
+        }
+      ],
+      "hints": [
+        "Kijk nog eens goed naar de foto's. Is de aardbei wel echt in de nacht van donderdag op vrijdag verdwenen?",
+        "De robot raakt geen eten aan. Dat pleit hem alleen vrij als het rode ding ook eten was."
+      ]
+    },
+    "en": {
+      "title": "The Strawberry of Daisy Station",
+      "scenario": "Daisy Station was home to the first strawberry ever to ripen in space. At noon on Friday it was to be picked live on camera, with half a million people watching. At eleven on Thursday night the live feed still showed something red gleaming among the leaves. At seven on Friday morning there was nothing. On board: eight crew who haven't tasted fresh fruit in months, one research snail, a 3D printer, a box of modelling clay, a freezer and a cleaning robot. Once a week a capsule leaves for Earth.",
+      "solution": "For four days the world had been admiring a bit of plastic. On Sunday evening Turbo the snail got out and ate the most famous strawberry in the universe. His keeper didn't dare tell a soul, printed a lookalike overnight and hung it among the leaves. All went well until Thursday night, when the cleaning robot got round to the greenhouse. A real strawberry it would have left alone. Loose plastic, on the other hand, is its whole purpose in life. Watch the footage again and you'll see half a million people sending hearts to forty grams of printer filament.",
+      "statements": [
+        {
+          "role": "The engineer",
+          "text": "Our cleaning robot has exactly one instruction: tidy up loose plastic. It won't touch food, not since the incident with my birthday cake. Each night it does a different room, ceiling included. Thursday night was the greenhouse. A loyal soul, but no great thinker."
+        },
+        {
+          "role": "The ship's computer",
+          "text": "I log everything. Between eleven and seven, not one crew door was opened. Only the service hatch to the greenhouse swung open and shut, at 03:12. It is forty centimetres high. Nobody asked me about this. I have logged that too."
+        },
+        {
+          "role": "The photographer",
+          "text": "I took one picture of the strawberry every day. Up to and including Sunday it got a little plumper each time. From Monday on the pictures are identical: same shine, same tip, not a hair's difference. I've never had such a patient model."
+        },
+        {
+          "role": "The storekeeper",
+          "text": "I count, therefore I am. Since Monday I've been forty grams short of red filament for the 3D printer, and nobody signed for it. The modelling clay for the school lesson is still sealed in its wrapper. So it's not my bookkeeping."
+        },
+        {
+          "role": "The snail keeper",
+          "text": "On Sunday evening Turbo was missing for two hours. I found him in the corridor by the greenhouse. After that he ignored his cucumber for two days. Since then he's slept by my bed in a locked box. Last night too, I heard him munching."
+        },
+        {
+          "role": "The medical officer",
+          "text": "One bite of strawberry gives our pilot lumps the size of grapes. I saw that skin every day this week: smooth as an apple. And my freezer has been broken and taped shut for a fortnight. There's nothing in it except a sock."
+        },
+        {
+          "role": "The pilot",
+          "text": "I waved off the last capsule to Earth myself, and that was a week ago. On Thursday evening I switched off all the fans in the greenhouse because of the humming. So still in there, even a bit of fluff just hung where it was."
+        },
+        {
+          "role": "The cook",
+          "text": "I confess: on Wednesday I had a sneaky feel of the strawberry. One little tap with my fingernail. It sounded like a teaspoon against a mug. And it smelled of nothing at all, though I can smell a radish through three closed doors."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What was hanging among the leaves on Thursday night?",
+          "options": [
+            "The real strawberry",
+            "A fake strawberry made of clay",
+            "A fake strawberry from the 3D printer",
+            "A radish in disguise"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "What happened to the real strawberry?",
+          "options": [
+            "The pilot ate it",
+            "It went to Earth in a capsule",
+            "It's in the lab freezer",
+            "The snail ate it"
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "Who or what took the red thing on Thursday night?",
+          "options": [
+            "The snail",
+            "The cleaning robot",
+            "A member of the crew",
+            "Nobody, it floated off by itself"
+          ],
+          "correct": 1
+        }
+      ],
+      "hints": [
+        "Take another look at the photographs. Did the strawberry really vanish on Thursday night?",
+        "The robot never touches food. That only clears it if the red thing was food."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "proof": "Q1 printed fake: 3 (identical photos since Monday) and 8 (hard, no smell) kill the real strawberry; 8 kills the radish; 4 kills clay (still sealed) and supplies the missing red filament. Q2 snail: 3 dates the loss to Sunday evening or night; 7 kills the capsule (left before that), 6 kills the pilot and the freezer, 5 puts the snail near the greenhouse that very evening, off its food for two days. Q3 robot: 2 kills the crew (no door opened, only the hatch), 5 kills the snail (locked up), 7 kills the air current; 1 says the robot was due in the greenhouse that night but takes only plastic, which fits once Q1 is known. The keeper does not confess, but says nothing untrue.",
+      "traps": "Without 3 or 8 the red thing is assumed to be real, and then 1 wrongly clears the robot. Without 4 the material is a guess. Without 5 the snail looks guilty of Thursday night. Without 7 the capsule and the air current stay open. Without 2 a crew member is the obvious suspect. Without 6 the pilot or the freezer looks likely."
+    }
+  },
+  {
+    "slug": "de-bevroren-molen",
+    "theme": "Crime",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 15,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "nl": {
+      "title": "De bevroren molen",
+      "scenario": "Veilinghuis De Gouden Hamer, acht uur 's ochtends. In het depot staat een lege lijst. De bevroren molen is weg, een schilderijtje dat twee ton waard is en niet groter dan een dienblad. Het regent, dus bijna iedereen heeft een paraplu bij zich, en de koerier staat al klaar met zijn busje. De veiling gaat door, maar iedereen wordt bij de uitgang gecontroleerd. 's Avonds is de zaal leeg en de molen nog steeds zoek. Vier mensen konden 's nachts in het depot: de veilingmeester, de restaurator, de portier en de stagiair.",
+      "solution": "De bevroren molen ging gewoon door de voordeur, ingepakt en met een bon erbij. De restaurator had er 's nachts een vaas tulpen overheen geschilderd, met verf die er met water weer afgaat, en hing het tussen de rommel. Zijn zwager zou het voor een tientje kopen. Maar een mevrouw op rij drie vond de tulpen zo vrolijk dat ze bleef bieden, en de zwager had maar dertig euro bij zich. Nu hangt er twee ton boven een broodtrommel, en wil de restaurator het dolgraag gratis schoonmaken.",
+      "statements": [
+        {
+          "role": "De portier",
+          "text": "Iedereen moest langs mij. Jassen open, tassen open, paraplu's uitgeklapt. Wie met een schilderij naar buiten liep, liet een bon zien, en die klopte elke keer. Ik ben de hele dag niet van mijn kruk geweest. Dat voel ik nu nog."
+        },
+        {
+          "role": "De catalogusmaakster",
+          "text": "In mijn catalogus staan zestig nummers. In de zaal hingen er die ochtend eenenzestig. Er was een 'Vaas met tulpen' bij gekomen, maker onbekend, vanaf tien euro. Iemand had het er met pen onder geschreven. Zoiets doet pijn aan je ogen."
+        },
+        {
+          "role": "De mevrouw van rij drie",
+          "text": "Ik kocht een vaas met tulpen voor vijfendertig euro. Hij hangt boven mijn broodtrommel. Bij het afstoffen werd mijn natte doekje helemaal geel. Maandag komt er iemand van de veiling om hem gratis schoon te maken. Attent, toch?"
+        },
+        {
+          "role": "De conciërge",
+          "text": "Het dakraam van het depot zit al jaren muurvast. De spin die erin woont heeft kleinkinderen. Daarna heb ik het hele depot leeggehaald, kast voor kast, twee keer. Een muizenval, een wandelstok, maar geen molen."
+        },
+        {
+          "role": "De verkoper van de verfwinkel",
+          "text": "Vorige week verkocht ik tubes schoolverf, zogenaamd voor een toneeldecor. En daarbij het fijnste penseeltje dat ik heb, van veertig euro. Daar schildert niemand een decor mee. De klant had een pasje van het veilinghuis, aan een groen koord."
+        },
+        {
+          "role": "De receptioniste",
+          "text": "Bij ons zie je aan het koord wie je voor je hebt. De veilingmeester draagt rood, de stagiair wit. Groen is voor de portier en de restaurator, want op groen zie je geen vlekken. Ik heb blauw. Dat staat bij mijn ogen."
+        },
+        {
+          "role": "De koerier",
+          "text": "Na elke veiling breng ik de pakketten weg voor Parijs en New York. Deze keer mocht er niets mee, geen envelop, zolang de molen zoek was. Ik ben met een leeg busje vertrokken. Dat rammelt verschrikkelijk."
+        },
+        {
+          "role": "De nachtwaker",
+          "text": "Om zes uur 's avonds liet ik de portier uit en om acht uur 's ochtends liet ik hem weer binnen. Ertussenin brandde er achterin licht, tot een uur of twee. Ik hoorde een kraan lopen en iemand zachtjes neuriën."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Hoe verliet het schilderij het gebouw?",
+          "options": [
+            "In een paraplu, langs de portier",
+            "Aan een touw, door het dakraam",
+            "Vermomd als een ander schilderij",
+            "In een pakket van de koerier"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Wie zat erachter?",
+          "options": [
+            "De veilingmeester",
+            "De stagiair",
+            "De portier",
+            "De restaurator"
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "Waar is het schilderij nu?",
+          "options": [
+            "Nog in het depot, goed verstopt",
+            "Bij een koper thuis, aan de muur",
+            "Bij de dader thuis, achter een kast",
+            "Op weg naar een koper in het buitenland"
+          ],
+          "correct": 1
+        }
+      ],
+      "hints": [
+        "In de zaal hing die ochtend iets wat er volgens de papieren niet hoorde te hangen.",
+        "Schoolverf, een heel duur penseeltje en een geel doekje. Wat zit er onder de tulpen?"
+      ]
+    },
+    "en": {
+      "title": "The Frozen Mill",
+      "scenario": "The Golden Gavel auction house, eight in the morning. In the storeroom stands an empty frame. The Frozen Mill is gone, a painting worth two hundred thousand euros and no bigger than a tea tray. It's raining, so nearly everyone has an umbrella, and the courier is already waiting with his van. The auction goes ahead, but everyone is checked on the way out. By evening the room is empty and the mill is still missing. Four people could get into the storeroom at night: the auctioneer, the restorer, the doorman and the intern.",
+      "solution": "The Frozen Mill left by the front door, wrapped up and with a receipt. Overnight the restorer had painted a vase of tulips over it, in paint that comes off with water, and hung it among the junk. His brother-in-law was to buy it for a tenner. But a lady in row three found the tulips so cheerful that she kept on bidding, and the brother-in-law had only brought thirty euros. Now two hundred thousand is hanging above a bread bin, and the restorer is terribly keen to clean it for free.",
+      "statements": [
+        {
+          "role": "The doorman",
+          "text": "Everybody had to get past me. Coats open, bags open, umbrellas up. Anyone walking out with a painting showed me a receipt, and it was right every single time. I didn't leave my stool all day. I can still feel it."
+        },
+        {
+          "role": "The catalogue editor",
+          "text": "There are sixty lots in my catalogue. That morning there were sixty-one on the walls. Someone had added a 'Vase of Tulips', artist unknown, from ten euros, written in at the bottom in ballpoint. It hurts just to look at it."
+        },
+        {
+          "role": "The lady from row three",
+          "text": "I bought a vase of tulips for thirty-five euros. It's hanging above my bread bin. When I dusted it, my damp cloth went all yellow. On Monday someone from the auction house is coming to clean it for free. Isn't that thoughtful?"
+        },
+        {
+          "role": "The caretaker",
+          "text": "The skylight in the storeroom has been stuck fast for years. The spider who lives in it has grandchildren. After that I emptied the whole storeroom, cupboard by cupboard, twice. One mousetrap, one walking stick, no mill."
+        },
+        {
+          "role": "The paint shop assistant",
+          "text": "Last week I sold some tubes of school paint, supposedly for a stage set. And with it the finest little brush I stock, forty euros. Nobody paints scenery with that. The customer had an auction house pass on a green cord."
+        },
+        {
+          "role": "The receptionist",
+          "text": "Here you can tell who's who by the cord on their pass. The auctioneer wears red, the intern white. Green is for the doorman and the restorer, because stains don't show on green. I've got blue. It goes with my eyes."
+        },
+        {
+          "role": "The courier",
+          "text": "After every auction I take the parcels for Paris and New York. This time nothing was allowed out, not so much as an envelope, as long as the mill was missing. I drove off with an empty van. It rattles something awful."
+        },
+        {
+          "role": "The night watchman",
+          "text": "I let the doorman out at six in the evening and let him back in at eight the next morning. In between there was a light on at the back until about two. I heard a tap running and somebody humming softly."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How did the painting leave the building?",
+          "options": [
+            "In an umbrella, past the doorman",
+            "On a rope, out of the skylight",
+            "Disguised as another painting",
+            "In one of the courier's parcels"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Who was behind it?",
+          "options": [
+            "The auctioneer",
+            "The intern",
+            "The doorman",
+            "The restorer"
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "Where is the painting now?",
+          "options": [
+            "Still in the storeroom, well hidden",
+            "At a buyer's home, on the wall",
+            "At the culprit's home, behind a cupboard",
+            "On its way to a buyer abroad"
+          ],
+          "correct": 1
+        }
+      ],
+      "hints": [
+        "That morning something was hanging in the room that shouldn't have been there, according to the paperwork.",
+        "School paint, a very expensive little brush and a yellow cloth. What's underneath the tulips?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "proof": "Q1 disguised: 1 kills the umbrella, 4 kills the skylight, 7 kills the courier's parcels (empty van); 2 (one work too many), 3 (fresh paint that comes off with water) and 5 (school paint with a very fine brush) together show the overpainting. Q2 restorer: 5 ties the paint to a green cord, 6 kills auctioneer (red) and intern (white), 8 kills the doorman (not in the building that night). Q3 on an unsuspecting buyer's wall: 4 kills the storeroom, 7 kills abroad, 1 (only paid-for paintings left) plus 3 (the tulips are on her wall and will only be collected on Monday) kill the culprit's home.",
+      "traps": "Without 2 the lady's tulips seem to be an ordinary purchase. Without 3 everyone assumes the culprit already has the painting. Without 5 or 6 there is no line to the culprit, and without 8 the doorman, who controlled the exit, is the most likely suspect. Without 7 it may have left in a parcel and be abroad, without 4 it may never have left, without 1 it may have been smuggled out."
+    }
+  },
+  {
+    "slug": "de-negende-gast",
+    "theme": "Horror",
+    "difficulty": "medium",
+    "mood": "dark",
+    "minutes": 20,
+    "familyFriendly": false,
+    "tags": [
+      "fear"
+    ],
+    "nl": {
+      "title": "De negende gast",
+      "scenario": "Acht vrienden van vrienden huren een jachthuis in de sneeuw. Lang niet iedereen kent elkaar. De eerste avond wordt er gegeten, gezongen en gelachen. Er staan negen borden op tafel, en niemand zegt er iets van. De volgende ochtend is Mara weg. Haar bed is strak opgemaakt. Haar achternaam blijkt niemand te weten.",
+      "solution": "Mara is niet vertrokken. Vannacht niet, en in oktober ook niet. Toen huurde ze het huis voor een week, gooide op de laatste dag de sleutel in de brievenbus en ging weer naar binnen. Kwam er iemand, dan kroop ze in de smalle ruimte achter de provisiekast. Maar na maanden alleen hoorde ze die avond gelach, en ze zette een bord voor zichzelf neer. Iedereen dacht dat ze bij een ander hoorde. De politie klopt op de achterwand van de kast. Even is het stil. Dan wordt er teruggeklopt.",
+      "statements": [
+        {
+          "role": "De bestuurder van de eerste auto",
+          "text": "Wij waren er als eersten, met z'n vieren in mijn oude stationwagen. De haard brandde al. Attent van de verhuurder, dacht ik nog. Later zag ik Mara in de keuken bezig. Ik nam aan dat ze met de tweede auto was meegekomen."
+        },
+        {
+          "role": "De bestuurder van de tweede auto",
+          "text": "In mijn auto pasten er vier, en we waren met vier. We kwamen een halfuur na de rest. Mara deed de deur open en nam onze jassen aan. Ze had koude handen. Ik dacht: die hoort bij de eerste auto."
+        },
+        {
+          "role": "De fotografe",
+          "text": "Het had twee dagen gesneeuwd toen onze auto als tweede aankwam. Voor ik naar binnen ging, maakte ik een foto. Twee bandensporen, en voetstappen van de auto's naar de voordeur. Verder was de sneeuw overal gaaf. Die foto wordt een ansichtkaart."
+        },
+        {
+          "role": "De vroege vogel",
+          "text": "Om zes uur ging ik hout halen. De sneeuw rond het huis was zo glad als een laken. Geen voetstappen, geen bandensporen, ook niet van de vorige dag. Alles was dichtgesneeuwd. Ik vond het bijna zonde om erdoorheen te lopen."
+        },
+        {
+          "role": "De zangeres",
+          "text": "Toen we begonnen te zingen, sneeuwde het al niet meer. Je zag de sterren. Mara zong tot na middernacht mee, tweede stem. Ze had ook de naamkaartjes geschreven, met een M als een slakkenhuis. Die van mij heb ik bewaard."
+        },
+        {
+          "role": "De snurker",
+          "text": "Omdat ik snurk, sliep ik in het boothuis. Je komt er vanuit de keuken, door een overdekt gangetje. Ik had de grendel er aan de binnenkant op geschoven. Ik was de hele nacht alleen, op een muis na. En die beklaagde zich."
+        },
+        {
+          "role": "De kok",
+          "text": "In de provisiekast vond ik zelfgemaakte jam. Keurige etiketten: 'Marmelade, november' en 'Marmelade, december'. De M was gekruld als een slakkenhuis. Eén potje was half leeg en het lepeltje plakte nog. Heerlijke jam, trouwens."
+        },
+        {
+          "role": "De organisator",
+          "text": "Ik heb de verhuurder gebeld. Hij heeft geen kinderen en geen hulp, en verder heeft niemand een sleutel. Het huis stond leeg sinds oktober, zei hij. Toen zat er een vrouw alleen, een week lang. Haar sleutel lag netjes in de brievenbus."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Hoe kwam Mara in het jachthuis?",
+          "options": [
+            "Ze reed mee in de eerste auto",
+            "Ze reed mee in de tweede auto",
+            "Ze kwam te voet door het bos",
+            "Ze was er eerder dan de anderen"
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "Waar is Mara nu?",
+          "options": [
+            "Te voet op weg naar het dorp",
+            "Nog in het huis",
+            "Opgehaald door een auto",
+            "In het boothuis"
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Wie is Mara?",
+          "options": [
+            "Een huurster van afgelopen herfst",
+            "De dochter van de verhuurder, die er logeerde",
+            "De hulp die het huis in orde had gemaakt",
+            "Een inbreekster die schuilde voor de sneeuw"
+          ],
+          "correct": 0
+        }
+      ],
+      "hints": [
+        "Tel hoeveel mensen er in de twee auto's zaten, en kijk dan naar de sneeuw. Die van de avond én die van de ochtend.",
+        "Vergelijk het handschrift op tafel met het handschrift in de provisiekast. En let op de maanden."
+      ]
+    },
+    "en": {
+      "title": "The Ninth Guest",
+      "scenario": "Eight friends of friends rent a hunting lodge in the snow. Plenty of them have never met. The first evening is all food, singing and laughter. There are nine plates on the table, and nobody mentions it. The next morning Mara is gone. Her bed is neatly made. It turns out nobody knows her surname.",
+      "solution": "Mara hasn't left. Not last night, and not in October either. That was when she rented the lodge for a week, dropped the key in the letterbox on the last day and went back inside. Whenever someone came, she crept into the narrow space behind the pantry. But after months alone she heard laughter that evening, and laid a plate for herself. Everyone assumed she belonged to somebody else. The police knock on the back wall of the pantry. For a moment there is silence. Then something knocks back.",
+      "statements": [
+        {
+          "role": "The driver of the first car",
+          "text": "We got there first, four of us in my old estate car. The fire was already lit. Nice of the owner, I thought. Later on I saw Mara busy in the kitchen. I assumed she'd come in the second car."
+        },
+        {
+          "role": "The driver of the second car",
+          "text": "My car seats four and there were four of us. We got there half an hour after the others. Mara opened the door and took our coats. Her hands were cold. I thought: she must be with the first lot."
+        },
+        {
+          "role": "The photographer",
+          "text": "It had been snowing for two days when we pulled up in the second car. Before I went in, I took a picture. Two sets of tyre tracks, and footprints from the cars to the front door. Everywhere else the snow was untouched. Postcard material."
+        },
+        {
+          "role": "The early riser",
+          "text": "At six I went out for firewood. The snow around the house was as smooth as a bedsheet. No footprints, no tyre tracks, not even yesterday's. It had all been snowed over. It almost seemed a shame to walk through it."
+        },
+        {
+          "role": "The singer",
+          "text": "By the time we started singing, it had stopped snowing. You could see the stars. Mara sang along until after midnight, second voice. She'd written the place cards too, with an M like a snail shell. I kept mine."
+        },
+        {
+          "role": "The snorer",
+          "text": "Because I snore, I slept in the boathouse. You reach it from the kitchen, along a covered passage. I'd bolted the door on the inside. I was alone all night, apart from a mouse. And the mouse complained."
+        },
+        {
+          "role": "The cook",
+          "text": "I found home-made jam in the pantry. Beautiful labels: 'Marmalade, November' and 'Marmalade, December'. The M was curled up like a snail shell. One jar was half empty and the spoon was still sticky. Delicious, by the way."
+        },
+        {
+          "role": "The organiser",
+          "text": "I rang the owner. He has no children and no help, and nobody else has a key. The place had been empty since October, he said. There was a woman staying then, alone, for a week. Her key was in the letterbox, all in order."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How did Mara get to the lodge?",
+          "options": [
+            "She came in the first car",
+            "She came in the second car",
+            "She walked through the woods",
+            "She got there before the others"
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "Where is Mara now?",
+          "options": [
+            "Walking to the village",
+            "Still in the house",
+            "Picked up by a car",
+            "In the boathouse"
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Who is Mara?",
+          "options": [
+            "A tenant from last autumn",
+            "The owner's daughter, who was staying there",
+            "The help who had got the house ready",
+            "A burglar sheltering from the snow"
+          ],
+          "correct": 0
+        }
+      ],
+      "hints": [
+        "Count how many people were in the two cars, then look at the snow. Both in the evening and in the morning.",
+        "Compare the handwriting on the table with the handwriting in the pantry. And mind the months."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "proof": "Q1 already there: 1 (four people, thought she came in car two) plus 2 (four people, thought she came in car one; she opened the door) kill the first and the second car; 3 (only two tyre tracks and the footprints from those cars at the moment she opens the door) kills walking. Q2 still in the house: 5 (snow had stopped, she sang until after midnight) plus 4 (untouched snow at six) kill walking and being picked up; 6 kills the boathouse. Q3 tenant who never left: 5 plus 7 (same curled M on jam from November and December) kill the burglar, who would only just have arrived; 8 kills the daughter and the help and supplies the October tenant.",
+      "traps": "Without 1 or 2 everyone assumes Mara came along in the other car. Without 3 a walk through the woods is still possible. Without 5 she could have left while it was still snowing, so 4 proves nothing. Without 4 she simply walked away in the night. Without 6 the boathouse is the best guess. Without 7 she looks like a burglar. Without 8 the owner's daughter or the help is the logical answer."
+    }
+  },
+  {
+    "slug": "nachttrein-met-vertraging",
+    "theme": "Spionage",
+    "difficulty": "hard",
+    "mood": "mild",
+    "minutes": 25,
+    "familyFriendly": false,
+    "tags": [
+      "crime"
+    ],
+    "nl": {
+      "title": "Nachttrein met vertraging",
+      "scenario": "Winter 1961. In de slaapwagen van de nachttrein ligt attaché Falk te snurken. Als hij wakker wordt, is zijn aktetas leeg: de tekeningen van een geheime motor zijn weg. Aan de grens wordt de trein vijf uur lang doorzocht. Niets. Falk zit woedend op het perron te wachten. In zijn wagon reisden vier anderen: een operazangeres, een schaakmeester, een arts en een wijnhandelaar.",
+      "solution": "Vijf uur lang werd de trein uit elkaar gehaald, terwijl de tekeningen buiten op een bankje koffie zaten te drinken. De schaakmeester had ze 's nachts in de voering van Falks eigen jas genaaid. Want wie fouilleert er nu de bestolene? Scheldend op de douane droeg Falk zijn geheim zelf de grens over. 's Avonds zou een vriendelijke man in een wit jasje hem op de ambassade uit zijn jas helpen. De mooiste zet is er een die je tegenstander voor je doet.",
+      "statements": [
+        {
+          "role": "De slaapwagenconducteur",
+          "text": "Meneer Falk gaf mij om tien uur zijn winterjas om te borstelen. Een beste jas, zwart, zo zwaar als een matras. Daarna hing ik hem op de gang, aan het haakje naast zijn deur. Daar hing hij tot het ontbijt. Iedereen moest erlangs."
+        },
+        {
+          "role": "De douanier",
+          "text": "Vijf uur hebben we gezocht. Elk paneel losgeschroefd, elke koffer leeg, elke zoom van elk operakostuum opengetornd. En de vier verdachten uitgekleed tot op hun sokken. Een van die sokken had een gat. Dat was onze enige vondst."
+        },
+        {
+          "role": "De naaister uit de derde klas",
+          "text": "Om half twee klopte er iemand op mijn coupé. Of ik een naald had, en zwart garen. In het donker zag ik alleen een handschoen, en ik rook menthol. Een kwartier later kreeg ik de naald terug, met een bonbon erbij."
+        },
+        {
+          "role": "De kok van de restauratiewagen",
+          "text": "Ik ken mijn gasten aan hun geur. De zangeres zuigt op mentholpastilles, de schaakmeester smeert menthol op zijn slapen. De arts ruikt naar zeep. En de wijnhandelaar loopt een blokje om voor menthol, want het bederft zijn neus."
+        },
+        {
+          "role": "De pianist van de salonwagen",
+          "text": "Ik speelde die nacht tot drie uur. Vanaf twaalf uur stond de operazangeres naast mijn piano en zong ze het ene lied na het andere. Ze sloeg er niet één over. Mijn vingers deden pijn, maar je zegt geen nee tegen zo'n stem."
+        },
+        {
+          "role": "De machinist",
+          "text": "Het vroor zo hard dat elk raam en elke deur vastzat. Pas aan de grens kregen we ze los, met stoom. Tot die tijd is er niets en niemand die trein uit gegaan. Zelfs de rook had er moeite mee."
+        },
+        {
+          "role": "De secretaresse van Falk",
+          "text": "Meneer Falk zat vijf uur op dat bankje, in zijn jas, met koffie van de douane. Niemand durfde hem iets te vragen. Vanavond moet hij rechtstreeks door naar de ontvangst op de ambassade. Daar slaapt hij ook, het hotel is afgezegd."
+        },
+        {
+          "role": "De telegrafiste van het grensstation",
+          "text": "Na de doorzoeking gaf een van de vier verdachten mij een telegram. 'Voor vanavond werk gevonden. Eén avond maar. Leg wit jasje klaar. Ik sta bij de voordeur.' Welke voordeur, dat stond er niet bij. Ik vroeg het nog, maar ik kreeg een bonbon."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Wie stal de tekeningen?",
+          "options": [
+            "De operazangeres",
+            "De schaakmeester",
+            "De arts",
+            "De wijnhandelaar"
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Waar waren de tekeningen tijdens de doorzoeking?",
+          "options": [
+            "In de zoom van een operakostuum",
+            "Achter een paneel in de trein",
+            "In de voering van Falks jas",
+            "Langs het spoor, uit het raam gegooid"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Waar wilde de dief ze weer ophalen?",
+          "options": [
+            "In de garderobe van de ambassade",
+            "In de hotelkamer van Falk",
+            "Op het station, als Falk weer vertrekt",
+            "Langs het spoor, een dag later"
+          ],
+          "correct": 0
+        }
+      ],
+      "hints": [
+        "Maak een lijst van alles en iedereen die is doorzocht. Wie of wat ontbreekt er?",
+        "Iemand had midden in de nacht zwart garen nodig. Wat was er zwart, en hing er voor het grijpen?"
+      ]
+    },
+    "en": {
+      "title": "Night Train, Delayed",
+      "scenario": "Winter, 1961. In the sleeping car of the night train, attaché Falk is snoring. When he wakes, his briefcase is empty: the drawings of a secret engine have vanished. At the border the train is searched for five hours. Nothing. Falk waits on the platform, furious. Four others were travelling in his carriage: an opera singer, a chess master, a doctor and a wine merchant.",
+      "solution": "For five hours they took the train apart, while the drawings sat outside on a bench drinking coffee. In the night the chess master had sewn them into the lining of Falk's own coat. After all, who searches the man who's been robbed? Cursing the customs men, Falk carried his secret across the border himself. That evening at the embassy, a friendly man in a white jacket would help him out of his coat. The finest move is the one your opponent makes for you.",
+      "statements": [
+        {
+          "role": "The sleeping car attendant",
+          "text": "At ten Mr Falk gave me his winter coat to brush. A fine coat, black, heavy as a mattress. Afterwards I hung it in the corridor, on the hook beside his door. It stayed there until breakfast. Everybody had to pass it."
+        },
+        {
+          "role": "The customs officer",
+          "text": "We searched for five hours. Every panel unscrewed, every suitcase emptied, the hem of every opera costume unpicked. And all four suspects stripped down to their socks. One of those socks had a hole in it. That was our only find."
+        },
+        {
+          "role": "The seamstress in third class",
+          "text": "At half past one somebody knocked at my compartment. Did I have a needle, and black thread? In the dark I saw only a glove, and I smelled menthol. A quarter of an hour later the needle came back, along with a chocolate."
+        },
+        {
+          "role": "The dining car cook",
+          "text": "I know my guests by their smell. The singer sucks menthol drops, the chess master rubs menthol on his temples. The doctor smells of soap. And the wine merchant will cross the street to avoid menthol, because it ruins his nose."
+        },
+        {
+          "role": "The saloon car pianist",
+          "text": "I played until three that night. From midnight on, the opera singer stood beside my piano and sang one song after another. She didn't sit out a single one. My fingers ached, but you don't say no to a voice like that."
+        },
+        {
+          "role": "The engine driver",
+          "text": "It was freezing so hard that every window and every door was stuck fast. We only got them open at the border, with steam. Until then nothing and nobody left that train. Even the smoke had trouble getting out."
+        },
+        {
+          "role": "Falk's secretary",
+          "text": "Mr Falk sat on that bench for five hours, in his coat, with coffee from the customs men. Nobody dared ask him a thing. Tonight he has to go straight on to the reception at the embassy. He's sleeping there too, the hotel is cancelled."
+        },
+        {
+          "role": "The telegraph clerk at the border",
+          "text": "After the search, one of the four suspects handed me a telegram. 'Found work for tonight. One evening only. Have white jacket ready. Will be at front door.' It didn't say which front door. I did ask, but all I got was a chocolate."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Who stole the drawings?",
+          "options": [
+            "The opera singer",
+            "The chess master",
+            "The doctor",
+            "The wine merchant"
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Where were the drawings during the search?",
+          "options": [
+            "In the hem of an opera costume",
+            "Behind a panel on the train",
+            "In the lining of Falk's coat",
+            "Beside the track, thrown from a window"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Where did the thief plan to collect them?",
+          "options": [
+            "In the cloakroom at the embassy",
+            "In Falk's hotel room",
+            "At the station, when Falk leaves again",
+            "Beside the track, a day later"
+          ],
+          "correct": 0
+        }
+      ],
+      "hints": [
+        "List everything and everyone that was searched. Who or what is missing?",
+        "In the middle of the night somebody needed black thread. What was black, and hanging within easy reach?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "proof": "Q1 chess master: 3 (menthol, half past one, sewing) plus 4 kill doctor and wine merchant; 5 kills the singer (at the piano from midnight to three). Q2 Falk's coat: 2 kills costume and panel, 6 kills the window; 3 (black thread) plus 1 (black coat unguarded in the corridor all night) plus 7 (Falk sat outside in that coat, unsearched) give the answer. Q3 embassy cloakroom: 7 kills the hotel (cancelled) and says where the coat goes tonight; 6 kills the trackside; 8 (work for tonight only, in a white jacket at a front door) kills the station on another day and completes it. The chocolate links the needle borrower (3) to the telegram (8).",
+      "traps": "Without 5 the singer looks guilty: menthol and costumes to sew. Without 4 the smell means nothing. Without 1 nobody links the black thread to Falk's coat. Without 2 or 6 the drawings may be anywhere in or outside the train. Without 7 people assume Falk was searched too and that he is going to a hotel. Without 8 the thief may just as well wait at the station until Falk travels on. Without 3 there is no sewing and no trace of the thief."
+    }
+  },
+  {
+    "slug": "tien-over-negen",
+    "theme": "Mysterie",
+    "difficulty": "hard",
+    "mood": "dark",
+    "minutes": 25,
+    "familyFriendly": false,
+    "tags": [
+      "death",
+      "accident"
+    ],
+    "nl": {
+      "title": "Tien over negen",
+      "scenario": "Op het eiland Schorrezand krijgt het havenlogement een nieuwe pachter. De regel is honderd jaar oud: een bod telt zolang de toren nog geen negen heeft geslagen. Er zijn vier bieders: de bakker, de waardin, de vishandelaar en de schoolmeester. De toren slaat negen. Vlak daarna wordt klokkenmaker Abel dood gevonden, onder aan de torentrap. Zijn horloge is bij de val blijven stilstaan. Op tien over negen.",
+      "solution": "Abels horloge had gelijk. De toren loog. De vishandelaar wachtte op geld dat pas om vijf over negen met de boot kwam, en zette daarom de torenklok een halfuur terug. Het hele eiland trapte erin, op één man na. Abel hoorde onder het eten voor de tweede keer die avond half negen slaan, en zoiets kon hij niet laten rusten. In het donker zag hij het luik niet dat de vishandelaar had laten openstaan. Niemand wilde hem dood hebben. Hij stierf omdat hij een klok die loog niet kon laten hangen.",
+      "statements": [
+        {
+          "role": "De schipper van de veerboot",
+          "text": "Ik vaar op mijn eigen horloge en verder luister ik naar niemand. Precies op tijd gooide ik los voor de laatste overtocht. Op datzelfde moment begon de toren te slaan. Ik telde er negen, spuugde in het water en voer weg."
+        },
+        {
+          "role": "De jongen van de kade",
+          "text": "Ik heb de dienstregeling zelf op de paal geplakt. De laatste boot komt aan om vijf over negen en vertrekt weer om half tien. Gisteren stapte er niemand uit. Er kwam alleen een kistje van de bank mee, en dat was zo opgehaald."
+        },
+        {
+          "role": "De oma met de radio",
+          "text": "Elke avond luister ik naar het nieuws van negen uur. Het nieuws was al afgelopen, het weerbericht ook (windstil en helder), en mijn thee was koud toen de toren eindelijk negen sloeg. Ik heb de radio nog een tik gegeven."
+        },
+        {
+          "role": "De leerjongen van Abel",
+          "text": "We zaten te eten toen de toren het halve uur sloeg. Abel hield op met kauwen, pakte zijn bril en liep de deur uit, zonder een woord. Opwinden hoefde niet, dat had hij maandag al gedaan, zoals elke maandag. Zijn soep staat er nog."
+        },
+        {
+          "role": "De koster",
+          "text": "Abel had een eigen torensleutel. De andere hangt in het reddinghuisje, voor als het stormt, en alleen de reddingsploeg weet achter welke plank. Drie van de vier bieders zitten bij de ploeg. De schoolmeester niet, die wordt al zeeziek in bad."
+        },
+        {
+          "role": "De dochter van de bakker",
+          "text": "Mijn vader en ik hebben die avond tot half negen brood gebakken, zij aan zij. Daarna zaten we samen op de eerste rij in de zaal. Hij was zo zenuwachtig dat hij mijn hand niet losliet. Hij zit nog onder het meel."
+        },
+        {
+          "role": "De notaris",
+          "text": "De waardin bracht haar geld al om vijf uur en schonk daarna de hele avond koffie in de zaal. Eén ander bod kwam pas vlak voordat de toren sloeg. Natte laarzen, en splinternieuwe biljetten met het bandje van de bank er nog om."
+        },
+        {
+          "role": "De postbode",
+          "text": "Ik heb hem gevonden. De toren was net uitgeslagen, maar zijn handen waren al koud. In zijn zakken zaten een zaklamp en een schroevendraaier. Geen briefje, en post had Abel al weken niet gehad. Ik kan het weten."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Hoe laat was het werkelijk toen de toren negen sloeg?",
+          "options": [
+            "Precies negen uur",
+            "Kwart over negen",
+            "Half tien",
+            "Tien uur"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Wie had die avond aan de torenklok gezeten?",
+          "options": [
+            "De vishandelaar",
+            "De schoolmeester",
+            "De bakker",
+            "De waardin"
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Waarom klom Abel de toren in?",
+          "options": [
+            "Hij was erheen gelokt met een briefje",
+            "Hij moest de klok opwinden",
+            "Hij moest de stormklok luiden",
+            "Hij wilde de klok gelijkzetten"
+          ],
+          "correct": 3
+        }
+      ],
+      "hints": [
+        "Iedereen gelooft de toren. Maar wie heeft er die avond nog meer op de tijd gelet?",
+        "Wie had er iets aan als het wat later negen uur werd? En welke man op het eiland zou het meteen horen?"
+      ]
+    },
+    "en": {
+      "title": "Ten Past Nine",
+      "scenario": "On the island of Saltmarsh the harbour inn is getting a new tenant. The rule is a hundred years old: a bid counts as long as the tower hasn't yet struck nine. There are four bidders: the baker, the landlady, the fishmonger and the schoolmaster. The tower strikes nine. Moments later Abel the clockmaker is found dead at the foot of the tower stairs. His watch stopped when he fell. At ten past nine.",
+      "solution": "Abel's watch was right. The tower was lying. The fishmonger was waiting for money that wouldn't arrive until the five past nine boat, so he put the tower clock back half an hour. The whole island fell for it, except one man. Over supper Abel heard half past eight strike for the second time that evening, and he couldn't let a thing like that rest. In the dark he didn't see the trapdoor the fishmonger had left open. Nobody wanted him dead. He died because he couldn't leave a lying clock alone.",
+      "statements": [
+        {
+          "role": "The ferry skipper",
+          "text": "I sail by my own watch and I listen to nobody. I cast off for the last crossing exactly on time. At that very moment the tower began to strike. I counted nine, spat in the water and off I went."
+        },
+        {
+          "role": "The boy from the quay",
+          "text": "I stuck the timetable on the post myself. The last boat gets in at five past nine and leaves again at half past. Nobody got off yesterday. There was only a little chest from the bank, and that was collected in no time."
+        },
+        {
+          "role": "The grandmother with the radio",
+          "text": "I listen to the nine o'clock news every evening. The news was over, so was the weather (calm and clear), and my tea was cold by the time the tower finally struck nine. I actually gave the radio a slap."
+        },
+        {
+          "role": "Abel's apprentice",
+          "text": "We were at supper when the tower struck the half hour. Abel stopped chewing, picked up his glasses and walked out without a word. It didn't need winding, he'd done that on Monday, same as every Monday. His soup is still there."
+        },
+        {
+          "role": "The verger",
+          "text": "Abel had his own key to the tower. The other hangs in the lifeboat shed, in case of storms, and only the lifeboat crew know where. Three of the four bidders are in the crew. Not the schoolmaster, he gets seasick in the bath."
+        },
+        {
+          "role": "The baker's daughter",
+          "text": "My father and I were baking bread that evening until half past eight, side by side. After that we sat together in the front row in the hall. He was so nervous he wouldn't let go of my hand. He's still covered in flour."
+        },
+        {
+          "role": "The notary",
+          "text": "The landlady brought her money at five and then poured coffee in the hall all evening. One other bid came in only just before the tower struck. Wet boots, and brand-new banknotes with the bank's paper band still round them."
+        },
+        {
+          "role": "The postman",
+          "text": "I'm the one who found him. The tower had only just finished striking, but his hands were already cold. In his pockets were a torch and a screwdriver. No note, and Abel hadn't had any post for weeks. I'd know."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What time was it really when the tower struck nine?",
+          "options": [
+            "Nine o'clock exactly",
+            "A quarter past nine",
+            "Half past nine",
+            "Ten o'clock"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Who had tampered with the tower clock that evening?",
+          "options": [
+            "The fishmonger",
+            "The schoolmaster",
+            "The baker",
+            "The landlady"
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Why did Abel climb the tower?",
+          "options": [
+            "He was lured there with a note",
+            "He had to wind the clock",
+            "He had to ring the storm bell",
+            "He wanted to put the clock right"
+          ],
+          "correct": 3
+        }
+      ],
+      "hints": [
+        "Everybody believes the tower. But who else was keeping an eye on the time that evening?",
+        "Who stood to gain if nine o'clock came a little later? And which man on the island would hear it at once?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "proof": "Q1 half past nine: 1 (the tower strikes as the last boat leaves, exactly on time) plus 2 (that boat leaves at half past nine) give the time and kill a quarter past nine and ten; 3 also kills nine exactly (news and weather were already over); 8 (cold hands) fits a fall at ten past nine. Q2 fishmonger: 5 kills the schoolmaster (did not know where the key is), 6 kills the baker, 7 kills the landlady; 2 plus 7 give the motive (bank money that came with the late boat, handed in just in time). Q3 putting the clock right: 4 kills winding (done on Monday), 8 kills the note, 3 kills the storm bell (calm and clear); Abel left the moment the half hour struck (4; in fact the second half past eight that evening, at nine o'clock real time), with a screwdriver (8), while the clock was wrong (Q1).",
+      "traps": "Without 1 or 2 the group knows the clock was slow, but not by how much. Without 3 everyone trusts the tower and distrusts Abel's watch, and the storm bell stays possible. Without 5 the schoolmaster stays in the race, without 6 the baker, without 7 the landlady. Without 7 nobody sees what the delay was good for. Without 4 it looks like his weekly winding round. Without 8 everyone suspects a trap with a note."
+    }
+  }
+]

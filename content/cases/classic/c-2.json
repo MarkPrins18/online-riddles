@@ -1,0 +1,671 @@
+[
+  {
+    "slug": "stilte-op-de-radio",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 12,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Radiostilte",
+      "scenario": "Om drie uur 's nachts valt een radiozender uit. Binnen vijf minuten bellen er honderden woedende luisteraars. 'Waar zat u naar te luisteren?' vraagt de telefonist. Dat vinden ze allemaal een rare vraag. Niemand heeft de laatste uren ook maar iets gehoord. Maar het moet wel nú weer aan.",
+      "solution": "De zender draait de hele nacht het geluid van regen, voor mensen die slecht slapen. Alle bellers lagen dus te slapen met de radio aan. Toen de regen ineens ophield, schrokken ze wakker. Niet van een geluid, maar van de stilte. En zonder regen kregen ze de slaap niet meer te pakken.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De luisteraars lagen te slapen"
+        },
+        {
+          "kind": "core",
+          "text": "De zender zendt een geluid uit om bij te slapen"
+        },
+        {
+          "kind": "core",
+          "text": "Ze werden wakker doordat het stil werd"
+        },
+        {
+          "kind": "detail",
+          "text": "Het is het geluid van regen"
+        }
+      ],
+      "hints": [
+        "Waarom weet niemand wat er op de radio was?",
+        "Wat deden al die mensen om vijf voor drie?",
+        "Je kunt ook wakker schrikken van iets wat ophoudt."
+      ]
+    },
+    "en": {
+      "title": "Dead Air",
+      "scenario": "At three in the morning a radio station goes off the air. Within five minutes, hundreds of furious listeners are on the phone. 'What were you listening to?' asks the operator. They all find that an odd question. None of them has heard a thing for hours. But it has to come back on, right now.",
+      "solution": "All night long the station plays the sound of rain, for people who have trouble sleeping. So every one of the callers was fast asleep with the radio on. When the rain suddenly stopped, they woke with a start. Not because of a noise, but because of the silence. And without the rain, they couldn't drop off again.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The listeners were asleep"
+        },
+        {
+          "kind": "core",
+          "text": "The station broadcasts a sound that helps people sleep"
+        },
+        {
+          "kind": "core",
+          "text": "They woke up because it went quiet"
+        },
+        {
+          "kind": "detail",
+          "text": "It is the sound of rain"
+        }
+      ],
+      "hints": [
+        "Why can't anyone say what was on the radio?",
+        "What were all those people doing at five to three?",
+        "You can also be startled awake by something that stops."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Ze werden niet wakker van geluid, maar van stilte.",
+      "clue": "Drie uur 's nachts, en niemand heeft iets gehoord.",
+      "alternative": "Een geheime zender of een gemiste uitslag: dan zouden de bellers juist precies weten wat er op was."
+    }
+  },
+  {
+    "slug": "lachen-op-de-tweede-rij",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 12,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Lachen op de tweede rij",
+      "scenario": "Het is 1924. In de bioscoop draait een liefdesdrama. De held knielt bij zijn stervende geliefde, neemt haar hand en zegt iets. De hele zaal snikt. Alleen op de tweede rij zitten drie zussen te schudden van het lachen. Zij zijn de enigen die hem hebben verstaan.",
+      "solution": "Het is een stomme film, dus niemand hoort wat de held zegt. Op het tekstbord staat: 'Ik zal altijd van je houden.' Maar de drie zussen zijn doof en kunnen liplezen. Zij zien wat de acteur echt zegt: 'Schiet eens op met doodgaan, mijn been slaapt en ik heb trek in haring.'",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Het is een film zonder geluid"
+        },
+        {
+          "kind": "core",
+          "text": "De zussen kunnen liplezen"
+        },
+        {
+          "kind": "core",
+          "text": "De acteur zegt iets heel anders dan het publiek denkt"
+        },
+        {
+          "kind": "detail",
+          "text": "De zussen zijn doof"
+        },
+        {
+          "kind": "detail",
+          "text": "Het publiek leest de tekst op een bord in beeld"
+        }
+      ],
+      "hints": [
+        "Wat is er in 1924 anders aan een film?",
+        "Hoe kun je iemand verstaan zonder hem te horen?",
+        "De zussen kijken niet naar zijn ogen, maar naar zijn mond."
+      ]
+    },
+    "en": {
+      "title": "Laughter in the Second Row",
+      "scenario": "It's 1924. The cinema is showing a love story. The hero kneels beside his dying sweetheart, takes her hand and says something. The whole house is sobbing. Only in the second row, three sisters are shaking with laughter. They are the only ones who understood what he said.",
+      "solution": "It's a silent film, so nobody can hear the hero. The caption reads: 'I will love you always.' But the three sisters are deaf, and they can lip-read. They see what the actor is really saying: 'Do hurry up and die, my leg's gone to sleep and I'm dying for a herring.'",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The film has no sound"
+        },
+        {
+          "kind": "core",
+          "text": "The sisters can lip-read"
+        },
+        {
+          "kind": "core",
+          "text": "The actor says something quite different from what the audience thinks"
+        },
+        {
+          "kind": "detail",
+          "text": "The sisters are deaf"
+        },
+        {
+          "kind": "detail",
+          "text": "The audience reads the words on a caption"
+        }
+      ],
+      "hints": [
+        "What was different about films in 1924?",
+        "How can you understand someone without hearing them?",
+        "The sisters aren't watching his eyes. They're watching his mouth."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De zussen missen niets: ze krijgen juist meer mee dan de rest van de zaal.",
+      "clue": "Het jaartal, en het woord 'verstaan'.",
+      "alternative": "Ze spreken de taal van de acteur: kan niet, want in een stomme film hoor je geen taal. Is wel een goede tussenstap."
+    }
+  },
+  {
+    "slug": "een-kamer-te-veel",
+    "theme": "Sci-Fi",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 14,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Een kamer te veel",
+      "scenario": "Emma's nieuwe robotstofzuiger tekent een plattegrond van haar huis. Op die kaart zit naast de gang een kamer die niet bestaat. Hij is even groot als de gang zelf. Emma klopt op de muur: massief. Daarachter ligt gewoon de tuin. Een maand later verkoopt ze een erfstuk van haar tante. De volgende dag is de kamer van de kaart verdwenen.",
+      "solution": "In de gang stond een grote oude spiegel, tot op de grond. De stofzuiger zoekt zijn weg met een lichtstraaltje, en dat kaatste terug. Zo zag hij in de spiegel nog een gang, en die tekende hij er netjes bij. Emma verkocht de spiegel, en toen was de muur ook voor de stofzuiger gewoon een muur.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Er stond een grote spiegel in de gang"
+        },
+        {
+          "kind": "core",
+          "text": "De stofzuiger zag het spiegelbeeld aan voor een echte kamer"
+        },
+        {
+          "kind": "core",
+          "text": "Het erfstuk dat ze verkocht was die spiegel"
+        },
+        {
+          "kind": "detail",
+          "text": "De stofzuiger zoekt zijn weg met licht"
+        }
+      ],
+      "hints": [
+        "Is het toeval dat de kamer net zo groot is als de gang?",
+        "Hoe komt een stofzuiger erachter waar de muren staan?",
+        "Het erfstuk hing of stond in de gang, en Emma keek er elke ochtend even in."
+      ]
+    },
+    "en": {
+      "title": "One Room Too Many",
+      "scenario": "Emma's new robot vacuum draws a floor plan of her house. Next to the hall it shows a room that doesn't exist, the same size as the hall itself. Emma knocks on the wall: solid. Behind it is just the garden. A month later she sells her aunt's heirloom. The next day, the room is gone from the map.",
+      "solution": "In the hall stood a big old mirror that reached down to the floor. The vacuum finds its way with a little beam of light, and the beam bounced back. In the mirror it saw a second hall, and it neatly added that to the map. Then Emma sold the mirror, and to the vacuum the wall was just a wall.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "There was a big mirror in the hall"
+        },
+        {
+          "kind": "core",
+          "text": "The vacuum took the reflection for a real room"
+        },
+        {
+          "kind": "core",
+          "text": "The heirloom she sold was that mirror"
+        },
+        {
+          "kind": "detail",
+          "text": "The vacuum finds its way using light"
+        }
+      ],
+      "hints": [
+        "Is it a coincidence that the room is as big as the hall?",
+        "How does a vacuum work out where the walls are?",
+        "The heirloom was in the hall, and Emma glanced into it every morning."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De kamer is geen verborgen ruimte maar een spiegelbeeld.",
+      "clue": "Precies zo groot als de gang, en weg zodra het erfstuk weg is.",
+      "alternative": "Een dichtgemetselde kamer: kan niet, want achter de muur ligt de tuin. Een storing verklaart niet waarom de verkoop helpt."
+    }
+  },
+  {
+    "slug": "slechtste-portret-van-het-rijk",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 14,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Het slechtste portret van het rijk",
+      "scenario": "Lang geleden schildert een hofschilder de jonge koning. Het lijkt nergens op: verkeerde neus, verkeerde kin, verkeerd haar. De koning is dolblij. Hij betaalt dubbel en laat kopieën ophangen in elke herberg en op elk marktplein. Zijn onderdanen vinden hem niet knap. Maar gek genoeg weet hij altijd precies wat een brood kost.",
+      "solution": "De koning wilde weten hoe zijn volk echt leefde. Daarom ging hij vaak in gewone kleren naar de markt en luisterde hij in herbergen naar de gesprekken. Foto's bestonden nog niet, dus de mensen kenden zijn gezicht alleen van schilderijen. Hoe slechter het portret leek, hoe veiliger hij kon rondlopen. Hij had er dan ook zelf om gevraagd.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Het portret lijkt expres niet"
+        },
+        {
+          "kind": "core",
+          "text": "De koning wil niet herkend worden"
+        },
+        {
+          "kind": "core",
+          "text": "Hij loopt stiekem als gewone man tussen zijn volk"
+        },
+        {
+          "kind": "detail",
+          "text": "De mensen kenden zijn gezicht alleen van schilderijen"
+        }
+      ],
+      "hints": [
+        "Wat heb je aan een portret dat niet lijkt?",
+        "Hoe zou een koning weten wat brood kost?",
+        "Als iedereen naar het verkeerde gezicht uitkijkt, kun je zelf overal komen."
+      ]
+    },
+    "en": {
+      "title": "The Worst Portrait in the Realm",
+      "scenario": "Long ago, a court painter paints the young king. It looks nothing like him: wrong nose, wrong chin, wrong hair. The king is thrilled. He pays double and has copies hung in every inn and on every market square. His subjects don't think much of his looks. But oddly enough, he always knows exactly what a loaf of bread costs.",
+      "solution": "The king wanted to know how his people really lived. So he often went to market in plain clothes and sat in inns, listening. There were no photographs yet, and people knew his face only from paintings. The worse the portrait, the more safely he could walk around. In fact, he had asked for it to be bad.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The portrait is wrong on purpose"
+        },
+        {
+          "kind": "core",
+          "text": "The king doesn't want to be recognised"
+        },
+        {
+          "kind": "core",
+          "text": "He secretly walks among his people as an ordinary man"
+        },
+        {
+          "kind": "detail",
+          "text": "People knew his face only from paintings"
+        }
+      ],
+      "hints": [
+        "What good is a portrait that looks nothing like you?",
+        "How would a king know the price of bread?",
+        "If everyone is looking out for the wrong face, you can go anywhere."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het portret moest hem niet laten zien, maar verbergen.",
+      "clue": "De koning weet wat brood kost, en het portret hangt juist op markten en in herbergen.",
+      "alternative": "IJdelheid of een grap: verklaart niet waarom hij het overal ophangt. Angst voor een aanslag komt dicht in de buurt, maar verklaart het brood niet."
+    }
+  },
+  {
+    "slug": "willem-staat-er-dubbel-op",
+    "theme": "Mysterie",
+    "difficulty": "hard",
+    "mood": "mild",
+    "minutes": 15,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Willem staat er twee keer op",
+      "scenario": "Op een schoolfoto uit 1923 staat Willem helemaal links, keurig in de houding. Helemaal rechts staat hij nog een keer, met zijn pet scheef en zijn mond wijd open. Hij had geen tweelingbroer. Er is niets geknipt of geplakt, en het is echt maar één foto. Wel is die meer dan een meter breed.",
+      "solution": "Om driehonderd leerlingen op één foto te krijgen, gebruikte de fotograaf een camera die langzaam van links naar rechts draaide. Zodra de lens Willem voorbij was, rende hij achter de rijen langs naar de andere kant. Hij was net op tijd. Daarom staat hij rechts met een scheve pet naar adem te happen.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De foto werd niet in één tel gemaakt, maar langzaam van links naar rechts"
+        },
+        {
+          "kind": "core",
+          "text": "Willem rende intussen naar de andere kant"
+        },
+        {
+          "kind": "detail",
+          "text": "De camera draaide langzaam rond"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij rende achter de groep langs, daarom hijgt hij"
+        }
+      ],
+      "hints": [
+        "Waarom zou Willem rechts zijn mond openhebben?",
+        "Hoe zou een fotograaf vroeger zo'n brede foto maken?",
+        "De linkerkant van de foto is ouder dan de rechterkant."
+      ]
+    },
+    "en": {
+      "title": "William Is in It Twice",
+      "scenario": "In a school photograph from 1923, William stands at the far left, straight as a post. At the far right he stands again, cap crooked and mouth wide open. He had no twin. Nothing has been cut or pasted, and it really is just one photograph. It is, however, more than a metre wide.",
+      "solution": "To fit three hundred pupils into one picture, the photographer used a camera that turned slowly from left to right. As soon as the lens had passed William, he ran behind the rows to the other end. He got there just in time. That's why, on the right, his cap is crooked and he's gasping for air.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The photo wasn't taken in an instant, but slowly from left to right"
+        },
+        {
+          "kind": "core",
+          "text": "Meanwhile William ran to the other end"
+        },
+        {
+          "kind": "detail",
+          "text": "The camera turned slowly"
+        },
+        {
+          "kind": "detail",
+          "text": "He ran behind the group, which is why he's out of breath"
+        }
+      ],
+      "hints": [
+        "Why would William have his mouth open on the right?",
+        "How might a photographer in those days take such a wide picture?",
+        "The left side of the photo is older than the right side."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Een foto is geen moment: deze duurde lang genoeg om een sprintje te trekken.",
+      "clue": "De breedte van de foto, de scheve pet en de open mond.",
+      "alternative": "Dubbele belichting: dan zou de rest van de groep ook dubbel of vaag zijn, en verklaart de scheve pet niets."
+    }
+  },
+  {
+    "slug": "eens-in-tien-jaar-thuis",
+    "theme": "Mysterie",
+    "difficulty": "hard",
+    "mood": "mild",
+    "minutes": 18,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Eens in de tien jaar naar huis",
+      "scenario": "De boeren in het dal zijn wanhopig. De burgemeester smeekt iedereen om zuinig te zijn. Maar de oude Tomás trekt zijn nette pak aan. Voor het eerst in tien jaar kan hij weer door de straat lopen waar hij geboren is, helemaal tot aan zijn voordeur. De buren gunnen het hem, maar hopen dat het morgen voorbij is.",
+      "solution": "Tomás' geboortedorp ligt op de bodem van een stuwmeer. Toen hij jong was, moest iedereen vertrekken en liep het dal onder water. Alleen als het maandenlang niet regent, zakt het meer zo ver dat de straten en muren weer bovenkomen. Dus juist als het hele dal om regen smeekt, kan Tomás even naar huis.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Zijn oude dorp ligt normaal onder water"
+        },
+        {
+          "kind": "core",
+          "text": "Het is extreem droog"
+        },
+        {
+          "kind": "core",
+          "text": "Door de droogte komt het dorp weer tevoorschijn"
+        },
+        {
+          "kind": "detail",
+          "text": "Het dorp verdween toen er een stuwmeer werd aangelegd"
+        }
+      ],
+      "hints": [
+        "Waar zijn de boeren zo wanhopig over?",
+        "Waarom kan Tomás er de rest van de tijd niet komen? Niemand verbiedt het hem.",
+        "Normaal zou hij een boot nodig hebben, en een duikpak."
+      ]
+    },
+    "en": {
+      "title": "Home Once Every Ten Years",
+      "scenario": "The farmers in the valley are desperate. The mayor begs everyone not to waste anything. But old Tomás puts on his best suit. For the first time in ten years he can walk down the street where he was born, right up to his own front door. The neighbours are happy for him, but hope it's over tomorrow.",
+      "solution": "The village where Tomás was born lies at the bottom of a reservoir. When he was young, everyone had to leave and the valley was flooded. Only when it hasn't rained for months does the lake drop far enough for the streets and walls to show again. So just when the whole valley is begging for rain, Tomás can go home for a while.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "His old village is normally under water"
+        },
+        {
+          "kind": "core",
+          "text": "There is an extreme drought"
+        },
+        {
+          "kind": "core",
+          "text": "The drought makes the village reappear"
+        },
+        {
+          "kind": "detail",
+          "text": "The village disappeared when a reservoir was built"
+        }
+      ],
+      "hints": [
+        "What are the farmers so desperate about?",
+        "Why can't Tomás go there the rest of the time? Nobody forbids it.",
+        "Normally he'd need a boat, and a diving suit."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De ramp van iedereen is zijn enige kans om thuis te komen.",
+      "clue": "Wanhopige boeren, zuinig zijn, en eens in de tien jaar.",
+      "alternative": "Een grens of verboden gebied dat even opengaat: verklaart niet waarom de boeren wanhopig zijn en hopen dat het snel voorbij is."
+    }
+  },
+  {
+    "slug": "pop-voor-het-raam",
+    "theme": "Horror",
+    "difficulty": "medium",
+    "mood": "intense",
+    "minutes": 12,
+    "familyFriendly": false,
+    "tags": [
+      "fear",
+      "accident"
+    ],
+    "open": true,
+    "nl": {
+      "title": "De pop voor het raam",
+      "scenario": "Voor het raam aan de overkant zit een oude pop. Elke ochtend zit ze anders. Benen over elkaar. Arm omhoog. Hoofd scheef. Femke woont ertegenover en vindt dat heel gewoon. Maar op een dinsdag zit de pop nog precies zo als op maandag. Femke belt meteen een ambulance.",
+      "solution": "Aan de overkant woont mevrouw Smit, alleen en slecht ter been. Ze heeft iets afgesproken met Femke: elke ochtend zet ik de pop anders neer, dan weet jij dat ik op ben. Die dinsdag zat de pop nog hetzelfde. Mevrouw Smit was 's nachts gevallen en kon niet bij de telefoon. De ambulance was op tijd.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Iemand verzet de pop elke ochtend"
+        },
+        {
+          "kind": "core",
+          "text": "Het is een teken dat het goed gaat met die persoon"
+        },
+        {
+          "kind": "core",
+          "text": "Nu de pop niet verzet is, moet er iets gebeurd zijn"
+        },
+        {
+          "kind": "detail",
+          "text": "Femke en haar overbuurvrouw hadden dat afgesproken"
+        },
+        {
+          "kind": "detail",
+          "text": "De overbuurvrouw was gevallen"
+        }
+      ],
+      "hints": [
+        "Wat is hier erger: dat de pop beweegt, of dat ze stil blijft zitten?",
+        "Wie zet de pop elke ochtend anders neer, en voor wie?",
+        "De pop zwaait eigenlijk elke dag: met mij is alles goed."
+      ]
+    },
+    "en": {
+      "title": "The Doll in the Window",
+      "scenario": "In the window across the street sits an old doll. Every morning she's sitting differently. Legs crossed. One arm up. Head to one side. Fay lives opposite and finds that perfectly normal. But one Tuesday the doll is sitting exactly as she was on Monday. Fay calls an ambulance at once.",
+      "solution": "Mrs Smith lives across the street, alone and unsteady on her feet. She and Fay have an agreement: every morning I'll move the doll, so you know I'm up. That Tuesday the doll hadn't changed. Mrs Smith had fallen in the night and couldn't reach the phone. The ambulance got there in time.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Someone moves the doll every morning"
+        },
+        {
+          "kind": "core",
+          "text": "It's a sign that this person is all right"
+        },
+        {
+          "kind": "core",
+          "text": "Now that the doll hasn't been moved, something must have happened"
+        },
+        {
+          "kind": "detail",
+          "text": "Fay and her neighbour had agreed on it"
+        },
+        {
+          "kind": "detail",
+          "text": "The neighbour had fallen"
+        }
+      ],
+      "hints": [
+        "Which is worse here: that the doll moves, or that she stays still?",
+        "Who moves the doll every morning, and for whom?",
+        "Every day the doll is really waving: all is well with me."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Niet de bewegende pop is eng, maar de pop die stil blijft zitten.",
+      "clue": "Femke is niet bang voor de beweging en belt pas als die uitblijft.",
+      "alternative": "Iemand wordt vastgehouden en seint met de pop: dan had Femke veel eerder gebeld."
+    }
+  },
+  {
+    "slug": "eenentwintig-keer-klik",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 12,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Eenentwintig keer klik",
+      "scenario": "Het is 1965. De nieuwe burgemeester zit stijf als een plank voor de camera. Fotograaf Bram drukt twintig keer af. 'Klaar!' roept hij. De burgemeester zucht en begint te lachen. Snel pakt Bram een andere camera: klik. Die foto hangt nu in het stadhuis. Van de eerste twintig is er niet één gelukt, en dat wist Bram van tevoren.",
+      "solution": "In de eerste camera zat geen filmrolletje. Bram weet dat bijna iedereen verstijft zodra er een camera op hem gericht is. Dus doet hij alsof, net zo lang tot het zogenaamd klaar is. Dan zakken de schouders, komt de lach, en maakt hij met zijn andere camera de enige echte foto.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De eerste twintig keer was nep: er zat geen film in de camera"
+        },
+        {
+          "kind": "core",
+          "text": "Mensen verstijven als ze weten dat ze op de foto gaan"
+        },
+        {
+          "kind": "core",
+          "text": "De echte foto maakte hij toen de burgemeester dacht dat het klaar was"
+        },
+        {
+          "kind": "detail",
+          "text": "Bram doet dit bij al zijn klanten"
+        }
+      ],
+      "hints": [
+        "Wat verandert er aan de burgemeester na het woord 'klaar'?",
+        "Waarom had Bram twee camera's nodig?",
+        "Bram wist zeker dat de eerste twintig zouden mislukken. Wat had je in 1965 nodig om een foto te maken?"
+      ]
+    },
+    "en": {
+      "title": "Twenty-One Clicks",
+      "scenario": "It's 1965. The new mayor sits in front of the camera, stiff as a board. Bram the photographer presses the button twenty times. 'All done!' he calls. The mayor sighs and starts to laugh. Quickly Bram grabs another camera: click. That photo now hangs in the town hall. None of the first twenty came out, and Bram had known they wouldn't.",
+      "solution": "There was no film in the first camera. Bram knows that almost everyone freezes as soon as a camera is pointed at them. So he pretends, right up until it's supposedly over. Then the shoulders drop, the smile appears, and with his other camera he takes the only real photo.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The first twenty clicks were fake: there was no film in the camera"
+        },
+        {
+          "kind": "core",
+          "text": "People freeze when they know they're being photographed"
+        },
+        {
+          "kind": "core",
+          "text": "He took the real photo when the mayor thought it was over"
+        },
+        {
+          "kind": "detail",
+          "text": "Bram does this with all his customers"
+        }
+      ],
+      "hints": [
+        "What changes about the mayor after the words 'all done'?",
+        "Why did Bram need two cameras?",
+        "Bram was certain the first twenty would fail. What did you need in 1965 to take a photograph?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De fotosessie zelf was toneel; de foto begon pas toen ze voorbij was.",
+      "clue": "Stijf als een plank, de lach na 'klaar', en de tweede camera.",
+      "alternative": "De eerste camera was kapot: maar dan had hij niet eerst twintig keer afgedrukt."
+    }
+  },
+  {
+    "slug": "zes-bossen-bleekselderij",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "dark",
+    "minutes": 12,
+    "familyFriendly": false,
+    "tags": [
+      "violence"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Zes bossen bleekselderij",
+      "scenario": "Ilse koopt zes bossen bleekselderij. Een uur later breekt ze er iemands nek mee. Niemand schrikt, niemand belt de politie, en haar baas is niet tevreden. 'Nog een keer,' zegt hij. 'Maar dan wat droger.' Na de lunch moet ze door de sneeuw lopen. Het is juli.",
+      "solution": "Ilse maakt geluiden voor films. Als de schurk op het scherm zijn nek breekt, knakt zij voor de microfoon een bos bleekselderij doormidden. Dat klinkt precies als brekend bot. Haar baas wil een drogere krak. Daarna doet ze voetstappen in de sneeuw na, door in een zak maizena te knijpen. Alleen de schurk wordt er slechter van.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Ilse maakt geluidseffecten voor een film"
+        },
+        {
+          "kind": "core",
+          "text": "Het knakken van de selderij klinkt als een brekend bot"
+        },
+        {
+          "kind": "core",
+          "text": "De nek wordt alleen in de film gebroken"
+        },
+        {
+          "kind": "detail",
+          "text": "Ook de sneeuw is een nagemaakt geluid"
+        }
+      ],
+      "hints": [
+        "Niemand in de kamer raakt gewond. Wiens nek is het dan?",
+        "Wat bedoelt de baas met 'droger'? Let niet op wat ze ziet, maar op wat je hoort.",
+        "Doe je ogen dicht en breek een stengel selderij doormidden."
+      ]
+    },
+    "en": {
+      "title": "Six Bunches of Celery",
+      "scenario": "Elsie buys six bunches of celery. An hour later she uses them to break someone's neck. Nobody flinches, nobody calls the police, and her boss isn't satisfied. 'Again,' he says. 'A bit drier this time.' After lunch she has to go walking through snow. It's July.",
+      "solution": "Elsie makes sound effects for films. When the villain on screen breaks his neck, she snaps a bunch of celery in front of a microphone. It sounds exactly like breaking bone. Her boss wants a drier crack. Then she does footsteps in the snow, by squeezing a bag of cornflour. The villain is the only one who suffers.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Elsie makes sound effects for a film"
+        },
+        {
+          "kind": "core",
+          "text": "Snapping celery sounds like a breaking bone"
+        },
+        {
+          "kind": "core",
+          "text": "The neck is only broken in the film"
+        },
+        {
+          "kind": "detail",
+          "text": "The snow is an imitated sound too"
+        }
+      ],
+      "hints": [
+        "Nobody in the room is hurt. So whose neck is it?",
+        "What does the boss mean by 'drier'? Think about what you'd hear, not what you'd see.",
+        "Close your eyes and snap a stick of celery in two."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De moord is alleen hoorbaar: zij levert het geluid, het scherm doet de rest.",
+      "clue": "'Wat droger', de selderij en sneeuw in juli.",
+      "alternative": "Een filmset waar ze meespeelt: komt dichtbij, maar verklaart de selderij niet."
+    }
+  }
+]

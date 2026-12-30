@@ -1,0 +1,764 @@
+[
+  {
+    "slug": "twaalf-naar-binnen",
+    "theme": "Horror",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": false,
+    "tags": [
+      "fear"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Twaalf naar binnen, dertien naar buiten",
+      "scenario": "Op een mistige avond gaan twaalf mensen een vervallen huis binnen. Buiten hoor je ze gillen. Een kwartier later komen er dertien weer naar buiten. De dertiende heeft een bijl in zijn hoofd en vraagt of er nog koffie is. De andere twaalf lopen lachend naar hun auto's.",
+      "solution": "Het vervallen huis is een spookhuis waar je een kaartje voor koopt. De dertiende is een acteur. Hij heeft de hele avond als lijk uit een kast staan springen, en dit was zijn laatste groep. Dus loopt hij gewoon met de bezoekers mee naar buiten, met de nepbijl nog op zijn hoofd. Tijd voor pauze.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Het huis is een spookhuis of griezelattractie"
+        },
+        {
+          "kind": "core",
+          "text": "De dertiende werkt daar als acteur"
+        },
+        {
+          "kind": "detail",
+          "text": "De bijl is nep"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij is klaar met werken en loopt met de laatste groep mee"
+        }
+      ],
+      "hints": [
+        "Waarom zouden mensen lachen als ze net hebben gegild?",
+        "De dertiende was al binnen toen de twaalf aankwamen. Wat deed hij daar?",
+        "Die twaalf hebben betaald om te mogen gillen."
+      ]
+    },
+    "en": {
+      "title": "Twelve In, Thirteen Out",
+      "scenario": "One foggy evening, twelve people walk into a crumbling old house. From outside you can hear them scream. A quarter of an hour later, thirteen come out. The thirteenth has an axe in his head and asks if there's any coffee left. The other twelve stroll back to their cars, laughing.",
+      "solution": "The crumbling house is a haunted house, the kind you buy a ticket for. The thirteenth is an actor. He has spent all evening leaping out of a cupboard as a corpse, and this was his last group. So he simply walks out with the visitors, the fake axe still on his head. Time for a break.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The house is a haunted-house attraction"
+        },
+        {
+          "kind": "core",
+          "text": "The thirteenth person works there as an actor"
+        },
+        {
+          "kind": "detail",
+          "text": "The axe is fake"
+        },
+        {
+          "kind": "detail",
+          "text": "He has finished work and walks out with the last group"
+        }
+      ],
+      "hints": [
+        "Why would people laugh when they've only just been screaming?",
+        "The thirteenth was already inside when the twelve arrived. What was he doing there?",
+        "Those twelve paid to be allowed to scream."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De extra persoon is geen geest of slachtoffer, maar personeel met pauze.",
+      "clue": "Ze lachen, en de man met de bijl wil koffie.",
+      "alternative": "Een verkleedfeest: verklaart de bijl, maar niet waarom er iemand bij komt en iedereen na een kwartier weer weggaat."
+    }
+  },
+  {
+    "slug": "vier-kopjes-in-een-week",
+    "theme": "Sci-Fi",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Vier kopjes in een week",
+      "scenario": "Erik is kerngezond en heeft vaste handen. Toch laat hij in één week vier koffiekopjes los, gewoon midden in een gesprek. Dan kijkt hij stomverbaasd naar de scherven. Zijn vrouw maakt zich geen zorgen. Ze had al plastic bekers klaarstaan. 'Vorige keer duurde het twee weken,' zegt ze.",
+      "solution": "Erik is astronaut en komt net terug van een half jaar in de ruimte. Daar kun je een kopje rustig loslaten: het blijft gewoon naast je zweven. Zijn hoofd weet dat hij weer op aarde is, maar zijn handen nog niet. Na zijn vorige reis duurde het twee weken voordat hij dat weer had afgeleerd.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Erik is astronaut, of net terug uit de ruimte"
+        },
+        {
+          "kind": "core",
+          "text": "Hij is gewend dat dingen blijven zweven als je ze loslaat"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij doet gewoon zijn hand open, uit gewoonte"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij is al eerder in de ruimte geweest"
+        }
+      ],
+      "hints": [
+        "Laat Erik de kopjes per ongeluk vallen, of doet hij zijn hand gewoon open?",
+        "Waar zou je een kopje kunnen loslaten zonder dat het valt?",
+        "Hij is net terug van een heel verre dienstreis."
+      ]
+    },
+    "en": {
+      "title": "Four Cups in a Week",
+      "scenario": "Eric is perfectly healthy and has steady hands. Yet in one week he lets go of four coffee cups, right in the middle of a conversation. Then he stares at the pieces in amazement. His wife isn't worried. She already had plastic mugs waiting. 'Last time it took two weeks,' she says.",
+      "solution": "Eric is an astronaut, just back from six months in space. Up there you can let go of a cup without a second thought: it just floats beside you. His head knows he's back on Earth, but his hands don't yet. After his last trip it took him two weeks to lose the habit.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Eric is an astronaut, or has just come back from space"
+        },
+        {
+          "kind": "core",
+          "text": "He's used to things floating when you let go of them"
+        },
+        {
+          "kind": "detail",
+          "text": "He simply opens his hand, out of habit"
+        },
+        {
+          "kind": "detail",
+          "text": "He has been in space before"
+        }
+      ],
+      "hints": [
+        "Does Eric drop the cups by accident, or does he simply open his hand?",
+        "Where could you let go of a cup without it falling?",
+        "He has just come back from a very distant business trip."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Hij is niet onhandig, hij is iets anders gewend: dat kopjes blijven hangen.",
+      "clue": "Hij láát los en is verbaasd over de scherven; zijn vrouw kent het van de vorige keer.",
+      "alternative": "Een ziekte of slaaptekort: maar hij is kerngezond en zijn vrouw is voorbereid."
+    }
+  },
+  {
+    "slug": "rondjes-door-de-stad",
+    "theme": "Sci-Fi",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 12,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Rondjes door de stad",
+      "scenario": "Het is zaterdagavond, ergens in de toekomst. Een lege auto rijdt drie uur lang rondjes door het centrum. Hij zoekt niemand, hij brengt niets weg en hij is niet kapot. Om elf uur stopt hij voor de schouwburg en stapt Fatima in. Ze vindt zichzelf heel slim. De rest van de stad denkt daar anders over.",
+      "solution": "De auto rijdt zelf. Fatima zat in de schouwburg, en drie uur parkeren in het centrum is duurder dan drie uur stroom. Dus laat ze haar auto rondjes rijden tot de voorstelling is afgelopen. Slim bedacht. Alleen doet inmiddels iedereen het, en staat de stad elke zaterdagavond vol file met lege auto's.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De auto kan zelf rijden"
+        },
+        {
+          "kind": "core",
+          "text": "Fatima wil geen parkeergeld betalen"
+        },
+        {
+          "kind": "detail",
+          "text": "Rondjes rijden is goedkoper dan parkeren"
+        },
+        {
+          "kind": "detail",
+          "text": "Er ontstaan files van lege auto's"
+        }
+      ],
+      "hints": [
+        "Fatima heeft de auto pas om elf uur nodig. Waar laat je hem tot die tijd?",
+        "Wat kost er veel geld in een drukke binnenstad?",
+        "Een auto die rijdt, krijgt geen bon."
+      ]
+    },
+    "en": {
+      "title": "Round and Round the Town",
+      "scenario": "It's Saturday night, some time in the future. An empty car drives round and round the city centre for three hours. It isn't looking for anyone, it isn't delivering anything, and it isn't broken. At eleven it stops outside the theatre and Fatima gets in. She thinks she's very clever. The rest of the city disagrees.",
+      "solution": "The car drives itself. Fatima was at the theatre, and three hours of parking in the centre costs more than three hours of electricity. So she lets her car go round in circles until the show is over. Clever. Except that everyone does it by now, and every Saturday night the city is jammed with empty cars.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The car can drive itself"
+        },
+        {
+          "kind": "core",
+          "text": "Fatima doesn't want to pay for parking"
+        },
+        {
+          "kind": "detail",
+          "text": "Driving in circles is cheaper than parking"
+        },
+        {
+          "kind": "detail",
+          "text": "It causes traffic jams of empty cars"
+        }
+      ],
+      "hints": [
+        "Fatima doesn't need the car until eleven. Where do you leave it until then?",
+        "What costs a lot of money in a busy city centre?",
+        "A car that keeps moving never gets a parking ticket."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De auto gaat nergens heen: hij rijdt juist omdat hij niet mag stilstaan.",
+      "clue": "Fatima vindt zichzelf slim, de stad niet; en ze stapt in bij de schouwburg.",
+      "alternative": "Een zelfrijdende taxi die op klanten wacht: maar hij zoekt niemand, en Fatima is de eigenaar."
+    }
+  },
+  {
+    "slug": "elke-donderdag-stuk",
+    "theme": "Sci-Fi",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 12,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Elke donderdag stuk",
+      "scenario": "Meneer De Wit heeft een zorgrobot die kookt, afwast en voorleest. Elke donderdag houdt het ding ermee op. Monteur Sami komt langs en vindt telkens hetzelfde losse schroefje. De fabriek snapt er niets van, want alle andere robots werken prima. Sami snapt het wel. Als hij aanbelt, staan er al twee kopjes koffie op tafel.",
+      "solution": "Meneer De Wit draait het schroefje zelf los. De robot doet alles voor hem, maar sinds die er is, komt er geen mens meer over de vloer. Op donderdag werkt Sami in de buurt. Dus drinken ze samen koffie, en na een uur draait Sami het schroefje weer vast. Tegen de fabriek zegt hij dat hij nog zoekende is.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Meneer De Wit maakt de robot zelf stuk"
+        },
+        {
+          "kind": "core",
+          "text": "Hij is eenzaam en wil bezoek"
+        },
+        {
+          "kind": "core",
+          "text": "Hij doet het zodat de monteur langskomt"
+        },
+        {
+          "kind": "detail",
+          "text": "Sami heeft het door en speelt het spelletje mee"
+        }
+      ],
+      "hints": [
+        "Voor wie is het tweede kopje koffie?",
+        "Een schroefje draait zichzelf niet los. Wie heeft er iets aan als de robot stuk is?",
+        "De robot kan alles, behalve gezelschap zijn."
+      ]
+    },
+    "en": {
+      "title": "Broken Every Thursday",
+      "scenario": "Mr White has a care robot that cooks, washes up and reads to him. Every Thursday it stops working. Sami the repairman comes round and always finds the same loose screw. The factory is baffled, because all its other robots work perfectly. Sami isn't baffled. When he rings the bell, two cups of coffee are already on the table.",
+      "solution": "Mr White loosens the screw himself. The robot does everything for him, but since it arrived, no human being has set foot in the house. On Thursdays, Sami works in the area. So the two of them have coffee, and after an hour Sami tightens the screw again. He tells the factory he's still looking into it.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Mr White breaks the robot himself"
+        },
+        {
+          "kind": "core",
+          "text": "He is lonely and wants company"
+        },
+        {
+          "kind": "core",
+          "text": "He does it so that the repairman will come round"
+        },
+        {
+          "kind": "detail",
+          "text": "Sami has worked it out and plays along"
+        }
+      ],
+      "hints": [
+        "Who is the second cup of coffee for?",
+        "A screw doesn't loosen itself. Who gains when the robot is broken?",
+        "The robot can do everything except be company."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De storing zit niet in de robot maar in de stilte in huis.",
+      "clue": "Twee kopjes koffie die al klaarstaan, en steeds hetzelfde schroefje.",
+      "alternative": "De monteur saboteert zelf voor de omzet: maar dan stond de koffie niet klaar en zou het niet bij één klant blijven."
+    }
+  },
+  {
+    "slug": "drie-fouten-per-opstel",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Drie fouten, met zorg gekozen",
+      "scenario": "Jonas is vijftien en schrijft de mooiste opstellen van de school. Voor hij ze inlevert, leest hij alles nog één keer na en stopt er dan drie spelfouten in. Hij kiest ze met zorg. Vroeger deed hij dat niet. Toen leverde hij een keer een opstel in zonder één fout, en kreeg hij een nul.",
+      "solution": "Zijn leraar geloofde niet dat Jonas dat foutloze opstel zelf had geschreven. Dat moest wel het werk van een computer zijn. Jonas kreeg een nul voor valsspelen, en kon met geen mogelijkheid bewijzen dat het echt van hem was. Sindsdien stopt hij er een paar fouten in die alleen een mens zou maken. Nu gelooft iedereen hem.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Zijn foutloze opstel werd aangezien voor het werk van een computer (AI)"
+        },
+        {
+          "kind": "core",
+          "text": "Hij maakt expres fouten zodat het menselijk lijkt"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij kreeg de nul voor valsspelen"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij had het opstel echt zelf geschreven"
+        }
+      ],
+      "hints": [
+        "Waarvoor kun je een nul krijgen als er geen fout in je werk zit?",
+        "Wat dacht de leraar over de schrijver van dat opstel?",
+        "Foutloos schrijven, wie of wat kan dat tegenwoordig ook?"
+      ]
+    },
+    "en": {
+      "title": "Three Mistakes, Carefully Chosen",
+      "scenario": "Jonas is fifteen and writes the best essays in the school. Before he hands one in, he reads it through one last time and then adds three spelling mistakes. He chooses them with care. He never used to. Then, one day, he handed in an essay without a single error and got zero marks.",
+      "solution": "His teacher didn't believe Jonas had written that flawless essay himself. It had to be the work of a computer. Jonas got zero for cheating, and there was no way he could prove it was really his. Ever since, he has slipped in a few mistakes that only a human would make. Now everyone believes him.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "His flawless essay was taken for the work of a computer (AI)"
+        },
+        {
+          "kind": "core",
+          "text": "He makes mistakes on purpose so it looks human"
+        },
+        {
+          "kind": "detail",
+          "text": "He got the zero for cheating"
+        },
+        {
+          "kind": "detail",
+          "text": "He really had written the essay himself"
+        }
+      ],
+      "hints": [
+        "How can you get zero when there isn't a mistake in your work?",
+        "What did the teacher think about who wrote that essay?",
+        "Writing without mistakes: who or what else can do that these days?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Fouten zijn hier geen slordigheid maar bewijs dat je een mens bent.",
+      "clue": "Een foutloos opstel dat een nul opleverde.",
+      "alternative": "Hij wil niet opvallen of gepest worden: dan verklaart het de nul niet."
+    }
+  },
+  {
+    "slug": "vlak-voor-het-applaus",
+    "theme": "Mysterie",
+    "difficulty": "hard",
+    "mood": "dark",
+    "minutes": 18,
+    "familyFriendly": false,
+    "tags": [
+      "death",
+      "grief"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Vlak voor het applaus",
+      "scenario": "Ada betaalt honderd euro voor een krakende concertplaat uit 1961. Thuis zet ze de naald bijna aan het eind. Ze luistert vier seconden en tilt hem weer op. Nog een keer. En nog een keer. Van dit soort muziek houdt ze niet eens. In die vier seconden speelt het orkest ook niet.",
+      "solution": "In die vier seconden roept een man in de zaal 'Bravo!', net iets te vroeg. Dat is Ada's vader. Hij stierf toen ze nog heel klein was, en nergens anders is zijn stem bewaard. Haar moeder vertelde vaak hoe ze zich naast hem kapot schaamde. Ada heeft jaren naar deze plaat gezocht.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Er is iemand uit het publiek te horen op de plaat"
+        },
+        {
+          "kind": "core",
+          "text": "Dat is iemand van wie Ada hield, haar vader"
+        },
+        {
+          "kind": "core",
+          "text": "Het is de enige opname van zijn stem"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij riep te vroeg 'Bravo!'"
+        },
+        {
+          "kind": "detail",
+          "text": "Haar moeder zat naast hem en vertelde het verhaal"
+        }
+      ],
+      "hints": [
+        "Als het orkest niet speelt, wat hoor je dan op een concertplaat?",
+        "Er waren die avond meer mensen in de zaal dan alleen muzikanten.",
+        "Ada kent die stem alleen uit verhalen."
+      ]
+    },
+    "en": {
+      "title": "Just Before the Applause",
+      "scenario": "Ada pays a hundred euros for a crackly concert record from 1961. At home she sets the needle down close to the end. She listens for four seconds and lifts it again. Once more. And once more. She doesn't even like this kind of music. In those four seconds, the orchestra isn't playing anyway.",
+      "solution": "In those four seconds, a man in the audience shouts 'Bravo!', just a moment too soon. That's Ada's father. He died when she was very small, and his voice was never recorded anywhere else. Her mother often told her how she had wanted to sink through the floor beside him. Ada searched for this record for years.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Someone in the audience can be heard on the record"
+        },
+        {
+          "kind": "core",
+          "text": "It is someone Ada loved, her father"
+        },
+        {
+          "kind": "core",
+          "text": "It's the only recording of his voice"
+        },
+        {
+          "kind": "detail",
+          "text": "He shouted 'Bravo!' too soon"
+        },
+        {
+          "kind": "detail",
+          "text": "Her mother sat next to him and told her the story"
+        }
+      ],
+      "hints": [
+        "If the orchestra isn't playing, what do you hear on a concert record?",
+        "There were more people in the hall that night than just musicians.",
+        "Ada knows that voice only from stories."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het gaat niet om de muziek maar om iemand in het publiek.",
+      "clue": "Vlak voor het applaus, vier seconden waarin het orkest niet speelt.",
+      "alternative": "Een geheime boodschap of bewijs van een misdaad: verklaart niet waarom ze alleen maar blijft luisteren."
+    }
+  },
+  {
+    "slug": "driehonderd-winterjassen",
+    "theme": "Mysterie",
+    "difficulty": "hard",
+    "mood": "mild",
+    "minutes": 18,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Driehonderd winterjassen",
+      "scenario": "Het is middernacht en de concertzaal is leeg. Sophie loopt langs driehonderd stoelen en legt over elke leuning een dikke winterjas. Dan klimt ze op het podium, klapt één keer in haar handen en staat doodstil. 'Precies goed,' fluistert ze. Er komt die nacht verder niemand, en niemand heeft het koud.",
+      "solution": "Sophie regelt het geluid voor het concert van morgen. Een lege zaal galmt veel meer dan een volle, want mensen en hun kleren dempen het geluid. De jassen spelen dus voor publiek. Ze klapt en luistert naar de galm. Zo weet ze vannacht al hoe de zaal morgen klinkt, en kan ze alles alvast goed zetten.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De jassen vervangen het publiek"
+        },
+        {
+          "kind": "core",
+          "text": "Het gaat om het geluid of de galm in de zaal"
+        },
+        {
+          "kind": "core",
+          "text": "Ze bereidt een concert voor"
+        },
+        {
+          "kind": "detail",
+          "text": "Een volle zaal klinkt anders dan een lege"
+        },
+        {
+          "kind": "detail",
+          "text": "Met de klap test ze de galm"
+        }
+      ],
+      "hints": [
+        "Waarom staat ze na die klap zo stil?",
+        "Wat is het verschil tussen een lege en een volle zaal, als je je ogen dichtdoet?",
+        "De jassen doen net alsof ze mensen zijn."
+      ]
+    },
+    "en": {
+      "title": "Three Hundred Winter Coats",
+      "scenario": "It's midnight and the concert hall is empty. Sophie walks along three hundred seats and drapes a thick winter coat over every one. Then she climbs onto the stage, claps her hands once and stands perfectly still. 'Just right,' she whispers. No one else comes that night, and no one is cold.",
+      "solution": "Sophie is in charge of the sound for tomorrow's concert. An empty hall echoes far more than a full one, because people and their clothes soak up the sound. So the coats are playing the audience. She claps and listens to the echo. That way she knows tonight how the hall will sound tomorrow, and can set everything up in advance.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The coats stand in for the audience"
+        },
+        {
+          "kind": "core",
+          "text": "It's about the sound or the echo in the hall"
+        },
+        {
+          "kind": "core",
+          "text": "She is preparing for a concert"
+        },
+        {
+          "kind": "detail",
+          "text": "A full hall sounds different from an empty one"
+        },
+        {
+          "kind": "detail",
+          "text": "She claps to test the echo"
+        }
+      ],
+      "hints": [
+        "Why does she stand so still after that clap?",
+        "What's the difference between an empty hall and a full one, if you close your eyes?",
+        "The coats are pretending to be people."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De jassen liggen er niet om te zien, maar om te horen.",
+      "clue": "De ene klap en het doodstil luisteren daarna.",
+      "alternative": "Een kunstwerk of herdenking: verklaart niet waarom ze klapt en dan 'precies goed' zegt."
+    }
+  },
+  {
+    "slug": "verliefd-in-een-nacht",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Verliefd in één nacht",
+      "scenario": "Op een vrijdag gaat de zon onder. In de nacht die volgt, leest Hanna veertig boeken. Ze verstuikt haar enkel en loopt weer als vanouds. Ze leert gitaar spelen en wordt verliefd op de kok. Als de zon weer opkomt, zijn ze verloofd. Hanna heeft het niet gedroomd, en overdreven is het ook niet.",
+      "solution": "Hanna werkt op een onderzoeksstation vlak bij de Zuidpool. In de winter komt de zon daar maandenlang niet boven de horizon. Dat is één heel lange nacht. En in een paar maanden kun je best veertig boeken lezen, van een zere enkel afkomen en verliefd worden op de enige kok in de wijde omtrek.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De nacht duurt maanden"
+        },
+        {
+          "kind": "core",
+          "text": "Hanna zit bij de Zuidpool (of de Noordpool)"
+        },
+        {
+          "kind": "detail",
+          "text": "Ze werkt op een onderzoeksstation"
+        },
+        {
+          "kind": "detail",
+          "text": "In de winter komt de zon daar niet op"
+        }
+      ],
+      "hints": [
+        "Hoe lang duurt een nacht? Weet je dat zeker?",
+        "Waar zou Hanna zijn? Neem een dikke jas mee.",
+        "Er zijn plekken waar de zon in de winter vrij neemt."
+      ]
+    },
+    "en": {
+      "title": "In Love in a Single Night",
+      "scenario": "One Friday the sun goes down. In the night that follows, Hannah reads forty books. She sprains her ankle and is soon walking as well as ever. She learns to play the guitar and falls in love with the cook. By the time the sun comes up, they're engaged. Hannah didn't dream it, and she isn't exaggerating.",
+      "solution": "Hannah works at a research station close to the South Pole. In winter the sun doesn't rise above the horizon there for months. That makes for one very long night. And a few months is plenty of time to read forty books, get over a sore ankle and fall in love with the only cook for miles around.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The night lasts for months"
+        },
+        {
+          "kind": "core",
+          "text": "Hannah is at the South Pole (or the North Pole)"
+        },
+        {
+          "kind": "detail",
+          "text": "She works at a research station"
+        },
+        {
+          "kind": "detail",
+          "text": "In winter the sun doesn't rise there"
+        }
+      ],
+      "hints": [
+        "How long is a night? Are you sure?",
+        "Where might Hannah be? Bring a thick coat.",
+        "There are places where the sun takes the winter off."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Een nacht duurt niet overal een paar uur.",
+      "clue": "Alles hangt aan 'de zon gaat onder' en 'de zon komt weer op'.",
+      "alternative": "Een ruimtereis of coma: in een coma leer je geen gitaar, en in de ruimte komt de zon juist vaker op."
+    }
+  },
+  {
+    "slug": "spook-is-vrij-met-kerst",
+    "theme": "Horror",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [
+      "fear"
+    ],
+    "open": true,
+    "nl": {
+      "title": "Het spook is vrij met kerst",
+      "scenario": "In het verlaten landhuis buiten het dorp brandt al jaren geen lamp. Toch glijdt er elke avond om tien voor twaalf een licht langs de ramen, van kamer naar kamer. Dan is het weg. Alleen op kerstavond blijft het donker. En ook in die ene week dat het hele dorp was ingesneeuwd.",
+      "solution": "In de bocht voor het landhuis komt elke avond de laatste bus langs. Zijn koplampen schijnen door de ramen naar binnen, en doordat de bus de bocht neemt, schuift het licht van kamer naar kamer. Op kerstavond rijdt de late bus niet, en in dikke sneeuw ook niet. Dan heeft het spook dus vrij.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Het licht komt van buiten"
+        },
+        {
+          "kind": "core",
+          "text": "Het zijn de koplampen van een voertuig dat elke avond langskomt"
+        },
+        {
+          "kind": "core",
+          "text": "Op kerstavond en in de sneeuw rijdt dat niet"
+        },
+        {
+          "kind": "detail",
+          "text": "Het is de laatste bus"
+        },
+        {
+          "kind": "detail",
+          "text": "Door de bocht schuift het licht van raam naar raam"
+        }
+      ],
+      "hints": [
+        "Wat hebben kerstavond en een dik pak sneeuw met elkaar te maken?",
+        "Moet een licht dat je binnen ziet ook van binnen komen?",
+        "Het spook houdt zich keurig aan de dienstregeling."
+      ]
+    },
+    "en": {
+      "title": "The Ghost Has Christmas Off",
+      "scenario": "In the abandoned manor outside the village, no lamp has burned for years. Yet every night at ten to twelve a light glides past the windows, from room to room. Then it's gone. Only on Christmas Eve does the house stay dark. That, and the one week when the whole village was snowed in.",
+      "solution": "Every night the last bus comes round the bend in front of the manor. Its headlights shine in through the windows, and as the bus takes the bend, the light slides from room to room. The late bus doesn't run on Christmas Eve, and it doesn't run in deep snow either. So on those nights the ghost is off duty.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The light comes from outside"
+        },
+        {
+          "kind": "core",
+          "text": "It's the headlights of a vehicle that passes every night"
+        },
+        {
+          "kind": "core",
+          "text": "It doesn't run on Christmas Eve or in the snow"
+        },
+        {
+          "kind": "detail",
+          "text": "It is the last bus"
+        },
+        {
+          "kind": "detail",
+          "text": "The bend makes the light slide from window to window"
+        }
+      ],
+      "hints": [
+        "What do Christmas Eve and deep snow have to do with each other?",
+        "Does a light you see indoors have to come from indoors?",
+        "The ghost sticks very neatly to the timetable."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het licht in huis komt niet uit het huis.",
+      "clue": "De vaste tijd, en de avonden waarop het wegblijft: kerstavond en sneeuw.",
+      "alternative": "Een zwerver met een zaklamp: die zou juist met kerst en in de sneeuw binnen blijven."
+    }
+  },
+  {
+    "slug": "op-het-fluitsignaal",
+    "theme": "Mysterie",
+    "difficulty": "hard",
+    "mood": "intense",
+    "minutes": 15,
+    "familyFriendly": false,
+    "tags": [
+      "accident",
+      "fear"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Op het fluitsignaal",
+      "scenario": "Er klinkt een fluit. Tweehonderd mensen staan meteen stil. Motoren gaan uit. Niemand praat, en wie moet niezen, drukt zijn gezicht in zijn mouw. Na drie minuten klinkt de fluit weer, en maakt iedereen net zoveel lawaai als eerst. Zo gaat het al de hele nacht. Bij de negende keer barst een vrouw in tranen uit. Van geluk.",
+      "solution": "Er is een aardbeving geweest, en een flat is ingestort. Tweehonderd redders graven in het puin. Af en toe moet alles even doodstil zijn, zodat ze kunnen horen of er iemand onder de stenen klopt of roept. Bij de negende stilte horen ze geklop. Een uur later halen ze een jongetje levend naar boven. De vrouw is zijn moeder.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Er is een gebouw ingestort (of een andere ramp gebeurd)"
+        },
+        {
+          "kind": "core",
+          "text": "Er wordt gezocht naar overlevenden"
+        },
+        {
+          "kind": "core",
+          "text": "Het moet stil zijn om hen te kunnen horen"
+        },
+        {
+          "kind": "detail",
+          "text": "Bij de negende stilte horen ze iemand kloppen"
+        },
+        {
+          "kind": "detail",
+          "text": "De vrouw is de moeder van een vermist kind"
+        }
+      ],
+      "hints": [
+        "Is de stilte een teken van respect, of heeft ze een doel?",
+        "Waar zouden tweehonderd mensen tegelijk naar luisteren?",
+        "De belangrijkste mensen in dit verhaal kun je niet zien."
+      ]
+    },
+    "en": {
+      "title": "When the Whistle Blows",
+      "scenario": "A whistle blows. Two hundred people freeze. Engines are switched off. Nobody speaks, and anyone who has to sneeze buries their face in a sleeve. Three minutes later the whistle blows again and everyone is as noisy as before. It has been going on all night. The ninth time, a woman bursts into tears. Tears of joy.",
+      "solution": "There has been an earthquake, and a block of flats has collapsed. Two hundred rescuers are digging through the rubble. Every so often everything has to go dead quiet, so they can hear whether someone is knocking or calling beneath the stones. In the ninth silence, they hear knocking. An hour later they bring up a little boy, alive. The woman is his mother.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "A building has collapsed (or there has been some other disaster)"
+        },
+        {
+          "kind": "core",
+          "text": "People are searching for survivors"
+        },
+        {
+          "kind": "core",
+          "text": "It has to be quiet so they can be heard"
+        },
+        {
+          "kind": "detail",
+          "text": "In the ninth silence they hear someone knocking"
+        },
+        {
+          "kind": "detail",
+          "text": "The woman is the mother of a missing child"
+        }
+      ],
+      "hints": [
+        "Is the silence a mark of respect, or does it have a purpose?",
+        "What could two hundred people be listening for, all at once?",
+        "The most important people in this story are out of sight."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De stilte is geen herdenking of spel: ze luisteren of er nog iemand leeft.",
+      "clue": "Motoren uit, zelfs niet niezen, en tranen van geluk.",
+      "alternative": "Een filmopname ('stilte op de set'): past bij het fluitje, maar niet bij de hele nacht en de tranen van geluk."
+    }
+  }
+]

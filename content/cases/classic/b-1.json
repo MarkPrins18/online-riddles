@@ -1,0 +1,842 @@
+[
+  {
+    "slug": "langste-potje-memory",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 7,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Het langste potje",
+      "scenario": "Opa en Roos (9) spelen memory. Ze hebben allebei een ijzersterk geheugen. Ze weten allebei waar de twee eenden liggen. Toch draait niemand ze om. 'Weer mis! Jouw beurt,' zeggen ze steeds, en dan kijken ze hoopvol naar de ander. Na een uur ligt bijna alles nog op tafel.",
+      "solution": "Opa wil Roos graag laten winnen, dus draait hij expres steeds de verkeerde kaartjes om. Wat hij niet weet: Roos doet hetzelfde voor hem. Ze vindt het zielig als opa verliest. Zo proberen ze allebei zo onhandig mogelijk te spelen, en komt er geen eind aan het potje.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Opa draait expres verkeerde kaartjes om"
+        },
+        {
+          "kind": "core",
+          "text": "Roos doet dat ook"
+        },
+        {
+          "kind": "core",
+          "text": "Ze gunnen elkaar de overwinning"
+        },
+        {
+          "kind": "detail",
+          "text": "Ze weten het niet van elkaar"
+        }
+      ],
+      "hints": [
+        "Vergeten is hier niet het probleem.",
+        "Wat zou je doen als je niet wilt winnen?",
+        "Ze willen allebei dat de ander wint."
+      ]
+    },
+    "en": {
+      "title": "The Longest Game",
+      "scenario": "Grandpa and Rose (9) are playing a memory game with picture cards. Both have an excellent memory. Both know where the two ducks are. Yet neither of them turns the ducks over. 'Missed again! Your turn,' they keep saying, and then they look hopefully at the other. An hour later, almost every card is still on the table.",
+      "solution": "Grandpa wants Rose to win, so he keeps turning over the wrong cards on purpose. What he doesn't know is that Rose is doing the same for him. She hates to see Grandpa lose. Each of them is playing as badly as possible, so the game never ends.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Grandpa turns over wrong cards on purpose"
+        },
+        {
+          "kind": "core",
+          "text": "Rose does the same"
+        },
+        {
+          "kind": "core",
+          "text": "Each wants the other to win"
+        },
+        {
+          "kind": "detail",
+          "text": "Neither knows what the other is up to"
+        }
+      ],
+      "hints": [
+        "Forgetting is not the problem here.",
+        "What would you do if you did not want to win?",
+        "They both want the other one to win."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Je neemt aan dat spelers willen winnen; hier proberen ze allebei te verliezen.",
+      "clue": "Ze weten allebei waar de eenden liggen, en kijken na elke misser hoopvol naar de ander.",
+      "alternative": "Ze willen het gezellige moment rekken. Dan kijken ze niet na elke misser hoopvol naar de ander. Laat de Verteller dit als 'warm' behandelen."
+    }
+  },
+  {
+    "slug": "ze-komt-eraan",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Sst, ze komt eraan",
+      "scenario": "Een verrassingsfeest voor Loes. Haar twaalf vrienden zitten in het pikkedonker achter de bank. Er wordt gefluisterd en gegiecheld. Een uur later is er nog steeds niemand door de voordeur gekomen. 'We zitten hier wel krap,' fluistert iemand. Dan gaat het licht aan, en ligt iedereen dubbel.",
+      "solution": "Loes zat er zelf bij. Ze was te vroeg en kwam via de achterdeur een donkere kamer in. Iemand trok haar achter de bank: 'Snel, verstop je, ze komt eraan!' Loes dacht dat het feest voor haar huisgenoot was en dook er gezellig bij. Zo zat ze een uur lang op zichzelf te wachten.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Loes was al binnen en zat zelf achter de bank"
+        },
+        {
+          "kind": "core",
+          "text": "Niemand had haar in het donker herkend"
+        },
+        {
+          "kind": "core",
+          "text": "Loes wist niet dat het feest voor haar was"
+        },
+        {
+          "kind": "detail",
+          "text": "Ze kwam te vroeg via de achterdeur binnen"
+        }
+      ],
+      "hints": [
+        "Er is niets misgegaan met Loes onderweg.",
+        "Let op: er kwam niemand door de vóórdeur.",
+        "Tel de mensen achter de bank eens."
+      ]
+    },
+    "en": {
+      "title": "Shh, She's Coming",
+      "scenario": "A surprise party for Lucy. Her twelve friends are crouching behind the sofa in the pitch dark, whispering and giggling. An hour later, still nobody has come through the front door. 'It's a bit of a squeeze back here,' someone whispers. Then the light goes on, and everybody falls about laughing.",
+      "solution": "Lucy was hiding with them. She had come home early and walked in through the back door, into a dark room. Someone pulled her behind the sofa: 'Quick, hide, she's coming!' Lucy assumed the party was for her housemate and happily joined in. She spent an hour waiting for herself.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Lucy was already inside, hiding behind the sofa"
+        },
+        {
+          "kind": "core",
+          "text": "Nobody recognised her in the dark"
+        },
+        {
+          "kind": "core",
+          "text": "Lucy didn't know the party was for her"
+        },
+        {
+          "kind": "detail",
+          "text": "She came in early through the back door"
+        }
+      ],
+      "hints": [
+        "Nothing went wrong for Lucy on the way home.",
+        "Notice: nobody came through the front door.",
+        "Try counting the people behind the sofa."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Degene op wie iedereen wacht, zit er al tussen.",
+      "clue": "Er kwam niemand door de voordeur, en het is krapper dan verwacht achter de bank.",
+      "alternative": "Ze zitten in het verkeerde huis of op de verkeerde dag. Dan zou het krappe achter de bank en het plotselinge lachen bij het licht niets betekenen."
+    }
+  },
+  {
+    "slug": "medaille-van-frits",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "De medaille van Frits",
+      "scenario": "Frits heeft een hekel aan sport. Op zondagochtend loopt hij in zijn nette pak de deur uit, op weg naar een verjaardag. Tien minuten later heeft hij een medaille om zijn nek en een banaan in zijn hand. Onbekenden klappen voor hem. Alleen zijn bus is weg.",
+      "solution": "Frits zag zijn bus staan en zette het op een lopen. Hij dook onder een lint door en rende zo de laatste meters van een hardloopwedstrijd in. Het publiek klapte voor de man die in pak meeliep. Bij de finish kreeg hij een medaille en een banaan. De bus reed net weg.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Frits rende om zijn bus te halen"
+        },
+        {
+          "kind": "core",
+          "text": "Hij belandde per ongeluk in een hardloopwedstrijd"
+        },
+        {
+          "kind": "detail",
+          "text": "Mensen dachten dat hij voor de grap in pak liep"
+        }
+      ],
+      "hints": [
+        "Hij kreeg de medaille niet voor iets wat hij van plan was.",
+        "Waarom zou iemand in een net pak hard gaan rennen?",
+        "Er was die ochtend iets te doen op straat."
+      ]
+    },
+    "en": {
+      "title": "Fred's Medal",
+      "scenario": "Fred can't stand sport. On Sunday morning he leaves the house in his best suit, on his way to a birthday party. Ten minutes later he has a medal round his neck and a banana in his hand. Total strangers are clapping for him. His bus, however, is gone.",
+      "solution": "Fred saw his bus at the stop and started to run. He ducked under some tape and ended up in the final stretch of a road race. The crowd cheered for the man running in a suit. At the finish he was handed a medal and a banana. The bus was just pulling away.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Fred was running to catch his bus"
+        },
+        {
+          "kind": "core",
+          "text": "He ended up in a running race by accident"
+        },
+        {
+          "kind": "detail",
+          "text": "People thought the suit was a joke costume"
+        }
+      ],
+      "hints": [
+        "He didn't get the medal for anything he had planned.",
+        "Why would a man in a smart suit start running?",
+        "Something was going on in the streets that morning."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De sprint naar de bus was zonder dat hij het wist de finish van een wedstrijd.",
+      "clue": "De gemiste bus: hij had dus haast. Banaan en medaille horen bij hardlopen.",
+      "alternative": "Hij redde iemand en werd bedankt. Verklaart de medaille, maar niet de banaan en nauwelijks de gemiste bus. Licht toevallig van opzet, maar het toeval is hier de grap en niet de uitleg."
+    }
+  },
+  {
+    "slug": "een-te-veel",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Eén te veel",
+      "scenario": "Het is Pasen. Vader verstopt twintig chocolade-eieren in huis. De kinderen vinden er eenentwintig. Niemand heeft stiekem een ei bijgelegd. 'Klopt het aantal wéér niet,' zucht moeder. Vader kijkt naar het ei in de hand van zijn zoon en roept: 'Niet opeten!'",
+      "solution": "Het extra ei is van vorig jaar. Toen vonden de kinderen er eentje te weinig, en wist vader niet meer waar hij het had gelegd. Het heeft een jaar lang achter de boeken gelegen. Dit jaar zochten ze beter. Vader zag het aan de witte uitslag op de chocola.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Het extra ei is van vorig jaar"
+        },
+        {
+          "kind": "core",
+          "text": "Toen is er één ei niet gevonden"
+        },
+        {
+          "kind": "detail",
+          "text": "Het is niet lekker meer, dus vader wil niet dat iemand het eet"
+        }
+      ],
+      "hints": [
+        "Vader heeft goed geteld.",
+        "Moeder zegt 'weer'. Wat ging er de vorige keer mis?",
+        "Waarom zou je dat ene ei niet willen opeten?"
+      ]
+    },
+    "en": {
+      "title": "One Too Many",
+      "scenario": "It's Easter. Dad hides twenty chocolate eggs around the house. The children find twenty-one. Nobody has secretly added one. 'The numbers don't add up again,' sighs Mum. Dad looks at the egg in his son's hand and shouts: 'Don't eat that!'",
+      "solution": "The extra egg is from last year. Back then the children came up one short, and Dad couldn't remember where he had put it. It sat behind the books for a whole year. This time they searched better. Dad recognised it by the white bloom on the chocolate.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The extra egg is from last year"
+        },
+        {
+          "kind": "core",
+          "text": "One egg was never found back then"
+        },
+        {
+          "kind": "detail",
+          "text": "It's old, so Dad doesn't want anyone to eat it"
+        }
+      ],
+      "hints": [
+        "Dad counted correctly.",
+        "Mum says 'again'. What went wrong last time?",
+        "Why would you not want to eat that particular egg?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De eieren zijn niet allemaal van dezelfde Pasen.",
+      "clue": "Moeder zegt dat het aantal wéér niet klopt, en het ei mag niet gegeten worden.",
+      "alternative": "Vader heeft zich verteld. Dan is er geen reden om te roepen dat het ei niet gegeten mag worden."
+    }
+  },
+  {
+    "slug": "makkelijkste-oppasavond",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "De makkelijkste oppasavond",
+      "scenario": "Yara past op twee kinderen uit de straat. Vader zegt dat ze al in bed liggen. De hele avond hoort ze geen kik. Om tien uur belt oma: 'Ze slapen heerlijk, hoor.' Fijn, denkt Yara. De ouders komen thuis, kijken boven om het hoekje en beginnen keihard te lachen.",
+      "solution": "De kinderen waren helemaal niet thuis. Moeder had ze die middag naar oma gebracht om te logeren en was daarna meteen naar een feest gegaan. Ze dacht dat vader dat wist. Vader dacht dat ze al sliepen, liet Yara binnen en ging ook naar het feest. Yara durfde niet te gaan kijken, bang om ze wakker te maken. Ze heeft de hele avond op twee lege bedden gepast.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De kinderen waren niet in huis"
+        },
+        {
+          "kind": "core",
+          "text": "Ze sliepen bij oma"
+        },
+        {
+          "kind": "detail",
+          "text": "De ouders hadden het niet goed met elkaar afgesproken"
+        },
+        {
+          "kind": "detail",
+          "text": "Yara had niet in de kinderkamer gekeken"
+        }
+      ],
+      "hints": [
+        "De kinderen zijn veilig en liggen echt te slapen.",
+        "Hoe weet oma eigenlijk dat ze slapen?",
+        "Wat zien de ouders als ze boven om het hoekje kijken?"
+      ]
+    },
+    "en": {
+      "title": "The Easiest Babysitting Job",
+      "scenario": "Yara is babysitting two children from her street. Dad says they're already in bed. All evening she doesn't hear a peep. At ten o'clock Grandma rings: 'They're sleeping beautifully.' Lovely, thinks Yara. The parents come home, peep round the bedroom door and burst out laughing.",
+      "solution": "The children weren't home at all. That afternoon Mum had dropped them off at Grandma's for a sleepover and gone straight on to a party. She thought Dad knew. Dad assumed they were asleep, let Yara in and left for the party too. Yara hadn't dared to look in, afraid she might wake them. She had spent the whole evening looking after two empty beds.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The children weren't in the house"
+        },
+        {
+          "kind": "core",
+          "text": "They were sleeping at Grandma's"
+        },
+        {
+          "kind": "detail",
+          "text": "The parents had got their arrangements mixed up"
+        },
+        {
+          "kind": "detail",
+          "text": "Yara never looked into the bedroom"
+        }
+      ],
+      "hints": [
+        "The children are safe and really are asleep.",
+        "How does Grandma actually know they're asleep?",
+        "What do the parents see when they peep round the door?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De kinderen op wie ze past, zijn er niet.",
+      "clue": "Oma belt om te vertellen dat ze slapen: dat kan alleen als zij ze ziet.",
+      "alternative": "De kinderen waren stiekem opgebleven of lagen grappig te slapen. Dan blijft oma's telefoontje onverklaard. Vader vergist zich in het verhaal, hij liegt niet; de Verteller kan dat bevestigen."
+    }
+  },
+  {
+    "slug": "een-zin-in-het-restaurant",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 7,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Het eten wordt koud",
+      "scenario": "Vrijdagavond, een vol restaurant. Een vrouw steekt haar hoofd om de deur en roept één zin. Meteen laten twaalf gasten hun bord staan en rennen naar buiten. De kok haalt zijn schouders op. De gasten die op de fiets zijn gekomen, eten rustig door.",
+      "solution": "De vrouw riep dat er buiten parkeerbonnen werden uitgedeeld. Iedereen die zijn auto fout had gezet of niet had betaald, vloog naar buiten om hem te redden. Wie op de fiets was, had niets te vrezen en at gewoon door. De kok maakte dit wel vaker mee.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Buiten werden parkeerbonnen uitgedeeld"
+        },
+        {
+          "kind": "core",
+          "text": "De wegrenners hadden hun auto verkeerd geparkeerd of niet betaald"
+        },
+        {
+          "kind": "detail",
+          "text": "Een paar minuten later zaten ze weer aan tafel"
+        }
+      ],
+      "hints": [
+        "Niemand is in gevaar.",
+        "Waarom maakt het uit hoe je naar het restaurant bent gekomen?",
+        "De wegrenners willen geld besparen."
+      ]
+    },
+    "en": {
+      "title": "Dinner Is Getting Cold",
+      "scenario": "Friday night, a packed restaurant. A woman sticks her head round the door and shouts a single sentence. At once, twelve guests abandon their plates and run outside. The chef just shrugs. The guests who came by bike carry on eating.",
+      "solution": "The woman shouted that a traffic warden was outside handing out parking tickets. Everyone who had parked where they shouldn't, or hadn't paid, dashed out to save their car. Those who had cycled had nothing to worry about and kept eating. The chef had seen it all before.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Parking tickets were being handed out outside"
+        },
+        {
+          "kind": "core",
+          "text": "The runners had parked illegally or hadn't paid"
+        },
+        {
+          "kind": "detail",
+          "text": "A few minutes later they were back at their tables"
+        }
+      ],
+      "hints": [
+        "Nobody is in danger.",
+        "Why would it matter how you got to the restaurant?",
+        "The people running out want to save money."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De paniek gaat niet om gevaar maar om een parkeerbon.",
+      "clue": "De fietsers blijven zitten.",
+      "alternative": "Er stond een auto met de lichten aan of er werd er een weggesleept. Dan rent er één gast, niet twaalf. 'Controle' of 'boete' telt als goed."
+    }
+  },
+  {
+    "slug": "achteraan-aansluiten",
+    "theme": "Absurd",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Achteraan aansluiten",
+      "scenario": "Zaterdagmiddag in een drukke winkelstraat. Dertig mensen staan in de rij voor een dichte deur. Achter die deur is niets te koop. Dan komt er een vrouw met volle tassen aan. De man vooraan neemt een tas van haar over en loopt met haar mee. Hij is dik tevreden.",
+      "solution": "De man stond helemaal niet in de rij. Hij leunde tegen een deur en wachtte tot zijn vrouw klaar was met winkelen. Iemand dacht dat er iets bijzonders te halen viel en ging achter hem staan. Daarna sloot de een na de ander aan. Niemand durfde te vragen waarvoor.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De voorste man wachtte alleen op zijn vrouw"
+        },
+        {
+          "kind": "core",
+          "text": "Anderen dachten dat hij in de rij stond"
+        },
+        {
+          "kind": "core",
+          "text": "De mensen in de rij wisten zelf niet waarvoor ze stonden"
+        },
+        {
+          "kind": "detail",
+          "text": "Niemand durfde het te vragen"
+        }
+      ],
+      "hints": [
+        "De deur doet er niet toe.",
+        "Kijk goed naar de eerste man. Waar wacht hij op?",
+        "Wat denk je als je een rij ziet, en niet weet waarvoor?"
+      ]
+    },
+    "en": {
+      "title": "Back of the Queue",
+      "scenario": "Saturday afternoon on a busy shopping street. Thirty people are queuing in front of a closed door. There is nothing for sale behind it. Then a woman comes along with full shopping bags. The man at the very front takes one of her bags and walks off with her, perfectly happy.",
+      "solution": "The man was never queuing. He was leaning against a door, waiting for his wife to finish shopping. Somebody thought there must be something special to get and stood behind him. Then another person joined, and another. Nobody dared to ask what the queue was for.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The first man was only waiting for his wife"
+        },
+        {
+          "kind": "core",
+          "text": "Others thought he was standing in a queue"
+        },
+        {
+          "kind": "core",
+          "text": "The people in the queue didn't know what it was for"
+        },
+        {
+          "kind": "detail",
+          "text": "Nobody dared to ask"
+        }
+      ],
+      "hints": [
+        "The door itself doesn't matter.",
+        "Look closely at the first man. What is he waiting for?",
+        "What do you think when you see a queue and don't know why?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De eerste in de rij stond niet in de rij.",
+      "clue": "Hij loopt tevreden weg met de vrouw, zonder iets te hebben gekregen.",
+      "alternative": "Ze wachten op iets gratis of op een bekend iemand. Dan zou de voorste man zijn plek nooit zo tevreden opgeven."
+    }
+  },
+  {
+    "slug": "belangrijke-envelop",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 12,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "De belangrijke envelop",
+      "scenario": "Bijna elke ochtend geeft juf Anja een dichte envelop aan Lars (8). Hij mag hem naar de conciërge brengen, helemaal aan de andere kant van de school. Die kijkt erin, knikt ernstig en stuurt Lars terug. Lars is er trots op. Op dagen met gym is er nooit post.",
+      "solution": "De envelop is leeg. Lars kan niet lang stilzitten. Na een uurtje wiebelen moet hij even bewegen, en dan stuurt juf hem op pad. De conciërge zit in het complot. Zo krijgt Lars zijn wandeling zonder dat iemand hem een lastpak vindt. Op gymdagen heeft hij al genoeg gerend.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Er zit niets belangrijks in de envelop"
+        },
+        {
+          "kind": "core",
+          "text": "Lars kan moeilijk stilzitten"
+        },
+        {
+          "kind": "core",
+          "text": "Het gaat erom dat hij even kan lopen"
+        },
+        {
+          "kind": "detail",
+          "text": "De conciërge speelt het spel mee"
+        }
+      ],
+      "hints": [
+        "Het gaat niet om de conciërge.",
+        "Wat heeft Lars op een gymdag al gehad?",
+        "De envelop is leeg. Waarom moet Lars dan toch dat hele eind lopen?"
+      ]
+    },
+    "en": {
+      "title": "The Important Envelope",
+      "scenario": "Almost every morning, Miss Anna gives Lars (8) a sealed envelope. He gets to take it to the caretaker, all the way at the other end of the school. The caretaker looks inside, nods gravely and sends him back. Lars is very proud of his job. On days with PE, there is never any post.",
+      "solution": "The envelope is empty. Lars finds it hard to sit still. After an hour of fidgeting he needs to move, so his teacher sends him on an errand. The caretaker is in on it. That way Lars gets his walk and nobody calls him a nuisance. On PE days he has already run around enough.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "There is nothing important in the envelope"
+        },
+        {
+          "kind": "core",
+          "text": "Lars finds it hard to sit still"
+        },
+        {
+          "kind": "core",
+          "text": "The point is to let him walk around for a bit"
+        },
+        {
+          "kind": "detail",
+          "text": "The caretaker is playing along"
+        }
+      ],
+      "hints": [
+        "This is not about the caretaker.",
+        "What has Lars already had on a PE day?",
+        "The envelope is empty. So why send Lars all that way?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Niet de brief is belangrijk, maar de wandeling van de bezorger.",
+      "clue": "Op dagen met gym is er nooit post, en de conciërge zit helemaal aan de andere kant.",
+      "alternative": "Juf en de conciërge sturen elkaar liefdesbriefjes. Leuk spoor, maar verklaart niet waarom er op gymdagen niets komt. Het idee bestaat echt in het onderwijs, het is geen bestaand raadsel."
+    }
+  },
+  {
+    "slug": "elfde-foto",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 7,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "De elfde foto",
+      "scenario": "Op de kast van oma staan elf foto's in lijstjes. Tien daarvan zijn van haar kleinkinderen. Op de elfde lacht een blonde jongen die niemand in de familie kent. Oma ook niet, maar ze vindt hem lief. Bij de overbuurvrouw staat precies dezelfde jongen op de kast.",
+      "solution": "De jongen is een model. Zijn foto zat als voorbeeld in het lijstje toen oma het in de winkel kocht. Ze had nog geen foto om erin te doen, en eigenlijk stond hij wel gezellig. De overbuurvrouw kocht hetzelfde lijstje en heeft het ook nooit veranderd.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De foto zat al in het lijstje toen oma het kocht"
+        },
+        {
+          "kind": "core",
+          "text": "De jongen is een model op een voorbeeldfoto"
+        },
+        {
+          "kind": "detail",
+          "text": "Oma heeft er nooit een eigen foto in gedaan"
+        },
+        {
+          "kind": "detail",
+          "text": "De overbuurvrouw heeft hetzelfde lijstje"
+        }
+      ],
+      "hints": [
+        "Er is geen familiegeheim.",
+        "Wat hebben oma en de overbuurvrouw allebei gekocht?",
+        "Kijk niet naar de jongen, maar naar het lijstje."
+      ]
+    },
+    "en": {
+      "title": "The Eleventh Photo",
+      "scenario": "There are eleven framed photos on Grandma's sideboard. Ten of them show her grandchildren. The eleventh shows a smiling blond boy nobody in the family knows. Grandma doesn't know him either, but she thinks he looks sweet. The lady across the road has the very same boy on her sideboard.",
+      "solution": "The boy is a model. His picture was the sample photo in the frame when Grandma bought it. She didn't have a photo to put in yet, and she rather liked having him around. The lady across the road bought the same frame and never changed the picture either.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The photo came with the frame"
+        },
+        {
+          "kind": "core",
+          "text": "The boy is a model in a sample picture"
+        },
+        {
+          "kind": "detail",
+          "text": "Grandma never put in a photo of her own"
+        },
+        {
+          "kind": "detail",
+          "text": "The lady across the road has the same frame"
+        }
+      ],
+      "hints": [
+        "There is no family secret.",
+        "What have Grandma and her neighbour both bought?",
+        "Don't look at the boy. Look at the frame."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De foto hoort niet bij een persoon maar bij het lijstje.",
+      "clue": "Dezelfde jongen staat ook bij de overbuurvrouw, en de foto's staan in lijstjes.",
+      "alternative": "Een bekende acteur of zanger, of een jongen uit de buurt. Dan zou iemand in de familie hem herkennen."
+    }
+  },
+  {
+    "slug": "na-de-storm",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 12,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Na de storm",
+      "scenario": "Sinds de storm van vorige week staat er bij mevrouw Vos steeds een bezorger voor de deur. Ze krijgt pizza's, pakjes en zelfs een bos rozen. Ze heeft niets besteld en is niet jarig. Alleen de vaste postbode, die al twintig jaar in de straat komt, brengt haar nooit iets extra's.",
+      "solution": "Mevrouw Vos woont op nummer 9. Door de storm is het bovenste schroefje van haar huisnummer losgeraakt. De 9 is omgeklapt en hangt nu op zijn kop: een 6. Bezorgers die de straat niet kennen, brengen haar alles wat voor nummer 6 bedoeld is. De vaste postbode kijkt allang niet meer naar de bordjes.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De spullen zijn voor een ander adres in de straat"
+        },
+        {
+          "kind": "core",
+          "text": "Haar huisnummer hangt sinds de storm op zijn kop"
+        },
+        {
+          "kind": "core",
+          "text": "Daardoor lijkt het een ander nummer (haar 9 werd een 6)"
+        },
+        {
+          "kind": "detail",
+          "text": "De vaste postbode kent iedereen en let niet op de nummers"
+        }
+      ],
+      "hints": [
+        "Niemand wil haar verrassen of pesten.",
+        "Waaraan ziet een onbekende bezorger dat hij goed zit?",
+        "Er is bij de voordeur iets losgewaaid."
+      ]
+    },
+    "en": {
+      "title": "After the Storm",
+      "scenario": "Ever since last week's storm, there is always a delivery driver at Mrs Fox's door. She gets pizzas, parcels, even a bunch of roses. She hasn't ordered anything and it isn't her birthday. Only the regular postman, who has walked this street for twenty years, never brings her anything extra.",
+      "solution": "Mrs Fox lives at number 9. The storm worked the top screw of her house number loose. The 9 swung down and now hangs upside down: a 6. Drivers who don't know the street bring her everything meant for number 6. The regular postman stopped looking at the numbers long ago.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The deliveries are meant for another address in the street"
+        },
+        {
+          "kind": "core",
+          "text": "Her house number has been upside down since the storm"
+        },
+        {
+          "kind": "core",
+          "text": "So it looks like a different number (her 9 became a 6)"
+        },
+        {
+          "kind": "detail",
+          "text": "The regular postman knows everyone and ignores the numbers"
+        }
+      ],
+      "hints": [
+        "Nobody is trying to surprise or tease her.",
+        "How does a driver who's new to the street know he's at the right door?",
+        "Something by the front door came loose in the wind."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Niet de bezorgers vergissen zich: haar huis geeft het verkeerde nummer aan.",
+      "clue": "Het begon met de storm, en de postbode die iedereen kent heeft er geen last van.",
+      "alternative": "Iemand gebruikt haar adres of stuurt haar cadeaus. Dan speelt de storm geen rol. 'Het nummer is weggewaaid' is warm, maar niet genoeg: dan zou ze niet steeds dezelfde spullen krijgen."
+    }
+  },
+  {
+    "slug": "vriendinnen-in-de-schoenenwinkel",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 12,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Twee dozen",
+      "scenario": "Carla en Els zien elkaar twee keer per jaar, altijd in een schoenenwinkel. Ze kiezen samen één model. Dat kopen ze in maat 38 en in maat 40. Buiten op een bankje gaan de dozen open. Daarna gaan ze allebei tevreden naar huis, elk met één doos.",
+      "solution": "Carla en Els hebben allebei twee voeten van verschillende maat. Bij Carla is de linkervoet de grootste, bij Els de rechter. Vroeger moesten ze altijd twee paar kopen en de helft weggooien. Nu kopen ze samen twee paar en ruilen ze op het bankje. Zo heeft ieder een linker en een rechter die passen.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Hun linkervoet en rechtervoet zijn niet even groot"
+        },
+        {
+          "kind": "core",
+          "text": "Bij de een is links groter, bij de ander rechts"
+        },
+        {
+          "kind": "core",
+          "text": "Ze ruilen één schoen, zodat ieder twee maten in de doos heeft"
+        },
+        {
+          "kind": "detail",
+          "text": "Alleen kopen zou ieder een extra paar kosten"
+        }
+      ],
+      "hints": [
+        "Ze hebben elkaar echt nodig om goed te slagen.",
+        "Wat zit er in elke doos nadat ze op het bankje hebben gezeten?",
+        "Niet iedereen heeft aan allebei de kanten dezelfde maat."
+      ]
+    },
+    "en": {
+      "title": "Two Boxes",
+      "scenario": "Carla and Ellie meet twice a year, always in a shoe shop. Together they pick one style. They buy it in a size 5 and a size 7. Outside, on a bench, the boxes are opened. Then they both go home happy, each with one box.",
+      "solution": "Carla and Ellie each have two feet of different sizes. Carla's left foot is the bigger one, Ellie's is the right. They always used to buy two pairs and throw half away. Now they buy two pairs between them and swap on the bench. That gives each of them a left and a right that fit.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Their left and right feet are different sizes"
+        },
+        {
+          "kind": "core",
+          "text": "One has a bigger left foot, the other a bigger right"
+        },
+        {
+          "kind": "core",
+          "text": "They swap one shoe, so each box holds two sizes"
+        },
+        {
+          "kind": "detail",
+          "text": "On her own, each would have to buy an extra pair"
+        }
+      ],
+      "hints": [
+        "They really do need each other to get what they want.",
+        "What is in each box after they've been on that bench?",
+        "Not everyone is the same size on both sides."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Een paar schoenen hoort niet vanzelf bij één persoon met twee gelijke voeten.",
+      "clue": "Hetzelfde model in twee maten, en de dozen gaan buiten samen open.",
+      "alternative": "Ze kopen samen voor korting of dragen graag hetzelfde. Dan hoeven de dozen buiten niet open. Engelse maten 5 en 7 zijn ongeveer 38 en 40."
+    }
+  },
+  {
+    "slug": "niet-bij-haar-naam",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Niet bij haar naam",
+      "scenario": "Sinds Kerst noemen haar ouders hun dochter (9) in de huiskamer niet meer bij haar naam. Ze zeggen 'meis', of ze fluisteren. In de tuin roepen ze haar naam gewoon weer keihard. Ze heeft niets verkeerd gedaan, en iedereen vindt het nog steeds een mooie naam.",
+      "solution": "Het meisje heet Alexa. Met Kerst kreeg het gezin een slimme speaker, en die luistert naar dezelfde naam. Telkens als iemand haar riep voor het eten, gaf het apparaat antwoord of begon het muziek te spelen. In de huiskamer noemen ze haar daarom maar 'meis'.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Er staat een apparaat in de huiskamer dat op spraak reageert"
+        },
+        {
+          "kind": "core",
+          "text": "Dat apparaat luistert naar dezelfde naam als de dochter"
+        },
+        {
+          "kind": "detail",
+          "text": "Het gezin kreeg het met Kerst"
+        },
+        {
+          "kind": "detail",
+          "text": "De dochter heet Alexa"
+        }
+      ],
+      "hints": [
+        "Er is niemand boos op haar.",
+        "Wat kan er met Kerst in de huiskamer zijn gekomen?",
+        "Als je haar naam hardop zegt, geeft er iemand anders antwoord."
+      ]
+    },
+    "en": {
+      "title": "Not by Her Name",
+      "scenario": "Since Christmas, her parents have stopped using their daughter's name in the living room. They call her 'sweetie', or they whisper. Out in the garden they shout her name as loudly as ever. She is nine, she has done nothing wrong, and everybody still thinks it's a lovely name.",
+      "solution": "The girl is called Alexa. At Christmas the family got a smart speaker, and it answers to the same name. Every time someone called her for dinner, the device replied or started playing music. So in the living room, she is simply 'sweetie' now.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "There is a voice-controlled device in the living room"
+        },
+        {
+          "kind": "core",
+          "text": "It answers to the same name as the daughter"
+        },
+        {
+          "kind": "detail",
+          "text": "The family got it at Christmas"
+        },
+        {
+          "kind": "detail",
+          "text": "The daughter is called Alexa"
+        }
+      ],
+      "hints": [
+        "Nobody is cross with her.",
+        "What might have arrived in the living room at Christmas?",
+        "Say her name out loud, and somebody else answers."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Haar naam roept niet alleen haar op, maar ook een apparaat.",
+      "clue": "Alleen in de huiskamer, sinds Kerst, en fluisteren mag wel.",
+      "alternative": "Er is een huisdier of baby met dezelfde naam. Een huisdier past redelijk (sinds Kerst), maar dan heeft fluisteren geen zin en is de tuin geen verschil. Gebruikt een merknaam als meisjesnaam."
+    }
+  }
+]

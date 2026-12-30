@@ -1,0 +1,780 @@
+[
+  {
+    "slug": "uurtje-in-de-box",
+    "legacyTitle": "Een uur per week in een lege opslagbox",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Een uurtje in de box",
+      "scenario": "Ruud huurt een opslagbox op een bedrijventerrein, ver van de bewoonde wereld. Elke zondag gaat hij naar binnen, trekt de deur achter zich dicht en komt een uur later bezweet en stralend weer naar buiten. Hij brengt niets en hij haalt niets. Van zijn benedenburen kreeg hij er een taart voor.",
+      "solution": "In de box staat Ruuds drumstel. Thuis in de flat werden de buren er gek van, maar verkopen wilde hij het niet. Op het verlaten bedrijventerrein hoort niemand hem. Dus gaat hij daar elke zondag een uur keihard drummen. Het drumstel blijft gewoon staan. En de taart? Die was een bedankje, want sindsdien is het stil in de flat.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Er staat een drumstel (of een ander hard instrument) in de box"
+        },
+        {
+          "kind": "core",
+          "text": "Hij gaat er oefenen of muziek maken"
+        },
+        {
+          "kind": "core",
+          "text": "Thuis hadden de buren last van het lawaai"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij koos het bedrijventerrein omdat daar op zondag niemand is"
+        }
+      ],
+      "hints": [
+        "Wat hebben de benedenburen eraan dat Ruud op zondag weg is?",
+        "Er staat al iets in de box. Hij gebruikt het daar.",
+        "Zijn hobby maakt een enorme herrie."
+      ]
+    },
+    "en": {
+      "title": "An Hour in the Unit",
+      "scenario": "Ray rents a storage unit on an industrial estate, miles from the nearest house. Every Sunday he walks in, pulls the door shut behind him, and comes out an hour later, sweating and beaming. He never brings anything and never takes anything away. His downstairs neighbours baked him a cake for it.",
+      "solution": "Ray's drum kit is in the unit. Back at his flat it drove the neighbours up the wall, but he couldn't bear to sell it. On the deserted estate nobody can hear him, so every Sunday he goes there and drums his heart out for an hour. The kit simply stays put. And the cake? That was a thank-you: the building has been quiet ever since.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "There is a drum kit (or another loud instrument) in the unit"
+        },
+        {
+          "kind": "core",
+          "text": "He goes there to practise or play music"
+        },
+        {
+          "kind": "core",
+          "text": "The noise used to bother his neighbours at home"
+        },
+        {
+          "kind": "detail",
+          "text": "He picked the estate because nobody is around on a Sunday"
+        }
+      ],
+      "hints": [
+        "What do the downstairs neighbours gain when Ray is out on a Sunday?",
+        "There is already something in the unit. He uses it there.",
+        "His hobby makes a tremendous racket."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De box is geen opslag maar een oefenruimte: hij komt er niet voor spullen, maar voor herrie.",
+      "clue": "De afgelegen plek, het zweet en vooral de taart van de benedenburen.",
+      "alternative": "Sporten met een fitnessapparaat verklaart het zweet, maar niet de afgelegen plek en nauwelijks de dankbare buren."
+    }
+  },
+  {
+    "slug": "een-vaste-hand",
+    "legacyTitle": "Een handtekening, drie dagen na zijn overlijden",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "dark",
+    "minutes": 12,
+    "familyFriendly": false,
+    "tags": [
+      "death",
+      "illness"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Een vaste hand",
+      "scenario": "Elk jaar in december krijgt een kinderziekenhuis een gulle gift van meneer Van Loon, met een brief erbij. Deze keer is de brief drie dagen na zijn dood gepost. De handtekening is echt, en net zo strak als altijd. Dat laatste verbaast zijn verpleegster nog het meest: hij kon al jaren geen kopje meer vasthouden.",
+      "solution": "Tien jaar geleden kreeg Van Loon te horen dat zijn handen steeds erger zouden gaan trillen. Nog diezelfde week zette hij zijn handtekening onder een hele stapel brieven. Zijn notaris verstuurt er elk jaar één. Ook dit jaar, want de gift moest doorgaan als hij er niet meer was. De handtekening was dus echt, alleen al tien jaar oud.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Van Loon heeft de brieven zelf ondertekend, lang voor zijn dood"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij ondertekende er in één keer een hele stapel"
+        },
+        {
+          "kind": "core",
+          "text": "Iemand anders verstuurt elk jaar een brief voor hem"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij deed het omdat hij wist dat zijn handen zouden gaan trillen"
+        },
+        {
+          "kind": "detail",
+          "text": "Zijn notaris bewaart de brieven"
+        }
+      ],
+      "hints": [
+        "De handtekening is niet vals. Wat zou er nog meer niet kunnen kloppen?",
+        "Wanneer kon zijn hand nog zo mooi schrijven?",
+        "De brief van dit jaar lag al heel lang klaar."
+      ]
+    },
+    "en": {
+      "title": "A Steady Hand",
+      "scenario": "Every December a children's hospital receives a generous gift from Mr Langley, along with a letter. This year the letter was posted three days after his death. The signature is genuine, and as crisp as ever. That is what puzzles his nurse the most: for years he hadn't been able to hold a teacup.",
+      "solution": "Ten years ago Mr Langley was told that his hands would start to shake, and that it would only get worse. That same week he signed a whole stack of letters. His solicitor posts one every year. This year too, because the gift was meant to carry on without him. So the signature was real. It was just ten years old.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Mr Langley signed the letters himself, long before he died"
+        },
+        {
+          "kind": "detail",
+          "text": "He signed a whole stack of them in one go"
+        },
+        {
+          "kind": "core",
+          "text": "Someone else posts a letter for him every year"
+        },
+        {
+          "kind": "detail",
+          "text": "He did it because he knew his hands would start to shake"
+        },
+        {
+          "kind": "detail",
+          "text": "His solicitor keeps the letters"
+        }
+      ],
+      "hints": [
+        "The signature isn't forged. What else might not be what it seems?",
+        "When was his hand still able to write that neatly?",
+        "This year's letter had been lying ready for a very long time."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Niet alleen de laatste brief, maar alle brieven van de laatste jaren zijn op dezelfde dag getekend.",
+      "clue": "De strakke handtekening van een man die geen kopje meer kan vasthouden.",
+      "alternative": "Een vervalser past bij de strakke lijn, maar het verhaal zegt dat de handtekening echt is."
+    }
+  },
+  {
+    "slug": "elf-minuten-per-nacht",
+    "legacyTitle": "Elf minuten herhaalde beelden, elke nacht op een ander moment",
+    "theme": "Crime",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 14,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Elf minuten per nacht",
+      "scenario": "De camera's van een magazijn liegen. Elke nacht laten ze elf minuten lang de beelden van de nacht ervoor zien, telkens op een ander tijdstip. Het begon in de week dat nachtwaker Joris terugkwam van verlof. Er is nooit iets gestolen, en er is ook nooit iemand naar binnen geslopen.",
+      "solution": "De beelden verbergen niet wie er binnenkwam, maar wie er wegging: Joris zelf. Hij woont aan de overkant en is net vader geworden. Als de babyfoon op zijn telefoon afgaat, rent hij naar huis om de fles te geven, zodat zijn vrouw kan doorslapen. De oude beelden verbergen zijn lege stoel. En een baby houdt zich nu eenmaal niet aan vaste tijden.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De nachtwaker heeft zelf met de beelden geknoeid"
+        },
+        {
+          "kind": "core",
+          "text": "Hij verlaat stiekem zijn post, en dat mag niemand zien"
+        },
+        {
+          "kind": "core",
+          "text": "Hij gaat naar huis voor zijn pasgeboren baby"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij woont tegenover het magazijn"
+        },
+        {
+          "kind": "detail",
+          "text": "Het tijdstip hangt af van wanneer de baby wakker wordt"
+        }
+      ],
+      "hints": [
+        "Er kwam niemand binnen. Wat zouden de camera's dan nog kunnen verbergen?",
+        "Wat voor verlof zou Joris gehad hebben?",
+        "Iemand heeft Joris elke nacht even nodig, en kan de klok nog niet lezen."
+      ]
+    },
+    "en": {
+      "title": "Eleven Minutes a Night",
+      "scenario": "The cameras at a warehouse are lying. Every night, for eleven minutes, they show footage from the night before, each time at a different hour. It started the week Joe, the night guard, came back from leave. Nothing has ever been stolen, and nobody has ever sneaked in.",
+      "solution": "The footage isn't hiding who came in. It's hiding who went out: Joe himself. He lives across the road and has just become a father. When the baby monitor on his phone goes off, he runs home to give the bottle, so his wife can sleep on. The old footage covers his empty chair. And a baby, of course, doesn't keep to a schedule.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The night guard tampered with the footage himself"
+        },
+        {
+          "kind": "core",
+          "text": "He secretly leaves his post and nobody may see that"
+        },
+        {
+          "kind": "core",
+          "text": "He goes home for his newborn baby"
+        },
+        {
+          "kind": "detail",
+          "text": "He lives across the road from the warehouse"
+        },
+        {
+          "kind": "detail",
+          "text": "The time depends on when the baby wakes up"
+        }
+      ],
+      "hints": [
+        "Nobody came in. So what else could the cameras be hiding?",
+        "What kind of leave might Joe have been on?",
+        "Someone needs Joe for a moment every night, and can't tell the time yet."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Bij geknoei met camera's denk je aan iemand die binnensluipt; hier sluipt de bewaker juist naar buiten.",
+      "clue": "Het verlof, de wisselende tijden en het feit dat er niets gestolen is.",
+      "alternative": "Een stiekem bijbaantje of een dutje kan ook, maar verklaart niet waarom het na zijn verlof begon en elke nacht op een ander tijdstip is."
+    }
+  },
+  {
+    "slug": "vijf-keer-hetzelfde-boek",
+    "legacyTitle": "Hetzelfde boek, vijf verschillende afzenders",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 12,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Vijf keer hetzelfde boek",
+      "scenario": "In één week krijgt Simon vijf keer dezelfde oude roman in de bus. De afzenders kent hij niet, en zij kennen elkaar ook niet. Simon weet precies hoe het verhaal afloopt. Toch wordt hij van elk pakje blijer dan van het vorige. Een paar dagen eerder was hij even op de radio.",
+      "solution": "Simon heeft het boek zelf geschreven, veertig jaar geleden. Het wordt allang niet meer gedrukt, en zijn eigen exemplaar ging verloren bij een brand. Dat vertelde hij op de radio. Vijf luisteraars hadden het nog in de kast staan en stuurden het hem op, zonder dat ze het van elkaar wisten. Vijf mensen hadden zijn boek dus al die jaren bewaard.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Simon is zelf de schrijver van het boek"
+        },
+        {
+          "kind": "core",
+          "text": "Hij had zelf geen exemplaar meer"
+        },
+        {
+          "kind": "core",
+          "text": "De afzenders hoorden dat op de radio"
+        },
+        {
+          "kind": "detail",
+          "text": "Het boek is nergens meer te koop"
+        },
+        {
+          "kind": "detail",
+          "text": "Zijn eigen exemplaar is verbrand"
+        }
+      ],
+      "hints": [
+        "Hoe zou het komen dat Simon het verhaal zo goed kent?",
+        "Wat heeft Simon op de radio verteld dat hij kwijt was?",
+        "Niemand kent dit boek beter dan hij. Er staat ook een naam op de kaft."
+      ]
+    },
+    "en": {
+      "title": "The Same Book, Five Times",
+      "scenario": "In a single week, Simon gets the same old novel in the post five times. He doesn't know the senders, and they don't know each other. Simon knows exactly how the story ends. Even so, each parcel makes him happier than the last. A few days earlier he had been on the radio.",
+      "solution": "Simon wrote the book himself, forty years ago. It has been out of print for ages, and he lost his own copy in a fire. He mentioned that on the radio. Five listeners still had the novel on their shelves and sent it to him, none of them knowing about the others. So five people had held on to his book all that time.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Simon is the author of the book"
+        },
+        {
+          "kind": "core",
+          "text": "He no longer had a copy of his own"
+        },
+        {
+          "kind": "core",
+          "text": "The senders heard about that on the radio"
+        },
+        {
+          "kind": "detail",
+          "text": "The book can't be bought anywhere any more"
+        },
+        {
+          "kind": "detail",
+          "text": "His own copy was lost in a fire"
+        }
+      ],
+      "hints": [
+        "Why would Simon know the story so well?",
+        "What did Simon tell the radio he had lost?",
+        "Nobody knows this book better than he does. There's a name on the cover, too."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De ontvanger is geen lezer maar de schrijver.",
+      "clue": "Hij kent het einde, wordt steeds blijer en was net op de radio.",
+      "alternative": "Hij zocht op de radio een favoriet boek uit zijn jeugd: komt in de buurt, maar dan was één exemplaar genoeg geweest."
+    }
+  },
+  {
+    "slug": "bloemen-voor-niemand",
+    "legacyTitle": "Verse bloemen in een leeg appartement",
+    "theme": "Mysterie",
+    "difficulty": "hard",
+    "mood": "mild",
+    "minutes": 15,
+    "familyFriendly": true,
+    "tags": [
+      "illness"
+    ],
+    "open": true,
+    "nl": {
+      "title": "Bloemen voor niemand",
+      "scenario": "Paul huurt een appartement op de derde verdieping. Er staat geen bed, geen stoel, helemaal niets. Elke vrijdag zet hij verse bloemen voor het raam, dicht tegen het glas, en gaat meteen weer weg. Op straat blijft hij even staan en zwaait. Niet omhoog naar zijn eigen raam, maar naar de overkant.",
+      "solution": "Aan de overkant staat het ziekenhuis. Daar ligt Pauls vrouw Ellen, met uitzicht op dit raam. Op haar afdeling zijn bloemen verboden, omdat de patiënten te vatbaar zijn voor ziektekiemen. Dus huurde Paul het appartement ertegenover. Zo had ze toch elke week verse bloemen. In het voorjaar mocht ze naar huis, en zegde hij de huur op.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De bloemen zijn bedoeld voor iemand aan de overkant"
+        },
+        {
+          "kind": "core",
+          "text": "Aan de overkant is een ziekenhuis, en daar ligt iemand van wie hij houdt"
+        },
+        {
+          "kind": "core",
+          "text": "In haar kamer mogen geen bloemen staan"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij huurt het appartement alleen voor het raam"
+        },
+        {
+          "kind": "detail",
+          "text": "Ze wordt weer beter"
+        }
+      ],
+      "hints": [
+        "Voor wie zet je bloemen zo dicht tegen het glas?",
+        "Naar wie zwaait Paul, en waarom komt die niet naar buiten?",
+        "Op de plek waar zij ligt, zijn bloemen verboden."
+      ]
+    },
+    "en": {
+      "title": "Flowers for Nobody",
+      "scenario": "Paul rents a flat on the third floor. There's no bed in it, no chair, nothing at all. Every Friday he puts fresh flowers in the window, right up against the glass, and leaves again at once. Down in the street he stops and waves. Not up at his own window, but at the other side of the road.",
+      "solution": "Across the road is the hospital. Paul's wife Ellen is in there, with a view of this very window. Flowers are banned on her ward, because the patients pick up germs too easily. So Paul rented the flat opposite, and she had fresh flowers every week after all. In the spring she was allowed home, and he gave up the lease.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The flowers are meant for someone across the road"
+        },
+        {
+          "kind": "core",
+          "text": "Across the road is a hospital, and someone he loves is a patient there"
+        },
+        {
+          "kind": "core",
+          "text": "Flowers aren't allowed in her room"
+        },
+        {
+          "kind": "detail",
+          "text": "He rents the flat only for its window"
+        },
+        {
+          "kind": "detail",
+          "text": "She gets better"
+        }
+      ],
+      "hints": [
+        "Who are flowers for when they stand that close to the glass?",
+        "Who is Paul waving at, and why don't they come outside?",
+        "Where she is, flowers are forbidden."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De bloemen zijn niet voor wie binnen is, maar voor wie van buiten kijkt.",
+      "clue": "De vaas tegen het glas en het zwaaien naar de overkant.",
+      "alternative": "Een makelaar die de woning wil verkopen: maar Paul is de huurder, en die zwaait niet naar de overkant."
+    }
+  },
+  {
+    "slug": "stoel-veertien-blijft-leeg",
+    "legacyTitle": "De stoel die nooit bezet raakt",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Stoel 14 blijft leeg",
+      "scenario": "Het theater is elke avond uitverkocht. Buiten staan mensen te smeken om een kaartje. Toch ligt op stoel 14, helemaal aan de zijkant, altijd een bordje 'gereserveerd'. Er komt nooit iemand. De ster van de avond gaat voor elke voorstelling zelf even kijken of de stoel echt leeg is.",
+      "solution": "De ster is een goochelaar. Vanaf stoel 14 kijk je net langs het gordijn, en dan zie je hoe zijn beroemdste truc werkt. De stoel wordt dus niet voor iemand vrijgehouden. Er mag juist helemaal niemand zitten. En een bordje 'gereserveerd' roept nu eenmaal minder vragen op dan een bordje 'verboden te zitten'.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De stoel is voor niemand bedoeld: er mag niemand zitten"
+        },
+        {
+          "kind": "core",
+          "text": "De ster is een goochelaar"
+        },
+        {
+          "kind": "core",
+          "text": "Vanaf die plek kun je zien hoe een truc werkt"
+        },
+        {
+          "kind": "detail",
+          "text": "Het bordje is een smoes"
+        }
+      ],
+      "hints": [
+        "Is de stoel wel echt voor iemand gereserveerd?",
+        "Wat is er anders aan een plek helemaal aan de zijkant?",
+        "De ster heeft een geheim, en vanaf stoel 14 is dat te zien."
+      ]
+    },
+    "en": {
+      "title": "Seat 14 Stays Empty",
+      "scenario": "The theatre sells out every night. Outside, people beg for a ticket. Yet on seat 14, right at the far side, there is always a card saying 'reserved'. Nobody ever turns up. Before each show, the star of the evening comes out to check that the seat really is empty.",
+      "solution": "The star is a magician. From seat 14 you can see just past the edge of the curtain, and that shows you how the most famous trick is done. So the seat isn't being kept for somebody. It's being kept from everybody. And a card saying 'reserved' raises fewer questions than one saying 'do not sit here'.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The seat is meant for nobody: no one is allowed to sit there"
+        },
+        {
+          "kind": "core",
+          "text": "The star is a magician"
+        },
+        {
+          "kind": "core",
+          "text": "From that spot you can see how a trick works"
+        },
+        {
+          "kind": "detail",
+          "text": "The card is just an excuse"
+        }
+      ],
+      "hints": [
+        "Is the seat really reserved for someone?",
+        "What is different about a seat right at the far side?",
+        "The star has a secret, and seat 14 gives it away."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De stoel wordt niet vrijgehouden vóór iemand, maar tégen iedereen.",
+      "clue": "De plek aan de zijkant en de ster die zelf controleert.",
+      "alternative": "Een eerbetoon aan een overleden geliefde ligt voor de hand, maar dan maakt de plek niet uit en zou de ster een mooiere stoel kiezen."
+    }
+  },
+  {
+    "slug": "een-roos-in-juni",
+    "legacyTitle": "Eén bloem op de ruitenwisser, elk jaar opnieuw",
+    "theme": "Mysterie",
+    "difficulty": "hard",
+    "mood": "dark",
+    "minutes": 15,
+    "familyFriendly": false,
+    "tags": [
+      "grief",
+      "death"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Elk jaar op 3 juni",
+      "scenario": "Elk jaar op 3 juni vindt Karin na haar werk een witte roos onder haar ruitenwisser. Ze verhuisde drie keer en kocht twee keer een andere auto. De roos bleef komen. Vorig jaar had ze die dag vrij. Toen vond een collega de roos op zijn auto. Voor hem was het de eerste keer.",
+      "solution": "De roos is niet voor Karin, maar voor de plek. Waar nu haar vaste parkeerplaats is, stond vroeger een danszaal. Daar leerde een man op 3 juni zijn vrouw kennen. Sinds haar dood brengt hij er elk jaar een roos. Op de grond zou die worden platgereden, dus legt hij hem op de auto die er staat. Vorig jaar stond de collega op Karins plek.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De roos is niet voor Karin bedoeld"
+        },
+        {
+          "kind": "core",
+          "text": "Het gaat om de plek waar de auto staat"
+        },
+        {
+          "kind": "core",
+          "text": "Iemand herdenkt daar een geliefde"
+        },
+        {
+          "kind": "detail",
+          "text": "Op die plek stond vroeger een danszaal"
+        },
+        {
+          "kind": "detail",
+          "text": "De collega stond die dag op Karins parkeerplaats"
+        }
+      ],
+      "hints": [
+        "Wat veranderde er in Karins leven allemaal niet?",
+        "Waarom kreeg juist die collega de roos? Waar stond zijn auto?",
+        "Ook als een wildvreemde daar had geparkeerd, was de roos gekomen."
+      ]
+    },
+    "en": {
+      "title": "Every Third of June",
+      "scenario": "Every year on the third of June, Karen finds a white rose under her windscreen wiper after work. She has moved house three times and changed cars twice. The rose kept coming. Last year she had the day off. That time a colleague found the rose on his car. It had never happened to him before.",
+      "solution": "The rose isn't for Karen. It's for the place. Where she always parks, there used to be a dance hall, and there, on a third of June, a man met his wife. Since her death he has brought a rose every year. On the ground it would be run over, so he leaves it on whichever car is there. Last year, the colleague had taken Karen's space.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The rose isn't meant for Karen"
+        },
+        {
+          "kind": "core",
+          "text": "It's about the spot where the car is parked"
+        },
+        {
+          "kind": "core",
+          "text": "Someone is remembering a loved one there"
+        },
+        {
+          "kind": "detail",
+          "text": "There used to be a dance hall on that spot"
+        },
+        {
+          "kind": "detail",
+          "text": "The colleague was parked in Karen's space that day"
+        }
+      ],
+      "hints": [
+        "What has never changed in Karen's life?",
+        "Why did that colleague get the rose? Where was his car?",
+        "The rose would have come even if a total stranger had parked there."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Iedereen denkt dat de bloem voor haar is; hij is voor de grond onder haar auto.",
+      "clue": "De roos volgt haar verhuizingen en auto's, maar gaat naar een collega zodra ze niet op haar werk is.",
+      "alternative": "Een stille aanbidder op het werk: die zou weten dat ze vrij was en geen roos op de auto van een collega leggen."
+    }
+  },
+  {
+    "slug": "kat-mijdt-de-gang",
+    "legacyTitle": "De kat die de deur mijdt",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "De kat wil de gang niet in",
+      "scenario": "Elke avond om zes uur vlucht de kat de gang uit. Haar baasjes, allebei dik in de zeventig, snappen er niets van. Ze horen niets, ze zien niets en ze ruiken niets. Maar als kleindochter Noor van acht komt logeren, wil zij om zes uur ook niet in de gang zijn.",
+      "solution": "Naast de voordeur heeft de buurman een kastje neergezet dat katten uit zijn voortuin moet jagen. Het springt elke avond om zes uur aan en maakt een heel hoge pieptoon. Katten horen die, en kinderen vaak ook. Maar hoe ouder je wordt, hoe slechter je hoge tonen hoort. Opa en oma stonden er dus middenin en merkten niets.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Er klinkt een heel hoge toon"
+        },
+        {
+          "kind": "core",
+          "text": "Oude mensen horen die niet, katten en kinderen wel"
+        },
+        {
+          "kind": "core",
+          "text": "Het geluid komt uit een apparaat dat om zes uur aangaat"
+        },
+        {
+          "kind": "detail",
+          "text": "Het kastje is van de buurman en moet katten verjagen"
+        }
+      ],
+      "hints": [
+        "Wat hebben de kat en Noor gemeen, en opa en oma niet?",
+        "Dat opa en oma niets horen, wil niet zeggen dat er niets te horen is.",
+        "Sommige geluiden zijn te hoog voor oude oren."
+      ]
+    },
+    "en": {
+      "title": "The Cat Won't Go in the Hall",
+      "scenario": "Every evening at six, the cat bolts from the hall. Her owners, both well into their seventies, are baffled. They hear nothing, see nothing and smell nothing. But when their granddaughter Nora, who is eight, comes to stay, she doesn't want to be in the hall at six either.",
+      "solution": "Next to the front door, the neighbour has put a little box that is meant to keep cats out of his garden. It switches on at six every evening and gives off a very high whine. Cats can hear it, and so can many children. But the older you get, the worse you hear high notes. Grandma and Grandpa were standing right in it and never noticed.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "There is a very high-pitched sound"
+        },
+        {
+          "kind": "core",
+          "text": "Old people can't hear it, but cats and children can"
+        },
+        {
+          "kind": "core",
+          "text": "The sound comes from a device that switches on at six"
+        },
+        {
+          "kind": "detail",
+          "text": "The box belongs to the neighbour and is meant to scare off cats"
+        }
+      ],
+      "hints": [
+        "What do the cat and Nora have in common that the grandparents don't?",
+        "The grandparents hear nothing. That doesn't mean there is nothing to hear.",
+        "Some sounds are too high for old ears."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Dat de bewoners niets horen, betekent niet dat het stil is.",
+      "clue": "Alleen de kat en het kind van acht hebben er last van; de leeftijd van de baasjes staat er niet voor niets.",
+      "alternative": "Een spook of een hond aan de deur: een hond zouden opa en oma ook horen of zien, en Noor zou het gewoon vertellen."
+    }
+  },
+  {
+    "slug": "een-teken-van-leven",
+    "legacyTitle": "Een ster die knippert in een verdacht regelmatig patroon",
+    "theme": "Sci-Fi",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Een teken van leven",
+      "scenario": "Een ster knippert. Aan, uit, aan, uit, zo regelmatig als een klok. In de kleine sterrenwacht houdt iedereen zijn adem in. 'Hier zit iets levends achter,' fluistert Bas. Een sterrenwacht verderop kijkt mee, maar ziet de ster gewoon rustig schijnen. Toch krijgt Bas gelijk.",
+      "solution": "Er zat iets levends achter, alleen niet in de ruimte. Voor de telescoop hing een spinnetje aan een draad. Een ventilator blies het zachtjes heen en weer, en telkens schoof het even voor de ster langs. Daarom zag de andere sterrenwacht niets. Bas had contact gezocht met verre wezens en vond er een met acht poten, vlak voor zijn neus.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Er is niets met de ster aan de hand"
+        },
+        {
+          "kind": "core",
+          "text": "Er bewoog iets vlak voor de telescoop"
+        },
+        {
+          "kind": "core",
+          "text": "Het was een spin of een ander klein beestje"
+        },
+        {
+          "kind": "detail",
+          "text": "Het beestje slingerde heen en weer in de luchtstroom van een ventilator"
+        }
+      ],
+      "hints": [
+        "Waarom zag de andere sterrenwacht niets?",
+        "Het knipperen ontstaat veel dichterbij dan ze denken.",
+        "Bas heeft gelijk: het leeft. Het past alleen op je duim."
+      ]
+    },
+    "en": {
+      "title": "A Sign of Life",
+      "scenario": "A star is blinking. On, off, on, off, as regular as a clock. In the little observatory everyone holds their breath. 'There's something alive behind this,' whispers Ben. Another observatory down the road takes a look, but sees the star shining quite calmly. Even so, Ben turns out to be right.",
+      "solution": "There was something alive behind it, just not in space. In front of the telescope a tiny spider was hanging from a thread. A fan blew it gently back and forth, and each time it slid across the star for a moment. That's why the other observatory saw nothing. Ben had hoped for distant creatures and found one with eight legs, right under his nose.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "There is nothing wrong with the star"
+        },
+        {
+          "kind": "core",
+          "text": "Something was moving right in front of the telescope"
+        },
+        {
+          "kind": "core",
+          "text": "It was a spider or some other tiny creature"
+        },
+        {
+          "kind": "detail",
+          "text": "It was swinging to and fro in the draught from a fan"
+        }
+      ],
+      "hints": [
+        "Why didn't the other observatory see anything?",
+        "The blinking starts much closer than they think.",
+        "Ben is right: it's alive. But it would fit on your thumb."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het 'leven' achter het signaal zit niet bij de ster maar op de telescoop.",
+      "clue": "De andere sterrenwacht ziet niets bijzonders, en toch krijgt Bas gelijk.",
+      "alternative": "Een storing in de telescoop verklaart het knipperen, maar niet dat Bas gelijk krijgt over iets levends."
+    }
+  },
+  {
+    "slug": "luik-dat-niet-open-wil",
+    "legacyTitle": "Twee identieke luiken, twee heel verschillende krachten nodig",
+    "theme": "Sci-Fi",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Het luik dat niet opengaat",
+      "scenario": "In een ruimtestation zitten twee dezelfde luiken naast elkaar. Nieuweling Yara trekt het eerste met één hand open. Aan het tweede gaan ze voor de grap met z'n drieën hangen. Het geeft geen millimeter mee, terwijl het niet op slot zit en niet stuk is. 'Mooi zo,' zegt de commandant. 'Zolang dat zo blijft, is er niets aan de hand.'",
+      "solution": "Achter het eerste luik zit nog een kamer vol lucht. Achter het tweede zit niets: dat is de buitenkant. In de ruimte is geen lucht, dus de lucht van binnen drukt met het gewicht van een olifant tegen het luik. Het gaat naar binnen open, dus die druk houdt het potdicht. Gaat het ooit makkelijk open, dan is er binnen geen lucht meer.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Het tweede luik leidt naar buiten, de ruimte in"
+        },
+        {
+          "kind": "core",
+          "text": "De lucht binnen drukt het luik dicht"
+        },
+        {
+          "kind": "core",
+          "text": "Buiten is er geen lucht"
+        },
+        {
+          "kind": "detail",
+          "text": "Het luik gaat naar binnen toe open"
+        }
+      ],
+      "hints": [
+        "De luiken zijn hetzelfde. Is wat erachter zit ook hetzelfde?",
+        "Waarom is de commandant juist blij dat het dicht blijft?",
+        "Er duwt iets tegen het luik dat je niet kunt zien, maar wel inademt."
+      ]
+    },
+    "en": {
+      "title": "The Hatch That Won't Budge",
+      "scenario": "On a space station, two identical hatches sit side by side. Yara, the new recruit, pulls the first one open with one hand. For a laugh, three of them hang on the second. It doesn't move a millimetre, though it isn't locked and isn't broken. 'Good,' says the commander. 'As long as it stays like that, we're fine.'",
+      "solution": "Behind the first hatch is another room full of air. Behind the second is nothing: that one leads outside. There's no air in space, so the air inside pushes against the hatch with the weight of an elephant. It opens inwards, which means that push keeps it firmly shut. If it ever opens easily, there's no air left inside.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The second hatch leads outside, into space"
+        },
+        {
+          "kind": "core",
+          "text": "The air inside is pushing the hatch shut"
+        },
+        {
+          "kind": "core",
+          "text": "There is no air outside"
+        },
+        {
+          "kind": "detail",
+          "text": "The hatch opens inwards"
+        }
+      ],
+      "hints": [
+        "The hatches are the same. Is what lies behind them the same?",
+        "Why is the commander glad that it stays shut?",
+        "Something is pushing on that hatch. You can't see it, but you do breathe it."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Dat het luik klemt is geen storing, maar het bewijs dat alles goed is.",
+      "clue": "De commandant die blij is, en 'zolang dat zo blijft'.",
+      "alternative": "Een veiligheidsslot: maar het verhaal zegt dat het niet op slot zit."
+    }
+  }
+]

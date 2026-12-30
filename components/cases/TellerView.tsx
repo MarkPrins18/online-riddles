@@ -48,7 +48,7 @@ export function TellerView({
     });
 
   const bar = (children: ReactNode) => (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-border bg-bg-primary/95 px-4 pb-[max(0.9rem,env(safe-area-inset-bottom))] pt-3">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-border bg-bg-primary px-4 pb-[max(0.9rem,env(safe-area-inset-bottom))] pt-3">
       <div className="mx-auto flex max-w-2xl gap-3">{children}</div>
     </div>
   );

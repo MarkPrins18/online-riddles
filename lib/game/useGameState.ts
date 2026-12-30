@@ -283,12 +283,24 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
         window.addEventListener("focus", handleVisibilityChange);
 
         // Safety net #2: catches the same silent-drop case even when the
-        // tab never lost focus (e.g. a brief Wi-Fi blip on a foregrounded
-        // phone) — the channel itself reports SUBSCRIBED again once the
-        // socket reconnects. The first SUBSCRIBED resyncs too: anyone who
-        // joined between hydrate()'s fetch and the moment the channel went
-        // live would otherwise stay invisible until the next reload.
+        // tab never lost focus (a Wi-Fi blip on a foregrounded phone), and
+        // whoever joined between hydrate()'s fetch and the moment rows
+        // really started streaming. Normally the server says when that is;
+        // if it doesn't within a few seconds, resync anyway.
+        let streamingTimer: ReturnType<typeof setTimeout> | undefined;
+        function resyncNow() {
+          clearTimeout(streamingTimer);
+          if (cancelled) return;
+          getRoomByCode(supabase, roomCode)
+            .then((freshRoom) => {
+              if (freshRoom && !cancelled) resyncRoom(freshRoom);
+            })
+            .catch(() => {
+              // Best-effort — same fallback rationale as handleVisibilityChange.
+            });
+        }
         function handleStatusChange(status: REALTIME_SUBSCRIBE_STATES) {
+          clearTimeout(streamingTimer);
           if (status !== REALTIME_SUBSCRIBE_STATES.SUBSCRIBED) {
             // Leaving the page closes the channel as well; only a drop after
             // a working connection is news.
@@ -297,13 +309,7 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
           }
           hasConnectedOnceRef.current = true;
           setIsLive(true);
-          getRoomByCode(supabase, roomCode)
-            .then((freshRoom) => {
-              if (freshRoom) resyncRoom(freshRoom);
-            })
-            .catch(() => {
-              // Best-effort — same fallback rationale as handleVisibilityChange.
-            });
+          streamingTimer = setTimeout(resyncNow, 4000);
         }
 
         const channel = subscribeToRoom(supabase, room.id, {
@@ -332,6 +338,7 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
           onPresenceSync: (players) =>
             dispatch({ type: "PRESENCE_SYNCED", payload: new Set(players.map((p) => p.player_id)) }),
           onStatusChange: handleStatusChange,
+          onStreaming: resyncNow,
         });
         channelRef.current = channel;
 

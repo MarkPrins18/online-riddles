@@ -90,7 +90,7 @@ export function StartBar({
         : null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-border bg-bg-primary/95 px-4 pb-[max(0.9rem,env(safe-area-inset-bottom))] pt-3">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-border bg-bg-primary px-4 pb-[max(0.9rem,env(safe-area-inset-bottom))] pt-3">
       <div className="mx-auto flex max-w-2xl flex-col gap-2">
         {error && <p role="alert" className="text-sm font-bold text-danger">{error}</p>}
         <div className="flex items-center justify-between gap-3">

@@ -60,7 +60,9 @@ export function RevealScreen({
   }, [puzzle.id]);
 
   const solved = outcome?.outcome === "solved";
-  const core = progress?.puzzleId === puzzle.id ? progress.facts.filter((f) => f.kind === "core") : [];
+  // Whoever solved it had the essentials, also if the Narrator was too caught
+  // up in the moment to tick every box.
+  const core = progress?.puzzleId === puzzle.id ? progress.facts.filter((f) => f.kind === "core").map((f) => ({ ...f, found: f.found || solved })) : [];
   const details = progress?.puzzleId === puzzle.id ? progress.facts.filter((f) => f.kind === "detail") : [];
 
   return (
@@ -103,7 +105,7 @@ export function RevealScreen({
         <ReportCaseButton target={{ roomId: room.id }} />
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-border bg-bg-primary/95 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-border bg-bg-primary px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         <div className="mx-auto flex max-w-2xl flex-col gap-2">
           {error && <p role="alert" className="text-sm font-bold text-danger">{error}</p>}
           {isHost ? (

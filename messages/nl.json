@@ -809,7 +809,7 @@
     "mention_sharpest": "{name}: “{text}”",
     "mention_curious": "{name} stelde {count} vragen",
     "mention_wildest": "{name}: “{text}”",
-    "mention_tellers": "{name} hield alles geheim",
+    "mention_tellers": "{name}: niets verklapt",
     "standings": "Punten",
     "lastSolution": "Hoe zat het met ‘{title}’?",
     "oneMore": "Nog één zaak",

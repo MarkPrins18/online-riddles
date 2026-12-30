@@ -132,8 +132,8 @@ export function FinalScreen({
               <li key={entry.id} className="flex items-center justify-between gap-3 py-3">
                 <span className="min-w-0 text-base font-bold">{entry.puzzle_title}</span>
                 <span
-                  className={`shrink-0 px-2.5 py-0.5 font-display text-[15px] uppercase tracking-[0.04em] text-ink ${
-                    entry.outcome === "solved" ? "bg-paper" : "bg-danger"
+                  className={`shrink-0 px-2.5 py-0.5 font-display text-[15px] uppercase tracking-[0.04em] ${
+                    entry.outcome === "solved" ? "bg-paper text-ink" : "border-2 border-[#5a5a5a] text-text-secondary"
                   }`}
                 >
                   {entry.outcome === "solved" ? t("solved") : t("unsolved")}

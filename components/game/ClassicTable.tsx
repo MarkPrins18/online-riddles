@@ -116,7 +116,8 @@ export function ClassicTable({
         scenario={puzzle.scenario}
         label={teller}
         isRepeat={room.case_is_repeat}
-        startedAt={room.round_started_at}
+        // The Narrator has just read it and wants to start telling.
+        startedAt={narrating ? null : room.round_started_at}
         now={now}
       />
 

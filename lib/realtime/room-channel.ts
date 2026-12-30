@@ -48,6 +48,12 @@ export type RoomChannelHandlers = {
    * again after having connected before" and resync affected data.
    */
   onStatusChange?: (status: REALTIME_SUBSCRIBE_STATES, err?: Error) => void;
+  /**
+   * SUBSCRIBED only means the socket is open. The server starts watching the
+   * database a moment later (seconds, when the project was idle) and changes
+   * in between are never sent. This fires once rows really are streaming.
+   */
+  onStreaming?: () => void;
 };
 
 export function subscribeToRoom(
@@ -56,7 +62,10 @@ export function subscribeToRoom(
   handlers: RoomChannelHandlers
 ): RealtimeChannel {
   const channel = supabase.channel(`room:${roomId}`, {
-    config: { presence: { key: roomId } },
+    // One key per connection, never the room id: with a shared key,
+    // realtime-js strips the reference it needs to remove someone again as
+    // soon as a second person joins, and nobody ever shows as offline.
+    config: { presence: { key: crypto.randomUUID() } },
   });
 
   channel
@@ -171,6 +180,9 @@ export function subscribeToRoom(
       handlers.onPresenceSync?.(players);
     });
 
+  channel.on("system", {}, (payload: { extension?: string; status?: string }) => {
+    if (payload.extension === "postgres_changes" && payload.status === "ok") handlers.onStreaming?.();
+  });
   channel.subscribe((status, err) => handlers.onStatusChange?.(status, err));
 
   return channel;

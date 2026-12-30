@@ -115,8 +115,8 @@ export function PrivateCaseForm({ existing, onSaved, onCancel }: { existing: Pri
       <p className="text-base text-text-secondary">{t("privacy")}</p>
       {error && <p role="alert" className="text-sm font-bold text-danger">{error}</p>}
       <div className="flex flex-wrap gap-3">
-        <Button type="submit" className="min-h-12 flex-1 text-xl" disabled={!complete || busy}>{busy ? t("saving") : existing ? t("save") : t("create")}</Button>
-        <Button type="button" variant="secondary" className="min-h-12" disabled={!complete} onClick={() => setPreview(true)}>{t("preview")}</Button>
+        <Button type="submit" className="min-h-12 flex-[1_1_220px] text-xl" disabled={!complete || busy}>{busy ? t("saving") : existing ? t("save") : t("create")}</Button>
+        <Button type="button" variant="secondary" className="min-h-12 flex-auto" disabled={!complete} onClick={() => setPreview(true)}>{t("preview")}</Button>
         {onCancel && <Button type="button" variant="ghost" onClick={onCancel}>{t("cancel")}</Button>}
       </div>
     </form>

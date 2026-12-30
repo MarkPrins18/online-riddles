@@ -54,7 +54,7 @@ export function StartRoomForm({ source }: { source: { slug: string } | { token: 
           className="min-h-12 rounded-lg border-2 border-border bg-bg-primary px-3 text-base font-medium text-text-primary focus:border-accent"
         />
       </label>
-      <Button type="submit" variant="secondary" className="min-h-12" disabled={busy || !name.trim()}>{busy ? t("busy") : t("submit")}</Button>
+      <Button type="submit" variant="secondary" className="min-h-12 flex-auto" disabled={busy || !name.trim()}>{busy ? t("busy") : t("submit")}</Button>
       {error && <p role="alert" className="basis-full text-sm text-danger">{error}</p>}
     </form>
   );

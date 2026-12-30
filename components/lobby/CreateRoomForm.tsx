@@ -16,7 +16,7 @@ const INPUT_CLASSES =
   "min-w-0 flex-[1_1_180px] rounded-[10px] border-2 border-border bg-bg-primary px-3.5 py-3 text-[17px] text-text-primary placeholder:text-text-secondary/60 focus:border-accent focus:outline-none";
 
 const BUTTON_CLASSES =
-  "shrink-0 cursor-pointer rounded-[10px] border-2 border-accent bg-accent px-5 py-3 font-display text-xl uppercase tracking-[0.03em] text-ink transition-colors hover:bg-accent-muted disabled:cursor-not-allowed";
+  "flex-auto sm:flex-none shrink-0 cursor-pointer rounded-[10px] border-2 border-accent bg-accent px-5 py-3 font-display text-xl uppercase tracking-[0.03em] text-ink transition-colors hover:bg-accent-muted disabled:cursor-not-allowed";
 
 /**
  * The homepage's single start form: a name, then either "start a room"

@@ -809,7 +809,7 @@
     "mention_sharpest": "{name}: “{text}”",
     "mention_curious": "{name} asked {count} questions",
     "mention_wildest": "{name}: “{text}”",
-    "mention_tellers": "{name} kept all the secrets",
+    "mention_tellers": "{name}: gave nothing away",
     "standings": "Points",
     "lastSolution": "What happened in ‘{title}’?",
     "oneMore": "One more case",

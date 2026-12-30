@@ -29,12 +29,12 @@ export function SiteHeader({ languageSwitcher }: { languageSwitcher?: ReactNode 
       <Link href="/" className="font-display text-[28px] uppercase tracking-[0.02em] text-text-primary">
         Detective<span className={`text-accent ${flicker ? "neon-flicker" : ""}`}>Nights</span>
       </Link>
-      <nav aria-label={t("nav")} className="flex flex-wrap items-center gap-x-[22px] text-[15px] font-bold">
+      {languageSwitcher && <div className="text-[15px] font-bold sm:order-last">{languageSwitcher}</div>}
+      <nav aria-label={t("nav")} className="flex w-full flex-wrap items-center gap-x-[22px] text-[15px] font-bold sm:ml-auto sm:w-auto">
         <Link href="/cases" className={LINK}>{t("cases")}</Link>
         <Link href="/weekly" className={LINK}>{t("weekly")}</Link>
         <Link href="/create" className={LINK}>{t("make")}</Link>
         <HowToPlayButton variant="plain" className="min-h-11" />
-        {languageSwitcher}
       </nav>
     </header>
   );

@@ -20,6 +20,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { ...meta, title: { absolute: t("homeTitle") } };
 }
 
+// Three that show the range (funny, clever, moving); if one is ever retired
+// the next public case takes its place.
+const FEATURED = ["ze-komt-eraan", "slechtste-portret-van-het-rijk", "een-roos-in-juni"];
+
 const TILE = "flex flex-col rounded-[14px] border-2 border-border bg-bg-secondary p-6";
 const TILE_LINK = "mt-auto inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-text-primary px-4 font-display text-lg uppercase tracking-wide hover:bg-text-primary hover:text-ink";
 
@@ -32,6 +36,8 @@ export default async function Home({ params }: Props) {
   const { locale } = await params;
   if (isLocale(locale)) setRequestLocale(locale);
   const [t, weekly, cards] = await Promise.all([getTranslations("HomePage"), readWeekly(null, locale), readCards(locale)]);
+
+  const featured = [...cards].sort((a, b) => Number(FEATURED.includes(b.slug)) - Number(FEATURED.includes(a.slug))).slice(0, 3);
 
   return (
     <PageShell pathname="/">
@@ -70,14 +76,14 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
-      {cards.length > 0 && (
+      {featured.length > 0 && (
         <section className="mt-12">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="font-display text-4xl uppercase">{t("casesTitle")}</h2>
             <Link href="/cases" className="min-h-11 content-center text-base font-bold underline underline-offset-4 hover:text-accent">{t("casesAll")}</Link>
           </div>
           <ul className="mt-4 grid gap-4 md:grid-cols-3">
-            {cards.slice(0, 3).map((card) => (
+            {featured.map((card) => (
               <li key={card.slug} className="flex">
                 <Link href={`/cases/${card.slug}`} className="pinned-hover flex w-full flex-col rounded-[10px] border-2 border-border bg-bg-secondary p-5 hover:border-accent">
                   <h3 className="font-display text-2xl uppercase leading-[1.02]">{card.title}</h3>

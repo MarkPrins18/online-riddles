@@ -837,7 +837,8 @@
     "lastCase": "That was the last case.",
     "nextNarrator": "{name} tells the next one. Take your time.",
     "takeYourTime": "Take your time.",
-    "waiting": "{name} will start the next case."
+    "waiting": "{name} will start the next case.",
+    "livesGone": "You're out of lives. That was the last case."
   },
   "NarratorDesk": {
     "questions": "{count, plural, =0 {Questions} one {# open question} other {# open questions}}",

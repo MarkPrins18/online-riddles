@@ -114,7 +114,7 @@ export function RevealScreen({
                 {isBusy ? t("busy") : isLast ? t("toResults") : t("nextCase")}
               </Button>
               <p className="text-center text-sm text-text-secondary">
-                {blockedReason ?? (isLast ? t("lastCase") : nextNarratorName ? t("nextNarrator", { name: nextNarratorName }) : t("takeYourTime"))}
+                {blockedReason ?? (isLast ? (room.hardcore_mode && room.team_lives_remaining === 0 ? t("livesGone") : t("lastCase")) : nextNarratorName ? t("nextNarrator", { name: nextNarratorName }) : t("takeYourTime"))}
               </p>
             </>
           ) : (

@@ -837,7 +837,8 @@
     "lastCase": "Dit was de laatste zaak.",
     "nextNarrator": "Straks vertelt {name}. Neem gerust de tijd.",
     "takeYourTime": "Neem gerust de tijd.",
-    "waiting": "{name} start straks de volgende zaak."
+    "waiting": "{name} start straks de volgende zaak.",
+    "livesGone": "Jullie levens zijn op. Dit was de laatste zaak."
   },
   "NarratorDesk": {
     "questions": "{count, plural, =0 {Vragen} one {# open vraag} other {# open vragen}}",

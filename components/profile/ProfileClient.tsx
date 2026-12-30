@@ -11,6 +11,7 @@ import { getErrorMessage } from "@/lib/errors";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { AccountModal } from "@/components/account/AccountModal";
+import { MemoryCard } from "./MemoryCard";
 
 const EMPTY_STATS: Omit<PlayerStats, "user_id" | "updated_at"> = {
   games_played: 0,
@@ -132,6 +133,8 @@ export function ProfileClient() {
           </p>
         )}
       </Card>
+
+      <MemoryCard />
 
       {accountModalOpen && (
         <AccountModal

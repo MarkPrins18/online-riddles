@@ -13,21 +13,6 @@ import type {
 
 type Client = SupabaseClient<Database>;
 
-/** Host-only: sets the puzzle, round and status and deals the fragments in one transaction. */
-export async function startSnippersRound(
-  supabase: Client,
-  roomId: string,
-  puzzleId: string,
-  round: number
-): Promise<void> {
-  const { error } = await supabase.rpc("start_snippers_round", {
-    room_id_input: roomId,
-    puzzle_id_input: puzzleId,
-    round_input: round,
-  });
-  if (error) throw error;
-}
-
 /** My own fragments this round; everyone's (with holder) once the round is revealed. */
 export async function getSnippers(supabase: Client, roomId: string, locale: string): Promise<SnipperFragment[]> {
   const { data, error } = await supabase.rpc("get_snippers", { room_id_input: roomId, locale_input: locale });

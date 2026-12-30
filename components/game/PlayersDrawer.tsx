@@ -25,7 +25,8 @@ export function PlayersDrawer({
   players,
   caseLog,
   isHost,
-  isRevealed,
+  showScores,
+  canHandOver,
   narratorId,
   onlinePlayerIds,
   onKick,
@@ -38,7 +39,9 @@ export function PlayersDrawer({
   players: Player[];
   caseLog: CaseLogEntry[];
   isHost: boolean;
-  isRevealed: boolean;
+  showScores: boolean;
+  /** Host only, while a case is being told: pass the narrator role on by hand. */
+  canHandOver: boolean;
   narratorId: string | null;
   onlinePlayerIds?: Set<string>;
   onKick?: (playerId: string) => void;
@@ -50,8 +53,8 @@ export function PlayersDrawer({
     <Drawer title={t("title")} onClose={onClose}>
       <div className="flex flex-col gap-6">
         <div>
-          <ScoreBoard players={players} onKick={onKick} onlinePlayerIds={onlinePlayerIds} />
-          {isHost && !isRevealed && (
+          <ScoreBoard players={players} showScores={showScores} onKick={onKick} onlinePlayerIds={onlinePlayerIds} />
+          {isHost && canHandOver && (
             <NarratorTakeoverControl
               supabase={supabase}
               roomId={roomId}

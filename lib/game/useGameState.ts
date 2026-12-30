@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { ensureAnonymousSession } from "@/lib/supabase/authSession";
 import { getRoomByCode } from "@/lib/supabase/rooms";
@@ -26,11 +26,18 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
   const currentRoundRef = useRef<number | null>(null);
   const currentStatusRef = useRef<Room["status"] | null>(null);
   const channelRef = useRef<RealtimeChannel | null>(null);
+  const roomRef = useRef<Room | null>(null);
+  useEffect(() => {
+    roomRef.current = state.room;
+  }, [state.room]);
   const trackedPlayerIdRef = useRef<string | null>(null);
   // Set once the channel has reached SUBSCRIBED for the first time — after
   // that, seeing SUBSCRIBED again means the socket dropped and reconnected,
   // which is the resync signal (see handleStatusChange below).
   const hasConnectedOnceRef = useRef(false);
+  // Whether live updates are coming in. Starts out true: "connecting" on a
+  // page that just opened isn't worth alarming anyone about.
+  const [isLive, setIsLive] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -278,15 +285,18 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
         // Safety net #2: catches the same silent-drop case even when the
         // tab never lost focus (e.g. a brief Wi-Fi blip on a foregrounded
         // phone) — the channel itself reports SUBSCRIBED again once the
-        // socket reconnects. The very first SUBSCRIBED is the initial
-        // connect (hydrate() above already fetched everything), so only
-        // treat the second-and-later ones as reconnects worth resyncing.
+        // socket reconnects. The first SUBSCRIBED resyncs too: anyone who
+        // joined between hydrate()'s fetch and the moment the channel went
+        // live would otherwise stay invisible until the next reload.
         function handleStatusChange(status: REALTIME_SUBSCRIBE_STATES) {
-          if (status !== REALTIME_SUBSCRIBE_STATES.SUBSCRIBED) return;
-          if (!hasConnectedOnceRef.current) {
-            hasConnectedOnceRef.current = true;
+          if (status !== REALTIME_SUBSCRIBE_STATES.SUBSCRIBED) {
+            // Leaving the page closes the channel as well; only a drop after
+            // a working connection is news.
+            if (!cancelled && hasConnectedOnceRef.current) setIsLive(false);
             return;
           }
+          hasConnectedOnceRef.current = true;
+          setIsLive(true);
           getRoomByCode(supabase, roomCode)
             .then((freshRoom) => {
               if (freshRoom) resyncRoom(freshRoom);
@@ -368,5 +378,19 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
     });
   }, [playerId, state.players]);
 
-  return { state, supabase };
+  // The solution, and theories that were already waiting, only become readable
+  // once you ARE the narrator. Taking over (or joining in as co-narrator)
+  // halfway a case therefore means fetching them, not waiting for an event.
+  const refreshNarratorView = useCallback(async () => {
+    const room = roomRef.current;
+    if (!room?.current_puzzle_id) return;
+    const [puzzle, guesses] = await Promise.all([
+      getRoomPuzzle(supabase, room.id, locale),
+      getGuessesForPuzzle(supabase, room.id, room.current_puzzle_id),
+    ]);
+    if (puzzle) dispatch({ type: "PUZZLE_LOADED", payload: puzzle });
+    dispatch({ type: "GUESSES_RELOADED", payload: guesses });
+  }, [supabase, locale]);
+
+  return { state, supabase, isLive, refreshNarratorView };
 }

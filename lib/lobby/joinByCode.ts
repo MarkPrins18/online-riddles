@@ -21,6 +21,18 @@ export async function joinRoomByCode(name: string, code: string): Promise<JoinBy
   const room = await getRoomByCode(supabase, code);
   if (!room) return { status: "notFound" };
 
+  // Same browser, cleared or lost local data: take your old seat back instead
+  // of sitting down next to yourself. Only ever matches your own session.
+  const { data: seat } = await supabase
+    .from("players")
+    .select("id")
+    .eq("room_id", room.id)
+    .eq("user_id", userId)
+    .order("joined_at", { ascending: true })
+    .limit(1)
+    .maybeSingle();
+  if (seat) return { status: "joined", room, playerId: seat.id };
+
   try {
     const player = await joinRoom(supabase, room.id, name, false, userId);
     return { status: "joined", room, playerId: player.id };

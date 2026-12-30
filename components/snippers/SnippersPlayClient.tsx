@@ -1,30 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 import type { useGameState } from "@/lib/game/useGameState";
 import { useSnippersData } from "@/lib/game/useSnippersData";
-import { myOpenQuestion, snippersNextRoundAnchor } from "@/lib/game/snippers";
-import { hasMoreRounds, secondsUntilNextRound } from "@/lib/game/rounds";
+import { myOpenQuestion } from "@/lib/game/snippers";
 import { createKickHandler } from "@/lib/game/membership";
 import { logCaseOutcome } from "@/lib/supabase/caseLog";
 import { updateRoomStatus } from "@/lib/supabase/rooms";
 import { getErrorMessage } from "@/lib/errors";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Dialog } from "@/components/ui/Dialog";
 import { ClaimHostBanner } from "@/components/ClaimHostBanner";
 import { ChatPanel } from "@/components/game/ChatPanel";
 import { ChatDrawer } from "@/components/game/ChatDrawer";
 import { ChatIconButton } from "@/components/game/ChatIconButton";
-import { FinalScoreboard } from "@/components/game/FinalScoreboard";
-import { NextRoundCountdown } from "@/components/game/NextRoundCountdown";
 import { PlayersDrawer } from "@/components/game/PlayersDrawer";
 import { PlayersStrip } from "@/components/game/PlayersStrip";
-import { SolutionReveal } from "@/components/game/SolutionReveal";
 import { Timer } from "@/components/game/Timer";
 import { CoinDots } from "./CoinDots";
 import { SnippersAskForm } from "./SnippersAskForm";
@@ -32,7 +25,6 @@ import { SnippersAttempts } from "./SnippersAttempts";
 import { SnippersHand } from "./SnippersHand";
 import { SnippersInbox } from "./SnippersInbox";
 import { SnippersLog } from "./SnippersLog";
-import { SnippersRevealFragments } from "./SnippersRevealFragments";
 import { SnippersSolvePanel } from "./SnippersSolvePanel";
 import { SnippersStandings } from "./SnippersStandings";
 import { SnippersIntro } from "./SnippersIntro";
@@ -60,20 +52,13 @@ export function SnippersPlayClient({
   playerId,
   locale,
   now,
-  onNextCase,
-  isAdvancingRound,
-  nextCaseError,
 }: {
   supabase: SupabaseClient<Database>;
   state: GameState;
   playerId: string;
   locale: string;
   now: number;
-  onNextCase: () => void;
-  isAdvancingRound: boolean;
-  nextCaseError: string | null;
 }) {
-  const router = useRouter();
   const t = useTranslations("Snippers");
   const tGame = useTranslations("GamePlayClient");
   const [solveOpen, setSolveOpen] = useState(false);
@@ -102,9 +87,7 @@ export function SnippersPlayClient({
   const inbox = questions.filter((q) => q.target_player_id === playerId && q.answer === null);
   const openQuestion = myOpenQuestion(questions, playerId, room.round);
   const others = players.filter((p) => p.id !== playerId && !p.is_spectator);
-  const solverName = state.caseLog.find((entry) => entry.round === room.round && entry.outcome === "solved")?.solver_name;
   const unreadChatCount = Math.max(0, chatMessages.length - chatSeenCount);
-  const moreRounds = hasMoreRounds(room.round, room.max_rounds);
 
   // Decide once per round, as soon as my hand is known (the intro needs it
   // to know which pieces fly to me).
@@ -246,12 +229,7 @@ export function SnippersPlayClient({
             </p>
           )}
 
-          {isRevealed ? (
-            <>
-              <SolutionReveal supabase={supabase} puzzle={puzzle} solverName={solverName ?? undefined} />
-              <SnippersRevealFragments fragments={snippers.fragments} players={players} />
-            </>
-          ) : isSpectator || !me ? (
+          {isSpectator || !me ? (
             <Card>
               <p className="text-sm text-text-secondary">{tGame("spectatorWaiting")}</p>
             </Card>
@@ -356,43 +334,7 @@ export function SnippersPlayClient({
           />
         </aside>
 
-        {isRevealed && moreRounds && isHost && (
-          <div className="[grid-area:footer]">
-            <Card>
-              {nextCaseError && <p className="mb-3 text-sm text-danger">{nextCaseError}</p>}
-              <Button className="w-full" onClick={onNextCase} disabled={isAdvancingRound}>
-                {tGame("nextCase")}
-              </Button>
-            </Card>
-          </div>
-        )}
       </div>
-
-      {isRevealed && moreRounds && room.revealed_at && (
-        <NextRoundCountdown
-          seconds={secondsUntilNextRound(snippersNextRoundAnchor(room.revealed_at), now) ?? 0}
-          heading={t("countdownLieCheck")}
-          action={
-            isHost ? { label: tGame("nextCase"), onClick: onNextCase, disabled: isAdvancingRound } : undefined
-          }
-        />
-      )}
-
-      {isRevealed && !moreRounds && (
-        <Dialog>
-          <FinalScoreboard
-            supabase={supabase}
-            room={room}
-            players={players}
-            isHost={isHost}
-            playerName={me?.name ?? ""}
-            onPlayAnotherRound={onNextCase}
-            isAdvancing={isAdvancingRound}
-            onNewGame={() => router.push("/")}
-          />
-          {isHost && nextCaseError && <p className="mt-2 text-sm text-danger">{nextCaseError}</p>}
-        </Dialog>
-      )}
 
       {playersOpen && (
         <PlayersDrawer
@@ -403,7 +345,8 @@ export function SnippersPlayClient({
           players={players}
           caseLog={state.caseLog}
           isHost={isHost}
-          isRevealed={isRevealed}
+          showScores
+          canHandOver={false}
           narratorId={null}
           onlinePlayerIds={state.onlinePlayerIds}
           onKick={isHost ? createKickHandler(supabase, players) : undefined}

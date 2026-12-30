@@ -132,6 +132,7 @@ export async function listOwnPacks(supabase: Client, userId: string, locale: str
     .select("*")
     .eq("is_community", true)
     .eq("created_by", userId)
+    .not("slug", "like", "private-%")
     .order("created_at", { ascending: false });
 
   if (error) throw error;

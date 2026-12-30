@@ -3,8 +3,8 @@ import { Anton, Figtree } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
-import { CookieNoticeBanner } from "@/components/CookieNoticeBanner";
-import { Link } from "@/i18n/navigation";
+import { SiteFooter } from "@/components/SiteFooter";
+import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 // Anton: condensed paperback-cover display face, for headings and the big
@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = t("description");
 
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+    metadataBase: new URL(getSiteUrl()),
     title: {
       default: title,
       template: `%s — ${title}`,
@@ -92,7 +92,7 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
   const t = await getTranslations("RootLayout");
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
 
   return (
     <html
@@ -116,13 +116,8 @@ export default async function RootLayout({
             {t("skipToContent")}
           </a>
           {children}
-          <footer className="px-6 py-6 text-center text-sm font-bold text-text-secondary">
-            <Link href="/privacy" className="underline decoration-accent/60 hover:text-accent">
-              {t("privacyLink")}
-            </Link>
-          </footer>
+          <SiteFooter />
           <ServiceWorkerRegister />
-          <CookieNoticeBanner />
         </NextIntlClientProvider>
       </body>
     </html>

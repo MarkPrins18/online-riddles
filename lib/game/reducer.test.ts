@@ -17,6 +17,8 @@ function makePlayer(overrides: Partial<Player>): Player {
     joined_at: "2026-01-01T00:00:00.000Z",
     coins: 4,
     coins_refilled_at: "2026-01-01T00:00:00.000Z",
+    co_narrator_puzzle: null,
+    wants_skip_puzzle: null,
     ...overrides,
   };
 }
@@ -37,6 +39,8 @@ function makeQuestion(overrides: Partial<Question>): Question {
     target_player_id: null,
     lie_confirmed: false,
     is_whisper: false,
+    corrected_from: null,
+    corrected_at: null,
     round: 1,
     created_at: "2026-01-01T00:00:00.000Z",
     ...overrides,
@@ -154,7 +158,7 @@ describe("gameReducer", () => {
       narrator_name: "Bob",
       solver_user_id: null,
       narrator_user_id: null,
-      questions_asked: 5,
+      facts_found: null, facts_total: null, hints_used: 0, puzzle_id: null, questions_asked: 5,
       created_at: "2026-01-01T00:00:00.000Z",
     };
     const first = gameReducer(initialGameState, { type: "CASE_LOGGED", payload: entry });

@@ -44,36 +44,6 @@ export async function getPlayersInRoom(
   return (data ?? []) as Player[];
 }
 
-/** Host-only (enforced server-side) — assigns the Verteller and updates rooms.narrator_id atomically. */
-export async function setNarrator(
-  supabase: Client,
-  roomId: string,
-  narratorId: string
-): Promise<void> {
-  const { error } = await supabase.rpc("set_narrator", {
-    room_id_input: roomId,
-    player_id_input: narratorId,
-  });
-
-  if (error) throw error;
-}
-
-/** Narrator- or host-only (enforced server-side). */
-export async function incrementScore(
-  supabase: Client,
-  playerId: string,
-  amount: number,
-  roomId: string
-): Promise<void> {
-  const { error } = await supabase.rpc("increment_player_score", {
-    player_id_input: playerId,
-    amount_input: amount,
-    room_id_input: roomId,
-  });
-
-  if (error) throw error;
-}
-
 /** Current-host-only (enforced server-side) — transfers the role and updates rooms.host_id atomically. */
 export async function setHost(
   supabase: Client,

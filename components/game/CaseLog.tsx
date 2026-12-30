@@ -25,7 +25,9 @@ export function CaseLog({ entries }: { entries: CaseLogEntry[] }) {
               {entry.puzzle_title} ·{" "}
               {entry.outcome === "solved" ? (
                 <span className="text-text-primary">
-                  {t("solvedBy", { name: entry.solver_name ?? "", count: entry.questions_asked })}
+                  {entry.solver_name
+                    ? t("solvedBy", { name: entry.solver_name, count: entry.questions_asked })
+                    : t("solvedTogether", { count: entry.questions_asked })}
                 </span>
               ) : (
                 <span className="text-danger">{t("unsolved")}</span>

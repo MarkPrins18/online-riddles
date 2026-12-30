@@ -51,6 +51,9 @@ export default async function PrivacyPage({
 
           <Section heading={t("dataHeading")} body={t("dataBody")} />
           <Section heading={t("purposeHeading")} body={t("purposeBody")} />
+          <Section heading={t("memoryHeading")} body={t("memoryBody")} />
+          <Section heading={t("privateHeading")} body={t("privateBody")} />
+          <Section heading={t("totalsHeading")} body={t("totalsBody")} />
           <Section heading={t("retentionHeading")} body={t("retentionBody")} />
           <Section heading={t("cookiesHeading")} body={t("cookiesBody")} />
           <Section heading={t("thirdPartyHeading")} body={t("thirdPartyBody")} />

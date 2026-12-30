@@ -31,22 +31,6 @@ export async function submitGuess(
   return data as Guess;
 }
 
-export async function reviewGuess(
-  supabase: Client,
-  guessId: string,
-  status: "correct" | "incorrect"
-): Promise<Guess> {
-  const { data, error } = await supabase
-    .from("guesses")
-    .update({ status })
-    .eq("id", guessId)
-    .select()
-    .single();
-
-  if (error) throw error;
-  return data as Guess;
-}
-
 export async function getGuessesForPuzzle(
   supabase: Client,
   roomId: string,

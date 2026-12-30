@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
 import type { Player } from "@/types/player";
-import { setNarrator } from "@/lib/supabase/players";
+import { claimNarrator } from "@/lib/supabase/players";
 import { Button } from "@/components/ui/Button";
 
 /**
@@ -43,7 +43,7 @@ export function NarratorTakeoverControl({
 
   async function handleTransfer(playerId: string) {
     setSavingId(playerId);
-    await setNarrator(supabase, roomId, playerId);
+    await claimNarrator(supabase, roomId, playerId);
     setSavingId(null);
   }
 

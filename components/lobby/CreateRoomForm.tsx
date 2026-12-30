@@ -8,7 +8,8 @@ import { ensureAnonymousSession } from "@/lib/supabase/authSession";
 import { createRoom } from "@/lib/supabase/rooms";
 import { joinRoom } from "@/lib/supabase/players";
 import { joinRoomByCode } from "@/lib/lobby/joinByCode";
-import { storePlayerId } from "@/lib/session";
+import { storeName, storePlayerId } from "@/lib/session";
+import { useStoredName } from "@/lib/useStoredName";
 import { getErrorMessage } from "@/lib/errors";
 
 const INPUT_CLASSES =
@@ -25,7 +26,7 @@ const BUTTON_CLASSES =
 export function CreateRoomForm() {
   const router = useRouter();
   const [mode, setMode] = useState<"create" | "join">("create");
-  const [name, setName] = useState("");
+  const [name, setName] = useStoredName();
   const [code, setCode] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,6 +60,7 @@ export function CreateRoomForm() {
 
     setIsSubmitting(true);
     setError(null);
+    storeName(name.trim());
     try {
       await (mode === "create" ? handleCreate() : handleJoin());
     } catch (err) {
@@ -89,6 +91,7 @@ export function CreateRoomForm() {
           onChange={(e) => setName(e.target.value)}
           placeholder={t("namePlaceholder")}
           maxLength={24}
+          autoComplete="nickname"
           className={INPUT_CLASSES}
         />
         {mode === "create" && (

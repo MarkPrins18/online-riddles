@@ -64,25 +64,6 @@ export async function updateRoomStatus(
   if (error) throw error;
 }
 
-export async function setRoomPuzzle(
-  supabase: Client,
-  roomId: string,
-  puzzleId: string,
-  previouslyPlayedPuzzleIds: string[]
-): Promise<void> {
-  const { error } = await supabase
-    .from("rooms")
-    .update({
-      current_puzzle_id: puzzleId,
-      status: "playing",
-      round_started_at: new Date().toISOString(),
-      played_puzzle_ids: [...previouslyPlayedPuzzleIds, puzzleId],
-    })
-    .eq("id", roomId);
-
-  if (error) throw error;
-}
-
 export async function updateRoomSettings(
   supabase: Client,
   roomId: string,
@@ -101,33 +82,11 @@ export async function updateRoomSettings(
       saboteur_mode: settings.saboteurMode,
       coins_mode: settings.coinsMode,
       game_mode: settings.gameMode,
+      competitive: settings.competitive,
+      corkboard_mode: settings.corkboardMode,
+      mood_filter: settings.moodFilter,
+      difficulty_pref: settings.difficultyPref,
     })
-    .eq("id", roomId);
-
-  if (error) throw error;
-}
-
-export async function decrementTeamLives(
-  supabase: Client,
-  roomId: string,
-  currentLives: number
-): Promise<void> {
-  const { error } = await supabase
-    .from("rooms")
-    .update({ team_lives_remaining: Math.max(0, currentLives - 1) })
-    .eq("id", roomId);
-
-  if (error) throw error;
-}
-
-export async function advanceRoomRound(
-  supabase: Client,
-  roomId: string,
-  round: number
-): Promise<void> {
-  const { error } = await supabase
-    .from("rooms")
-    .update({ round })
     .eq("id", roomId);
 
   if (error) throw error;

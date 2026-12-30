@@ -28,6 +28,8 @@ function makePlayer(overrides: Partial<Player> = {}): Player {
     joined_at: "2026-01-01T00:00:00.000Z",
     coins: 2,
     coins_refilled_at: "2026-01-01T00:00:00.000Z",
+    co_narrator_puzzle: null,
+    wants_skip_puzzle: null,
     ...overrides,
   };
 }

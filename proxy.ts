@@ -13,12 +13,12 @@ export const config = {
   // explicitly excluded so this never touches a route that doesn't exist
   // under a /nl prefix: /api and /auth (not pages at all), /room and
   // /profile (deliberately kept unprefixed — see i18n/routing.ts and the
-  // "Known functionality gaps" entry in CLAUDE.md for why), /icons and
-  // /opengraph-image (generated image routes with no file extension in
+  // "Known functionality gaps" entry in CLAUDE.md for why), /icons,
+  // /plaatje and /opengraph-image (generated image routes with no file extension in
   // their URL, so the trailing "contains a dot" exclusion below wouldn't
   // otherwise catch them), plus Next's own internals and any request for
   // a literal file (robots.txt, sitemap.xml, manifest.webmanifest, ...).
   matcher: [
-    "/((?!api|auth|room|profile|icons|opengraph-image|_next|_vercel|.*\\..*).*)",
+    "/((?!api|auth|room|profile|icons|plaatje|opengraph-image|_next|_vercel|.*\\..*).*)",
   ],
 };

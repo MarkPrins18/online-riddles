@@ -18,9 +18,8 @@ async function witnessCase(): Promise<string> {
 }
 
 describe.skipIf(!enabled)("witness mode", () => {
-  let theme: string;
   beforeAll(async () => {
-    theme = await testTheme();
+    await testTheme();
     // Witness cases aren't tied to themes; make sure only this file's are picked.
     await admin.from("puzzles").update({ retired_at: new Date().toISOString() }).eq("kind", "witness");
     await Promise.all([witnessCase(), witnessCase()]);
@@ -84,7 +83,6 @@ describe.skipIf(!enabled)("witness mode", () => {
     const { room, seats } = await newRoom(["A", "B"], { gameMode: "witness" });
     await expect(beginCase(seats[0].db, room.id, "start")).rejects.toMatchObject({ code: "RM002" });
   });
-  it("uses the theme so lint is happy", () => expect(theme).toBeTruthy());
 });
 
 describe.skipIf(!enabled)("case cards", () => {
@@ -224,6 +222,11 @@ describe.skipIf(!enabled)("case of the week", () => {
     const { db } = await newUser();
     expect(await getWeeklyCase(db, `${slug}-later`, "nl")).toBeNull();
     expect((await listWeeklyCases(db, "nl")).some((c) => c.slug.endsWith("-later"))).toBe(false);
+    // Nor through the tables behind it.
+    const raw = db as unknown as typeof admin;
+    const { data: future } = await admin.from("puzzles").select("id").eq("slug", `${slug}-later`).single();
+    expect((await raw.from("puzzles").select("id").eq("id", future!.id)).data).toEqual([]);
+    expect((await raw.from("puzzle_translations_public").select("title").eq("puzzle_id", future!.id)).data).toEqual([]);
     expect((await (db as unknown as typeof admin).from("metrics_daily").select("*")).data).toEqual([]);
   });
 });

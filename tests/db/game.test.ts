@@ -22,6 +22,21 @@ describe.skipIf(!enabled)("a classic evening", () => {
     return { room, narrator: seats.find((s) => s.playerId === room.narrator_id)!, raders: seats.filter((s) => s.playerId !== room.narrator_id) };
   };
 
+  it("keeps what a room says to itself inside the room", async () => {
+    const { room, seats } = await newRoom(["Ann", "Bo"], filter());
+    const outsider = await newUser();
+    await beginCase(seats[0].db, room.id, "start");
+    const { room: now, raders } = await narratorOf(room.id, seats);
+    await askQuestion(raders[0].db, { roomId: room.id, puzzleId: now.current_puzzle_id!, playerId: raders[0].playerId, playerName: raders[0].name, text: "Iets persoonlijks?", round: 0 });
+    await raders[0].db.from("chat_messages").insert({ room_id: room.id, player_id: raders[0].playerId, player_name: raders[0].name, text: "geheim" } as never);
+    for (const table of ["questions", "chat_messages", "hints", "guesses"] as const) {
+      const { data } = await outsider.db.from(table).select("*").eq("room_id", room.id);
+      expect(data, table).toEqual([]);
+    }
+    expect((await seats[1].db.from("questions").select("*").eq("room_id", room.id)).data).toHaveLength(1);
+    expect((await seats[1].db.from("chat_messages").select("*").eq("room_id", room.id)).data).toHaveLength(1);
+  });
+
   it("lets every detective vote on the saboteur after the reveal, and nobody before it", async () => {
     const { room, seats } = await newRoom(["Ann", "Bo", "Cis", "Dex"], { ...filter(), saboteurMode: true });
     await beginCase(seats[0].db, room.id, "start");

@@ -550,7 +550,8 @@
     "reconnecting": "Connection lost. Trying again...",
     "roomGone": "This room no longer exists.",
     "toHome": "Back to the start",
-    "voteOpen": "Vote first: who was the Saboteur?"
+    "voteOpen": "Vote first: who was the Saboteur?",
+    "youAreSaboteur": "You are the Saboteur"
   },
   "NarratorBriefingScreen": {
     "newCase": "New case",
@@ -645,8 +646,8 @@
   "SiteHeader": {
     "nav": "Main menu",
     "cases": "Cases",
-    "weekly": "Weekly case",
-    "make": "Make your own"
+    "weekly": "Weekly",
+    "make": "Create"
   },
   "Snippers": {
     "modeLabel": "Snippers",
@@ -794,7 +795,7 @@
     "label": "That's a wrap!",
     "outOfLives": "Out of lives",
     "title": "Your evening",
-    "headline": "{solved} of {played} cases cracked",
+    "headline": "{played, plural, one {{solved, plural, =0 {This case won} other {Case cracked}}} other {{solved} of # cases cracked}}",
     "subline": "{players, plural, one {# player} other {# players}} · {questions, plural, one {# question asked} other {# questions asked}}",
     "stamp": "Case closed",
     "solved": "Cracked",

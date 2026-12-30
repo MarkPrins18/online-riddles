@@ -145,7 +145,7 @@ export function FinalScreen({
 
         {recap && recap.mentions.length > 0 && (
           <section className="mt-6">
-            <h3 className="font-display text-xl uppercase">{t("mentions")}</h3>
+            <h2 className="font-display text-xl uppercase">{t("mentions")}</h2>
             <ul className="mt-3 flex flex-col gap-3">
               {recap.mentions.map((mention) => (
                 <li key={mention.kind} className="border-l-4 border-text-primary pl-3.5 text-base leading-snug">
@@ -159,7 +159,7 @@ export function FinalScreen({
 
         {showScores && (
           <section className="mt-6">
-            <h3 className="font-display text-xl uppercase">{t("standings")}</h3>
+            <h2 className="font-display text-xl uppercase">{t("standings")}</h2>
             <StandingsList players={ranked} />
           </section>
         )}

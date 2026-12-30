@@ -16,21 +16,65 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What's in here
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Page | What it is |
+| --- | --- |
+| `/` | Start a room, or tell a case at the table. Includes a small playable case. |
+| `/room/[code]` | Lobby, game, reveal and results. Classic (one Narrator) and Witnesses (experimental). |
+| `/cases`, `/cases/[slug]` | Public cases to tell with one phone. The solution is only fetched when you become the Narrator. |
+| `/weekly` | Case of the Week: solo, fixed questions and answers, with an archive. |
+| `/create`, `/private/[token]` | Your own cases, only reachable through a secret link. |
 
-## Puzzle content (story packs)
+## Database
 
-Puzzles live in Supabase, grouped into **story packs** by theme (`Crime`,
-`Sci-Fi`, `Absurd`, ...). A pack is a draft until you flip `is_published`,
-at which point its puzzles become eligible for `getRandomPuzzle` (see the
-`published_puzzles` view in [`supabase/schema.sql`](supabase/schema.sql)).
+Run these in the Supabase SQL editor, in this order. All of them can be run
+again safely.
 
-Run `supabase/schema.sql` once in the Supabase SQL editor to create the
-tables (`story_packs`, `puzzles`) and seed a starter pack.
+1. `supabase/schema.sql`: tables, access rules and functions
+2. `supabase/migrations/*.sql`: in order of their file name
+3. `supabase/content/cases.sql`: the official cases (generated, see below)
 
-Add puzzles either via the CLI script or the admin API — both share the
+When updating a live site: make a backup, run the new migration and
+`cases.sql`, and deploy the app right after. Rooms that are already playing keep
+working on the old version until then.
+
+## Official cases
+
+The cases live as JSON in `content/cases/`. The database is filled from there,
+so edit them here and not in Supabase. The quality bar, the file format and the
+review steps are in [`content/README.md`](content/README.md).
+
+```bash
+npm run cases:check   # checks every case and prints an overview
+npm run cases:build   # writes supabase/content/cases.sql
+```
+
+The Case of the Week publishes itself on its `publishOn` date. Case feedback
+from players is in the table `case_reports`; three separate reports for
+something harmful take a player-made case offline until an admin clears
+`puzzles.suspended_at`.
+
+## Numbers
+
+`select * from metrics_overview;` gives daily totals (rooms started, cases
+solved, second evenings, shares, ...). Only counts: no players, rooms or devices.
+
+## Tests
+
+```bash
+npm test              # unit and component tests
+npm run test:db       # rules, access and races, against a local Supabase
+```
+
+`test:db` creates and retires cases, so it only runs against localhost. It needs
+`TEST_SUPABASE_URL`, `TEST_SUPABASE_ANON_KEY` and `TEST_SUPABASE_SERVICE_KEY`
+(all three are printed by `supabase start`).
+
+## Older import tools (story packs)
+
+Official cases no longer go through these tools (see above). They still work for
+adding a separate themed pack, either via the CLI script or the admin API — both share the
 same validation and upsert logic (`lib/admin/importPuzzlePack.ts`), so
 re-running the same file is safe: pack metadata is updated in place and
 duplicate `(pack, title)` pairs are skipped.

@@ -10,7 +10,7 @@ export function WitnessReveal({ state, players }: { state: WitnessState; players
   return (
     <>
       <section className="rounded-[10px] border-2 border-border bg-bg-secondary px-6 py-5 sm:px-8">
-        <h3 className="font-display text-xl uppercase">{t("answers")}</h3>
+        <h2 className="font-display text-xl uppercase">{t("answers")}</h2>
         <ol className="mt-3 flex flex-col gap-4">
           {state.questions.map((question, index) => {
             const given = last?.[index];
@@ -28,7 +28,7 @@ export function WitnessReveal({ state, players }: { state: WitnessState; players
         </ol>
       </section>
       <section className="rounded-[10px] border-2 border-border bg-bg-secondary px-6 py-5 sm:px-8">
-        <h3 className="font-display text-xl uppercase">{t("allStatements")}</h3>
+        <h2 className="font-display text-xl uppercase">{t("allStatements")}</h2>
         <ul className="mt-3 flex flex-col gap-4">
           {state.statements.map((statement) => (
             <li key={statement.position} className="border-l-4 border-text-primary pl-3.5 text-base leading-snug">

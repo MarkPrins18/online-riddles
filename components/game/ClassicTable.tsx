@@ -76,7 +76,7 @@ export function ClassicTable({
   // who already said they know it.
   if (narrating && isLead && briefedFor !== puzzle.id && puzzle.solution && state.questions.length === 0) {
     return (
-      <Dialog>
+      <Dialog label={t("youAreNarrator")}>
         <NarratorBriefingScreen
           title={puzzle.title}
           scenario={puzzle.scenario}
@@ -103,7 +103,7 @@ export function ClassicTable({
       actions={room.corkboard_mode && !narrating ? <CorkboardButton onClick={() => setBoardOpen(true)} /> : undefined}
     >
       {isSaboteur && saboteurBriefedFor !== puzzle.id && puzzle.solution && (
-        <Dialog>
+        <Dialog label={t("youAreSaboteur")}>
           <SaboteurBriefingScreen solution={puzzle.solution} onAcknowledge={() => setSaboteurBriefedFor(puzzle.id)} />
         </Dialog>
       )}
@@ -116,7 +116,7 @@ export function ClassicTable({
         key={puzzle.id}
         title={puzzle.title}
         scenario={puzzle.scenario}
-        label={teller}
+        label={isLead ? t("caseDossierLabel") : teller}
         isRepeat={room.case_is_repeat}
         // The Narrator has just read it and wants to start telling.
         startedAt={narrating ? null : room.round_started_at}

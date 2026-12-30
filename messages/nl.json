@@ -550,7 +550,8 @@
     "reconnecting": "Verbinding weg. We proberen het opnieuw...",
     "roomGone": "Deze kamer bestaat niet meer.",
     "toHome": "Naar de startpagina",
-    "voteOpen": "Eerst nog stemmen: wie was de Saboteur?"
+    "voteOpen": "Eerst nog stemmen: wie was de Saboteur?",
+    "youAreSaboteur": "Jij bent de Saboteur"
   },
   "NarratorBriefingScreen": {
     "newCase": "Nieuwe zaak",
@@ -794,7 +795,7 @@
     "label": "Dat was het!",
     "outOfLives": "De levens zijn op",
     "title": "Jullie avond",
-    "headline": "{solved} van de {played} zaken gekraakt",
+    "headline": "{played, plural, one {{solved, plural, =0 {Deze zaak won} other {Zaak gekraakt}}} other {{solved} van de # zaken gekraakt}}",
     "subline": "{players, plural, one {# speler} other {# spelers}} · {questions, plural, one {# vraag gesteld} other {# vragen gesteld}}",
     "stamp": "Zaak gesloten",
     "solved": "Gekraakt",

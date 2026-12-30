@@ -9,7 +9,7 @@ import { useDialog } from "@/lib/a11y/useDialog";
  * the normal flow. No backdrop-click-to-close: the content itself carries
  * the only way forward (host's "volgende zaak"/"nieuw spel" buttons).
  */
-export function Dialog({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function Dialog({ label, children, className = "" }: { label: string; children: ReactNode; className?: string }) {
   const dialogRef = useDialog<HTMLDivElement>();
 
   return (
@@ -18,6 +18,7 @@ export function Dialog({ children, className = "" }: { children: ReactNode; clas
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
+        aria-label={label}
         tabIndex={-1}
         className={`my-auto w-full max-w-xl ${className}`}
       >

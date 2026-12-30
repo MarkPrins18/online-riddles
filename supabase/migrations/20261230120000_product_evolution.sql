@@ -136,7 +136,44 @@ create or replace view puzzle_translations_public
   from puzzle_translations pt
   join puzzles p on p.id = pt.puzzle_id
   join story_packs sp on sp.id = p.pack_id
-  where sp.is_published or p.created_by = auth.uid();
+  where p.created_by = auth.uid()
+    or (sp.is_published and p.suspended_at is null and (p.publish_at is null or p.publish_at <= now()));
+
+-- Next week's case shouldn't be readable this week.
+drop policy if exists "public read puzzles" on puzzles;
+create policy "public read puzzles" on puzzles for select
+  using (
+    created_by = auth.uid()
+    or (
+      suspended_at is null and (publish_at is null or publish_at <= now())
+      and exists (select 1 from story_packs sp where sp.id = puzzles.pack_id and sp.is_published)
+    )
+  );
+
+-- What people say to each other in a room was readable for anyone with the
+-- site's public key. Only the room itself needs it.
+drop policy if exists "public read questions" on questions;
+create policy "public read questions" on questions for select using (
+  is_room_member(room_id)
+  and (
+    not is_whisper
+    or is_own_player(player_id)
+    or is_own_player(target_player_id)
+    or snippers_whisper_public(room_id, round)
+  )
+);
+drop policy if exists "scoped read guesses" on guesses;
+create policy "scoped read guesses" on guesses for select using (
+  is_own_player(player_id)
+  or is_room_narrator(room_id)
+  or (is_room_member(room_id) and exists (select 1 from rooms where id = room_id and status <> 'playing'))
+);
+drop policy if exists "public read hints" on hints;
+create policy "public read hints" on hints for select using (is_room_member(room_id));
+drop policy if exists "public read chat messages" on chat_messages;
+create policy "public read chat messages" on chat_messages for select using (is_room_member(room_id));
+drop policy if exists "public read chat message reactions" on chat_message_reactions;
+create policy "public read chat message reactions" on chat_message_reactions for select using (is_room_member(room_id));
 
 -- Older clients still pick puzzles with this: never hand them another kind,
 -- or a retired/suspended case.

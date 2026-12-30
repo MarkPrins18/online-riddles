@@ -82,7 +82,7 @@ export function RevealScreen({
 
       {(core.length > 0 || details.length > 0) && (
         <section className="mt-5 rounded-[10px] border-2 border-border bg-bg-secondary px-6 py-5 sm:px-8">
-          <h3 className="font-display text-xl uppercase">{t("factsHeading")}</h3>
+          <h2 className="font-display text-xl uppercase">{t("factsHeading")}</h2>
           <ul className="mt-3 flex flex-col gap-2.5">
             {[...core, ...details].map((fact) => (
               <li key={fact.position} className="flex gap-3 text-base leading-snug">

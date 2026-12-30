@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // Three that show the range (funny, clever, moving); if one is ever retired
 // the next public case takes its place.
-const FEATURED = ["ze-komt-eraan", "slechtste-portret-van-het-rijk", "een-roos-in-juni"];
+const FEATURED = ["ze-komt-eraan", "slechtste-portret-van-het-rijk", "boodschappen-op-vrijdag"];
 
 const TILE = "flex flex-col rounded-[14px] border-2 border-border bg-bg-secondary p-6";
 const TILE_LINK = "mt-auto inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-text-primary px-4 font-display text-lg uppercase tracking-wide hover:bg-text-primary hover:text-ink";

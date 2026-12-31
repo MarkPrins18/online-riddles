@@ -1,11 +1,13 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { beginCase, declareKnownCase, extendRound, finishGame, getCaseProgress, rejectGuess, resolveCase, setFactFound } from "@/lib/supabase/caseFlow";
 import { getRoomPuzzle } from "@/lib/supabase/puzzles";
 import { askQuestion, answerQuestion } from "@/lib/supabase/questions";
 import { submitGuess } from "@/lib/supabase/guesses";
 import { claimNarrator, joinRoom, leaveRoom } from "@/lib/supabase/players";
 import { castAccusationVote } from "@/lib/supabase/roundAccusations";
-import { admin, enabled, newCase, newRoom, newUser, readRoom, testTheme, type Seat } from "./helpers";
+import { admin, enabled, newCase, newRoom, newUser, readRoom, testTheme, type Seat, removeTestCases } from "./helpers";
+
+afterAll(removeTestCases);
 
 const locale = "nl";
 

@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import * as panel from "@/lib/supabase/admin";
 import { deleteMyAccount } from "@/lib/supabase/accountAuth";
@@ -7,7 +7,9 @@ import { beginCase, queueCase, reportContent } from "@/lib/supabase/caseFlow";
 import { askQuestion } from "@/lib/supabase/questions";
 import { callRpc } from "@/lib/supabase/rpc";
 import type { AnyCase } from "@/lib/content/schema";
-import { admin, enabled, newRoom, newUser, readRoom, url, type Client } from "./helpers";
+import { admin, enabled, newRoom, newUser, readRoom, url, type Client, removeTestCases } from "./helpers";
+
+afterAll(removeTestCases);
 
 const file = (path: string) => JSON.parse(readFileSync(`content/cases/${path}`, "utf8")) as AnyCase[];
 const fresh = (path: string, kind: AnyCase["kind"]) => ({ ...file(path)[0], kind, slug: `test-${crypto.randomUUID().slice(0, 12)}`, legacyTitle: undefined }) as unknown as panel.CaseData;

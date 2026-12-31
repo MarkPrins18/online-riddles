@@ -224,6 +224,7 @@ export function WeeklyClient({ initial, isLatest }: { initial: WeeklyCase; isLat
                           {asked.find((x) => x.position === picks[q.position]?.proof)?.reply}
                         </span>
                       )}
+                      {sameAsBefore && progress.weakProof.includes(q.position) && <span className="font-bold text-accent">{t("weakProof")}</span>}
                     </label>
                   )}
                 </fieldset>

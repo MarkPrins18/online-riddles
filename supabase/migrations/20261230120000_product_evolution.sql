@@ -1741,7 +1741,8 @@ create table if not exists weekly_progress (
 );
 alter table weekly_progress add column if not exists last_try int[];
 -- What the last try was missing: 'answers' (the explanation is off) or
--- 'proof' (the explanation is right, the evidence isn't). Never which part.
+-- 'proof' (the explanation is right, the evidence isn't). A wrong explanation
+-- never says which part; weak evidence does, see weakProof below.
 alter table weekly_progress add column if not exists feedback text check (feedback in ('answers', 'proof'));
 create index if not exists weekly_progress_puzzle_id_idx on weekly_progress (puzzle_id);
 alter table weekly_questions enable row level security;
@@ -1783,7 +1784,10 @@ begin
       from theory_questions t where t.puzzle_id = pid and t.locale = loc and (done or cardinality(prog.asked) >= 4)),
     'progress', jsonb_build_object('asked', to_jsonb(coalesce(prog.asked, '{}')), 'hintsUsed', coalesce(prog.hints_used, 0),
       'attempts', coalesce(prog.attempts, 0), 'solved', coalesce(prog.solved, false), 'finished', done,
-      'feedback', prog.feedback, 'lastTry', to_jsonb(prog.last_try)),
+      'feedback', prog.feedback, 'lastTry', to_jsonb(prog.last_try),
+      'weakProof', case when prog.feedback = 'proof' then (
+        select coalesce(jsonb_agg(t.position order by t.position), '[]') from theory_questions t
+        where t.puzzle_id = pid and t.locale = loc and not prog.last_try[t.position * 2 + 2] = any (t.proof)) else '[]' end),
     'hints', (select coalesce(jsonb_agg(h.text order by h.position), '[]') from (
         select f.text, f.position from case_facts f where f.puzzle_id = pid and f.locale = loc and f.kind = 'hint'
         order by f.position limit coalesce(prog.hints_used, 0)) h),

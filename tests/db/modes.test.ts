@@ -1,10 +1,12 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { beginCase, queueCase, reportContent } from "@/lib/supabase/caseFlow";
 import { deletePrivateCase, getCaseCard, getPrivateCase, getWeeklyCase, listCaseCards, listMyPrivateCases, listWeeklyCases, nextCaseCard, openCaseCard, openPrivateCase, playWeeklyCase, savePrivateCase, setPrivateLink } from "@/lib/supabase/cards";
 import { castWitnessVote, getWitnessState, replaceWitness, submitWitnessTheory, takeWitnessHint } from "@/lib/supabase/witness";
 import { getRoomPuzzle } from "@/lib/supabase/puzzles";
 import { joinRoom, leaveRoom } from "@/lib/supabase/players";
-import { admin, enabled, newCase, newRoom, newUser, readRoom, testTheme } from "./helpers";
+import { admin, enabled, newCase, newRoom, newUser, readRoom, testTheme, removeTestCases } from "./helpers";
+
+afterAll(removeTestCases);
 
 async function witnessCase(): Promise<string> {
   const id = await newCase({ kind: "witness" });
@@ -220,7 +222,7 @@ describe.skipIf(!enabled)("case of the week", () => {
     // Wrong explanation; then right, but with evidence that proves nothing.
     expect((await playWeeklyCase(db, slug, "solve", [0, 0, 0, 0, 0, 0], "nl"))!.progress).toMatchObject({ attempts: 1, finished: false, feedback: "answers" });
     const almost = [1, 5, 2, 1, 3, 2];
-    expect((await playWeeklyCase(db, slug, "solve", almost, "nl"))!.progress).toMatchObject({ attempts: 2, finished: false, feedback: "proof", lastTry: almost });
+    expect((await playWeeklyCase(db, slug, "solve", almost, "nl"))!.progress).toMatchObject({ attempts: 2, finished: false, feedback: "proof", weakProof: [0], lastTry: almost });
     // The same try again (a retry on a bad connection) doesn't cost one.
     expect((await playWeeklyCase(db, slug, "solve", almost, "nl"))!.progress.attempts).toBe(2);
     const end = await playWeeklyCase(db, slug, "solve", [1, 0, 2, 9, 3, 2], "nl");

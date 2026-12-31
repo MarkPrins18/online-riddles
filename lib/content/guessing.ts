@@ -45,15 +45,22 @@ export function guessingOdds(c: Pick<WeeklyCaseFile, "nl" | "unlocks">, runs = 4
 
   function play(knowsAnswers: boolean): boolean {
     const asked = askAtRandom();
-    const tried = new Set<string>();
+    // Per part, the evidence that can still be right as far as they know.
+    const left = theory.map(() => [...asked]);
     let answers = knowsAnswers ? theory.map((q) => q.correct) : guess();
     for (let attempt = 0; attempt < TRIES; attempt++) {
-      let proof = theory.map(() => pick(asked));
-      for (let i = 0; i < 20 && tried.has(proof.join()); i++) proof = theory.map(() => pick(asked));
-      tried.add(proof.join());
+      const proof = left.map((options) => pick(options));
       const answersRight = theory.every((q, i) => q.correct === answers[i]);
-      if (answersRight && theory.every((q, i) => q.proof.includes(proof[i]))) return true;
-      if (!answersRight) answers = guess();
+      if (!answersRight) {
+        answers = guess();
+        continue;
+      }
+      const weak = theory.map((q, i) => !q.proof.includes(proof[i]));
+      if (!weak.includes(true)) return true;
+      // The game names the parts whose evidence falls short.
+      weak.forEach((isWeak, i) => {
+        left[i] = isWeak ? left[i].filter((x) => x !== proof[i]) : [proof[i]];
+      });
     }
     return false;
   }

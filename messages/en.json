@@ -1103,8 +1103,9 @@
     "proofLabel": "Which answer proves that?",
     "proofChoose": "Choose one of your questions",
     "feedback_answers": "Your explanation isn't quite right yet.",
-    "feedback_proof": "Your explanation is right! But your evidence doesn't hold up yet.",
-    "provenBy": "This gave it away:"
+    "feedback_proof": "Your explanation is right! But not all of your evidence is strong enough yet.",
+    "provenBy": "This gave it away:",
+    "weakProof": "This fits, but it doesn't rule out another explanation yet."
   },
   "Create": {
     "heading": "Make your own case",

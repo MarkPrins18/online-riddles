@@ -21,6 +21,9 @@ import type { RoundSecret } from "@/types/roundSecret";
 import { REALTIME_SUBSCRIBE_STATES, type RealtimeChannel } from "@supabase/supabase-js";
 import { gameReducer, initialGameState } from "./reducer";
 
+/** How often a player without a live connection fetches the room instead. */
+const CATCH_UP_MS = 4000;
+
 export function useGameState(roomCode: string, playerId: string | null = null, locale: string = "nl") {
   const [state, dispatch] = useReducer(gameReducer, initialGameState);
   const [supabase] = useState(() => createClient());
@@ -257,12 +260,21 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
         // really started streaming. Normally the server says when that is;
         // if it doesn't within a few seconds, resync anyway.
         let streamingTimer: ReturnType<typeof setTimeout> | undefined;
+        // Safety net #3: no live connection at all. The realtime service has
+        // a maximum number of simultaneous connections and some office and
+        // school networks block websockets; without this, such a player
+        // looks at a frozen room. Slower than live, but the game goes on.
+        let connected = false;
+        const catchUp = setInterval(() => {
+          if (!connected && document.visibilityState === "visible") resync();
+        }, CATCH_UP_MS);
         function resyncNow() {
           clearTimeout(streamingTimer);
           resync();
         }
         function handleStatusChange(status: REALTIME_SUBSCRIBE_STATES) {
           clearTimeout(streamingTimer);
+          connected = status === REALTIME_SUBSCRIBE_STATES.SUBSCRIBED;
           if (status !== REALTIME_SUBSCRIBE_STATES.SUBSCRIBED) {
             // Leaving the page closes the channel as well; only a drop after
             // a working connection is news.
@@ -303,7 +315,7 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
         });
         channelRef.current = channel;
 
-        return { channel, handleVisibilityChange };
+        return { channel, handleVisibilityChange, catchUp };
       } catch (error) {
         if (cancelled) return;
         const message = getErrorMessage(error, "Kon geen verbinding maken met de kamer.");
@@ -322,6 +334,7 @@ export function useGameState(roomCode: string, playerId: string | null = null, l
       presence.stop();
       setupPromise.then((setup) => {
         if (!setup) return;
+        clearInterval(setup.catchUp);
         unsubscribeFromRoom(setup.channel);
         document.removeEventListener("visibilitychange", setup.handleVisibilityChange);
         window.removeEventListener("focus", setup.handleVisibilityChange);

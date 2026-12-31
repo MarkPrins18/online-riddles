@@ -22,11 +22,11 @@
         },
         {
           "role": "De poortwachter",
-          "text": "Na elven kwam alleen de fanfare nog door mijn poort, spelend en wel. Wat ze bij zich hadden, droegen ze zelf. Geen kar, geen kruiwagen, niet eens een step. De mars klonk trouwens een beetje verkouden."
+          "text": "Na elven kwam alleen de fanfare nog door mijn poort, al spelend. Wat ze bij zich hadden, droegen ze zelf. Geen kar, geen kruiwagen, niet eens een step. De mars klonk trouwens een beetje verkouden."
         },
         {
           "role": "De terreinknecht",
-          "text": "Het gras rond de tent is één grote wirwar van wielsporen, daar word je niet wijzer van. Maar het tentdoek zat rondom vast met haringen, daar krijg je nog geen knikker onderdoor. Ik kan het weten, ik heb ze er zelf in geslagen."
+          "text": "Het gras rond de tent is één grote wirwar van wielsporen, daar word je niet wijzer van. Wel lag de taartdoos van de bakker bij het afval, groot genoeg voor een bruidstaart. Al om half elf, platgevouwen en brandschoon. Ik kan het weten, ik moest hem wegbrengen."
         },
         {
           "role": "De instrumentenmaker",
@@ -42,7 +42,7 @@
         },
         {
           "role": "De herbergier",
-          "text": "Vannacht huurde iemand mijn oude schuurtje, tot en met maart en vooraf betaald. De deur moet dicht blijven, de lamp moet uit en niemand mag komen kijken. 'Ook niet heel even?' vroeg ik. Ook niet heel even."
+          "text": "Vannacht huurde iemand mijn oude schuurtje, tot en met maart en vooraf betaald. Er ging een zak droge bladeren naar binnen. De deur moet dicht, de lamp uit en niemand mag komen kijken. 'Ook niet heel even?' vroeg ik. Ook niet heel even."
         }
       ],
       "questions": [
@@ -62,7 +62,7 @@
             "In een kruiwagen, onder een zeil",
             "In de grote trom van de fanfare",
             "In de koffer van de tuba",
-            "Rollend, onder het tentdoek door"
+            "In de grote taartdoos van de bakker"
           ],
           "correct": 1
         },
@@ -71,8 +71,8 @@
           "options": [
             "Er was een dier in gaan wonen",
             "Hij begon van binnen te rotten",
-            "Een ander moest de eerste prijs winnen",
-            "Hij was bedoeld als verrassing voor een bruidspaar"
+            "Een ander moest de prijs winnen",
+            "Hij was voor een bruidspaar"
           ],
           "correct": 0
         }
@@ -101,7 +101,7 @@
         },
         {
           "role": "The groundsman",
-          "text": "The grass around the tent is one big tangle of wheel tracks, so that won't tell you a thing. But the canvas was pegged down all the way round. You couldn't get a marble under there. I should know, I hammered in every last peg."
+          "text": "The grass round the tent is one big tangle of wheel tracks, no help at all. But the baker's cake box was out with the rubbish, big enough for a wedding cake. At half past ten already, folded flat and spotless. I should know, I had to take it away."
         },
         {
           "role": "The instrument maker",
@@ -117,7 +117,7 @@
         },
         {
           "role": "The innkeeper",
-          "text": "Last night somebody rented my old shed, right through to the end of March, paid in advance. Door shut, lamp off, and nobody is to come and look. 'Not even a peek?' I asked. Not even a peek."
+          "text": "Last night somebody rented my old shed, right through to the end of March, paid in advance. A sack of dry leaves went in. Door shut, lamp off, and nobody is to come and look. 'Not even a peek?' I asked. Not even a peek."
         }
       ],
       "questions": [
@@ -136,8 +136,8 @@
           "options": [
             "In a wheelbarrow, under a sheet",
             "In the band's big bass drum",
-            "In the tuba case",
-            "Rolled out under the canvas"
+            "In the case for the band's tuba",
+            "In the baker's enormous cake box"
           ],
           "correct": 1
         },
@@ -146,15 +146,15 @@
           "options": [
             "An animal had moved into it",
             "It was starting to rot inside",
-            "Somebody else was meant to win first prize",
-            "It was meant as a surprise for a wedding couple"
+            "Someone else had to win the prize",
+            "It was a surprise for newlyweds"
           ],
           "correct": 0
         }
       ],
       "hints": [
         "Start by working out who was in the tent after ten, and who came out again together.",
-        "A hole with neat edges, and a place that has to stay dark and quiet until spring. Who would enjoy that?"
+        "A hole with neat edges, and a place that has to stay dark and quiet until March. Who would enjoy that?"
       ]
     },
     "review": {
@@ -213,30 +213,30 @@
         {
           "prompt": "Wat hing er donderdagavond tussen de bladeren?",
           "options": [
-            "De echte aardbei",
-            "Een namaakaardbei van klei",
-            "Een namaakaardbei uit de 3D-printer",
-            "Een bijgewerkt radijsje"
+            "De echte aardbei, nog aan de plant",
+            "Een namaakaardbei van boetseerklei",
+            "Een namaakaardbei uit de printer",
+            "Een radijsje, vermomd als aardbei"
           ],
           "correct": 2
         },
         {
           "prompt": "Wat is er met de echte aardbei gebeurd?",
           "options": [
-            "De piloot heeft haar opgegeten",
-            "Ze is met een capsule naar de aarde gegaan",
-            "Ze ligt ingevroren in het lab",
-            "De slak heeft haar opgegeten"
+            "Ze is opgegeten door de piloot",
+            "Ze is met een capsule vertrokken",
+            "Ze ligt in de vriezer van het lab",
+            "Ze is opgegeten door de slak"
           ],
           "correct": 3
         },
         {
           "prompt": "Wie of wat haalde het rode ding donderdagnacht weg?",
           "options": [
-            "De slak",
+            "De onderzoeksslak",
             "De schoonmaakrobot",
             "Een bemanningslid",
-            "Niemand, het zweefde vanzelf weg"
+            "Niemand, het zweefde weg"
           ],
           "correct": 1
         }
@@ -277,41 +277,41 @@
         },
         {
           "role": "The pilot",
-          "text": "I waved off the last capsule to Earth myself, and that was a week ago. On Thursday evening I switched off all the fans in the greenhouse because of the humming. So still in there, even a bit of fluff just hung where it was."
+          "text": "I waved off the last capsule to Earth myself, and that was a week ago. On Thursday evening I switched off all the fans in the greenhouse because of the humming. After that it was so still in there that even a bit of fluff just hung where it was."
         },
         {
           "role": "The cook",
-          "text": "I confess: on Wednesday I had a sneaky feel of the strawberry. One little tap with my fingernail. It sounded like a teaspoon against a mug. And it smelled of nothing at all, though I can smell a radish through three closed doors."
+          "text": "I confess: on Wednesday I had a sneaky prod at the strawberry. One little tap with my fingernail. It sounded like a teaspoon against a mug. And it smelled of nothing at all, though I can smell a radish through three closed doors."
         }
       ],
       "questions": [
         {
           "prompt": "What was hanging among the leaves on Thursday night?",
           "options": [
-            "The real strawberry",
+            "The real strawberry, still growing",
             "A fake strawberry made of clay",
-            "A fake strawberry from the 3D printer",
-            "A radish in disguise"
+            "A fake strawberry, 3D-printed",
+            "A radish dressed as a strawberry"
           ],
           "correct": 2
         },
         {
           "prompt": "What happened to the real strawberry?",
           "options": [
-            "The pilot ate it",
-            "It went to Earth in a capsule",
-            "It's in the lab freezer",
-            "The snail ate it"
+            "It was eaten by the pilot",
+            "It was sent to Earth by capsule",
+            "It was put in the lab freezer",
+            "It was eaten by the snail"
           ],
           "correct": 3
         },
         {
           "prompt": "Who or what took the red thing on Thursday night?",
           "options": [
-            "The snail",
+            "The research snail",
             "The cleaning robot",
             "A member of the crew",
-            "Nobody, it floated off by itself"
+            "Nobody, it floated off"
           ],
           "correct": 1
         }
@@ -339,7 +339,7 @@
     ],
     "nl": {
       "title": "De bevroren molen",
-      "scenario": "Veilinghuis De Gouden Hamer, acht uur 's ochtends. In het depot staat een lege lijst. De bevroren molen is weg, een schilderijtje van twee ton, niet groter dan een dienblad. Het regent, dus bijna iedereen heeft een paraplu bij zich, en de koerier wacht al. De veiling gaat door, maar bij de uitgang wordt iedereen gecontroleerd. 's Avonds is de molen nog steeds zoek. Vier mensen konden 's nachts in het depot: de veilingmeester, die zelf ook schildert, de restaurator, de portier en de stagiair van de kunstacademie.",
+      "scenario": "Veilinghuis De Gouden Hamer, acht uur 's ochtends. In het depot staat een lege lijst. De bevroren molen is weg, een schilderijtje van twee ton, niet groter dan een dienblad. Het regent, dus bijna iedereen heeft een paraplu bij zich, en de koerier wacht al. De veiling gaat door, maar bij de uitgang wordt iedereen gecontroleerd. 's Avonds is de molen nog steeds zoek. Vier mensen konden 's nachts in het depot: de veilingmeester, de restaurator, de portier en de stagiair van de kunstacademie.",
       "solution": "De bevroren molen ging gewoon door de voordeur, ingepakt en met een bon erbij. De restaurator had er 's nachts een vaas tulpen overheen geschilderd, met verf die er met water weer afgaat, en hing het tussen de rommel. Zijn zwager zou het voor een tientje kopen. Maar een mevrouw op rij drie vond de tulpen zo vrolijk dat ze bleef bieden, en de zwager had maar dertig euro bij zich. Nu hangt er twee ton boven een broodtrommel, en wil de restaurator het dolgraag gratis schoonmaken.",
       "statements": [
         {
@@ -356,7 +356,7 @@
         },
         {
           "role": "De conciërge",
-          "text": "Het dakraam van het depot zit al jaren muurvast. De spin die erin woont heeft kleinkinderen. Daarna heb ik het hele depot leeggehaald, kast voor kast, twee keer. Een muizenval, een wandelstok, maar geen molen."
+          "text": "Het dakraam van het depot zit al jaren muurvast. De spin die erin woont heeft kleinkinderen. Verder heb ik die dag het hele depot leeggehaald, kast voor kast, twee keer. Een muizenval, een wandelstok, maar geen molen."
         },
         {
           "role": "De verkoper van de verfwinkel",
@@ -414,7 +414,7 @@
     },
     "en": {
       "title": "The Frozen Mill",
-      "scenario": "The Golden Gavel auction house, eight in the morning. In the storeroom stands an empty frame. The Frozen Mill is gone, a painting worth two hundred thousand euros and no bigger than a tea tray. It's raining, so nearly everyone has an umbrella, and the courier is waiting. The auction goes ahead, but everyone is checked on the way out. By evening the mill is still missing. Four people could get into the storeroom at night: the auctioneer, who paints as well, the restorer, the doorman and the art school intern.",
+      "scenario": "The Golden Gavel auction house, eight in the morning. In the storeroom stands an empty frame. The Frozen Mill is gone, a painting worth two hundred thousand euros and no bigger than a tea tray. It's raining, so nearly everyone has an umbrella, and the courier is waiting. The auction goes ahead, but everyone is checked on the way out. By evening the mill is still missing. Four people could get into the storeroom at night: the auctioneer, the restorer, the doorman and the art school intern.",
       "solution": "The Frozen Mill left by the front door, wrapped up and with a receipt. Overnight the restorer had painted a vase of tulips over it, in paint that comes off with water, and hung it among the junk. His brother-in-law was to buy it for a tenner. But a lady in row three found the tulips so cheerful that she kept on bidding, and the brother-in-law had only brought thirty euros. Now two hundred thousand is hanging above a bread bin, and the restorer is terribly keen to clean it for free.",
       "statements": [
         {
@@ -431,7 +431,7 @@
         },
         {
           "role": "The caretaker",
-          "text": "The skylight in the storeroom has been stuck fast for years. The spider who lives in it has grandchildren. After that I emptied the whole storeroom, cupboard by cupboard, twice. One mousetrap, one walking stick, no mill."
+          "text": "The skylight in the storeroom has been stuck fast for years. The spider who lives in it has grandchildren. I also emptied the whole storeroom, cupboard by cupboard, twice. One mousetrap, one walking stick, no mill."
         },
         {
           "role": "The paint shop assistant",
@@ -455,7 +455,7 @@
           "prompt": "How did the painting leave the building?",
           "options": [
             "In an umbrella, with a visitor",
-            "Through the skylight, with an accomplice",
+            "Through the skylight, with a helper",
             "In wrapping paper, with a buyer",
             "In a cardboard box, with the courier"
           ],
@@ -474,10 +474,10 @@
         {
           "prompt": "Where is the painting now?",
           "options": [
-            "In the auction house's storeroom",
-            "In a visitor's home",
-            "In the culprit's home",
-            "In a parcel on its way abroad"
+            "Still in the storeroom",
+            "In the home of a visitor",
+            "In the home of the culprit",
+            "In a parcel going abroad"
           ],
           "correct": 1
         }
@@ -522,7 +522,7 @@
         },
         {
           "role": "De vroege vogel",
-          "text": "Om zes uur was Mara's bed al leeg. Ik ging hout halen. De sneeuw rond het huis was zo glad als een laken. Geen voetstappen, geen bandensporen, ook niet van de vorige dag. Alles was dichtgesneeuwd. Ik vond het bijna zonde om erdoorheen te lopen."
+          "text": "Om zes uur was Mara's bed al leeg. Ik ging hout halen. De sneeuw rond het huis was zo glad als een laken. Geen voetstappen, geen bandensporen, ook niet van de vorige dag. Alles was dichtgesneeuwd. Toen de anderen wakker werden, liep er alleen mijn eigen spoor."
         },
         {
           "role": "De zangeres",
@@ -530,7 +530,7 @@
         },
         {
           "role": "De snurker",
-          "text": "Omdat ik snurk, sliep ik in het boothuis. Je komt er vanuit de keuken, door een overdekt gangetje. Ik had de grendel er aan de binnenkant op geschoven. Ik was de hele nacht alleen, op een muis na. En die beklaagde zich."
+          "text": "Omdat ik snurk, sliep ik in het boothuis. Je komt er vanuit de keuken, door een overdekt gangetje. De grendel zat dicht, aan mijn kant. Vanochtend hebben we er met z'n allen gezocht, tot onder de boten. We vonden één muis. Die beklaagde zich over mij."
         },
         {
           "role": "De kok",
@@ -538,7 +538,7 @@
         },
         {
           "role": "De organisator",
-          "text": "Ik heb de verhuurder gebeld. Hij heeft geen kinderen en geen hulp, en verder heeft niemand een sleutel. Het huis stond leeg sinds oktober, zei hij. Toen zat er een vrouw alleen, een week lang. Haar sleutel lag netjes in de brievenbus."
+          "text": "Ik heb de verhuurder gebeld. Hij heeft geen kinderen en geen hulp, en verder heeft niemand een sleutel. De laatste gast was een vrouw alleen, een week in oktober. Daarna stond het huis leeg, zei hij. Haar sleutel lag netjes in de brievenbus."
         }
       ],
       "questions": [
@@ -566,9 +566,9 @@
           "prompt": "Wie is Mara?",
           "options": [
             "Een huurster van afgelopen herfst",
-            "De dochter van de verhuurder, die er logeerde",
-            "De hulp die het huis in orde had gemaakt",
-            "Een inbreekster die schuilde voor de sneeuw"
+            "De dochter van de verhuurder",
+            "De hulp die alles klaarzette",
+            "Een inbreekster uit de sneeuwstorm"
           ],
           "correct": 0
         }
@@ -597,15 +597,15 @@
         },
         {
           "role": "The early riser",
-          "text": "At six Mara's bed was already empty. I went out for firewood. The snow around the house was as smooth as a bedsheet. No footprints, no tyre tracks, not even yesterday's. It had all been snowed over. It almost seemed a shame to walk through it."
+          "text": "At six Mara's bed was already empty. I went out for firewood. The snow around the house was as smooth as a bedsheet. No footprints, no tyre tracks, not even yesterday's. It had all been snowed over. When the others woke up, the only tracks were mine."
         },
         {
           "role": "The singer",
-          "text": "By the time we started singing, it had stopped snowing, and it stayed clear all night. Mara sang along until after midnight, second voice. She'd written the place cards too, with an M like a snail shell. I kept mine."
+          "text": "By the time we started singing, it had stopped snowing, and it stayed clear all night. Mara sang along until after midnight, doing the harmonies. She'd written the place cards too, with an M like a snail shell. I kept mine."
         },
         {
           "role": "The snorer",
-          "text": "Because I snore, I slept in the boathouse. You reach it from the kitchen, along a covered passage. I'd bolted the door on the inside. I was alone all night, apart from a mouse. And the mouse complained."
+          "text": "Because I snore, I slept in the boathouse. You get there from the kitchen, through a covered passage. The bolt was on, on my side. This morning we all searched it together, even under the boats. We found one mouse. It complained about me."
         },
         {
           "role": "The cook",
@@ -613,15 +613,15 @@
         },
         {
           "role": "The organiser",
-          "text": "I rang the owner. He has no children and no help, and nobody else has a key. The place had been empty since October, he said. There was a woman staying then, alone, for a week. Her key was in the letterbox, all in order."
+          "text": "I rang the owner. He has no children and no help, and nobody else has a key. The last guest was a woman on her own, for a week in October. The place had been empty since, he said. Her key was in the letterbox, all in order."
         }
       ],
       "questions": [
         {
           "prompt": "How did Mara get to the lodge?",
           "options": [
-            "She came in the first car",
-            "She came in the second car",
+            "She arrived in the first car",
+            "She arrived in the second car",
             "She arrived on foot that evening",
             "She got there before the others"
           ],
@@ -633,7 +633,7 @@
             "Walking to the village",
             "Still in the house",
             "Picked up by a car",
-            "In the boathouse"
+            "Over in the boathouse"
           ],
           "correct": 1
         },
@@ -641,9 +641,9 @@
           "prompt": "Who is Mara?",
           "options": [
             "A tenant from last autumn",
-            "The owner's daughter, who was staying there",
-            "The help who had got the house ready",
-            "A burglar sheltering from the snow"
+            "The owner's visiting daughter",
+            "The help who got things ready",
+            "A burglar hiding from the snow"
           ],
           "correct": 0
         }
@@ -724,16 +724,16 @@
             "In de zoom van een operakostuum",
             "Achter een paneel in de trein",
             "In de voering van Falks jas",
-            "Langs het spoor, uit het raam gegooid"
+            "Buiten, uit het raam gegooid"
           ],
           "correct": 2
         },
         {
           "prompt": "Waar wilde de dief ze weer ophalen?",
           "options": [
-            "Op de ambassade",
-            "In het hotel",
-            "Op het station, als Falk weer vertrekt",
+            "Op de ambassade, die avond",
+            "In het hotel, die avond",
+            "Op het station, bij Falks vertrek",
             "Langs het spoor, een dag later"
           ],
           "correct": 0
@@ -799,17 +799,17 @@
             "In the hem of an opera costume",
             "Behind a panel on the train",
             "In the lining of Falk's coat",
-            "Beside the track, thrown from a window"
+            "Thrown from the train window"
           ],
           "correct": 2
         },
         {
           "prompt": "Where did the thief plan to collect them?",
           "options": [
-            "At the embassy",
-            "At the hotel",
-            "At the station, when Falk leaves again",
-            "Beside the track, a day later"
+            "At the embassy that evening",
+            "At the hotel that evening",
+            "At the station, as Falk leaves",
+            "By the track, a day later"
           ],
           "correct": 0
         }
@@ -871,14 +871,14 @@
         },
         {
           "role": "De postbode",
-          "text": "Ik heb hem gevonden. De toren was net uitgeslagen, maar zijn handen waren al koud. In zijn zakken zaten een zaklamp en een schroevendraaier. Geen briefje, en post had Abel al weken niet gehad. Ik kan het weten."
+          "text": "Ik heb hem gevonden. De toren was net klaar met slaan, maar zijn handen waren al koud. In zijn zakken zaten een zaklamp en een schroevendraaier. Geen briefje, en post had Abel al weken niet gehad. Ik kan het weten."
         }
       ],
       "questions": [
         {
           "prompt": "Hoe laat was het werkelijk toen de toren negen sloeg?",
           "options": [
-            "Precies negen uur",
+            "Negen uur",
             "Kwart over negen",
             "Half tien",
             "Tien uur"
@@ -914,7 +914,7 @@
     "en": {
       "title": "Ten Past Nine",
       "scenario": "On the island of Saltmarsh the harbour inn is getting a new tenant. The rule is a hundred years old: a bid counts as long as the tower hasn't yet struck nine. There are four bidders: the baker, the landlady, the fishmonger and the schoolmaster. The tower strikes nine. Moments later Abel the clockmaker is found dead at the foot of the tower stairs. His watch stopped when he fell. At ten past nine.",
-      "solution": "Abel's watch was right. The tower was lying. The fishmonger was waiting for money that wouldn't arrive until the five past nine boat, so he put the tower clock back half an hour. The whole island fell for it, except one man. Over supper Abel heard half past eight strike for the second time that evening, and he couldn't let a thing like that rest. In the dark he didn't see the trapdoor the fishmonger had left open. Nobody wanted him dead. He died because he couldn't leave a lying clock alone.",
+      "solution": "Abel's watch was right. The tower was lying. The fishmonger was waiting for money that wouldn't arrive until the boat at five past nine, so he put the tower clock back half an hour. The whole island fell for it, except one man. Over supper Abel heard half past eight strike for the second time that evening, and he couldn't let a thing like that rest. In the dark he didn't see the trapdoor the fishmonger had left open. Nobody wanted him dead. He died because he couldn't leave a lying clock alone.",
       "statements": [
         {
           "role": "The ferry skipper",
@@ -953,9 +953,9 @@
         {
           "prompt": "What time was it really when the tower struck nine?",
           "options": [
-            "Nine o'clock exactly",
-            "A quarter past nine",
-            "Half past nine",
+            "Nine o'clock",
+            "Nine fifteen",
+            "Nine thirty",
             "Ten o'clock"
           ],
           "correct": 2

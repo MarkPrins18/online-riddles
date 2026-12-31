@@ -92,3 +92,10 @@ export async function newCase(values: Record<string, unknown> = {}): Promise<str
   }
   return id;
 }
+
+/** Leaves the database without test cases, so the site can be tried out on it afterwards. */
+export async function removeTestCases(): Promise<void> {
+  if (!enabled) return;
+  const { error } = await admin.from("puzzles").delete().like("slug", "test-%");
+  if (error) throw error;
+}

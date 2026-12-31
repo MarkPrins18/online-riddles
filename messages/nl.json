@@ -1103,8 +1103,9 @@
     "proofLabel": "Welk antwoord bewijst dat?",
     "proofChoose": "Kies een van je vragen",
     "feedback_answers": "Je verklaring klopt nog niet helemaal.",
-    "feedback_proof": "Je verklaring klopt! Maar je bewijs is nog niet rond.",
-    "provenBy": "Dat bleek uit:"
+    "feedback_proof": "Je verklaring klopt! Alleen het bewijs is nog niet overal sterk genoeg.",
+    "provenBy": "Dat bleek uit:",
+    "weakProof": "Dit past erbij, maar sluit een andere verklaring nog niet uit."
   },
   "Create": {
     "heading": "Maak je eigen zaak",

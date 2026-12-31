@@ -45,9 +45,9 @@
           "reply": "Het eten is vies en de zolder is geweldig. Hij houdt het prima uit."
         },
         {
-          "text": "Is de envelop precies zoals hij hem verstuurde?",
+          "text": "Is de envelop onderweg beschadigd?",
           "answer": "no",
-          "reply": "Van buiten wel, op de stempel na. Van binnen is hij een velletje briefpapier dikker."
+          "reply": "Geen kreukje. Hij is alleen een velletje briefpapier dikker dan toen hij vertrok."
         },
         {
           "text": "Herkent de directeur het handschrift op de envelop?",
@@ -55,14 +55,14 @@
           "reply": "En dus geeft hij hem zo door. Hij heeft zelfs een beetje medelijden."
         },
         {
-          "text": "Kent Jonas degene die zijn brief in handen krijgt?",
+          "text": "Is die stempel echt?",
           "answer": "yes",
-          "reply": "Al zijn hele leven. Ze staat de hele dag aan dezelfde tafel en vist zijn envelop tussen duizend andere uit."
+          "reply": "Van het postkantoor. Jonas kent degene die hem zet al zijn hele leven. Ze staat de hele dag aan dezelfde tafel en vist zijn envelop tussen duizend andere uit."
         },
         {
-          "text": "Leest Jonas in bed zijn eigen brief terug?",
+          "text": "Bewaart Jonas de brieven die terugkomen?",
           "answer": "no",
-          "reply": "Zijn eigen velletje gooit hij weg. Het andere kent hij de volgende dag uit zijn hoofd."
+          "reply": "Zijn eigen velletje gooit hij meteen weg. Het andere pas als hij het uit zijn hoofd kent."
         },
         {
           "text": "Weet de directeur dat Jonas weggaat?",
@@ -80,7 +80,7 @@
           "reply": "Best wel. Hij doet zelfs stemmetjes als hij voorleest. Dat is juist het probleem."
         },
         {
-          "text": "Is die bekende ouder dan Jonas?",
+          "text": "Is ze veel ouder dan Jonas?",
           "answer": "yes",
           "reply": "Een jaar of acht. Van haar heeft hij leren schrijven, en ook liegen met een stalen gezicht."
         }
@@ -170,9 +170,9 @@
           "reply": "The food is awful and the attic is wonderful. He gets by just fine."
         },
         {
-          "text": "Is the envelope exactly as he sent it?",
+          "text": "Was the envelope damaged on the way?",
           "answer": "no",
-          "reply": "On the outside it is, apart from the stamp. On the inside it's one sheet of writing paper thicker."
+          "reply": "Not a crease. It's just one sheet of writing paper thicker than when it left."
         },
         {
           "text": "Does the headmaster recognise the handwriting on the envelope?",
@@ -180,14 +180,14 @@
           "reply": "So he hands it straight over. He even feels a little sorry for the boy."
         },
         {
-          "text": "Does Jonas know the person who gets hold of his letter?",
+          "text": "Is the 'address unknown' stamp real?",
           "answer": "yes",
-          "reply": "All his life. She stands at the same table all day long and picks his envelope out from a thousand others."
+          "reply": "From the post office. Jonas has known the person who uses it all his life. She stands at the same table all day long and picks his envelope out of a thousand others."
         },
         {
-          "text": "Does Jonas reread his own letter in bed?",
+          "text": "Does Jonas keep the letters that come back?",
           "answer": "no",
-          "reply": "His own sheet he throws away. The other one he knows by heart the next day."
+          "reply": "His own sheet he throws away at once. The other one only when he knows it by heart."
         },
         {
           "text": "Does the headmaster know Jonas is leaving?",
@@ -205,7 +205,7 @@
           "reply": "Quite a bit. He even does the voices when he reads aloud. That's exactly the problem."
         },
         {
-          "text": "Is that person older than Jonas?",
+          "text": "Is she much older than Jonas?",
           "answer": "yes",
           "reply": "By eight years or so. She taught him to write, and to lie with a straight face."
         }
@@ -282,7 +282,7 @@
     },
     "review": {
       "status": "edited",
-      "path": "0 (no such aunt); 4 (the letters strand on a table among mailbags: proof 2); 8 (someone he knows works at that table: proof 2); 6 (one sheet thicker: proof 1); 9 (the other sheet he learns by heart: proof 1); 2 (no post means be at the gate for the car: proof 3); 10 (headmaster signed: proof 3). Seven questions; 4, 6 and 2 are enough.",
+      "path": "0 (no such aunt); 4 (the letters strand on a table among mailbags: proof 2); 8 (the stamp is real, and set by someone he knows who works at that table: proof 2); 6 (one sheet thicker: proof 1); 9 (the other sheet he learns by heart: proof 1); 2 (no post means be at the gate for the car: proof 3); 10 (headmaster signed: proof 3). Seven questions; 4, 6 and 2 are enough.",
       "twist": "The returned letter is the reply: his sister at the sorting office hides her answers inside his own envelope, the only post the headmaster never opens.",
       "clue": "The headmaster opens every letter 'from outside', and Jonas is pleased with an envelope that is officially a failure.",
       "alternative": "The stamp is a signal, or it is a test whether his post is read. But the envelope comes back one sheet thicker (6) and he throws his own sheet away (9)."
@@ -309,9 +309,9 @@
           "reply": "Twee studenten, een oud-conducteur en vijf leden van een toneelclub. Ze hebben een rooster."
         },
         {
-          "text": "Ging het vroeger op maandag weleens mis?",
+          "text": "Was het vroeger rustig op maandag?",
           "answer": "yes",
-          "reply": "Elke dinsdagochtend lag er een stapeltje schroeven in het gras. Op grootte gesorteerd."
+          "reply": "Veel te rustig. Elke dinsdagochtend lag er een stapeltje schroeven in het gras. Op grootte gesorteerd."
         },
         {
           "text": "Wordt er gefilmd?",
@@ -334,27 +334,27 @@
           "reply": "Hij oefent thuis, boven een stuk plastic."
         },
         {
-          "text": "Gooien ze eten naar binnen?",
+          "text": "Krijgen de apen op maandag gewoon te eten?",
+          "answer": "yes",
+          "reply": "Net als op zondag, om negen uur. De friet eet Henk zelf op."
+        },
+        {
+          "text": "Is het verder helemaal leeg in de dierentuin?",
           "answer": "no",
-          "reply": "Nog geen frietje. Daar hangt een bord over, en Henk eet alles zelf op."
+          "reply": "Plat tegen het glas zit een rij harige gezichten. Om kwart voor tien zijn de beste plekken al bezet."
         },
         {
-          "text": "Kijkt er iemand naar hen?",
-          "answer": "yes",
-          "reply": "Een rij harige gezichten, plat tegen het glas. Om kwart voor tien zijn de beste plekken al bezet."
+          "text": "Mogen ze elke week hetzelfde aantrekken?",
+          "answer": "no",
+          "reply": "Er moet genoeg afwisseling in zitten. Wie drie weken dezelfde hoed draagt, krijgt vanachter het glas een gaap."
         },
         {
-          "text": "Krijgen ze aanwijzingen voor hoe ze lopen?",
-          "answer": "yes",
-          "reply": "Rustig, en met genoeg afwisseling. Wie drie weken dezelfde hoed draagt, krijgt vanachter het glas een gaap."
+          "text": "Lopen ze hier al sinds de opening?",
+          "answer": "no",
+          "reply": "Eerst kwamen er dubbele schroeven, met een druppel lijm. Die lagen er de week daarop ook bij."
         },
         {
-          "text": "Is er eerst iets anders geprobeerd?",
-          "answer": "yes",
-          "reply": "Dubbele schroeven, met een druppel lijm. Die lagen er de week daarop ook bij."
-        },
-        {
-          "text": "Zou een ander kunstje dan een ijsje ook werken?",
+          "text": "Mag het ook iets anders zijn dan een ijsje?",
           "answer": "yes",
           "reply": "Een struikelende ober deed het ook prima. Zolang er maar niemand achterin blijft zitten."
         },
@@ -380,7 +380,7 @@
           "options": [
             "De apen hebben iets te kijken nodig",
             "Nieuwe verzorgers moeten kunnen oefenen",
-            "Een filmploeg heeft een drukke dag nodig",
+            "Een film over apen heeft figuranten nodig",
             "De nieuwe looproute moet worden getest"
           ],
           "correct": 0,
@@ -435,9 +435,9 @@
           "reply": "Two students, a retired train conductor and five members of a drama club. They work to a rota."
         },
         {
-          "text": "Did things use to go wrong on Mondays?",
+          "text": "Did Mondays use to be quiet?",
           "answer": "yes",
-          "reply": "Every Tuesday morning there was a little pile of screws on the grass. Sorted by size."
+          "reply": "Far too quiet. Every Tuesday morning there was a little pile of screws on the grass. Sorted by size."
         },
         {
           "text": "Is anyone filming?",
@@ -460,29 +460,29 @@
           "reply": "He practises at home, over a plastic sheet."
         },
         {
-          "text": "Do they throw any food in?",
+          "text": "Are the apes fed as usual on Mondays?",
+          "answer": "yes",
+          "reply": "At nine, just like on Sundays. Henk eats the chips himself."
+        },
+        {
+          "text": "Is the zoo completely empty otherwise?",
           "answer": "no",
-          "reply": "Not a single chip. There's a sign about that, and Henk eats them all himself."
+          "reply": "There's a row of hairy faces, pressed flat against the glass. By a quarter to ten the best spots are taken."
         },
         {
-          "text": "Is anybody watching them?",
-          "answer": "yes",
-          "reply": "A row of hairy faces, pressed flat against the glass. By a quarter to ten the best spots are taken."
+          "text": "Can they wear the same thing every week?",
+          "answer": "no",
+          "reply": "There has to be plenty of variety. Wear the same hat three weeks running and you get a yawn from behind the glass."
         },
         {
-          "text": "Are they told how to walk?",
-          "answer": "yes",
-          "reply": "Slowly, and with plenty of variety. Wear the same hat three weeks running and you get a yawn from behind the glass."
+          "text": "Have they been doing this since the zoo opened?",
+          "answer": "no",
+          "reply": "First came double screws, with a drop of glue. The week after, those were in the pile too."
         },
         {
-          "text": "Did they try something else first?",
+          "text": "Could it be something other than an ice cream?",
           "answer": "yes",
-          "reply": "Double screws, with a drop of glue. The week after, those were in the pile too."
-        },
-        {
-          "text": "Would a different stunt work as well as the ice cream?",
-          "answer": "yes",
-          "reply": "A waiter tripping over did fine too. As long as nobody stays sitting at the back."
+          "reply": "A stumbling waiter worked just as well. As long as nobody stays sitting at the back."
         },
         {
           "text": "Does Ruud always have the same flavour?",
@@ -506,7 +506,7 @@
           "options": [
             "The apes need something to look at",
             "New keepers need a chance to practise",
-            "A film crew needs it to look busy",
+            "A film about apes needs some extras",
             "The new walking route needs testing"
           ],
           "correct": 0,
@@ -573,7 +573,7 @@
     },
     "review": {
       "status": "edited",
-      "path": "7 (hairy faces against the glass: proof 1); 12 (tortoises did not notice: proof 1); 1 (pile of screws every Tuesday: proof 2); 9 (stronger screws failed: proof 2); 4 (a keeper has twenty seconds to count to fourteen: proof 3); 10 (nobody may stay at the back: proof 3). Six questions; 7, 1 and 4 are enough.",
+      "path": "7 (not empty: hairy faces against the glass: proof 1); 8 (a yawn for the same old hat: proof 1); 12 (tortoises did not notice: proof 1); 1 (too quiet, and a pile of screws every Tuesday: proof 2); 9 (double screws failed: proof 2); 4 (a keeper has twenty seconds to count to fourteen: proof 3); 10 (nobody may stay at the back: proof 3). Seven questions; 7, 1 and 4 are enough.",
       "twist": "On Mondays the zoo works the other way round: people are hired as entertainment for bored chimpanzees, and the dropped ice cream gets all of them to the front to be counted.",
       "clue": "They walk past the apes and only the apes, and someone puts on the same little act at the same spot every week.",
       "alternative": "A film shoot or staff training. But there is no filming (2), and the only ones watching sit behind the glass (7)."
@@ -612,9 +612,9 @@
           "reply": "Alleen het geld voor het glas, tot op de cent."
         },
         {
-          "text": "Is er iets van de beker weggehaald?",
-          "answer": "yes",
-          "reply": "Eén naam is weggeslepen. Op dezelfde plek staat er nu een die drie letters langer is."
+          "text": "Is de beker beschadigd teruggekomen?",
+          "answer": "no",
+          "reply": "Hij glimt als nieuw. Alleen is er één naam weggeslepen, en op dezelfde plek staat er nu een die drie letters langer is."
         },
         {
           "text": "Kende de voorzitter de dief?",
@@ -627,9 +627,9 @@
           "reply": "Een paar blauwe billen en één bevroren snor."
         },
         {
-          "text": "Klopte de uitslag van 1987?",
-          "answer": "no",
-          "reply": "De tijd klopte op de seconde. De afstand niet."
+          "text": "Was er in 1987 iemand veel sneller dan de rest?",
+          "answer": "yes",
+          "reply": "Eén man, met minuten voorsprong. Zijn tijd klopte op de seconde. Zijn afstand niet."
         },
         {
           "text": "Moest het per se deze beker zijn?",
@@ -637,19 +637,19 @@
           "reply": "De andere zeventien liet hij keurig staan. Hij heeft het glas er nog af geveegd."
         },
         {
-          "text": "Kwam de winnaar van 1987 langs alle posten?",
+          "text": "Konden de mensen langs de kant de tocht goed volgen?",
           "answer": "no",
-          "reply": "Langs vijf van de zes. De man van post vier dacht jarenlang dat hij even had zitten slapen."
+          "reply": "Vijf van de zes posten zagen de winnaar voorbijkomen. De man van post vier dacht jarenlang dat hij even had zitten slapen."
         },
         {
-          "text": "Kende de dief de naam die is weggeslepen?",
-          "answer": "yes",
-          "reply": "Hij zet hem al zijn hele leven onder zijn brieven."
+          "text": "Kan de dief zelf graveren?",
+          "answer": "no",
+          "reply": "Hij betaalde een vakman om die ene naam weg te slijpen. Het is de naam die hij al zijn hele leven onder zijn brieven zet."
         },
         {
-          "text": "Heeft de voorzitter daarna nog iets aangepast?",
-          "answer": "yes",
-          "reply": "De lijst met winnaars naast de bar. Bij 1987 moest er één naam uit en één naam in."
+          "text": "Heeft de voorzitter het aan de club verteld?",
+          "answer": "no",
+          "reply": "Hij pakte alleen de lijst met winnaars naast de bar. Bij 1987 haalde hij één naam weg en schreef hij een andere op."
         },
         {
           "text": "Had de dief om de beker kunnen vragen?",
@@ -657,9 +657,9 @@
           "reply": "Dan had hij moeten zeggen waarom. In een volle kantine, op vrijdagavond."
         },
         {
-          "text": "Had de dief deze beker al eens vastgehouden?",
-          "answer": "yes",
-          "reply": "Eén keer, hoog boven zijn hoofd, met een krans om zijn nek. Op de foto kijkt hij naar de grond."
+          "text": "Verzamelt de dief bekers?",
+          "answer": "no",
+          "reply": "Zelfs deze heeft hij maar één keer vastgehouden: hoog boven zijn hoofd, met een krans om zijn nek. Op de foto kijkt hij naar de grond."
         },
         {
           "text": "Is de nummer twee van toen er nog?",
@@ -737,9 +737,9 @@
           "reply": "Just the money for the glass, to the exact cent."
         },
         {
-          "text": "Has anything been removed from the cup?",
-          "answer": "yes",
-          "reply": "One name has been ground off. In the same spot there's now one that's three letters longer."
+          "text": "Did the cup come back damaged?",
+          "answer": "no",
+          "reply": "It shines like new. But one name has been ground off, and in the same spot there's now one that's three letters longer."
         },
         {
           "text": "Did the chairman know the thief?",
@@ -752,9 +752,9 @@
           "reply": "A few bruised backsides and one frozen moustache."
         },
         {
-          "text": "Was the 1987 result correct?",
-          "answer": "no",
-          "reply": "The time was right to the second. The distance wasn't."
+          "text": "Was anyone much faster than the rest in 1987?",
+          "answer": "yes",
+          "reply": "One man, by several minutes. His time was right to the second. His distance wasn't."
         },
         {
           "text": "Did it have to be this particular cup?",
@@ -762,19 +762,19 @@
           "reply": "The other seventeen were left just as they were. He even brushed the glass off them."
         },
         {
-          "text": "Did the 1987 winner pass every checkpoint?",
+          "text": "Could the spectators follow the race?",
           "answer": "no",
-          "reply": "Five out of six. For years the man at checkpoint four thought he must have nodded off."
+          "reply": "Five of the six checkpoints saw the winner go by. For years the man at checkpoint four thought he must have nodded off."
         },
         {
-          "text": "Did the thief know the name that was ground off?",
-          "answer": "yes",
-          "reply": "He's been signing his letters with it all his life."
+          "text": "Can the thief do engraving himself?",
+          "answer": "no",
+          "reply": "He paid a craftsman to grind off that one name. It's the name he has been signing his letters with all his life."
         },
         {
-          "text": "Did the chairman change anything else afterwards?",
-          "answer": "yes",
-          "reply": "The list of winners beside the bar. For 1987, one name had to come out and another had to go in."
+          "text": "Did the chairman tell the club about it?",
+          "answer": "no",
+          "reply": "He just took down the list of winners beside the bar. For 1987, he crossed out one name and wrote in another."
         },
         {
           "text": "Could the thief have asked for the cup?",
@@ -782,9 +782,9 @@
           "reply": "Then he'd have had to say why. In a full clubhouse, on a Friday night."
         },
         {
-          "text": "Had the thief ever held this cup before?",
-          "answer": "yes",
-          "reply": "Once, high above his head, with a wreath around his neck. In the photo he's looking at the ground."
+          "text": "Does the thief collect cups?",
+          "answer": "no",
+          "reply": "Even this one he had only held once before: high above his head, with a wreath around his neck. In the photo he's looking at the ground."
         },
         {
           "text": "Is the runner-up from back then still around?",
@@ -813,7 +813,7 @@
             "The 1987 runner-up",
             "The 1987 winner",
             "The 1987 engraver",
-            "The 1987 race judge"
+            "The 1987 referee"
           ],
           "correct": 1,
           "proof": [
@@ -866,7 +866,7 @@
     },
     "review": {
       "status": "edited",
-      "path": "3 (one name ground off, a longer one in its place: proof 1); 9 (the thief signs with the removed name: proof 2); 7, 12 (he once held it up wearing a wreath: proof 2); 6 (the time was right, the distance was not: proof 3); 1, 8 (one checkpoint never saw the winner: proof 3). Seven questions; 3, 9 and 6 are enough.",
+      "path": "3 (one name ground off, a longer one in its place: proof 1); 9 (he had it done by a craftsman, and it is the name he signs with: proof 2); 7, 12 (no collector, but he once held it up wearing a wreath: proof 2); 6 (one man far ahead, his time right, his distance not: proof 3); 1, 8 (one checkpoint never saw the winner: proof 3). Seven questions; 3, 9 and 6 are enough.",
       "twist": "The champion steals his own cup, to take his own name off it.",
       "clue": "The thief pays for the glass and brings the cup back, and the chairman only understands it after studying the cup itself.",
       "alternative": "The cheated runner-up puts things right. But the name that was removed is the one the thief has signed with all his life (9), and he once held the cup up as the winner (12)."
@@ -928,19 +928,19 @@
           "reply": "Robots vragen wel vaker iets geks. De vorige wilde een snor."
         },
         {
-          "text": "Vertaalde Pim het antwoord van de admiraal goed?",
+          "text": "Waren de tranen van de admiraal echt?",
           "answer": "yes",
-          "reply": "Woord voor woord. Het was de enige echte verontschuldiging van de hele oorlog."
+          "reply": "Net zo echt als zijn woorden, en die heeft Pim precies vertaald. Het was de enige echte verontschuldiging van de hele oorlog."
         },
         {
-          "text": "Vertaalde Pim die dagen alles letterlijk?",
+          "text": "Werd er die eerste dagen ook gescholden?",
+          "answer": "yes",
+          "reply": "Volop, maar Pim slikte de scheldwoorden in. Een hele zin verzinnen deed hij maar één keer: bij de soep."
+        },
+        {
+          "text": "Zit Pims geheugen te vol?",
           "answer": "no",
-          "reply": "Meestal slikte hij alleen een scheldwoord in. Een hele zin verzinnen deed hij maar één keer: bij de soep."
-        },
-        {
-          "text": "Kan iemand anders bij wat Pim onthoudt?",
-          "answer": "yes",
-          "reply": "Iedereen met een kabeltje. De geschiedschrijvers hadden al een afspraak gemaakt, voor donderdag."
+          "reply": "Er kan nog honderd jaar bij. Maar iedereen met een kabeltje kan erin kijken, en de geschiedschrijvers komen donderdag."
         },
         {
           "text": "Heeft Pim spijt van die middag?",
@@ -1053,19 +1053,19 @@
           "reply": "Robots often ask for odd things. The last one wanted a moustache."
         },
         {
-          "text": "Did Pim translate the admiral's answer correctly?",
+          "text": "Were the admiral's tears real?",
           "answer": "yes",
-          "reply": "Word for word. It was the only real apology of the entire war."
+          "reply": "As real as his words, and those Pim translated exactly. It was the only real apology of the entire war."
         },
         {
-          "text": "Did Pim translate everything literally during the talks?",
+          "text": "Was there any name-calling in those first days?",
+          "answer": "yes",
+          "reply": "Plenty, but Pim swallowed the swear words. He only made up a whole sentence once: over the soup."
+        },
+        {
+          "text": "Is Pim's memory too full?",
           "answer": "no",
-          "reply": "Mostly he just swallowed a swear word. He only made up a whole sentence once: over the soup."
-        },
-        {
-          "text": "Can anyone else get at what Pim remembers?",
-          "answer": "yes",
-          "reply": "Anyone with a cable. The historians had already made an appointment, for Thursday."
+          "reply": "There's room for another hundred years. But anyone with a cable can look inside, and the historians are coming on Thursday."
         },
         {
           "text": "Does Pim regret that afternoon?",
@@ -1156,7 +1156,7 @@
     },
     "review": {
       "status": "edited",
-      "path": "3 (they need Pim for every word); 5 (the general talked about soup, only the other really apologised: proof 1); 8 (the admiral's was the only real apology: proof 1); 1 (no error, he chose another word: proof 2); 7, 10 (anyone with a cable can get at his memory: proof 3); 11 (he'd do it again, as long as there is no recording: proof 3). Seven questions; 5, 1 and 11 are enough.",
+      "path": "3 (they need Pim for every word); 5 (the general did not talk about the war, only the other really apologised: proof 1); 8 (his tears and words were real, the only real apology: proof 1); 1 (no error, he chose another word: proof 2); 2, 9 (he made up one whole sentence, over the soup: proof 2); 7, 10 (memory not full, but anyone with a cable can look inside: proof 3); 11 (he'd do it again, as long as there is no recording: proof 3). Nine at most; 5, 1 and 11 are enough.",
       "twist": "The peace began with a complaint about soup, which the interpreter deliberately turned into an apology.",
       "clue": "Both say the other apologised first, which cannot be true, and only one of those present could hear both languages. The general pushes his soup aside before he speaks.",
       "alternative": "A lucky mistranslation Pim is ashamed of. But he chose the word on purpose (1) and would do it again (11)."
@@ -1218,29 +1218,29 @@
           "reply": "Op de terugweg wel, tot in de banden. Ze vinden alleen veren."
         },
         {
-          "text": "Kan Truus de andere duiven bijhouden?",
-          "answer": "yes",
-          "reply": "Ze is sneller dan de meeste. Alleen hangen die al een halfuur in de lucht als zij haar vleugels uitslaat."
-        },
-        {
-          "text": "Weet de chauffeur ervan?",
+          "text": "Vliegt Truus weleens verkeerd?",
           "answer": "no",
-          "reply": "Die drinkt koffie tot een man in uniform zegt dat hij zijn lege manden mag inladen."
+          "reply": "Ze vliegt kaarsrecht, en sneller dan de meeste. Alleen hangen die al een halfuur in de lucht als zij haar vleugels uitslaat."
         },
         {
-          "text": "Gaan alle manden tegelijk open?",
+          "text": "Blijft de chauffeur bij zijn manden?",
           "answer": "no",
-          "reply": "Negenennegentig wel. Bij de honderdste blijft het deksel nog een poosje dicht."
+          "reply": "Die drinkt koffie tot een man in uniform zegt dat hij ze leeg weer mag inladen."
         },
         {
-          "text": "Kent Evert daar nog iemand van vroeger?",
-          "answer": "yes",
-          "reply": "Een jongen uit zijn klas. Die draagt nu een pet, en niets gaat de grens over voordat hij het heeft nageteld."
+          "text": "Zit Truus bij andere duiven in de mand?",
+          "answer": "no",
+          "reply": "Ze reist alleen. Als de andere negenennegentig al vrij zijn, blijft haar deksel nog een poosje dicht."
         },
         {
-          "text": "Heeft hij die leesbril ergens voor nodig?",
+          "text": "Komt Evert zelf weleens over de grens?",
+          "answer": "no",
+          "reply": "Dat hoeft niet. Er staat een jongen uit zijn klas, met een pet op, en niets gaat eroverheen voordat die het heeft nageteld."
+        },
+        {
+          "text": "Krijgt Truus iets lekkers als ze binnen is?",
           "answer": "yes",
-          "reply": "Voor een papiertje zo groot als een postzegel: veertig op wielen, twaalf op rupsbanden, richting het westen."
+          "reply": "Een handje maïs. Maar eerst haalt hij een papiertje van haar poot: veertig op wielen, twaalf op rupsbanden, richting het westen."
         },
         {
           "text": "Heeft Truus na de verhuizing nog gevlogen?",
@@ -1325,7 +1325,7 @@
         {
           "text": "Does he go anywhere after the race?",
           "answer": "yes",
-          "reply": "Every Sunday he has coffee with a colonel. Who is allergic to pigeons."
+          "reply": "Every Sunday he has coffee with a colonel. The colonel is allergic to pigeons."
         },
         {
           "text": "Did the offer come from a pigeon expert?",
@@ -1343,29 +1343,29 @@
           "reply": "On the way back, right down to the tyres. All they ever find is feathers."
         },
         {
-          "text": "Can Truus keep up with the other pigeons?",
-          "answer": "yes",
-          "reply": "She's faster than most. It's just that they've been in the air for half an hour by the time she spreads her wings."
-        },
-        {
-          "text": "Is the driver in on it?",
+          "text": "Does Truus ever lose her way?",
           "answer": "no",
-          "reply": "He drinks coffee until a man in uniform says he can load up his empty baskets."
+          "reply": "She flies dead straight, and faster than most. It's just that the others have been in the air for half an hour by the time she spreads her wings."
         },
         {
-          "text": "Are all the baskets opened at the same time?",
+          "text": "Does the driver stay with his baskets?",
           "answer": "no",
-          "reply": "Ninety-nine are. On the hundredth, the lid stays shut a while longer."
+          "reply": "He drinks coffee until a man in uniform says he can load them up again, empty."
         },
         {
-          "text": "Does Evert know someone over there from the old days?",
-          "answer": "yes",
-          "reply": "A boy from his class. He wears a peaked cap now, and nothing crosses the border until he has counted it."
+          "text": "Does Truus share a basket with other pigeons?",
+          "answer": "no",
+          "reply": "She travels alone. When the other ninety-nine have been set free, her lid stays shut a while longer."
         },
         {
-          "text": "Does he need those reading glasses for something?",
+          "text": "Does Evert ever cross the border himself?",
+          "answer": "no",
+          "reply": "He doesn't need to. A boy from his old class stands there in a peaked cap, and nothing gets across until he has counted it."
+        },
+        {
+          "text": "Does Truus get a treat when she comes in?",
           "answer": "yes",
-          "reply": "For a scrap of paper the size of a postage stamp: forty on wheels, twelve on caterpillar tracks, heading west."
+          "reply": "A handful of corn. But first he takes a scrap of paper off her leg: forty on wheels, twelve on caterpillar tracks, heading west."
         },
         {
           "text": "Did Truus fly again after the move?",
@@ -1407,7 +1407,7 @@
           "options": [
             "She brings news of his family",
             "She brings news about the army",
-            "She brings in stolen gemstones",
+            "She brings stolen jewellery",
             "She breeds future champions"
           ],
           "correct": 1,
@@ -1446,7 +1446,7 @@
     },
     "review": {
       "status": "edited",
-      "path": "0, 8 (faster than most, but the others have a head start: proof 1); 10 (one lid stays shut: proof 1); 7, 9 (a man in uniform decides when the baskets go: proof 2); 11 (his old classmate counts what crosses the border: proof 2); 4 (Sunday coffee with a colonel: proof 3); 2, 12 (wheels and tracks heading west: proof 3). Nine at most; 0, 8, 7, 9 and 4 are enough.",
+      "path": "0, 8 (she flies straight and fast, but the others have a head start: proof 1); 10 (her lid stays shut: proof 1); 7, 9 (a man in uniform decides when the baskets go: proof 2); 11 (his old classmate counts what crosses the border: proof 2); 4 (Sunday coffee with a colonel: proof 3); 2, 12 (a note on her leg: wheels and tracks heading west: proof 3). Nine at most; 0, 8, 7, 9 and 4 are enough.",
       "twist": "The slowest pigeon is the only one not racing: she is held back every week so a customs officer can send troop counts home by air.",
       "clue": "Evert doesn't bother with her time, and someone offers a year's wages for a bird that always loses.",
       "alternative": "She breeds champions, or carries news of family. But she has never laid an egg (6), and the note lists wheels and tracks (12)."
@@ -1475,9 +1475,9 @@
           "reply": "Zijn eigen handschrift kan niemand lezen. Dit was keurig, met een punt erachter."
         },
         {
-          "text": "Brandde er licht toen hij aankwam?",
+          "text": "Keek Tobias eerst overal rond?",
           "answer": "no",
-          "reply": "Alles was donker en doodstil. Dat was ook de bedoeling."
+          "reply": "Hij zag een tafel, een boek en heel veel donker. Dat vond hij wel genoeg."
         },
         {
           "text": "Is de deur van de hut op slot te doen?",
@@ -1505,9 +1505,9 @@
           "reply": "De inkt gaf nog af op zijn duim. Die regel werd geschreven terwijl Tobias buiten zijn laarzen stond af te kloppen."
         },
         {
-          "text": "Was er via de radio een waarschuwing geweest?",
-          "answer": "no",
-          "reply": "De radio deed het al drie dagen niet. Alleen geruis, en één keer een stukje polka."
+          "text": "Rammelde er die avond iets aan de hut?",
+          "answer": "yes",
+          "reply": "Van alles. De luiken, de dakgoot en Tobias' tanden."
         },
         {
           "text": "Hoorde Tobias iets voordat hij in slaap viel?",
@@ -1515,19 +1515,19 @@
           "reply": "Nu en dan kraakte het plafond. Hij dacht aan de sneeuw op het dak."
         },
         {
-          "text": "Is er die dag vaker aan de deur geklopt?",
+          "text": "Komt er veel volk langs die hut?",
           "answer": "no",
-          "reply": "Eén keer drie tikken, meer niet. Van iemand met goede manieren en dikke wanten."
+          "reply": "Die dag is er precies één keer geklopt. Drie tikken, van iemand met goede manieren en dikke wanten."
         },
         {
-          "text": "Liet de schrijver sporen achter?",
-          "answer": "yes",
-          "reply": "Kaarsvet. Drup voor drup, van het luik in het plafond tot aan de tafel."
+          "text": "Liepen er 's ochtends voetsporen naar buiten?",
+          "answer": "no",
+          "reply": "De sneeuw was nog glad. Binnen liep er wel een spoor van kaarsvet, van het luik in het plafond tot aan de tafel."
         },
         {
-          "text": "Had de schrijver die middag iets gezien?",
-          "answer": "yes",
-          "reply": "Hoe het enige pad naar de hut in één klap verdween. Daarna was het doodstil."
+          "text": "Was de schrijver ook verdwaald?",
+          "answer": "no",
+          "reply": "Die kende de weg, en zag die middag hoe het enige pad naar de hut in één klap verdween. Daarna was het doodstil."
         },
         {
           "text": "Was er genoeg te eten in de hut?",
@@ -1592,7 +1592,7 @@
     "en": {
       "title": "The Guestbook",
       "scenario": "In a snowstorm, Tobias comes across an unmanned mountain hut. He knocks three times. Nobody opens, so he goes inside. On the table lies the guestbook. The last line reads: 'There were three knocks. I am not opening the door.' Tobias pushes the table against the door and keeps watch. Nobody knocks. When he wakes with a start at first light, the table is back in its place. In the book there is a new line: 'He is asleep.'",
-      "solution": "Tobias was afraid of himself. Above him, up in the loft, sat Ilse. That afternoon she had watched an avalanche sweep away the only path. An hour later there was a knock. That couldn't be a living soul, so she wrote her line, blew out the candle and climbed up. She didn't know you can also come over the ridge, if only you're lost enough. For hours they both held their breath for fear of a ghost. Then Tobias began to snore, and the dead don't snore. Ilse climbed down, put the table back, laid a blanket over him and wrote, relieved: 'He is asleep.'",
+      "solution": "Tobias was afraid of himself. Above him, up in the loft, sat Ilse. That afternoon she had watched an avalanche sweep away the only path. An hour later there was a knock. That couldn't be a living soul, so she wrote her line, blew out the candle and climbed up. She didn't know you can also get there over the ridge, if you're lost enough. For hours they both held their breath for fear of a ghost. Then Tobias began to snore, and the dead don't snore. Ilse climbed down, put the table back, laid a blanket over him and wrote, relieved: 'He is asleep.'",
       "questions": [
         {
           "text": "Did Tobias write it himself, half asleep?",
@@ -1600,9 +1600,9 @@
           "reply": "Nobody can read his handwriting. This was neat, with a full stop at the end."
         },
         {
-          "text": "Was there a light on when he arrived?",
+          "text": "Did Tobias take a good look round first?",
           "answer": "no",
-          "reply": "Everything was dark and dead quiet. Which was the idea."
+          "reply": "He saw a table, a book and a great deal of darkness. He felt that was enough."
         },
         {
           "text": "Can the door of the hut be locked?",
@@ -1630,9 +1630,9 @@
           "reply": "The ink still came off on his thumb. It was written while Tobias stood outside, stamping the snow off his boots."
         },
         {
-          "text": "Had there been a warning over the radio?",
-          "answer": "no",
-          "reply": "The radio hadn't worked for three days. Nothing but static, and once a snatch of polka."
+          "text": "Was anything on the hut rattling that evening?",
+          "answer": "yes",
+          "reply": "All sorts. The shutters, the gutter and Tobias's teeth."
         },
         {
           "text": "Did Tobias hear anything before he fell asleep?",
@@ -1640,19 +1640,19 @@
           "reply": "Now and then the ceiling creaked. He put it down to the snow on the roof."
         },
         {
-          "text": "Was there any other knocking at the door that day?",
+          "text": "Do many people call at that hut?",
           "answer": "no",
-          "reply": "Three taps, once, and that was all. From someone with good manners and thick mittens."
+          "reply": "That day there was exactly one lot of knocking. Three taps, from someone with good manners and thick mittens."
         },
         {
-          "text": "Did the writer leave any traces?",
-          "answer": "yes",
-          "reply": "Candle wax. Drip by drip, from the hatch in the ceiling all the way to the table."
+          "text": "Were there footprints leading outside in the morning?",
+          "answer": "no",
+          "reply": "The snow was still smooth. Indoors there was a trail of candle wax, though, from the hatch in the ceiling to the table."
         },
         {
-          "text": "Had the writer seen something that afternoon?",
-          "answer": "yes",
-          "reply": "The only path to the hut, gone in one blow. After that, dead silence."
+          "text": "Was the writer lost as well?",
+          "answer": "no",
+          "reply": "The writer knew the way, and that afternoon had watched the only path to the hut vanish at a stroke. After that, dead silence."
         },
         {
           "text": "Was there enough food in the hut?",
@@ -1699,7 +1699,7 @@
           "options": [
             "A prisoner had escaped nearby",
             "People were hunting for the writer",
-            "Nobody could possibly get there",
+            "Nobody could get there any more",
             "There was too little food for two"
           ],
           "correct": 2,
@@ -1711,7 +1711,7 @@
       ],
       "hints": [
         "Count the knocking again. How often does someone knock on the door in this story, and who does it?",
-        "Two people can be equally afraid. Ask what the writer knew about the way to the hut, and Tobias didn't."
+        "Two people can be equally afraid. Ask what the writer knew about the way to the hut that Tobias didn't."
       ]
     },
     "unlocks": {
@@ -1739,10 +1739,10 @@
     },
     "review": {
       "status": "edited",
-      "path": "6 (the ink was wet, written while he stood outside: proof 1); 2, 9 (only one set of knocks that day: proof 1); 1, 8 (the ceiling creaked: proof 2); 5, 10 (wax from the hatch in the ceiling: proof 2); 4 (the usual path was under an avalanche: proof 3); 11 (the writer saw the path go: proof 3). Nine at most; 6, 0, 8 and 4 are enough.",
+      "path": "6 (the ink was wet, written while he stood outside: proof 1); 2, 9 (exactly one lot of knocking that day: proof 1); 1, 8 (the ceiling creaked: proof 2); 5, 10 (no footprints outside, but wax from the hatch in the ceiling: proof 2); 4 (the usual path was under an avalanche: proof 3); 11 (the writer saw the path go: proof 3). Nine at most; 6, 0, 8 and 4 are enough.",
       "twist": "The terrible knocker in the guestbook is Tobias himself: the writer hides overhead, convinced that no living person can be at the door.",
       "clue": "Tobias himself knocks three times, a few lines before he reads about three knocks.",
-      "alternative": "An old entry about an earlier visitor or a ghost. But the ink was still wet (6) and there was only one set of knocks that day (9)."
+      "alternative": "An old entry about an earlier visitor, a ghost, or a shutter in the wind (7 leaves that open). But the ink was still wet (6) and there was only one lot of knocking that day (9)."
     }
   }
 ]

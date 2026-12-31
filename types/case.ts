@@ -84,8 +84,10 @@ export type WeeklyCase = CaseCard & {
     attempts: number;
     solved: boolean;
     finished: boolean;
-    /** What the last try was missing. Never says which part. */
+    /** What the last try was missing. A wrong explanation never says which part. */
     feedback: "answers" | "proof" | null;
+    /** With feedback "proof": the parts whose evidence doesn't settle it. */
+    weakProof: number[];
     /** Answer and evidence for each part in turn, to carry on where you left off. */
     lastTry: number[] | null;
   };

@@ -93,13 +93,21 @@ export function GamePlayClient({ code }: { code: string }) {
   // Presence only says "online or not right now", so remember since when.
   const offlineSinceRef = useRef<number | null>(null);
   const takeoverForRef = useRef<number | null>(null);
+  // Someone whose network blocks live connections never shows as online but
+  // can be narrating just fine. Only a narrator who was here and left is
+  // replaced automatically; for the rest the banner lets the group decide.
+  const seenOnlineRef = useRef<Set<string>>(new Set());
   const narratorAway = !!room?.narrator_id && room.status === "playing" && !state.onlinePlayerIds.has(room.narrator_id);
+  useEffect(() => {
+    for (const id of state.onlinePlayerIds) seenOnlineRef.current.add(id);
+  }, [state.onlinePlayerIds]);
   useEffect(() => {
     offlineSinceRef.current = narratorAway ? (offlineSinceRef.current ?? Date.now()) : null;
   }, [narratorAway]);
   useEffect(() => {
     const since = offlineSinceRef.current;
     if (!room || !isHost || !isLive || since === null || now - since < NARRATOR_OFFLINE_TIMEOUT_MS || takeoverForRef.current === since) return;
+    if (!room.narrator_id || !seenOnlineRef.current.has(room.narrator_id)) return;
     const candidate =
       players.find((p) => isCoNarrator(p, room) && state.onlinePlayerIds.has(p.id)) ??
       pickRandomOnlineCandidate(players, state.onlinePlayerIds, room.narrator_id);

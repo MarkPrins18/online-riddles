@@ -17,6 +17,11 @@
 --   7. Case of the Week
 --   8. Anonymous daily totals (no personal data)
 
+-- One transaction: it's all there or nothing changed. If a busy table can't be
+-- locked within ten seconds it stops, so a running game never hangs on it.
+begin;
+set local lock_timeout = '10s';
+
 -- ===========================================================================
 -- 1. Cases: metadata, facts, review status
 -- ===========================================================================
@@ -35,7 +40,7 @@ alter table puzzles add column if not exists retired_at timestamptz;
 -- Private cases: only reachable through this unguessable token.
 alter table puzzles add column if not exists is_private boolean not null default false;
 alter table puzzles add column if not exists share_token text;
--- Set automatically after repeated reports, or by hand.
+-- Set automatically after repeated reports, or by an admin.
 alter table puzzles add column if not exists suspended_at timestamptz;
 -- Case of the Week.
 alter table puzzles add column if not exists publish_at timestamptz;
@@ -113,12 +118,12 @@ begin
   if tg_op = 'INSERT' then
     new.kind := 'classic'; new.slug := null; new.is_open := false; new.review_status := 'draft';
     new.is_private := false; new.share_token := null; new.suspended_at := null;
-    new.publish_at := null; new.weekly_number := null;
+    new.publish_at := null; new.weekly_number := null; new.cleared_at := null;
   else
     new.kind := old.kind; new.slug := old.slug; new.is_open := old.is_open;
     new.review_status := old.review_status; new.is_private := old.is_private;
     new.share_token := old.share_token; new.suspended_at := old.suspended_at;
-    new.publish_at := old.publish_at; new.weekly_number := old.weekly_number;
+    new.publish_at := old.publish_at; new.weekly_number := old.weekly_number; new.cleared_at := old.cleared_at;
     new.pack_id := case when old.is_private then old.pack_id else new.pack_id end;
   end if;
   return new;
@@ -1140,6 +1145,14 @@ begin
   if new.slug like 'private-%' then
     new.is_published := false;
   end if;
+  -- Taken offline after reports: the maker can't lift that themselves.
+  if auth.uid() is not null and current_setting('app.puzzle_privileged_update', true) is distinct from 'on' then
+    new.suspended_at := case when tg_op = 'UPDATE' then old.suspended_at end;
+    new.cleared_at := case when tg_op = 'UPDATE' then old.cleared_at end;
+  end if;
+  if new.suspended_at is not null then
+    new.is_published := false;
+  end if;
   return new;
 end $$;
 drop trigger if exists guard_private_pack on story_packs;
@@ -1312,53 +1325,98 @@ begin
   update rooms set queued_puzzle_id = pid where id = room_id_input and status = 'lobby';
 end $$;
 
-create table if not exists case_reports (
+-- Everything players can report, in one list for the admin panel. `target_id`
+-- has no foreign key and `snapshot` keeps the reported words, because rooms
+-- (and the chat in them) are gone within a day. Old, handled reports are
+-- removed by cleanup_old_traces().
+alter table puzzles add column if not exists cleared_at timestamptz;
+alter table story_packs add column if not exists suspended_at timestamptz;
+alter table story_packs add column if not exists cleared_at timestamptz;
+create table if not exists reports (
   id uuid primary key default gen_random_uuid(),
-  puzzle_id uuid not null references puzzles (id) on delete cascade,
-  reporter uuid not null references auth.users (id) on delete cascade,
+  kind text not null check (kind in ('case', 'pack', 'chat', 'player')),
+  target_id uuid not null,
+  puzzle_id uuid references puzzles (id) on delete cascade,
+  pack_id uuid references story_packs (id) on delete cascade,
+  reporter uuid references auth.users (id) on delete set null,
   reason text not null check (reason in ('illogical', 'offensive', 'private_info', 'copyright', 'language', 'other')),
   note text check (char_length(note) <= 500),
+  snapshot jsonb not null default '{}',
   created_at timestamptz not null default now(),
-  unique (puzzle_id, reporter)
+  resolved_at timestamptz,
+  resolved_by uuid references auth.users (id) on delete set null,
+  resolution text check (resolution in ('dismissed', 'removed', 'fixed')),
+  unique (kind, target_id, reporter)
 );
-alter table case_reports enable row level security;
-drop policy if exists "admins read reports" on case_reports;
-create policy "admins read reports" on case_reports for select
-  using (exists (select 1 from admins where id = auth.uid()));
+create index if not exists reports_open_idx on reports (created_at) where resolved_at is null;
+create index if not exists reports_target_idx on reports (kind, target_id);
+create index if not exists reports_reporter_idx on reports (reporter, created_at);
+create index if not exists reports_puzzle_id_idx on reports (puzzle_id);
+create index if not exists reports_pack_id_idx on reports (pack_id);
+alter table reports enable row level security; -- no policies: only the functions below
 
--- Player-made cases go offline by themselves after three separate reports for
--- something harmful; official cases only collect the feedback.
-create or replace function report_case(
-  reason_input text, note_input text default null, slug_input text default null,
-  token_input text default null, room_id_input uuid default null
+-- Player-made cases and packs go offline by themselves after three separate
+-- reports for something harmful. Once an admin has looked and put it back
+-- (cleared_at), only newer reports count. Official cases, chat and names are
+-- never changed automatically.
+create or replace function report_content(
+  kind_input text, reason_input text, note_input text default null, target_input text default null, room_id_input uuid default null
 )
 returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
+  target uuid;
+  snap jsonb;
   pid uuid;
+  pack uuid;
 begin
   if auth.uid() is null then
     raise exception 'Session required';
   end if;
-  pid := case
-    when token_input is not null then private_puzzle_id(token_input)
-    when slug_input is not null then (select id from puzzles where slug = slug_input)
-    when room_id_input is not null and is_room_member(room_id_input) then
-      (select current_puzzle_id from rooms where id = room_id_input)
-  end;
-  if pid is null then
-    return;
-  end if;
-  if (select count(*) from case_reports where reporter = auth.uid() and created_at > now() - interval '1 day') >= 20 then
+  if (select count(*) from reports where reporter = auth.uid() and created_at > now() - interval '1 day') >= 20 then
     raise exception 'Too many reports' using errcode = 'RL001';
   end if;
-  insert into case_reports (puzzle_id, reporter, reason, note)
-  values (pid, auth.uid(), reason_input, nullif(trim(note_input), ''))
-  on conflict (puzzle_id, reporter) do update set reason = excluded.reason, note = excluded.note;
 
-  if (select count(*) from case_reports where puzzle_id = pid and reason in ('offensive', 'private_info', 'copyright')) >= 3 then
+  if kind_input = 'case' then
+    -- By address, secret link, id of a community case, or whatever is on the table.
+    select id into pid from puzzles where slug = target_input;
+    pid := coalesce(pid, private_puzzle_id(target_input));
+    if pid is null and target_input ~ '^[0-9a-f-]{36}$' then
+      select p.id into pid from puzzles p join story_packs sp on sp.id = p.pack_id
+      where p.id = target_input::uuid and p.is_community and sp.is_published;
+    end if;
+    if pid is null and is_room_member(room_id_input) then
+      select current_puzzle_id into pid from rooms where id = room_id_input;
+    end if;
+    target := pid;
+    select jsonb_build_object('title', title) into snap from puzzle_translations where puzzle_id = pid order by locale desc limit 1;
+  elsif kind_input = 'pack' then
+    select sp.id, jsonb_build_object('title', spt.name) into pack, snap
+    from story_packs sp join story_pack_translations spt on spt.pack_id = sp.id
+    where sp.id = target_input::uuid and sp.is_community and sp.is_published limit 1;
+    target := pack;
+  elsif kind_input = 'chat' then
+    select c.id, jsonb_build_object('name', c.player_name, 'text', c.text) into target, snap
+    from chat_messages c where c.id = target_input::uuid and is_room_member(c.room_id);
+  elsif kind_input = 'player' then
+    select p.id, jsonb_build_object('name', p.name) into target, snap
+    from players p where p.id = target_input::uuid and is_room_member(p.room_id);
+  end if;
+  if target is null then
+    return;
+  end if;
+
+  insert into reports (kind, target_id, puzzle_id, pack_id, reporter, reason, note, snapshot)
+  values (kind_input, target, pid, pack, auth.uid(), reason_input, nullif(trim(note_input), ''), coalesce(snap, '{}'))
+  on conflict (kind, target_id, reporter) do update
+    set reason = excluded.reason, note = excluded.note, snapshot = excluded.snapshot, resolved_at = null, resolved_by = null, resolution = null;
+
+  if (select count(*) from reports r where r.kind = kind_input and r.target_id = target and r.reason in ('offensive', 'private_info', 'copyright')
+        and r.created_at > coalesce((select cleared_at from puzzles where id = pid), (select cleared_at from story_packs where id = pack), '-infinity')) >= 3 then
     perform set_config('app.puzzle_privileged_update', 'on', true);
     update puzzles set suspended_at = coalesce(suspended_at, now()) where id = pid and is_community;
+    update story_packs set suspended_at = coalesce(suspended_at, now()), is_published = false where id = pack;
+    perform set_config('app.puzzle_privileged_update', 'off', true);
   end if;
 end $$;
 
@@ -1414,6 +1472,9 @@ create table if not exists witness_tries (
   created_at timestamptz not null default now(),
   primary key (room_id, puzzle_id, choices)
 );
+-- Case of the Week: which questions really settle this part. A player has to
+-- point at one of them, so sensing the answer isn't enough to win.
+alter table theory_questions add column if not exists proof int[] not null default '{}';
 alter table witness_statements enable row level security;
 alter table theory_questions enable row level security;
 alter table witness_hands enable row level security;
@@ -1651,9 +1712,11 @@ end $$;
 -- 7. Case of the Week
 -- ===========================================================================
 -- Played alone. Questions have fixed, written answers, so the logic is always
--- right. Some questions only appear after a related one (unlocked_by), there
--- are at most ten to spend, and the solution is a reconstruction of three
--- parts: clicking around at random doesn't get you there.
+-- right. Some questions only appear after a related one (unlocked_by) and there
+-- are at most ten to spend. The explanation has three parts, and each needs
+-- the right answer AND the question that proves it, from the ones you asked
+-- yourself. The options stay hidden for the first four questions. So a lucky
+-- hunch still has to be investigated, and clicking at random never works.
 
 create table if not exists weekly_questions (
   puzzle_id uuid not null references puzzles (id) on delete cascade,
@@ -1676,6 +1739,10 @@ create table if not exists weekly_progress (
   updated_at timestamptz not null default now(),
   primary key (user_id, puzzle_id)
 );
+alter table weekly_progress add column if not exists last_try int[];
+-- What the last try was missing: 'answers' (the explanation is off) or
+-- 'proof' (the explanation is right, the evidence isn't). Never which part.
+alter table weekly_progress add column if not exists feedback text check (feedback in ('answers', 'proof'));
 create index if not exists weekly_progress_puzzle_id_idx on weekly_progress (puzzle_id);
 alter table weekly_questions enable row level security;
 alter table weekly_progress enable row level security;
@@ -1703,7 +1770,7 @@ begin
   select * into prog from weekly_progress where user_id = auth.uid() and puzzle_id = pid;
   done := prog.finished_at is not null;
   return case_public_json(pid, loc) || jsonb_build_object(
-    'maxQuestions', 10,
+    'maxQuestions', 10, 'minQuestions', 4, 'maxAttempts', 3,
     'questions', (
       select coalesce(jsonb_agg(jsonb_build_object('position', q.position, 'text', q.text,
           'answer', case when q.position = any (prog.asked) then q.answer end,
@@ -1711,11 +1778,12 @@ begin
       from weekly_questions q where q.puzzle_id = pid and q.locale = loc
         and (done or q.unlocked_by = '{}' or q.unlocked_by && coalesce(prog.asked, '{}') or q.position = any (prog.asked))),
     'theory', (
-      select jsonb_agg(jsonb_build_object('position', t.position, 'prompt', t.prompt, 'options', to_jsonb(t.options),
-          'correct', case when done then t.correct end) order by t.position)
-      from theory_questions t where t.puzzle_id = pid and t.locale = loc),
+      select coalesce(jsonb_agg(jsonb_build_object('position', t.position, 'prompt', t.prompt, 'options', to_jsonb(t.options),
+          'correct', case when done then t.correct end, 'proof', case when done then to_jsonb(t.proof) end) order by t.position), '[]')
+      from theory_questions t where t.puzzle_id = pid and t.locale = loc and (done or cardinality(prog.asked) >= 4)),
     'progress', jsonb_build_object('asked', to_jsonb(coalesce(prog.asked, '{}')), 'hintsUsed', coalesce(prog.hints_used, 0),
-      'attempts', coalesce(prog.attempts, 0), 'solved', coalesce(prog.solved, false), 'finished', done),
+      'attempts', coalesce(prog.attempts, 0), 'solved', coalesce(prog.solved, false), 'finished', done,
+      'feedback', prog.feedback, 'lastTry', to_jsonb(prog.last_try)),
     'hints', (select coalesce(jsonb_agg(h.text order by h.position), '[]') from (
         select f.text, f.position from case_facts f where f.puzzle_id = pid and f.locale = loc and f.kind = 'hint'
         order by f.position limit coalesce(prog.hints_used, 0)) h),
@@ -1732,7 +1800,8 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   pid uuid := weekly_puzzle_id(slug_input);
   prog weekly_progress%rowtype;
-  right_answer int[];
+  answers_right boolean;
+  proof_right boolean;
   pos int := value_input[1];
 begin
   if auth.uid() is null then
@@ -1758,11 +1827,18 @@ begin
       update weekly_progress set hints_used = least(hints_used + 1, 3), updated_at = now()
       where user_id = auth.uid() and puzzle_id = pid;
     elsif action_input = 'solve' then
-      select array_agg(correct order by position) into right_answer
-      from (select distinct position, correct from theory_questions where puzzle_id = pid) t;
-      update weekly_progress set attempts = attempts + 1, solved = (value_input = right_answer),
-        finished_at = case when value_input = right_answer or attempts + 1 >= 2 then now() end, updated_at = now()
-      where user_id = auth.uid() and puzzle_id = pid returning * into prog;
+      -- value_input: answer and evidence for each of the three parts in turn.
+      -- Sending the same try again (a retry on a bad connection) costs nothing.
+      if cardinality(prog.asked) >= 4 and cardinality(value_input) = 6 and value_input is distinct from prog.last_try then
+        select bool_and(value_input[t.position * 2 + 1] = t.correct),
+               bool_and(value_input[t.position * 2 + 2] = any (t.proof) and value_input[t.position * 2 + 2] = any (prog.asked))
+        into answers_right, proof_right
+        from theory_questions t where t.puzzle_id = pid and t.locale = case_locale(pid, locale_input);
+        update weekly_progress set attempts = attempts + 1, last_try = value_input, solved = answers_right and proof_right,
+          feedback = case when not answers_right then 'answers' when not proof_right then 'proof' end,
+          finished_at = case when (answers_right and proof_right) or attempts + 1 >= 3 then now() end, updated_at = now()
+        where user_id = auth.uid() and puzzle_id = pid returning * into prog;
+      end if;
     elsif action_input = 'give_up' then
       update weekly_progress set finished_at = now(), updated_at = now()
       where user_id = auth.uid() and puzzle_id = pid returning * into prog;
@@ -1843,8 +1919,10 @@ language sql security definer set search_path = public, pg_temp as $$
   where u.id = s.user_id and u.is_anonymous and s.seen_at < now() - interval '400 days';
   delete from weekly_progress w using auth.users u
   where u.id = w.user_id and u.is_anonymous and w.updated_at < now() - interval '400 days';
-  -- Private cases deleted while a room was still using them.
-  delete from puzzles p where p.is_private and p.retired_at < now() - interval '2 days'
+  -- Reports hold someone's words; three months after handling they're history.
+  delete from reports where resolved_at < now() - interval '90 days';
+  -- Player-made cases deleted while a room was still using them.
+  delete from puzzles p where p.is_community and p.retired_at < now() - interval '2 days'
     and not exists (select 1 from rooms r where r.current_puzzle_id = p.id)
     and not exists (select 1 from questions q where q.puzzle_id = p.id)
     and not exists (select 1 from guesses g where g.puzzle_id = p.id)
@@ -1868,3 +1946,5 @@ begin
     execute format('revoke execute on function %s from public, anon, authenticated', f);
   end loop;
 end $$;
+
+commit;

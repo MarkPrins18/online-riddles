@@ -11,7 +11,7 @@ describe("weekly results", () => {
     expect(verdictFor(progress({}))).toBe("sharp");
     expect(verdictFor(progress({ hintsUsed: 1 }))).toBe("solid");
     expect(verdictFor(progress({ attempts: 2 }))).toBe("solved");
-    expect(verdictFor(progress({ asked: Array(9).fill(1) }))).toBe("solved");
+    expect(verdictFor(progress({ asked: Array(10).fill(1) }))).toBe("solved");
     expect(verdictFor(progress({ solved: false, attempts: 2 }))).toBe("unsolved");
   });
 });

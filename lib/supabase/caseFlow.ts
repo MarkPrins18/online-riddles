@@ -94,18 +94,21 @@ export async function countFreshCases(
   return rows[0] ?? { total: 0, fresh: 0 };
 }
 
-export function reportCase(
-  supabase: Client,
-  reason: ReportReason,
-  target: { slug: string } | { token: string } | { roomId: string },
-  note?: string
-): Promise<void> {
-  return callRpc(supabase, "report_case", {
+export type ReportTarget =
+  /** `target`: the case's address, its secret link, or the id of a player-made case. */
+  | { kind: "case"; target: string }
+  /** Whatever is on the table in this room right now. */
+  | { kind: "case"; roomId: string }
+  | { kind: "pack" | "chat" | "player"; target: string };
+
+/** Sends something to the people who look after the site. Reporting the same thing again replaces your earlier report. */
+export function reportContent(supabase: Client, item: ReportTarget, reason: ReportReason, note: string): Promise<void> {
+  return callRpc(supabase, "report_content", {
+    kind_input: item.kind,
     reason_input: reason,
-    note_input: note ?? null,
-    slug_input: "slug" in target ? target.slug : null,
-    token_input: "token" in target ? target.token : null,
-    room_id_input: "roomId" in target ? target.roomId : null,
+    note_input: note || null,
+    target_input: "target" in item ? item.target : null,
+    room_id_input: "roomId" in item ? item.roomId : null,
   });
 }
 

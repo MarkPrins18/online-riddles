@@ -1,0 +1,1748 @@
+[
+  {
+    "slug": "retour-afzender",
+    "number": 13,
+    "publishOn": "2027-03-22",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "nl": {
+      "title": "Retour afzender",
+      "scenario": "Op kostschool Sint-Walburg opent de directeur elke brief die van buiten komt. Jonas schrijft iedere zondag aan tante Cor in Zandwijk. Iedere donderdag krijgt hij zijn eigen envelop terug, netjes dichtgeplakt, met een stempel erop: adres onbekend. Hij neemt hem grijnzend mee naar bed en schrijft zondag gewoon weer. Maar in de week voor Pasen komt er op donderdag niets terug. Jonas pakt zijn koffer.",
+      "solution": "Tante Cor bestaat niet, en haar straat ook niet. Zijn brieven stranden op de sorteertafel van de post, en daar werkt zijn grote zus. Ze stoomt de envelop open, doet haar antwoord erbij, plakt hem dicht en zet er een stempel op. De directeur leest alle post van buiten, en de leukste stukken hardop bij het eten. Maar een envelop in Jonas' eigen handschrift laat hij met rust: die kwam toch van binnen? In de week voor Pasen werd zijn zus achttien, oud genoeg om hem een paar dagen mee te nemen. De afspraak was simpel: komt er geen brief, dan kom ik zelf.",
+      "questions": [
+        {
+          "text": "Heeft Jonas echt een tante Cor?",
+          "answer": "no",
+          "reply": "Hij heeft drie tantes. Geen van de drie heet Cor."
+        },
+        {
+          "text": "Zit er geld in de envelop?",
+          "answer": "no",
+          "reply": "Nog geen stuiver. Snoep past er ook niet in, helaas."
+        },
+        {
+          "text": "Schrok Jonas toen er niets terugkwam?",
+          "answer": "no",
+          "reply": "Hij had de dagen afgeteld. Geen post betekende: vrijdag om tien uur bij het hek staan, want de auto mag daar niet lang stilstaan."
+        },
+        {
+          "text": "Doen andere leerlingen dit ook?",
+          "answer": "no",
+          "reply": "Die krijgen gewoon post. En horen die dan terug bij het avondeten, voorgelezen door de directeur."
+        },
+        {
+          "text": "Komt zijn brief ooit in Zandwijk aan?",
+          "answer": "no",
+          "reply": "Nooit. Elke brief strandt op dezelfde lange tafel, tussen de grijze postzakken."
+        },
+        {
+          "text": "Is Jonas ongelukkig op school?",
+          "answer": "no",
+          "reply": "Het eten is vies en de zolder is geweldig. Hij houdt het prima uit."
+        },
+        {
+          "text": "Is de envelop precies zoals hij hem verstuurde?",
+          "answer": "no",
+          "reply": "Van buiten wel, op de stempel na. Van binnen is hij een velletje briefpapier dikker."
+        },
+        {
+          "text": "Herkent de directeur het handschrift op de envelop?",
+          "answer": "yes",
+          "reply": "En dus geeft hij hem zo door. Hij heeft zelfs een beetje medelijden."
+        },
+        {
+          "text": "Kent Jonas degene die zijn brief in handen krijgt?",
+          "answer": "yes",
+          "reply": "Al zijn hele leven. Ze staat de hele dag aan dezelfde tafel en vist zijn envelop tussen duizend andere uit."
+        },
+        {
+          "text": "Leest Jonas in bed zijn eigen brief terug?",
+          "answer": "no",
+          "reply": "Zijn eigen velletje gooit hij weg. Het andere kent hij de volgende dag uit zijn hoofd."
+        },
+        {
+          "text": "Weet de directeur dat Jonas weggaat?",
+          "answer": "yes",
+          "reply": "Hij heeft er zelf voor getekend: mee te geven aan familie, dinsdag na Pasen terug."
+        },
+        {
+          "text": "Heeft Jonas de straat ook verzonnen?",
+          "answer": "yes",
+          "reply": "Anemoonplein 900. Zandwijk heeft geen plein, en nog geen honderd huizen."
+        },
+        {
+          "text": "Vindt Jonas de directeur aardig?",
+          "answer": "yes",
+          "reply": "Best wel. Hij doet zelfs stemmetjes als hij voorleest. Dat is juist het probleem."
+        },
+        {
+          "text": "Is die bekende ouder dan Jonas?",
+          "answer": "yes",
+          "reply": "Een jaar of acht. Van haar heeft hij leren schrijven, en ook liegen met een stalen gezicht."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Wat heeft Jonas aan een brief die terugkomt?",
+          "options": [
+            "Zo weet hij of er iemand meeleest",
+            "Er zit wat zakgeld voor hem in",
+            "Er zit een antwoord voor hem in",
+            "De stempel is een afgesproken teken"
+          ],
+          "correct": 2,
+          "proof": [
+            6,
+            9
+          ]
+        },
+        {
+          "prompt": "Wie stuurt de brief steeds terug?",
+          "options": [
+            "Iemand die de post sorteert",
+            "Iemand die de post bezorgt",
+            "Iemand die op het adres woont",
+            "Iemand die op school werkt"
+          ],
+          "correct": 0,
+          "proof": [
+            4,
+            8
+          ]
+        },
+        {
+          "prompt": "Waarom pakt Jonas zijn koffer?",
+          "options": [
+            "Hij loopt die nacht stiekem weg",
+            "Hij wordt van school gestuurd",
+            "Hij reist alleen naar Zandwijk",
+            "Hij wordt die week opgehaald"
+          ],
+          "correct": 3,
+          "proof": [
+            2,
+            10
+          ]
+        }
+      ],
+      "hints": [
+        "De directeur opent alles wat van buiten komt. Waar denkt hij dat deze envelop vandaan komt?",
+        "Een brief zonder echt adres komt nooit aan. Vraag eens waar hij dan wel belandt, en of hij onderweg verandert."
+      ]
+    },
+    "en": {
+      "title": "Return to Sender",
+      "scenario": "At St Walburga's boarding school, the headmaster opens every letter that comes in from outside. Every Sunday, Jonas writes to Aunt Cor in Sandwick. Every Thursday he gets his own envelope back, neatly sealed and stamped: address unknown. He takes it up to bed with a grin, and on Sunday he writes again. But in the week before Easter, nothing comes back on Thursday. Jonas packs his suitcase.",
+      "solution": "Aunt Cor doesn't exist, and neither does her street. His letters get stranded on the sorting table at the post office, which is where his big sister works. She steams the envelope open, slips in her answer, seals it again and stamps it. The headmaster reads all the post from outside, and the best bits out loud at dinner. But an envelope in Jonas's own handwriting he leaves alone: surely that came from inside? In the week before Easter his sister turned eighteen, old enough to take him away for a few days. The arrangement was simple: if no letter comes, I'm coming myself.",
+      "questions": [
+        {
+          "text": "Does Jonas really have an Aunt Cor?",
+          "answer": "no",
+          "reply": "He has three aunts. Not one of them is called Cor."
+        },
+        {
+          "text": "Is there money in the envelope?",
+          "answer": "no",
+          "reply": "Not a penny. Sweets don't fit either, sadly."
+        },
+        {
+          "text": "Was Jonas alarmed when nothing came back?",
+          "answer": "no",
+          "reply": "He'd been counting the days. No post meant: be at the gate on Friday at ten, because the car can't stop there for long."
+        },
+        {
+          "text": "Do other pupils do this too?",
+          "answer": "no",
+          "reply": "They just get post. And then hear it again at dinner, read out by the headmaster."
+        },
+        {
+          "text": "Does his letter ever get to Sandwick?",
+          "answer": "no",
+          "reply": "Never. Every one of them gets stranded on the same long table, among the grey mailbags."
+        },
+        {
+          "text": "Is Jonas unhappy at school?",
+          "answer": "no",
+          "reply": "The food is awful and the attic is wonderful. He gets by just fine."
+        },
+        {
+          "text": "Is the envelope exactly as he sent it?",
+          "answer": "no",
+          "reply": "On the outside it is, apart from the stamp. On the inside it's one sheet of writing paper thicker."
+        },
+        {
+          "text": "Does the headmaster recognise the handwriting on the envelope?",
+          "answer": "yes",
+          "reply": "So he hands it straight over. He even feels a little sorry for the boy."
+        },
+        {
+          "text": "Does Jonas know the person who gets hold of his letter?",
+          "answer": "yes",
+          "reply": "All his life. She stands at the same table all day long and picks his envelope out from a thousand others."
+        },
+        {
+          "text": "Does Jonas reread his own letter in bed?",
+          "answer": "no",
+          "reply": "His own sheet he throws away. The other one he knows by heart the next day."
+        },
+        {
+          "text": "Does the headmaster know Jonas is leaving?",
+          "answer": "yes",
+          "reply": "He signed the form himself: to be handed over to family, back on the Tuesday after Easter."
+        },
+        {
+          "text": "Did Jonas make up the street as well?",
+          "answer": "yes",
+          "reply": "900 Anemone Square. Sandwick has no square, and fewer than a hundred houses."
+        },
+        {
+          "text": "Does Jonas like the headmaster?",
+          "answer": "yes",
+          "reply": "Quite a bit. He even does the voices when he reads aloud. That's exactly the problem."
+        },
+        {
+          "text": "Is that person older than Jonas?",
+          "answer": "yes",
+          "reply": "By eight years or so. She taught him to write, and to lie with a straight face."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "What use is a returned letter to Jonas?",
+          "options": [
+            "It shows him if his post is read",
+            "There's pocket money in it for him",
+            "There's an answer in it for him",
+            "The stamp is an agreed signal"
+          ],
+          "correct": 2,
+          "proof": [
+            6,
+            9
+          ]
+        },
+        {
+          "prompt": "Who keeps sending the letter back?",
+          "options": [
+            "Someone who sorts the post",
+            "Someone who delivers the post",
+            "Someone who lives at the address",
+            "Someone who works at the school"
+          ],
+          "correct": 0,
+          "proof": [
+            4,
+            8
+          ]
+        },
+        {
+          "prompt": "Why does Jonas pack his suitcase?",
+          "options": [
+            "He is running away that night",
+            "He is being sent away from school",
+            "He is travelling to Sandwick alone",
+            "He is being picked up that week"
+          ],
+          "correct": 3,
+          "proof": [
+            2,
+            10
+          ]
+        }
+      ],
+      "hints": [
+        "The headmaster opens everything that comes from outside. Where does he think this envelope comes from?",
+        "A letter without a real address never arrives. Ask where it ends up instead, and whether it changes along the way."
+      ]
+    },
+    "unlocks": {
+      "8": [
+        4
+      ],
+      "9": [
+        6
+      ],
+      "10": [
+        2
+      ],
+      "11": [
+        0
+      ],
+      "12": [
+        3,
+        7
+      ],
+      "13": [
+        8
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "0 (no such aunt); 4 (the letters strand on a table among mailbags: proof 2); 8 (someone he knows works at that table: proof 2); 6 (one sheet thicker: proof 1); 9 (the other sheet he learns by heart: proof 1); 2 (no post means be at the gate for the car: proof 3); 10 (headmaster signed: proof 3). Seven questions; 4, 6 and 2 are enough.",
+      "twist": "The returned letter is the reply: his sister at the sorting office hides her answers inside his own envelope, the only post the headmaster never opens.",
+      "clue": "The headmaster opens every letter 'from outside', and Jonas is pleased with an envelope that is officially a failure.",
+      "alternative": "The stamp is a signal, or it is a test whether his post is read. But the envelope comes back one sheet thicker (6) and he throws his own sheet away (9)."
+    }
+  },
+  {
+    "slug": "maandag-gesloten",
+    "number": 14,
+    "publishOn": "2027-03-29",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "nl": {
+      "title": "Op maandag gesloten",
+      "scenario": "Op maandag is dierentuin Kromhout dicht. De kassa is donker en het hek zit op slot. Toch slenteren er van tien tot twaalf acht mensen langs het apenverblijf, met een kinderwagen, een fotocamera en een zak friet. Ze krijgen ervoor betaald. Om elf uur precies laat Ruud zijn ijsje vallen. Hij roept 'O nee!' en slaat zijn handen voor zijn gezicht. Volgende week doet hij het weer, op dezelfde tegel.",
+      "solution": "Op maandag kijken de apen naar de mensen. Zonder bezoek verveelden de chimpansees zich zo erg dat ze hun verblijf uit elkaar haalden, schroef voor schroef. Sterkere schroeven hielpen niet. Betaalde wandelaars wel. Het ijsje heeft nog een tweede doel. Er blijven altijd een paar apen achter in het stro liggen, maar voor een volwassen man die zijn ijsje laat vallen, komt iedereen naar het glas. Dan telt verzorgster Els ze gauw: veertien. Ruud stond vroeger in de schouwburg. Zo'n trouw publiek, zegt hij, had hij daar nooit.",
+      "questions": [
+        {
+          "text": "Zijn het gewone bezoekers?",
+          "answer": "no",
+          "reply": "Twee studenten, een oud-conducteur en vijf leden van een toneelclub. Ze hebben een rooster."
+        },
+        {
+          "text": "Ging het vroeger op maandag weleens mis?",
+          "answer": "yes",
+          "reply": "Elke dinsdagochtend lag er een stapeltje schroeven in het gras. Op grootte gesorteerd."
+        },
+        {
+          "text": "Wordt er gefilmd?",
+          "answer": "no",
+          "reply": "In de fotocamera zit niet eens een batterij."
+        },
+        {
+          "text": "Ligt er een baby in de kinderwagen?",
+          "answer": "no",
+          "reply": "Een kool met een mutsje op. Er is nog nooit over geklaagd."
+        },
+        {
+          "text": "Moet het ijsje precies om elf uur vallen?",
+          "answer": "yes",
+          "reply": "Verzorgster Els staat dan klaar met een lijst. Ze heeft twintig seconden om tot veertien te tellen."
+        },
+        {
+          "text": "Is Ruud gewoon onhandig?",
+          "answer": "no",
+          "reply": "Hij oefent thuis, boven een stuk plastic."
+        },
+        {
+          "text": "Gooien ze eten naar binnen?",
+          "answer": "no",
+          "reply": "Nog geen frietje. Daar hangt een bord over, en Henk eet alles zelf op."
+        },
+        {
+          "text": "Kijkt er iemand naar hen?",
+          "answer": "yes",
+          "reply": "Een rij harige gezichten, plat tegen het glas. Om kwart voor tien zijn de beste plekken al bezet."
+        },
+        {
+          "text": "Krijgen ze aanwijzingen voor hoe ze lopen?",
+          "answer": "yes",
+          "reply": "Rustig, en met genoeg afwisseling. Wie drie weken dezelfde hoed draagt, krijgt vanachter het glas een gaap."
+        },
+        {
+          "text": "Is er eerst iets anders geprobeerd?",
+          "answer": "yes",
+          "reply": "Dubbele schroeven, met een druppel lijm. Die lagen er de week daarop ook bij."
+        },
+        {
+          "text": "Zou een ander kunstje dan een ijsje ook werken?",
+          "answer": "yes",
+          "reply": "Een struikelende ober deed het ook prima. Zolang er maar niemand achterin blijft zitten."
+        },
+        {
+          "text": "Neemt Ruud altijd dezelfde smaak?",
+          "answer": "yes",
+          "reply": "Vanille. Van aardbei kreeg hij de vlekken niet uit zijn nette broek."
+        },
+        {
+          "text": "Wandelen ze ook langs de andere dieren?",
+          "answer": "no",
+          "reply": "Bij de schildpadden is het geprobeerd. Die hebben het na een maand nog niet gemerkt."
+        },
+        {
+          "text": "Weten de echte bezoekers hiervan?",
+          "answer": "no",
+          "reply": "Op dinsdag vroeg een meisje van wie die kool was. Niemand kon het uitleggen."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Waarom worden die acht mensen betaald?",
+          "options": [
+            "De apen hebben iets te kijken nodig",
+            "Nieuwe verzorgers moeten kunnen oefenen",
+            "Een filmploeg heeft een drukke dag nodig",
+            "De nieuwe looproute moet worden getest"
+          ],
+          "correct": 0,
+          "proof": [
+            7,
+            8,
+            12
+          ]
+        },
+        {
+          "prompt": "Wat ging er vroeger mis op maandag?",
+          "options": [
+            "Er werd flink gevochten",
+            "Er werd bijna niets gegeten",
+            "Er werd de hele dag geslapen",
+            "Er werd van alles gesloopt"
+          ],
+          "correct": 3,
+          "proof": [
+            1,
+            9
+          ]
+        },
+        {
+          "prompt": "Waarvoor dient het gevallen ijsje?",
+          "options": [
+            "Dan ziet iedereen wat er niet mag",
+            "Dan komt iedereen tegelijk kijken",
+            "Dan weet iedereen dat het pauze is",
+            "Dan blijft iedereen daarna rustig"
+          ],
+          "correct": 1,
+          "proof": [
+            4,
+            10
+          ]
+        }
+      ],
+      "hints": [
+        "Wie is er op maandag nog wel in de dierentuin, behalve het personeel?",
+        "Draai het om: stel dat niet de wandelaars het publiek zijn. Vraag dan wat er misging toen er niemand langskwam."
+      ]
+    },
+    "en": {
+      "title": "Closed on Mondays",
+      "scenario": "On Mondays, Kromhout Zoo is closed. The ticket office is dark and the gate is locked. Yet from ten to twelve, eight people stroll past the ape house with a pram, a camera and a bag of chips. They are paid to do it. At eleven o'clock sharp, Ruud drops his ice cream. He cries 'Oh no!' and buries his face in his hands. Next week he'll do it again, on the very same paving stone.",
+      "solution": "On Mondays, the apes watch the people. Without visitors the chimpanzees got so bored that they took their enclosure apart, screw by screw. Stronger screws didn't help. Paid strollers did. The ice cream has a second purpose. There are always a few apes who stay lying in the straw at the back, but for a grown man dropping his ice cream, everybody comes to the glass. That's when Els, their keeper, quickly counts them: fourteen. Ruud used to act in the city theatre. He never had such a loyal audience there, he says.",
+      "questions": [
+        {
+          "text": "Are they ordinary visitors?",
+          "answer": "no",
+          "reply": "Two students, a retired train conductor and five members of a drama club. They work to a rota."
+        },
+        {
+          "text": "Did things use to go wrong on Mondays?",
+          "answer": "yes",
+          "reply": "Every Tuesday morning there was a little pile of screws on the grass. Sorted by size."
+        },
+        {
+          "text": "Is anyone filming?",
+          "answer": "no",
+          "reply": "The camera doesn't even have a battery in it."
+        },
+        {
+          "text": "Is there a baby in the pram?",
+          "answer": "no",
+          "reply": "A cabbage in a bonnet. There has never been a complaint."
+        },
+        {
+          "text": "Does the ice cream have to fall at exactly eleven?",
+          "answer": "yes",
+          "reply": "Els, one of the keepers, stands ready with a list. She has twenty seconds to count to fourteen."
+        },
+        {
+          "text": "Is Ruud simply clumsy?",
+          "answer": "no",
+          "reply": "He practises at home, over a plastic sheet."
+        },
+        {
+          "text": "Do they throw any food in?",
+          "answer": "no",
+          "reply": "Not a single chip. There's a sign about that, and Henk eats them all himself."
+        },
+        {
+          "text": "Is anybody watching them?",
+          "answer": "yes",
+          "reply": "A row of hairy faces, pressed flat against the glass. By a quarter to ten the best spots are taken."
+        },
+        {
+          "text": "Are they told how to walk?",
+          "answer": "yes",
+          "reply": "Slowly, and with plenty of variety. Wear the same hat three weeks running and you get a yawn from behind the glass."
+        },
+        {
+          "text": "Did they try something else first?",
+          "answer": "yes",
+          "reply": "Double screws, with a drop of glue. The week after, those were in the pile too."
+        },
+        {
+          "text": "Would a different stunt work as well as the ice cream?",
+          "answer": "yes",
+          "reply": "A waiter tripping over did fine too. As long as nobody stays sitting at the back."
+        },
+        {
+          "text": "Does Ruud always have the same flavour?",
+          "answer": "yes",
+          "reply": "Vanilla. He couldn't get the strawberry out of his good trousers."
+        },
+        {
+          "text": "Do they stroll past the other animals too?",
+          "answer": "no",
+          "reply": "They tried it with the tortoises. A month on, the tortoises still haven't noticed."
+        },
+        {
+          "text": "Do the real visitors know about this?",
+          "answer": "no",
+          "reply": "On Tuesday a girl asked whose cabbage that was. Nobody could explain."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Why are those eight people paid?",
+          "options": [
+            "The apes need something to look at",
+            "New keepers need a chance to practise",
+            "A film crew needs it to look busy",
+            "The new walking route needs testing"
+          ],
+          "correct": 0,
+          "proof": [
+            7,
+            8,
+            12
+          ]
+        },
+        {
+          "prompt": "What used to go wrong on Mondays?",
+          "options": [
+            "There was a lot of fighting",
+            "Hardly anything was eaten",
+            "The whole day was slept away",
+            "All sorts of things got wrecked"
+          ],
+          "correct": 3,
+          "proof": [
+            1,
+            9
+          ]
+        },
+        {
+          "prompt": "What is the dropped ice cream for?",
+          "options": [
+            "It shows everyone what's not allowed",
+            "It makes everyone come at once",
+            "It tells everyone it's break time",
+            "It keeps everyone calm afterwards"
+          ],
+          "correct": 1,
+          "proof": [
+            4,
+            10
+          ]
+        }
+      ],
+      "hints": [
+        "Apart from the staff, who is still at the zoo on a Monday?",
+        "Turn it around: suppose the strollers aren't the audience. Then ask what went wrong when nobody came by."
+      ]
+    },
+    "unlocks": {
+      "8": [
+        0
+      ],
+      "9": [
+        1
+      ],
+      "10": [
+        4
+      ],
+      "11": [
+        5
+      ],
+      "12": [
+        2,
+        7
+      ],
+      "13": [
+        3
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "7 (hairy faces against the glass: proof 1); 12 (tortoises did not notice: proof 1); 1 (pile of screws every Tuesday: proof 2); 9 (stronger screws failed: proof 2); 4 (a keeper has twenty seconds to count to fourteen: proof 3); 10 (nobody may stay at the back: proof 3). Six questions; 7, 1 and 4 are enough.",
+      "twist": "On Mondays the zoo works the other way round: people are hired as entertainment for bored chimpanzees, and the dropped ice cream gets all of them to the front to be counted.",
+      "clue": "They walk past the apes and only the apes, and someone puts on the same little act at the same spot every week.",
+      "alternative": "A film shoot or staff training. But there is no filming (2), and the only ones watching sit behind the glass (7)."
+    }
+  },
+  {
+    "slug": "de-beker-van-1987",
+    "number": 15,
+    "publishOn": "2027-04-05",
+    "theme": "Crime",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 7,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "nl": {
+      "title": "De beker van 1987",
+      "scenario": "In de kantine van ijsclub De Noordenwind staan achttien bekers achter glas. Op een nacht in maart slaat iemand het ruitje in en neemt er één mee: die van de Meertocht van 1987. De kassa en de televisie blijven staan. Drie weken later ligt er een pakje op de mat, met de beker en geld voor een nieuwe ruit. De voorzitter bekijkt de beker van alle kanten, zet hem terug en belt de politie: laat maar.",
+      "solution": "De dief was de winnaar zelf. In de mist van 1987 raakte Harm de baan kwijt, miste een hele bocht van het meer en kwam als eerste aan. Voor hij iets kon zeggen, had hij een krans om zijn nek. Sindsdien dronk hij zijn koffie met zijn rug naar de prijzenkast. Om de beker vragen durfde hij niet, want dan moest hij het uitleggen. Dus stal hij hem, liet zijn naam eraf slijpen en die van de nummer twee erop zetten. De voorzitter las 'Geertje' en begreep genoeg. Die vrijdag schoof hij Harm een kop koffie toe, aan de andere kant van de tafel. Met uitzicht op de kast.",
+      "questions": [
+        {
+          "text": "Is de beker veel waard?",
+          "answer": "no",
+          "reply": "Verzilverd blik. Voor de televisie had je er twintig."
+        },
+        {
+          "text": "Was het slecht weer bij de tocht van 1987?",
+          "answer": "yes",
+          "reply": "Mist. Je zag je eigen schaatsen niet."
+        },
+        {
+          "text": "Zat er een brief bij het pakje?",
+          "answer": "no",
+          "reply": "Alleen het geld voor het glas, tot op de cent."
+        },
+        {
+          "text": "Is er iets van de beker weggehaald?",
+          "answer": "yes",
+          "reply": "Eén naam is weggeslepen. Op dezelfde plek staat er nu een die drie letters langer is."
+        },
+        {
+          "text": "Kende de voorzitter de dief?",
+          "answer": "yes",
+          "reply": "Het is een klein dorp. Hij kent ook de hond van de dief."
+        },
+        {
+          "text": "Raakte er in 1987 iemand gewond?",
+          "answer": "no",
+          "reply": "Een paar blauwe billen en één bevroren snor."
+        },
+        {
+          "text": "Klopte de uitslag van 1987?",
+          "answer": "no",
+          "reply": "De tijd klopte op de seconde. De afstand niet."
+        },
+        {
+          "text": "Moest het per se deze beker zijn?",
+          "answer": "yes",
+          "reply": "De andere zeventien liet hij keurig staan. Hij heeft het glas er nog af geveegd."
+        },
+        {
+          "text": "Kwam de winnaar van 1987 langs alle posten?",
+          "answer": "no",
+          "reply": "Langs vijf van de zes. De man van post vier dacht jarenlang dat hij even had zitten slapen."
+        },
+        {
+          "text": "Kende de dief de naam die is weggeslepen?",
+          "answer": "yes",
+          "reply": "Hij zet hem al zijn hele leven onder zijn brieven."
+        },
+        {
+          "text": "Heeft de voorzitter daarna nog iets aangepast?",
+          "answer": "yes",
+          "reply": "De lijst met winnaars naast de bar. Bij 1987 moest er één naam uit en één naam in."
+        },
+        {
+          "text": "Had de dief om de beker kunnen vragen?",
+          "answer": "yes",
+          "reply": "Dan had hij moeten zeggen waarom. In een volle kantine, op vrijdagavond."
+        },
+        {
+          "text": "Had de dief deze beker al eens vastgehouden?",
+          "answer": "yes",
+          "reply": "Eén keer, hoog boven zijn hoofd, met een krans om zijn nek. Op de foto kijkt hij naar de grond."
+        },
+        {
+          "text": "Is de nummer twee van toen er nog?",
+          "answer": "yes",
+          "reply": "Geertje is 71. Ze rijdt nog elke winter, en nog altijd zonder om te kijken."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Wat is er aan de beker veranderd?",
+          "options": [
+            "Er staat een extra naam op",
+            "Er staat geen naam meer op",
+            "Er staat een ander jaartal op",
+            "Er staat een andere naam op"
+          ],
+          "correct": 3,
+          "proof": [
+            3,
+            10
+          ]
+        },
+        {
+          "prompt": "Wie sloeg het ruitje in?",
+          "options": [
+            "De nummer twee van 1987",
+            "De winnaar van 1987",
+            "De graveur van 1987",
+            "Het jurylid van 1987"
+          ],
+          "correct": 1,
+          "proof": [
+            9,
+            12
+          ]
+        },
+        {
+          "prompt": "Wat ging er mis in 1987?",
+          "options": [
+            "Iemand sloeg een stuk over",
+            "Iemand stopte de klok te vroeg",
+            "Iemand reed voor een ander",
+            "Iemand verwisselde twee nummers"
+          ],
+          "correct": 0,
+          "proof": [
+            6,
+            8
+          ]
+        }
+      ],
+      "hints": [
+        "Vraag niet wat er is gestolen, maar wat er is teruggebracht. Is dat wel precies hetzelfde?",
+        "Er klopte iets niet in 1987. Wie zou daar het meeste last van hebben, en wie heeft het nooit geweten?"
+      ]
+    },
+    "en": {
+      "title": "The 1987 Cup",
+      "scenario": "In the clubhouse of the North Wind Skating Club, eighteen cups stand behind glass. One night in March somebody smashes the pane and takes just one: the cup for the 1987 Lake Race. The till and the television are left alone. Three weeks later there is a parcel on the doormat, with the cup and the money for a new pane. The chairman studies the cup from every side, puts it back and rings the police: never mind.",
+      "solution": "The thief was the winner himself. In the fog of 1987 Harm lost the course, missed a whole bend of the lake and came in first. Before he could say a word, there was a wreath around his neck. Ever since, he had drunk his coffee with his back to the trophy cabinet. He didn't dare ask for the cup, because then he'd have to explain. So he stole it, had his name ground off and the runner-up's put on. The chairman read 'Geertje' and understood enough. That Friday he slid a cup of coffee over to Harm, on the other side of the table. With a view of the cabinet.",
+      "questions": [
+        {
+          "text": "Is the cup worth much?",
+          "answer": "no",
+          "reply": "Silver-plated tin. You could buy twenty for the price of the television."
+        },
+        {
+          "text": "Was the weather bad for the 1987 race?",
+          "answer": "yes",
+          "reply": "Fog. You couldn't see your own skates."
+        },
+        {
+          "text": "Was there a letter with the parcel?",
+          "answer": "no",
+          "reply": "Just the money for the glass, to the exact cent."
+        },
+        {
+          "text": "Has anything been removed from the cup?",
+          "answer": "yes",
+          "reply": "One name has been ground off. In the same spot there's now one that's three letters longer."
+        },
+        {
+          "text": "Did the chairman know the thief?",
+          "answer": "yes",
+          "reply": "It's a small village. He knows the thief's dog as well."
+        },
+        {
+          "text": "Was anyone hurt in 1987?",
+          "answer": "no",
+          "reply": "A few bruised backsides and one frozen moustache."
+        },
+        {
+          "text": "Was the 1987 result correct?",
+          "answer": "no",
+          "reply": "The time was right to the second. The distance wasn't."
+        },
+        {
+          "text": "Did it have to be this particular cup?",
+          "answer": "yes",
+          "reply": "The other seventeen were left just as they were. He even brushed the glass off them."
+        },
+        {
+          "text": "Did the 1987 winner pass every checkpoint?",
+          "answer": "no",
+          "reply": "Five out of six. For years the man at checkpoint four thought he must have nodded off."
+        },
+        {
+          "text": "Did the thief know the name that was ground off?",
+          "answer": "yes",
+          "reply": "He's been signing his letters with it all his life."
+        },
+        {
+          "text": "Did the chairman change anything else afterwards?",
+          "answer": "yes",
+          "reply": "The list of winners beside the bar. For 1987, one name had to come out and another had to go in."
+        },
+        {
+          "text": "Could the thief have asked for the cup?",
+          "answer": "yes",
+          "reply": "Then he'd have had to say why. In a full clubhouse, on a Friday night."
+        },
+        {
+          "text": "Had the thief ever held this cup before?",
+          "answer": "yes",
+          "reply": "Once, high above his head, with a wreath around his neck. In the photo he's looking at the ground."
+        },
+        {
+          "text": "Is the runner-up from back then still around?",
+          "answer": "yes",
+          "reply": "Geertje is 71. She still skates every winter, and still never looks back."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "What is different about the cup?",
+          "options": [
+            "It has an extra name on it",
+            "It has no name on it any more",
+            "It has a different year on it",
+            "It has a different name on it"
+          ],
+          "correct": 3,
+          "proof": [
+            3,
+            10
+          ]
+        },
+        {
+          "prompt": "Who smashed the pane?",
+          "options": [
+            "The 1987 runner-up",
+            "The 1987 winner",
+            "The 1987 engraver",
+            "The 1987 race judge"
+          ],
+          "correct": 1,
+          "proof": [
+            9,
+            12
+          ]
+        },
+        {
+          "prompt": "What went wrong in 1987?",
+          "options": [
+            "Someone skipped part of the course",
+            "Someone stopped the clock too soon",
+            "Someone skated in another's place",
+            "Someone mixed up two numbers"
+          ],
+          "correct": 0,
+          "proof": [
+            6,
+            8
+          ]
+        }
+      ],
+      "hints": [
+        "Don't ask what was stolen, ask what was returned. Is it really the same thing?",
+        "Something wasn't right in 1987. Who would be bothered by that the most, and who never knew?"
+      ]
+    },
+    "unlocks": {
+      "8": [
+        1
+      ],
+      "9": [
+        3
+      ],
+      "10": [
+        3,
+        4
+      ],
+      "11": [
+        2,
+        4
+      ],
+      "12": [
+        7
+      ],
+      "13": [
+        5,
+        6
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "3 (one name ground off, a longer one in its place: proof 1); 9 (the thief signs with the removed name: proof 2); 7, 12 (he once held it up wearing a wreath: proof 2); 6 (the time was right, the distance was not: proof 3); 1, 8 (one checkpoint never saw the winner: proof 3). Seven questions; 3, 9 and 6 are enough.",
+      "twist": "The champion steals his own cup, to take his own name off it.",
+      "clue": "The thief pays for the glass and brings the cup back, and the chairman only understands it after studying the cup itself.",
+      "alternative": "The cheated runner-up puts things right. But the name that was removed is the one the thief has signed with all his life (9), and he once held the cup up as the winner (12)."
+    }
+  },
+  {
+    "slug": "de-middag-die-weg-moest",
+    "number": 16,
+    "publishOn": "2027-04-12",
+    "theme": "Sci-Fi",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 7,
+    "familyFriendly": false,
+    "tags": [],
+    "nl": {
+      "title": "De middag die weg moest",
+      "scenario": "Al negen jaar voeren de planeten Orro en Vell oorlog om één kale maan. Bij de vredesgesprekken is robot Pim de enige tolk. Op de derde middag schuift de generaal van Orro zijn soep opzij en zegt iets. Het wordt stil. De admiraal van Vell krijgt natte ogen en zegt iets terug. Een uur later is het vrede. Allebei vertellen ze thuis: 'De ander zei als eerste sorry.' En Pim vraagt een monteur om die middag uit zijn geheugen te wissen.",
+      "solution": "De generaal zei dat de soep lauw was. Pim vertaalde: 'Het spijt ons.' Dat was geen storing. Na bijna drie dagen gekibbel wist hij dat ze allebei op de ander zaten te wachten, dus begon hij zelf maar. De admiraal schoot vol en bood zijn excuses aan, en dat vertaalde Pim wel woord voor woord. Zo hoorden ze allebei de ander als eerste sorry zeggen. Maar wat een robot onthoudt, kan iedereen naluisteren. Als iemand die middag ooit terugspoelt, gaat de vrede over soep. Daarom moest hij weg. De kok kreeg een medaille en vraagt nog steeds waarvoor.",
+      "questions": [
+        {
+          "text": "Is die maan iets waard?",
+          "answer": "irrelevant",
+          "reply": "Stof, een krater en een vlag die elk jaar een andere kleur kreeg."
+        },
+        {
+          "text": "Maakte Pim een vertaalfout?",
+          "answer": "no",
+          "reply": "Hij kent het woord 'soep' in vierhonderd talen. Hij koos met opzet een ander."
+        },
+        {
+          "text": "Ging het de eerste twee dagen beter?",
+          "answer": "no",
+          "reply": "Dag één ging over wie er bij het raam mocht zitten. Dag twee ook."
+        },
+        {
+          "text": "Verstaan de twee elkaar ook zonder Pim?",
+          "answer": "no",
+          "reply": "Voor Vell klinkt een Orriër als een la vol bestek."
+        },
+        {
+          "text": "Vroeg iemand Pim om te zwijgen?",
+          "answer": "no",
+          "reply": "Niemand had het idee dat er iets te verzwijgen viel."
+        },
+        {
+          "text": "Had de generaal het die middag over de oorlog?",
+          "answer": "no",
+          "reply": "Met geen woord. De enige die die middag echt sorry zei, zat tegenover hem."
+        },
+        {
+          "text": "Trok Pim een van de planeten voor?",
+          "answer": "no",
+          "reply": "Hij is gebouwd bij een tankstation, precies halverwege."
+        },
+        {
+          "text": "Vroeg de monteur waarom het moest?",
+          "answer": "no",
+          "reply": "Robots vragen wel vaker iets geks. De vorige wilde een snor."
+        },
+        {
+          "text": "Vertaalde Pim het antwoord van de admiraal goed?",
+          "answer": "yes",
+          "reply": "Woord voor woord. Het was de enige echte verontschuldiging van de hele oorlog."
+        },
+        {
+          "text": "Vertaalde Pim die dagen alles letterlijk?",
+          "answer": "no",
+          "reply": "Meestal slikte hij alleen een scheldwoord in. Een hele zin verzinnen deed hij maar één keer: bij de soep."
+        },
+        {
+          "text": "Kan iemand anders bij wat Pim onthoudt?",
+          "answer": "yes",
+          "reply": "Iedereen met een kabeltje. De geschiedschrijvers hadden al een afspraak gemaakt, voor donderdag."
+        },
+        {
+          "text": "Heeft Pim spijt van die middag?",
+          "answer": "no",
+          "reply": "Hij zou het morgen weer doen. Als er maar nergens een opname van rondslingert."
+        },
+        {
+          "text": "Kreeg de kok op zijn kop?",
+          "answer": "no",
+          "reply": "Integendeel, hij kreeg een medaille. Hij vraagt nog steeds waarvoor."
+        },
+        {
+          "text": "Hield de vrede stand?",
+          "answer": "yes",
+          "reply": "Ze hebben de maan eerlijk gedeeld. Er is sindsdien niemand meer geweest."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Wie zei er die middag echt sorry?",
+          "options": [
+            "Alleen de generaal",
+            "Alleen de admiraal",
+            "Allebei, na elkaar",
+            "Geen van beiden"
+          ],
+          "correct": 1,
+          "proof": [
+            5,
+            8
+          ]
+        },
+        {
+          "prompt": "Wat deed Pim met de woorden van de generaal?",
+          "options": [
+            "Hij vertaalde ze heel precies",
+            "Hij begreep ze helaas verkeerd",
+            "Hij maakte er iets anders van",
+            "Hij liet het ergste stuk weg"
+          ],
+          "correct": 2,
+          "proof": [
+            1,
+            9
+          ]
+        },
+        {
+          "prompt": "Waarom wil Pim die middag kwijt?",
+          "options": [
+            "Anders kan iemand het naluisteren",
+            "Anders raakt zijn geheugen te vol",
+            "Anders breekt hij een belofte",
+            "Anders blijft hij zich schamen"
+          ],
+          "correct": 0,
+          "proof": [
+            10,
+            11
+          ]
+        }
+      ],
+      "hints": [
+        "Allebei zeggen ze dat de ander begon. Dat kan alleen als ze niet hetzelfde hebben gehoord.",
+        "Er is er maar één die wist wat er echt werd gezegd. Vraag naar de soep, en naar wat er in zijn geheugen staat."
+      ]
+    },
+    "en": {
+      "title": "The Afternoon That Had to Go",
+      "scenario": "For nine years the planets Orro and Vell have been at war over one bare moon. At the peace talks, a robot called Pim is the only interpreter. On the third afternoon the general from Orro pushes his soup aside and says something. The room falls silent. The admiral from Vell gets tears in his eyes and says something back. An hour later there is peace. Back home, both of them say: 'The other one said sorry first.' And Pim asks a mechanic to wipe that afternoon from his memory.",
+      "solution": "The general said the soup was lukewarm. Pim translated: 'We are sorry.' It wasn't a malfunction. After nearly three days of bickering he knew that each was waiting for the other, so he got things started himself. The admiral was overcome and offered his apologies, and those Pim did translate word for word. So each of them heard the other say sorry first. But what a robot remembers, anyone can play back. If anyone ever rewinds that afternoon, the peace will turn out to be about soup. That's why it had to go. The cook was given a medal and still keeps asking what for.",
+      "questions": [
+        {
+          "text": "Is that moon worth anything?",
+          "answer": "irrelevant",
+          "reply": "Dust, a crater and a flag that changed colour every year."
+        },
+        {
+          "text": "Did Pim make a translation error?",
+          "answer": "no",
+          "reply": "He knows the word 'soup' in four hundred languages. He deliberately picked another."
+        },
+        {
+          "text": "Did the first two days go any better?",
+          "answer": "no",
+          "reply": "Day one was about who got to sit by the window. So was day two."
+        },
+        {
+          "text": "Do the two understand each other without Pim?",
+          "answer": "no",
+          "reply": "To someone from Vell, an Orrian sounds like a drawer full of cutlery."
+        },
+        {
+          "text": "Did anyone ask Pim to keep quiet?",
+          "answer": "no",
+          "reply": "It didn't occur to anybody that there was something to keep quiet about."
+        },
+        {
+          "text": "Was the general talking about the war that afternoon?",
+          "answer": "no",
+          "reply": "Not a word about it. The only one who really said sorry that afternoon was sitting opposite him."
+        },
+        {
+          "text": "Did Pim favour one of the planets?",
+          "answer": "no",
+          "reply": "He was built at a filling station, exactly halfway between them."
+        },
+        {
+          "text": "Did the mechanic ask why?",
+          "answer": "no",
+          "reply": "Robots often ask for odd things. The last one wanted a moustache."
+        },
+        {
+          "text": "Did Pim translate the admiral's answer correctly?",
+          "answer": "yes",
+          "reply": "Word for word. It was the only real apology of the entire war."
+        },
+        {
+          "text": "Did Pim translate everything literally during the talks?",
+          "answer": "no",
+          "reply": "Mostly he just swallowed a swear word. He only made up a whole sentence once: over the soup."
+        },
+        {
+          "text": "Can anyone else get at what Pim remembers?",
+          "answer": "yes",
+          "reply": "Anyone with a cable. The historians had already made an appointment, for Thursday."
+        },
+        {
+          "text": "Does Pim regret that afternoon?",
+          "answer": "no",
+          "reply": "He'd do it again tomorrow. As long as there's no recording of it lying around."
+        },
+        {
+          "text": "Was the cook told off?",
+          "answer": "no",
+          "reply": "On the contrary, he got a medal. He still keeps asking what for."
+        },
+        {
+          "text": "Did the peace last?",
+          "answer": "yes",
+          "reply": "They split the moon fairly. Nobody has been there since."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Who really said sorry that afternoon?",
+          "options": [
+            "Only the general",
+            "Only the admiral",
+            "Both, in turn",
+            "Neither of them"
+          ],
+          "correct": 1,
+          "proof": [
+            5,
+            8
+          ]
+        },
+        {
+          "prompt": "What did Pim do with the general's words?",
+          "options": [
+            "He translated them faithfully",
+            "He got them wrong by accident",
+            "He turned them into something else",
+            "He left out the worst of them"
+          ],
+          "correct": 2,
+          "proof": [
+            1,
+            9
+          ]
+        },
+        {
+          "prompt": "Why does Pim want to be rid of that afternoon?",
+          "options": [
+            "Someone could play it back",
+            "His memory would get too full",
+            "He would be breaking a promise",
+            "He would go on feeling ashamed"
+          ],
+          "correct": 0,
+          "proof": [
+            10,
+            11
+          ]
+        }
+      ],
+      "hints": [
+        "Both say that the other one started. That's only possible if they didn't hear the same thing.",
+        "Only one of them knew what was really said. Ask about the soup, and about what is stored in his memory."
+      ]
+    },
+    "unlocks": {
+      "8": [
+        3,
+        5
+      ],
+      "9": [
+        2
+      ],
+      "10": [
+        7
+      ],
+      "11": [
+        1
+      ],
+      "12": [
+        5
+      ],
+      "13": [
+        0,
+        6
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "3 (they need Pim for every word); 5 (the general talked about soup, only the other really apologised: proof 1); 8 (the admiral's was the only real apology: proof 1); 1 (no error, he chose another word: proof 2); 7, 10 (anyone with a cable can get at his memory: proof 3); 11 (he'd do it again, as long as there is no recording: proof 3). Seven questions; 5, 1 and 11 are enough.",
+      "twist": "The peace began with a complaint about soup, which the interpreter deliberately turned into an apology.",
+      "clue": "Both say the other apologised first, which cannot be true, and only one of those present could hear both languages. The general pushes his soup aside before he speaks.",
+      "alternative": "A lucky mistranslation Pim is ashamed of. But he chose the word on purpose (1) and would do it again (11)."
+    }
+  },
+  {
+    "slug": "de-traagste-duif",
+    "number": 17,
+    "publishOn": "2027-04-19",
+    "theme": "Spionage",
+    "difficulty": "hard",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": false,
+    "tags": [],
+    "nl": {
+      "title": "De traagste duif",
+      "scenario": "Het is 1961. Elke zaterdag gaan er honderd postduiven in manden de grens over naar het oosten, om daarna naar huis te racen. Elke zaterdag komt Truus, de duif van de oude Evert, als laatste binnen. De club raadt hem aan er soep van te trekken. Evert vergeet zelfs haar tijd op te schrijven. Toch slaapt zij als enige bij hem in de keuken. En als een vreemdeling een jaarloon voor haar biedt, is Evert binnen een week verhuisd.",
+      "solution": "Truus was niet traag. Ze mocht gewoon niet weg. Aan de overkant controleerde een douanier de manden, en één mand hield hij altijd wat langer vast. Hij had met Evert op school gezeten. Terwijl negenennegentig duiven al naar huis vlogen, schreef hij in zijn hokje op wat hij die week aan legerwagens had geteld, en bond het papiertje om haar poot. De vrachtwagen werd op de terugweg tot in de banden doorzocht. Naar de lucht keek niemand, en al helemaal niet naar de laatste duif. Tot er iemand een jaarloon bood voor een vogel die nooit won. Zoveel betaal je alleen als je weet waarom ze te laat is.",
+      "questions": [
+        {
+          "text": "Is Truus oud of ziek?",
+          "answer": "no",
+          "reply": "Drie jaar en kerngezond. Ze heeft vleugels als een zwaluw."
+        },
+        {
+          "text": "Wordt Evert hier rijk van?",
+          "answer": "no",
+          "reply": "Zijn contributie is hij ook dit jaar weer te laat met betalen."
+        },
+        {
+          "text": "Kijkt Evert op de klok als ze landt?",
+          "answer": "no",
+          "reply": "De tijd kan hem niets schelen. Hij zoekt zijn leesbril."
+        },
+        {
+          "text": "Lacht de club hem uit?",
+          "answer": "yes",
+          "reply": "Elke zaterdag. Hij vindt dat het mooiste moment van de week."
+        },
+        {
+          "text": "Gaat hij na de race nog ergens heen?",
+          "answer": "yes",
+          "reply": "Elke zondag op de koffie bij een kolonel. Die is allergisch voor duiven."
+        },
+        {
+          "text": "Kwam het bod van een duivenkenner?",
+          "answer": "no",
+          "reply": "De man hield haar ondersteboven vast."
+        },
+        {
+          "text": "Heeft Truus jongen?",
+          "answer": "no",
+          "reply": "Ze heeft nog nooit een ei gelegd. Ze is er te druk voor."
+        },
+        {
+          "text": "Wordt de vrachtwagen met manden doorzocht?",
+          "answer": "yes",
+          "reply": "Op de terugweg wel, tot in de banden. Ze vinden alleen veren."
+        },
+        {
+          "text": "Kan Truus de andere duiven bijhouden?",
+          "answer": "yes",
+          "reply": "Ze is sneller dan de meeste. Alleen hangen die al een halfuur in de lucht als zij haar vleugels uitslaat."
+        },
+        {
+          "text": "Weet de chauffeur ervan?",
+          "answer": "no",
+          "reply": "Die drinkt koffie tot een man in uniform zegt dat hij zijn lege manden mag inladen."
+        },
+        {
+          "text": "Gaan alle manden tegelijk open?",
+          "answer": "no",
+          "reply": "Negenennegentig wel. Bij de honderdste blijft het deksel nog een poosje dicht."
+        },
+        {
+          "text": "Kent Evert daar nog iemand van vroeger?",
+          "answer": "yes",
+          "reply": "Een jongen uit zijn klas. Die draagt nu een pet, en niets gaat de grens over voordat hij het heeft nageteld."
+        },
+        {
+          "text": "Heeft hij die leesbril ergens voor nodig?",
+          "answer": "yes",
+          "reply": "Voor een papiertje zo groot als een postzegel: veertig op wielen, twaalf op rupsbanden, richting het westen."
+        },
+        {
+          "text": "Heeft Truus na de verhuizing nog gevlogen?",
+          "answer": "no",
+          "reply": "Ze ging met pensioen, at mee aan tafel en werd dik."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Waarom is Truus altijd de laatste?",
+          "options": [
+            "Ze draagt meer dan de rest",
+            "Ze maakt onderweg een stop",
+            "Ze vertrekt later dan de rest",
+            "Ze vliegt een langere route"
+          ],
+          "correct": 2,
+          "proof": [
+            8,
+            10
+          ]
+        },
+        {
+          "prompt": "Wie werkt er onderweg met Evert samen?",
+          "options": [
+            "De chauffeur die ze vervoert",
+            "De dierenarts die ze onderzoekt",
+            "De waard die ze water geeft",
+            "De douanier die ze controleert"
+          ],
+          "correct": 3,
+          "proof": [
+            9,
+            11
+          ]
+        },
+        {
+          "prompt": "Wat maakt Truus zo kostbaar?",
+          "options": [
+            "Ze brengt nieuws van familie",
+            "Ze brengt nieuws over het leger",
+            "Ze brengt gestolen juwelen",
+            "Ze brengt kampioenen voort"
+          ],
+          "correct": 1,
+          "proof": [
+            4,
+            12
+          ]
+        }
+      ],
+      "hints": [
+        "Evert is niet blij omdat ze wint, en ook niet boos omdat ze verliest. Waar let hij dan wel op als ze landt?",
+        "Laatste worden kan op twee manieren: langzaam vliegen, of laat beginnen. Vraag wie er bij de manden staat."
+      ]
+    },
+    "en": {
+      "title": "The Slowest Pigeon",
+      "scenario": "It is 1961. Every Saturday a hundred racing pigeons are taken east across the border in baskets, to race each other home. Every Saturday Truus, who belongs to old Evert, comes in last. The club advises him to make soup out of her. Evert even forgets to write down her time. Yet she is the only one who gets to sleep in his kitchen. And when a stranger offers a year's wages for her, Evert has moved house within the week.",
+      "solution": "Truus wasn't slow. She simply wasn't allowed to leave. On the far side a customs officer checked the baskets, and there was one he always held on to a little longer. He had been at school with Evert. While ninety-nine pigeons were already flying home, he sat in his hut writing down the army vehicles he had counted that week, and tied the note to her leg. On the way back the lorry was searched right down to its tyres. Nobody watched the sky, let alone the last pigeon. Until someone offered a year's wages for a bird that never won. You only pay that much if you know why she's late.",
+      "questions": [
+        {
+          "text": "Is Truus old or ill?",
+          "answer": "no",
+          "reply": "Three years old and in perfect health. She has the wings of a swallow."
+        },
+        {
+          "text": "Is this making Evert rich?",
+          "answer": "no",
+          "reply": "He's late with his club fees again this year."
+        },
+        {
+          "text": "Does Evert look at the clock when she lands?",
+          "answer": "no",
+          "reply": "He couldn't care less about the time. He's looking for his reading glasses."
+        },
+        {
+          "text": "Does the club laugh at him?",
+          "answer": "yes",
+          "reply": "Every Saturday. He thinks it's the best moment of the week."
+        },
+        {
+          "text": "Does he go anywhere after the race?",
+          "answer": "yes",
+          "reply": "Every Sunday he has coffee with a colonel. Who is allergic to pigeons."
+        },
+        {
+          "text": "Did the offer come from a pigeon expert?",
+          "answer": "no",
+          "reply": "The man held her upside down."
+        },
+        {
+          "text": "Does Truus have any chicks?",
+          "answer": "no",
+          "reply": "She has never laid an egg. She's far too busy."
+        },
+        {
+          "text": "Is the lorry with the baskets searched?",
+          "answer": "yes",
+          "reply": "On the way back, right down to the tyres. All they ever find is feathers."
+        },
+        {
+          "text": "Can Truus keep up with the other pigeons?",
+          "answer": "yes",
+          "reply": "She's faster than most. It's just that they've been in the air for half an hour by the time she spreads her wings."
+        },
+        {
+          "text": "Is the driver in on it?",
+          "answer": "no",
+          "reply": "He drinks coffee until a man in uniform says he can load up his empty baskets."
+        },
+        {
+          "text": "Are all the baskets opened at the same time?",
+          "answer": "no",
+          "reply": "Ninety-nine are. On the hundredth, the lid stays shut a while longer."
+        },
+        {
+          "text": "Does Evert know someone over there from the old days?",
+          "answer": "yes",
+          "reply": "A boy from his class. He wears a peaked cap now, and nothing crosses the border until he has counted it."
+        },
+        {
+          "text": "Does he need those reading glasses for something?",
+          "answer": "yes",
+          "reply": "For a scrap of paper the size of a postage stamp: forty on wheels, twelve on caterpillar tracks, heading west."
+        },
+        {
+          "text": "Did Truus fly again after the move?",
+          "answer": "no",
+          "reply": "She retired, ate at the table with him and got fat."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Why is Truus always last?",
+          "options": [
+            "She carries more than the rest",
+            "She makes a stop along the way",
+            "She sets off later than the rest",
+            "She flies a longer route home"
+          ],
+          "correct": 2,
+          "proof": [
+            8,
+            10
+          ]
+        },
+        {
+          "prompt": "Who is working with Evert along the way?",
+          "options": [
+            "The driver who transports them",
+            "The vet who examines them",
+            "The innkeeper who waters them",
+            "The customs man who checks them"
+          ],
+          "correct": 3,
+          "proof": [
+            9,
+            11
+          ]
+        },
+        {
+          "prompt": "What makes Truus so valuable?",
+          "options": [
+            "She brings news of his family",
+            "She brings news about the army",
+            "She brings in stolen gemstones",
+            "She breeds future champions"
+          ],
+          "correct": 1,
+          "proof": [
+            4,
+            12
+          ]
+        }
+      ],
+      "hints": [
+        "Evert isn't glad because she wins, nor cross because she loses. So what does he look at when she lands?",
+        "There are two ways to come last: fly slowly, or start late. Ask who stands by the baskets."
+      ]
+    },
+    "unlocks": {
+      "8": [
+        0
+      ],
+      "9": [
+        7
+      ],
+      "10": [
+        3,
+        7
+      ],
+      "11": [
+        1,
+        4
+      ],
+      "12": [
+        2
+      ],
+      "13": [
+        5
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "0, 8 (faster than most, but the others have a head start: proof 1); 10 (one lid stays shut: proof 1); 7, 9 (a man in uniform decides when the baskets go: proof 2); 11 (his old classmate counts what crosses the border: proof 2); 4 (Sunday coffee with a colonel: proof 3); 2, 12 (wheels and tracks heading west: proof 3). Nine at most; 0, 8, 7, 9 and 4 are enough.",
+      "twist": "The slowest pigeon is the only one not racing: she is held back every week so a customs officer can send troop counts home by air.",
+      "clue": "Evert doesn't bother with her time, and someone offers a year's wages for a bird that always loses.",
+      "alternative": "She breeds champions, or carries news of family. But she has never laid an egg (6), and the note lists wheels and tracks (12)."
+    }
+  },
+  {
+    "slug": "het-gastenboek",
+    "number": 18,
+    "publishOn": "2027-04-26",
+    "theme": "Horror",
+    "difficulty": "medium",
+    "mood": "dark",
+    "minutes": 8,
+    "familyFriendly": false,
+    "tags": [
+      "fear"
+    ],
+    "nl": {
+      "title": "Het gastenboek",
+      "scenario": "In een sneeuwstorm vindt Tobias een onbemande berghut. Hij klopt drie keer. Niemand doet open, dus gaat hij naar binnen. Op tafel ligt het gastenboek. De laatste regel luidt: 'Er is drie keer geklopt. Ik doe niet open.' Tobias schuift de tafel voor de deur en houdt de wacht. Er klopt niemand. Als hij bij het eerste licht wakker schrikt, staat de tafel weer op zijn plaats. In het boek staat een nieuwe regel: 'Hij slaapt.'",
+      "solution": "Tobias was bang voor zichzelf. Boven hem, op de vliering, zat Ilse. Die middag had ze gezien hoe een lawine het enige pad meenam. Een uur later werd er geklopt. Dat kon geen levend mens zijn, dus schreef ze haar regel, blies de kaars uit en klom naar boven. Ze wist niet dat je ook over de bergkam kunt komen, als je maar erg genoeg verdwaald bent. Urenlang hielden ze allebei hun adem in voor een spook. Toen begon Tobias te snurken, en doden snurken niet. Ilse klom naar beneden, zette de tafel terug, legde een deken over hem heen en schreef opgelucht: 'Hij slaapt.'",
+      "questions": [
+        {
+          "text": "Schreef Tobias het zelf, half in slaap?",
+          "answer": "no",
+          "reply": "Zijn eigen handschrift kan niemand lezen. Dit was keurig, met een punt erachter."
+        },
+        {
+          "text": "Brandde er licht toen hij aankwam?",
+          "answer": "no",
+          "reply": "Alles was donker en doodstil. Dat was ook de bedoeling."
+        },
+        {
+          "text": "Is de deur van de hut op slot te doen?",
+          "answer": "no",
+          "reply": "Zo hoort het in de bergen: iedereen moet altijd naar binnen kunnen."
+        },
+        {
+          "text": "Is er ooit iemand gestorven in de hut?",
+          "answer": "no",
+          "reply": "Een geit, in 1954. Van ouderdom."
+        },
+        {
+          "text": "Kwam Tobias over het gewone pad?",
+          "answer": "no",
+          "reply": "Hij was verdwaald en kwam over de bergkam. Het gewone pad lag sinds die middag onder een lawine."
+        },
+        {
+          "text": "Wilde de schrijver hem kwaad doen?",
+          "answer": "no",
+          "reply": "Toen hij wakker werd, lag er een deken over hem heen."
+        },
+        {
+          "text": "Stond die eerste regel er al lang?",
+          "answer": "no",
+          "reply": "De inkt gaf nog af op zijn duim. Die regel werd geschreven terwijl Tobias buiten zijn laarzen stond af te kloppen."
+        },
+        {
+          "text": "Was er via de radio een waarschuwing geweest?",
+          "answer": "no",
+          "reply": "De radio deed het al drie dagen niet. Alleen geruis, en één keer een stukje polka."
+        },
+        {
+          "text": "Hoorde Tobias iets voordat hij in slaap viel?",
+          "answer": "yes",
+          "reply": "Nu en dan kraakte het plafond. Hij dacht aan de sneeuw op het dak."
+        },
+        {
+          "text": "Is er die dag vaker aan de deur geklopt?",
+          "answer": "no",
+          "reply": "Eén keer drie tikken, meer niet. Van iemand met goede manieren en dikke wanten."
+        },
+        {
+          "text": "Liet de schrijver sporen achter?",
+          "answer": "yes",
+          "reply": "Kaarsvet. Drup voor drup, van het luik in het plafond tot aan de tafel."
+        },
+        {
+          "text": "Had de schrijver die middag iets gezien?",
+          "answer": "yes",
+          "reply": "Hoe het enige pad naar de hut in één klap verdween. Daarna was het doodstil."
+        },
+        {
+          "text": "Was er genoeg te eten in de hut?",
+          "answer": "yes",
+          "reply": "Soep voor een maand. En één lepel, dat was wel een probleem."
+        },
+        {
+          "text": "Hebben ze elkaar nog gesproken?",
+          "answer": "yes",
+          "reply": "Bij het ontbijt. Tobias heeft eerst een halve minuut gegild."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Wie of wat had er drie keer geklopt?",
+          "options": [
+            "Een klimmer, een dag eerder",
+            "Tobias, diezelfde avond",
+            "Een luik, los in de wind",
+            "Een dier, op zoek naar eten"
+          ],
+          "correct": 1,
+          "proof": [
+            6,
+            9
+          ]
+        },
+        {
+          "prompt": "Waar zat de schrijver die nacht?",
+          "options": [
+            "In de kelder, onder hem",
+            "In de houtkist, naast hem",
+            "In de kast, achter zijn rug",
+            "Op de vliering, boven hem"
+          ],
+          "correct": 3,
+          "proof": [
+            8,
+            10
+          ]
+        },
+        {
+          "prompt": "Waarom deed de schrijver niet open?",
+          "options": [
+            "Er was een gevangene ontsnapt",
+            "Er werd naar de schrijver gezocht",
+            "Er kon daar niemand meer komen",
+            "Er was te weinig eten voor twee"
+          ],
+          "correct": 2,
+          "proof": [
+            4,
+            11
+          ]
+        }
+      ],
+      "hints": [
+        "Tel het kloppen eens na. Hoe vaak werd er in dit verhaal op de deur geklopt, en door wie?",
+        "Twee mensen kunnen precies even bang zijn. Vraag wat de schrijver wist van de weg naar de hut, en Tobias niet."
+      ]
+    },
+    "en": {
+      "title": "The Guestbook",
+      "scenario": "In a snowstorm, Tobias comes across an unmanned mountain hut. He knocks three times. Nobody opens, so he goes inside. On the table lies the guestbook. The last line reads: 'There were three knocks. I am not opening the door.' Tobias pushes the table against the door and keeps watch. Nobody knocks. When he wakes with a start at first light, the table is back in its place. In the book there is a new line: 'He is asleep.'",
+      "solution": "Tobias was afraid of himself. Above him, up in the loft, sat Ilse. That afternoon she had watched an avalanche sweep away the only path. An hour later there was a knock. That couldn't be a living soul, so she wrote her line, blew out the candle and climbed up. She didn't know you can also come over the ridge, if only you're lost enough. For hours they both held their breath for fear of a ghost. Then Tobias began to snore, and the dead don't snore. Ilse climbed down, put the table back, laid a blanket over him and wrote, relieved: 'He is asleep.'",
+      "questions": [
+        {
+          "text": "Did Tobias write it himself, half asleep?",
+          "answer": "no",
+          "reply": "Nobody can read his handwriting. This was neat, with a full stop at the end."
+        },
+        {
+          "text": "Was there a light on when he arrived?",
+          "answer": "no",
+          "reply": "Everything was dark and dead quiet. Which was the idea."
+        },
+        {
+          "text": "Can the door of the hut be locked?",
+          "answer": "no",
+          "reply": "That's how it is in the mountains: anyone must be able to get in, at any time."
+        },
+        {
+          "text": "Has anyone ever died in the hut?",
+          "answer": "no",
+          "reply": "A goat, in 1954. Of old age."
+        },
+        {
+          "text": "Did Tobias come by the usual path?",
+          "answer": "no",
+          "reply": "He was lost and came over the ridge. Since that afternoon, the usual path had been under an avalanche."
+        },
+        {
+          "text": "Did the writer mean him any harm?",
+          "answer": "no",
+          "reply": "When he woke up, there was a blanket over him."
+        },
+        {
+          "text": "Had that first line been there for long?",
+          "answer": "no",
+          "reply": "The ink still came off on his thumb. It was written while Tobias stood outside, stamping the snow off his boots."
+        },
+        {
+          "text": "Had there been a warning over the radio?",
+          "answer": "no",
+          "reply": "The radio hadn't worked for three days. Nothing but static, and once a snatch of polka."
+        },
+        {
+          "text": "Did Tobias hear anything before he fell asleep?",
+          "answer": "yes",
+          "reply": "Now and then the ceiling creaked. He put it down to the snow on the roof."
+        },
+        {
+          "text": "Was there any other knocking at the door that day?",
+          "answer": "no",
+          "reply": "Three taps, once, and that was all. From someone with good manners and thick mittens."
+        },
+        {
+          "text": "Did the writer leave any traces?",
+          "answer": "yes",
+          "reply": "Candle wax. Drip by drip, from the hatch in the ceiling all the way to the table."
+        },
+        {
+          "text": "Had the writer seen something that afternoon?",
+          "answer": "yes",
+          "reply": "The only path to the hut, gone in one blow. After that, dead silence."
+        },
+        {
+          "text": "Was there enough food in the hut?",
+          "answer": "yes",
+          "reply": "Soup for a month. And one spoon, which was more of a problem."
+        },
+        {
+          "text": "Did the two of them ever speak?",
+          "answer": "yes",
+          "reply": "Over breakfast. Tobias screamed for half a minute first."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Who or what had knocked three times?",
+          "options": [
+            "A climber, the day before",
+            "Tobias, that same evening",
+            "A shutter, loose in the wind",
+            "An animal, looking for food"
+          ],
+          "correct": 1,
+          "proof": [
+            6,
+            9
+          ]
+        },
+        {
+          "prompt": "Where was the writer that night?",
+          "options": [
+            "In the cellar, beneath him",
+            "In the wood box, beside him",
+            "In the cupboard, behind him",
+            "In the loft, above his head"
+          ],
+          "correct": 3,
+          "proof": [
+            8,
+            10
+          ]
+        },
+        {
+          "prompt": "Why didn't the writer open the door?",
+          "options": [
+            "A prisoner had escaped nearby",
+            "People were hunting for the writer",
+            "Nobody could possibly get there",
+            "There was too little food for two"
+          ],
+          "correct": 2,
+          "proof": [
+            4,
+            11
+          ]
+        }
+      ],
+      "hints": [
+        "Count the knocking again. How often does someone knock on the door in this story, and who does it?",
+        "Two people can be equally afraid. Ask what the writer knew about the way to the hut, and Tobias didn't."
+      ]
+    },
+    "unlocks": {
+      "8": [
+        0,
+        1
+      ],
+      "9": [
+        2
+      ],
+      "10": [
+        5
+      ],
+      "11": [
+        4,
+        7
+      ],
+      "12": [
+        2,
+        3
+      ],
+      "13": [
+        5
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "6 (the ink was wet, written while he stood outside: proof 1); 2, 9 (only one set of knocks that day: proof 1); 1, 8 (the ceiling creaked: proof 2); 5, 10 (wax from the hatch in the ceiling: proof 2); 4 (the usual path was under an avalanche: proof 3); 11 (the writer saw the path go: proof 3). Nine at most; 6, 0, 8 and 4 are enough.",
+      "twist": "The terrible knocker in the guestbook is Tobias himself: the writer hides overhead, convinced that no living person can be at the door.",
+      "clue": "Tobias himself knocks three times, a few lines before he reads about three knocks.",
+      "alternative": "An old entry about an earlier visitor or a ghost. But the ink was still wet (6) and there was only one set of knocks that day (9)."
+    }
+  }
+]

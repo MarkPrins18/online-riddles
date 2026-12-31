@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import type { ChatMessage } from "@/types/chatMessage";
 import type { ReactionSummary } from "@/lib/game/chatReactions";
 import { usePressHold } from "@/lib/ui/usePressHold";
+import { ReportDialog } from "@/components/ReportButton";
 import { ChatReactionPills } from "./ChatReactionPills";
 import { ChatReactionPicker } from "./ChatReactionPicker";
 
@@ -32,11 +33,17 @@ export function ChatMessageRow({
 }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const reactionsT = useTranslations("ChatMessageReactions");
+  const [reporting, setReporting] = useState(false);
+  const [reported, setReported] = useState(false);
   const pressHold = usePressHold(() => setPickerOpen(true));
 
   function handlePick(emoji: string) {
     onToggleReaction(emoji);
     setPickerOpen(false);
+  }
+
+  if (reported) {
+    return <li className="text-sm text-text-secondary">{reactionsT("reported")}</li>;
   }
 
   return (
@@ -72,7 +79,19 @@ export function ChatMessageRow({
         <ChatReactionPills summaries={summaries} onToggle={onToggleReaction} />
       )}
 
-      {pickerOpen && <ChatReactionPicker onPick={handlePick} onClose={() => setPickerOpen(false)} />}
+      {pickerOpen && (
+        <ChatReactionPicker
+          onPick={handlePick}
+          onClose={() => setPickerOpen(false)}
+          onReport={isOwn ? undefined : () => { setPickerOpen(false); setReporting(true); }}
+        />
+      )}
+      {reporting && (
+        <ReportDialog
+          item={{ kind: "chat", target: message.id }}
+          onClose={(done) => { setReporting(false); setReported(done); }}
+        />
+      )}
     </li>
   );
 }

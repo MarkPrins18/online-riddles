@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import type { Player } from "@/types/player";
+import { ReportButton } from "@/components/ReportButton";
 import { Badge } from "@/components/ui/Badge";
 
 export function ScoreBoard({
@@ -7,11 +8,14 @@ export function ScoreBoard({
   onKick,
   onlinePlayerIds,
   showScores,
+  myId,
 }: {
   players: Player[];
   onKick?: (playerId: string) => void;
   onlinePlayerIds?: Set<string>;
   showScores: boolean;
+  /** Set where names can be reported: everyone's but your own. */
+  myId?: string;
 }) {
   const ranked = [...players].sort((a, b) => (showScores ? b.score - a.score : 0));
   const t = useTranslations("PlayerList");
@@ -51,6 +55,7 @@ export function ScoreBoard({
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {showScores && <span className="text-base font-extrabold tabular-nums text-text-primary">{player.score}</span>}
+            {myId && player.id !== myId && <ReportButton item={{ kind: "player", target: player.id }} />}
             {onKick && !player.is_host && (
               <button
                 type="button"

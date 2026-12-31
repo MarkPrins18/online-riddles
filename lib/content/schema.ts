@@ -17,6 +17,8 @@ type Base = {
   tags: SensitiveTag[];
 };
 type Theory = { prompt: string; options: string[]; correct: number };
+/** `proof`: the questions that really settle this part. A player has to point at one of them. */
+type ProvenTheory = Theory & { proof: number[] };
 type Story = { title: string; scenario: string; solution: string; hints: string[] };
 
 export type ClassicCase = Base & {
@@ -37,7 +39,7 @@ export type WeeklyCaseFile = Base & {
   publishOn: string;
   unlocks: Record<string, number[]>;
   review: { status: ReviewStatus; path: string; twist: string; clue: string; alternative: string };
-} & Record<Locale, Story & { questions: Array<{ text: string; answer: "yes" | "no" | "irrelevant"; reply: string }>; theory: Theory[] }>;
+} & Record<Locale, Story & { questions: Array<{ text: string; answer: "yes" | "no" | "irrelevant"; reply: string }>; theory: ProvenTheory[] }>;
 
 export type AnyCase = ClassicCase | WitnessCase | WeeklyCaseFile;
 
@@ -113,6 +115,10 @@ export function validateCases(cases: AnyCase[]): Problem[] {
         for (const q of theory) {
           if (q.options.length !== 4 || new Set(q.options).size !== 4) fail(`${LOCALES[index]}: 4 verschillende opties nodig`);
           if (!between(q.correct, 0, 3)) fail(`${LOCALES[index]}: correct buiten bereik`);
+          // The longest or shortest option by far is a tell.
+          const others = q.options.filter((_, i) => i !== q.correct).map((o) => o.length);
+          const right = q.options[q.correct]?.length ?? 0;
+          if (right > Math.max(...others) * 1.35 || right < Math.min(...others) * 0.6) fail(`${LOCALES[index]}: de juiste optie valt op door zijn lengte (${q.prompt})`);
         }
       }
       const answers = theories.map((theory) => theory.map((q) => q.correct).join());
@@ -131,6 +137,13 @@ export function validateCases(cases: AnyCase[]): Problem[] {
       if (count < 12 || c.en.questions.length !== count) fail("minstens 12 vragen, evenveel in beide talen");
       if (c.nl.questions.map((q) => q.answer).join() !== c.en.questions.map((q) => q.answer).join()) fail("antwoorden verschillen per taal");
       if (!/^\d{4}-\d{2}-\d{2}$/.test(c.publishOn) || new Date(`${c.publishOn}T00:00:00Z`).getUTCDay() !== 1) fail("publishOn moet een maandag zijn");
+      const proofs = c.nl.theory.map((q) => q.proof ?? []);
+      if (JSON.stringify(proofs) !== JSON.stringify(c.en.theory.map((q) => q.proof ?? []))) fail("bewijs verschilt per taal");
+      for (const proof of proofs) {
+        if (!between(proof.length, 1, 4) || proof.some((i) => !between(i, 0, count - 1))) fail("elk onderdeel heeft 1 tot 4 bestaande vragen als bewijs nodig");
+        if (!proof.some((i) => c.unlocks[i])) fail("minstens één bewijs per onderdeel moet achter een vervolgvraag zitten");
+      }
+      if (proofs.flat().length - new Set(proofs.flat()).size > 1) fail("de onderdelen leunen te veel op hetzelfde bewijs");
       const locked = Object.entries(c.unlocks);
       if (locked.length < 4) fail("te weinig vervolgvragen");
       for (const [key, from] of locked) {
@@ -144,6 +157,13 @@ export function validateCases(cases: AnyCase[]): Problem[] {
       }
       if (reachable.size !== count) fail("niet elke vraag is bereikbaar");
     }
+  }
+
+  const weekly = cases.filter((c): c is WeeklyCaseFile => c.kind === "weekly");
+  for (const key of ["number", "publishOn"] as const) {
+    weekly.forEach((c, i) => {
+      if (weekly.findIndex((other) => other[key] === c[key]) !== i) problems.push({ slug: c.slug, message: `${key} is al gebruikt` });
+    });
   }
 
   // Near-copies: two stories sharing most of their significant words.

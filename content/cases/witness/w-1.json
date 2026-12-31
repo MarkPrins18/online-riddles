@@ -9,7 +9,7 @@
     "tags": [],
     "nl": {
       "title": "De gouden pompoen",
-      "scenario": "Morgen opent het oogstfeest, maar de gouden pompoen is weg. Hij lag te pronken in de feesttent: zo rond als een strandbal en zo glanzend als een munt. Vier mensen hebben een sleutel: de bakker, de burgemeester, de tuinvrouw die hem kweekte en de dirigent van de fanfare. Het slot is heel. In het stro zit alleen nog een kuiltje.",
+      "scenario": "Morgen opent het oogstfeest, maar de gouden pompoen is weg. Hij lag te pronken in de feesttent: zo rond als een strandbal en zo glanzend als een munt. Vier mensen hebben een sleutel: de bakker, de burgemeester, de tuinvrouw, die hem met haar kruiwagen kwam brengen, en de dirigent van de fanfare. Het slot is heel. In het stro zit alleen nog een kuiltje.",
       "solution": "Toen de dirigent de instrumenten uit de tent haalde, keek hij nog even naar dat gaatje. Hij hield zijn oor ertegen en hoorde gesnurk. In de gouden pompoen had een egel zich ingericht voor de winter. Op een feest vol hoempapa zou die geen oog dichtdoen. Dus ging de pompoen, met egel en al, in de grote trom. Zo marcheerde de fanfare langs de poort: poef, in plaats van boem. De egel slaapt nu in een donker schuurtje, met de eerste prijs voor de deur. Wekken mag in maart.",
       "statements": [
         {
@@ -18,7 +18,7 @@
         },
         {
           "role": "De tuinvrouw",
-          "text": "Ik wenste mijn pompoen welterusten en liep samen met de bakker de tent uit. Die had zijn taart neergezet en droeg niets meer. Achter ons lag mijn schat nog op het stro. Daarna zaten wij tot één uur in de herberg."
+          "text": "Vlak voor elven wenste ik mijn pompoen welterusten en liep samen met de bakker de tent uit. Die had zijn taart neergezet en droeg niets meer. Achter ons lag mijn schat nog op het stro. Daarna zaten wij tot één uur in de herberg."
         },
         {
           "role": "De poortwachter",
@@ -72,7 +72,7 @@
             "Er was een dier in gaan wonen",
             "Hij begon van binnen te rotten",
             "Een ander moest de eerste prijs winnen",
-            "Hij was nodig als versiering op een podium"
+            "Hij was bedoeld als verrassing voor een bruidspaar"
           ],
           "correct": 0
         }
@@ -84,7 +84,7 @@
     },
     "en": {
       "title": "The Golden Pumpkin",
-      "scenario": "The harvest fair opens tomorrow, but the golden pumpkin is gone. It had pride of place in the big tent: round as a beach ball and shiny as a new coin. Four people have a key: the baker, the mayor, the gardener who grew it and the leader of the brass band. The lock is untouched. All that's left is a dent in the straw.",
+      "scenario": "The harvest fair opens tomorrow, but the golden pumpkin is gone. It had pride of place in the big tent: round as a beach ball and shiny as a new coin. Four people have a key: the baker, the mayor, the gardener, who brought it over in her wheelbarrow, and the leader of the brass band. The lock is untouched. All that's left is a dent in the straw.",
       "solution": "When the bandleader went in to fetch the instruments, he took one more look at that little hole. He put his ear to it and heard snoring. A hedgehog had moved into the golden pumpkin for the winter, and it wouldn't get a wink of sleep at a fair full of oompah. So into the big bass drum it went, pumpkin, hedgehog and all, and the band marched past the gate going 'poof' instead of 'boom'. The hedgehog now sleeps in a dark shed with first prize propped against the door. Wake-up call: March.",
       "statements": [
         {
@@ -93,7 +93,7 @@
         },
         {
           "role": "The gardener",
-          "text": "I said goodnight to my pumpkin and walked out of the tent with the baker, who had dropped off a cake and was empty-handed. Behind us my treasure was still lying on its straw. Then the two of us sat in the inn till one."
+          "text": "Just before eleven I said goodnight to my pumpkin and walked out of the tent with the baker, who had dropped off a cake and was empty-handed. Behind us my treasure was still lying on its straw. Then the two of us sat in the inn till one."
         },
         {
           "role": "The gatekeeper",
@@ -147,7 +147,7 @@
             "An animal had moved into it",
             "It was starting to rot inside",
             "Somebody else was meant to win first prize",
-            "It was needed to decorate a stage"
+            "It was meant as a surprise for a wedding couple"
           ],
           "correct": 0
         }
@@ -159,8 +159,8 @@
     },
     "review": {
       "status": "edited",
-      "proof": "Q1 bandleader: 1 limits the visitors after ten to baker, gardener and bandleader (kills mayor); 2 has baker and gardener leave together while the pumpkin is still there (kills both). Q2 bass drum: 3 leaves only the band and what its members carried (kills wheelbarrow), 4 kills rolling under the canvas, 5 kills the tuba case; the march that 'has a cold' (3) fits the muffled drum. Q3 animal: 6 kills the rival, 8 kills decoration (nobody may see it), 7 kills rot (it smelled nice); the neat hole (7) plus 8 (dark and undisturbed through March) point to a hibernating animal.",
-      "traps": "Without 2 the baker or gardener seems just as likely. Without 5 everyone picks the tuba case. Without 6 it looks like sabotage of the contest. Without 7 the pumpkin may simply have been rotting, and the shed looks like a thief's hiding place. Without 8 the hole looks like damage, or the pumpkin could be a decoration."
+      "proof": "Q1 bandleader: 1 limits the visitors after ten to baker, gardener and bandleader (kills mayor); 2 has baker and gardener leave together while the pumpkin is still there (kills both). Q2 bass drum: 3 leaves only the band and what its members carried (kills wheelbarrow), 4 kills rolling under the canvas, 5 kills the tuba case; the march that 'has a cold' (3) fits the muffled drum. Q3 animal: 6 kills the rival, 8 kills the wedding surprise (shed closed until the end of March, nobody may look), 7 kills rot (it smelled nice); the neat hole (7) plus 8 (dark and undisturbed through March) point to a hibernating animal.",
+      "traps": "Without 2 the baker or gardener seems just as likely. Without 5 everyone picks the tuba case. Without 6 it looks like sabotage of the contest. Without 7 the pumpkin may simply have been rotting, and the shed looks like a thief's hiding place. Without 8 the hole looks like damage, or the pumpkin could be a wedding surprise."
     }
   },
   {
@@ -339,7 +339,7 @@
     ],
     "nl": {
       "title": "De bevroren molen",
-      "scenario": "Veilinghuis De Gouden Hamer, acht uur 's ochtends. In het depot staat een lege lijst. De bevroren molen is weg, een schilderijtje dat twee ton waard is en niet groter dan een dienblad. Het regent, dus bijna iedereen heeft een paraplu bij zich, en de koerier staat al klaar met zijn busje. De veiling gaat door, maar iedereen wordt bij de uitgang gecontroleerd. 's Avonds is de zaal leeg en de molen nog steeds zoek. Vier mensen konden 's nachts in het depot: de veilingmeester, die zelf ook schildert, de restaurator, de portier en de stagiair van de kunstacademie.",
+      "scenario": "Veilinghuis De Gouden Hamer, acht uur 's ochtends. In het depot staat een lege lijst. De bevroren molen is weg, een schilderijtje van twee ton, niet groter dan een dienblad. Het regent, dus bijna iedereen heeft een paraplu bij zich, en de koerier wacht al. De veiling gaat door, maar bij de uitgang wordt iedereen gecontroleerd. 's Avonds is de molen nog steeds zoek. Vier mensen konden 's nachts in het depot: de veilingmeester, die zelf ook schildert, de restaurator, de portier en de stagiair van de kunstacademie.",
       "solution": "De bevroren molen ging gewoon door de voordeur, ingepakt en met een bon erbij. De restaurator had er 's nachts een vaas tulpen overheen geschilderd, met verf die er met water weer afgaat, en hing het tussen de rommel. Zijn zwager zou het voor een tientje kopen. Maar een mevrouw op rij drie vond de tulpen zo vrolijk dat ze bleef bieden, en de zwager had maar dertig euro bij zich. Nu hangt er twee ton boven een broodtrommel, en wil de restaurator het dolgraag gratis schoonmaken.",
       "statements": [
         {
@@ -414,7 +414,7 @@
     },
     "en": {
       "title": "The Frozen Mill",
-      "scenario": "The Golden Gavel auction house, eight in the morning. In the storeroom stands an empty frame. The Frozen Mill is gone, a painting worth two hundred thousand euros and no bigger than a tea tray. It's raining, so nearly everyone has an umbrella, and the courier is already waiting with his van. The auction goes ahead, but everyone is checked on the way out. By evening the room is empty and the mill is still missing. Four people could get into the storeroom at night: the auctioneer, who paints as well, the restorer, the doorman and the intern from the art school.",
+      "scenario": "The Golden Gavel auction house, eight in the morning. In the storeroom stands an empty frame. The Frozen Mill is gone, a painting worth two hundred thousand euros and no bigger than a tea tray. It's raining, so nearly everyone has an umbrella, and the courier is waiting. The auction goes ahead, but everyone is checked on the way out. By evening the mill is still missing. Four people could get into the storeroom at night: the auctioneer, who paints as well, the restorer, the doorman and the art school intern.",
       "solution": "The Frozen Mill left by the front door, wrapped up and with a receipt. Overnight the restorer had painted a vase of tulips over it, in paint that comes off with water, and hung it among the junk. His brother-in-law was to buy it for a tenner. But a lady in row three found the tulips so cheerful that she kept on bidding, and the brother-in-law had only brought thirty euros. Now two hundred thousand is hanging above a bread bin, and the restorer is terribly keen to clean it for free.",
       "statements": [
         {
@@ -489,7 +489,7 @@
     },
     "review": {
       "status": "edited",
-      "proof": "Q1 disguised: 1 kills the umbrella, 4 kills the skylight, 7 kills the courier's parcels (empty van); 2 (one work too many), 3 (fresh paint that comes off with water) and 5 (school paint with a very fine brush) together show the overpainting. Q2 restorer: 5 ties the paint to a green cord, 6 kills auctioneer (red) and intern (white), 8 kills the doorman (not in the building that night). Q3 on an unsuspecting buyer's wall: 4 kills the storeroom, 7 kills abroad, 1 (only paid-for paintings left) plus 3 (the tulips are on her wall and will only be collected on Monday) kill the culprit's home.",
+      "proof": "Q1 out with a buyer, disguised as tulips: 1 kills the umbrella, 4 kills the skylight, 7 kills the courier's parcels (empty van); 2 (one work too many), 3 (fresh paint that comes off with water) and 5 (school paint with a very fine brush) together show the overpainting. Q2 restorer: 5 ties the paint to a green cord, 6 kills auctioneer (red) and intern (white), 8 kills the doorman (not in the building that night). Q3 on an unsuspecting buyer's wall: 4 kills the storeroom, 7 kills abroad, 1 (only paid-for paintings left) plus 3 (the tulips are on her wall and will only be collected on Monday) kill the culprit's home.",
       "traps": "Without 2 the lady's tulips seem to be an ordinary purchase. Without 3 everyone assumes the culprit already has the painting. Without 5 or 6 there is no line to the culprit, and without 8 the doorman, who controlled the exit, is the most likely suspect. Without 7 it may have left in a parcel and be abroad, without 4 it may never have left, without 1 it may have been smuggled out."
     }
   },
@@ -518,15 +518,15 @@
         },
         {
           "role": "De fotografe",
-          "text": "Het had twee dagen gesneeuwd toen onze auto als tweede aankwam. Voor ik naar binnen ging, maakte ik een foto. Twee bandensporen, en voetstappen van de auto's naar de voordeur. Verder was de sneeuw overal gaaf. Die foto wordt een ansichtkaart."
+          "text": "Het sneeuwde al twee dagen toen onze auto als tweede aankwam. Voor ik naar binnen ging, maakte ik een foto. Twee bandensporen, en voetstappen van de auto's naar de voordeur. Verder was de sneeuw overal gaaf. Die foto wordt een ansichtkaart."
         },
         {
           "role": "De vroege vogel",
-          "text": "Om zes uur ging ik hout halen. De sneeuw rond het huis was zo glad als een laken. Geen voetstappen, geen bandensporen, ook niet van de vorige dag. Alles was dichtgesneeuwd. Ik vond het bijna zonde om erdoorheen te lopen."
+          "text": "Om zes uur was Mara's bed al leeg. Ik ging hout halen. De sneeuw rond het huis was zo glad als een laken. Geen voetstappen, geen bandensporen, ook niet van de vorige dag. Alles was dichtgesneeuwd. Ik vond het bijna zonde om erdoorheen te lopen."
         },
         {
           "role": "De zangeres",
-          "text": "Toen we begonnen te zingen, sneeuwde het al niet meer. Je zag de sterren. Mara zong tot na middernacht mee, tweede stem. Ze had ook de naamkaartjes geschreven, met een M als een slakkenhuis. Die van mij heb ik bewaard."
+          "text": "Toen we begonnen te zingen, was het opgehouden met sneeuwen, en het bleef de hele nacht helder. Mara zong tot na middernacht mee, tweede stem. Ze had ook de naamkaartjes geschreven, met een M als een slakkenhuis. Die van mij heb ik bewaard."
         },
         {
           "role": "De snurker",
@@ -547,7 +547,7 @@
           "options": [
             "Ze reed mee in de eerste auto",
             "Ze reed mee in de tweede auto",
-            "Ze kwam te voet door het bos",
+            "Ze kwam die avond te voet aan",
             "Ze was er eerder dan de anderen"
           ],
           "correct": 3
@@ -597,11 +597,11 @@
         },
         {
           "role": "The early riser",
-          "text": "At six I went out for firewood. The snow around the house was as smooth as a bedsheet. No footprints, no tyre tracks, not even yesterday's. It had all been snowed over. It almost seemed a shame to walk through it."
+          "text": "At six Mara's bed was already empty. I went out for firewood. The snow around the house was as smooth as a bedsheet. No footprints, no tyre tracks, not even yesterday's. It had all been snowed over. It almost seemed a shame to walk through it."
         },
         {
           "role": "The singer",
-          "text": "By the time we started singing, it had stopped snowing. You could see the stars. Mara sang along until after midnight, second voice. She'd written the place cards too, with an M like a snail shell. I kept mine."
+          "text": "By the time we started singing, it had stopped snowing, and it stayed clear all night. Mara sang along until after midnight, second voice. She'd written the place cards too, with an M like a snail shell. I kept mine."
         },
         {
           "role": "The snorer",
@@ -622,7 +622,7 @@
           "options": [
             "She came in the first car",
             "She came in the second car",
-            "She walked through the woods",
+            "She arrived on foot that evening",
             "She got there before the others"
           ],
           "correct": 3
@@ -731,8 +731,8 @@
         {
           "prompt": "Waar wilde de dief ze weer ophalen?",
           "options": [
-            "In de garderobe van de ambassade",
-            "In de hotelkamer van Falk",
+            "Op de ambassade",
+            "In het hotel",
             "Op het station, als Falk weer vertrekt",
             "Langs het spoor, een dag later"
           ],
@@ -806,8 +806,8 @@
         {
           "prompt": "Where did the thief plan to collect them?",
           "options": [
-            "In the cloakroom at the embassy",
-            "In Falk's hotel room",
+            "At the embassy",
+            "At the hotel",
             "At the station, when Falk leaves again",
             "Beside the track, a day later"
           ],
@@ -821,7 +821,7 @@
     },
     "review": {
       "status": "edited",
-      "proof": "Q1 chess master: 3 (menthol, half past one, sewing) plus 4 kill doctor and wine merchant; 5 kills the singer (at the piano from midnight to three). Q2 Falk's coat: 2 kills costume and panel, 6 kills the window; 3 (black thread) plus 1 (black coat unguarded in the corridor all night) plus 7 (Falk sat outside in that coat, unsearched) give the answer. Q3 embassy cloakroom: 7 kills the hotel (cancelled) and says where the coat goes tonight; 6 kills the trackside; 8 (work for tonight only, in a white jacket at a front door) kills the station on another day and completes it. The chocolate links the needle borrower (3) to the telegram (8).",
+      "proof": "Q1 chess master: 3 (menthol, half past one, sewing) plus 4 kill doctor and wine merchant; 5 kills the singer (at the piano from midnight to three). Q2 Falk's coat: 2 kills costume and panel, 6 kills the window; 3 (black thread) plus 1 (black coat unguarded in the corridor all night) plus 7 (Falk sat outside in that coat, unsearched) give the answer. Q3 embassy: 7 kills the hotel (cancelled) and says where the coat goes tonight; 6 kills the trackside; 8 (work for tonight only, in a white jacket at a front door) kills the station on another day and completes it. The chocolate links the needle borrower (3) to the telegram (8).",
       "traps": "Without 5 the singer looks guilty: menthol and costumes to sew. Without 4 the smell means nothing. Without 1 nobody links the black thread to Falk's coat. Without 2 or 6 the drawings may be anywhere in or outside the train. Without 7 people assume Falk was searched too and that he is going to a hotel. Without 8 the thief may just as well wait at the station until Falk travels on. Without 3 there is no sewing and no trace of the thief."
     }
   },
@@ -898,9 +898,9 @@
         {
           "prompt": "Waarom klom Abel de toren in?",
           "options": [
-            "Hij was erheen gelokt met een briefje",
-            "Hij moest de klok opwinden",
-            "Hij moest de stormklok luiden",
+            "Hij wilde daar iemand ontmoeten",
+            "Hij wilde de klok opwinden",
+            "Hij wilde de stormklok luiden",
             "Hij wilde de klok gelijkzetten"
           ],
           "correct": 3
@@ -973,10 +973,10 @@
         {
           "prompt": "Why did Abel climb the tower?",
           "options": [
-            "He was lured there with a note",
-            "He had to wind the clock",
-            "He had to ring the storm bell",
-            "He wanted to put the clock right"
+            "He wanted to meet someone there",
+            "He wanted to wind the clock",
+            "He wanted to ring the storm bell",
+            "He wanted to set the clock right"
           ],
           "correct": 3
         }
@@ -988,7 +988,7 @@
     },
     "review": {
       "status": "edited",
-      "proof": "Q1 half past nine: 1 (the tower strikes as the last boat leaves, exactly on time) plus 2 (that boat leaves at half past nine) give the time and kill a quarter past nine and ten; 3 also kills nine exactly (news and weather were already over); 8 (cold hands) fits a fall at ten past nine. Q2 fishmonger: 5 kills the schoolmaster (did not know where the key is), 6 kills the baker, 7 kills the landlady; 2 plus 7 give the motive (bank money that came with the late boat, handed in just in time). Q3 putting the clock right: 4 kills winding (done on Monday), 8 kills the note, 3 kills the storm bell (calm and clear); Abel left the moment the half hour struck (4; in fact the second half past eight that evening, at nine o'clock real time), with a screwdriver (8), while the clock was wrong (Q1).",
+      "proof": "Q1 half past nine: 1 (the tower strikes as the last boat leaves, exactly on time) plus 2 (that boat leaves at half past nine) give the time and kill a quarter past nine and ten; 3 also kills nine exactly (news and weather were already over); 8 (cold hands) fits a fall at ten past nine. Q2 fishmonger: 5 kills the schoolmaster (did not know where the key is), 6 kills the baker, 7 kills the landlady; 2 plus 7 give the motive (bank money that came with the late boat, handed in just in time). Q3 putting the clock right: 4 kills winding (done on Monday), 8 kills the meeting (no note, no post for weeks), 3 kills the storm bell (calm and clear); Abel left the moment the half hour struck (4; in fact the second half past eight that evening, at nine o'clock real time), with a screwdriver (8), while the clock was wrong (Q1).",
       "traps": "Without 1 or 2 the group knows the clock was slow, but not by how much. Without 3 everyone trusts the tower and distrusts Abel's watch, and the storm bell stays possible. Without 5 the schoolmaster stays in the race, without 6 the baker, without 7 the landlady. Without 7 nobody sees what the delay was good for. Without 4 it looks like his weekly winding round. Without 8 everyone suspects a trap with a note."
     }
   }

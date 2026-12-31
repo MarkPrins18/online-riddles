@@ -20,10 +20,9 @@ const RESEND_COOLDOWN_SECONDS = 30;
 type Step = "email" | "code";
 
 /**
- * signInWithOtp + verifyOtp handles both "first time" and "returning user"
- * transparently — Supabase decides at verify time whether this email links
- * to the current anonymous session or signs in to a pre-existing account —
- * so there's no separate upgrade/login mode to choose here.
+ * One flow for a new account and for signing in on another device: type your
+ * email, type the code. Whatever this browser had (own cases, remembered
+ * cases, your seat in a room) moves to the account, see verifyEmailCode.
  */
 export function MagicLinkTab({ onSuccess }: { onSuccess: () => void }) {
   const [step, setStep] = useState<Step>("email");

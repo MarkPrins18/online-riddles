@@ -53,7 +53,7 @@ export function PlayersDrawer({
     <Drawer title={t("title")} onClose={onClose}>
       <div className="flex flex-col gap-6">
         <div>
-          <ScoreBoard players={players} showScores={showScores} onKick={onKick} onlinePlayerIds={onlinePlayerIds} />
+          <ScoreBoard players={players} showScores={showScores} onKick={onKick} onlinePlayerIds={onlinePlayerIds} myId={playerId} />
           {isHost && canHandOver && (
             <NarratorTakeoverControl
               supabase={supabase}

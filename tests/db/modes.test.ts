@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { beginCase, queueCase, reportCase } from "@/lib/supabase/caseFlow";
+import { beginCase, queueCase, reportContent } from "@/lib/supabase/caseFlow";
 import { deletePrivateCase, getCaseCard, getPrivateCase, getWeeklyCase, listCaseCards, listMyPrivateCases, listWeeklyCases, nextCaseCard, openCaseCard, openPrivateCase, playWeeklyCase, savePrivateCase, setPrivateLink } from "@/lib/supabase/cards";
 import { castWitnessVote, getWitnessState, replaceWitness, submitWitnessTheory, takeWitnessHint } from "@/lib/supabase/witness";
 import { getRoomPuzzle } from "@/lib/supabase/puzzles";
@@ -175,10 +175,10 @@ describe.skipIf(!enabled)("private cases", () => {
     const maker = await newUser();
     const { token } = await savePrivateCase(maker.db, input);
     const people = await Promise.all([1, 2, 3].map(() => newUser()));
-    for (let i = 0; i < 3; i++) await reportCase(people[0].db, "offensive", { token: token! });
+    for (let i = 0; i < 3; i++) await reportContent(people[0].db, { kind: "case", target: token! }, "offensive", "");
     expect(await getPrivateCase(people[1].db, token!)).toBeTruthy();
-    await reportCase(people[1].db, "private_info", { token: token! });
-    await reportCase(people[2].db, "offensive", { token: token! }, "niet oké");
+    await reportContent(people[1].db, { kind: "case", target: token! }, "private_info", "");
+    await reportContent(people[2].db, { kind: "case", target: token! }, "offensive", "niet oké");
     expect(await getPrivateCase(people[1].db, token!)).toBeNull();
     expect((await getPrivateCase(maker.db, token!))!.suspended).toBe(true);
   });
@@ -189,13 +189,13 @@ describe.skipIf(!enabled)("case of the week", () => {
   beforeAll(async () => {
     slug = `week-${crypto.randomUUID().slice(0, 8)}`;
     const id = await newCase({ kind: "weekly", slug, publish_at: new Date().toISOString(), weekly_number: 900 });
-    await newCase({ kind: "weekly", slug: `${slug}-later`, publish_at: "2099-01-01T00:00:00Z" });
+    await newCase({ kind: "weekly", slug: `${slug}-later`, publish_at: new Date(Date.UTC(2099, 0, 1) + Math.floor(Math.random() * 1e11)).toISOString() });
     for (const locale of ["nl", "en"]) {
       await admin.from("weekly_questions").insert(Array.from({ length: 14 }, (_, i) => ({
         puzzle_id: id, locale, position: i, text: `V${i}`, answer: "yes", reply: `ANTWOORD ${i}`, unlocked_by: i >= 8 ? [i - 8] : [],
       })));
       await admin.from("theory_questions").insert([1, 2, 3].map((correct, i) => ({
-        puzzle_id: id, locale, position: i, prompt: `T${i}`, options: ["a", "b", "c", "d"], correct })));
+        puzzle_id: id, locale, position: i, prompt: `T${i}`, options: ["a", "b", "c", "d"], correct, proof: [i, i + 8] })));
     }
   });
 
@@ -204,18 +204,36 @@ describe.skipIf(!enabled)("case of the week", () => {
     const start = await getWeeklyCase(db, slug, "nl");
     expect(start!.questions).toHaveLength(8);
     expect(JSON.stringify(start)).not.toMatch(/ANTWOORD|GEHEIM/);
-    expect(start!.theory.every((t) => t.correct === null)).toBe(true);
+    expect(start!.theory).toEqual([]); // not even the options
     // A locked question can't be forced open.
     expect((await playWeeklyCase(db, slug, "ask", [13], "nl"))!.progress.asked).toEqual([]);
     let state = await playWeeklyCase(db, slug, "ask", [0], "nl");
     expect(state!.questions.map((q) => q.position)).toContain(8);
-    for (const q of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) state = await playWeeklyCase(db, slug, "ask", [q], "nl");
+    for (const q of [1, 2]) state = await playWeeklyCase(db, slug, "ask", [q], "nl");
+    // Three questions in: no options yet, and solving is refused, not counted.
+    expect(state!.theory).toEqual([]);
+    expect((await playWeeklyCase(db, slug, "solve", [1, 0, 2, 1, 3, 2], "nl"))!.progress).toMatchObject({ attempts: 0, finished: false });
+    for (const q of [3, 4, 5, 6, 7, 8, 9, 10]) state = await playWeeklyCase(db, slug, "ask", [q], "nl");
     expect(state!.progress.asked).toHaveLength(10);
-    expect((await playWeeklyCase(db, slug, "solve", [0, 0, 0], "nl"))!.progress).toMatchObject({ attempts: 1, finished: false });
-    const end = await playWeeklyCase(db, slug, "solve", [1, 2, 3], "nl");
+    expect(state!.theory).toHaveLength(3);
+    expect(state!.theory.every((t) => t.correct === null && t.proof === null)).toBe(true);
+    // Wrong explanation; then right, but with evidence that proves nothing.
+    expect((await playWeeklyCase(db, slug, "solve", [0, 0, 0, 0, 0, 0], "nl"))!.progress).toMatchObject({ attempts: 1, finished: false, feedback: "answers" });
+    const almost = [1, 5, 2, 1, 3, 2];
+    expect((await playWeeklyCase(db, slug, "solve", almost, "nl"))!.progress).toMatchObject({ attempts: 2, finished: false, feedback: "proof", lastTry: almost });
+    // The same try again (a retry on a bad connection) doesn't cost one.
+    expect((await playWeeklyCase(db, slug, "solve", almost, "nl"))!.progress.attempts).toBe(2);
+    const end = await playWeeklyCase(db, slug, "solve", [1, 0, 2, 9, 3, 2], "nl");
     expect(end!.progress).toMatchObject({ solved: true, finished: true });
     expect(end!.solution).toContain("GEHEIM");
     expect((await listWeeklyCases(db, "nl")).find((c) => c.slug === slug)).toMatchObject({ solved: true });
+  });
+
+  it("doesn't accept evidence from a question you never asked", async () => {
+    const { db } = await newUser();
+    for (const q of [3, 4, 5, 6]) await playWeeklyCase(db, slug, "ask", [q], "nl");
+    for (let i = 0; i < 3; i++) await playWeeklyCase(db, slug, "solve", [1, i === 0 ? 0 : 8, 2, 1, 3, i === 2 ? 10 : 2], "nl");
+    expect((await getWeeklyCase(db, slug, "nl"))!.progress).toMatchObject({ solved: false, finished: true, attempts: 3 });
   });
 
   it("keeps future weeks invisible", async () => {

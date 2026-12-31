@@ -15,7 +15,7 @@
     "fragments:import": "tsx scripts/import-fragments.ts",
     "cases:check": "tsx scripts/cases.ts check",
     "cases:build": "tsx scripts/cases.ts build",
-    "test:db": "vitest run tests/db"
+    "test:db": "vitest run tests/db --no-file-parallelism"
   },
   "dependencies": {
     "@sentry/nextjs": "^10.70.0",

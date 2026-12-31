@@ -8,9 +8,9 @@ export function answerTrail(asked: Pick<WeeklyQuestion, "answer">[]): string {
 export type Verdict = "sharp" | "solid" | "solved" | "unsolved";
 
 /** A description, not a score to chase: there's no streak, no average and nobody to beat. */
-export function verdictFor(progress: WeeklyCase["progress"]): Verdict {
+export function verdictFor(progress: Pick<WeeklyCase["progress"], "solved" | "attempts" | "asked" | "hintsUsed">): Verdict {
   if (!progress.solved) return "unsolved";
   if (progress.attempts > 1) return "solved";
-  if (progress.asked.length <= 5 && progress.hintsUsed === 0) return "sharp";
-  return progress.asked.length <= 8 ? "solid" : "solved";
+  if (progress.asked.length <= 6 && progress.hintsUsed === 0) return "sharp";
+  return progress.asked.length <= 9 ? "solid" : "solved";
 }

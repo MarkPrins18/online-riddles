@@ -11,26 +11,30 @@ import { answerTrail, verdictFor } from "@/lib/game/weekly";
 import { getSiteUrl, localizedPath } from "@/lib/siteUrl";
 import { Button } from "@/components/ui/Button";
 import { CaseLabels } from "@/components/CaseLabels";
-import { ReportCaseButton } from "@/components/ReportCaseButton";
+import { ReportButton } from "@/components/ReportButton";
 import { ShareButton } from "@/components/ShareButton";
 import { TableStartButton } from "@/components/cases/TableStartButton";
 
 const BADGE = { yes: "bg-paper text-ink", no: "bg-danger text-ink", irrelevant: "border-2 border-[#5a5a5a] text-text-secondary" } as const;
 
+type Pick = { answer?: number; proof?: number };
+const picksFrom = (lastTry: number[] | null): Record<number, Pick> =>
+  Object.fromEntries((lastTry ?? []).flatMap((_, i, all) => (i % 2 === 0 ? [[i / 2, { answer: all[i], proof: all[i + 1] }]] : [])));
+
 /**
  * Playing alone against fixed answers. You see questions, not answers: which
  * ones you spend is the game. The possible explanations stay out of sight
- * until you say you know, so reading the options isn't a way in.
+ * until you've asked a few, and every answer needs evidence from your own
+ * questions. So a lucky hunch still has to be investigated.
  */
 export function WeeklyClient({ initial, isLatest }: { initial: WeeklyCase; isLatest: boolean }) {
   const locale = useLocale();
   const t = useTranslations("Weekly");
   const [state, setState] = useState(initial);
   const [isSolving, setIsSolving] = useState(false);
-  const [choices, setChoices] = useState<Record<number, number>>({});
+  const [picks, setPicks] = useState<Record<number, Pick>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
-  const [wrong, setWrong] = useState(false);
 
   // Pick up where this browser left off, if it has been here before.
   useEffect(() => {
@@ -39,7 +43,9 @@ export function WeeklyClient({ initial, isLatest }: { initial: WeeklyCase; isLat
     supabase.auth.getSession().then(async ({ data }) => {
       if (!data.session) return;
       const mine = await getWeeklyCase(supabase, initial.slug, locale).catch(() => null);
-      if (!cancelled && mine) setState(mine);
+      if (cancelled || !mine) return;
+      setState(mine);
+      setPicks(picksFrom(mine.progress.lastTry));
     });
     return () => {
       cancelled = true;
@@ -50,15 +56,11 @@ export function WeeklyClient({ initial, isLatest }: { initial: WeeklyCase; isLat
     if (busy) return;
     setBusy(true);
     setError(false);
-    setWrong(false);
     try {
       const supabase = createClient();
       await ensureAnonymousSession(supabase);
       const next = await playWeeklyCase(supabase, state.slug, action, value, locale);
-      if (next) {
-        setState(next);
-        if (action === "solve" && !next.progress.finished) setWrong(true);
-      }
+      if (next) setState(next);
     } catch {
       setError(true);
     } finally {
@@ -70,7 +72,11 @@ export function WeeklyClient({ initial, isLatest }: { initial: WeeklyCase; isLat
   const asked = progress.asked.flatMap((position) => state.questions.filter((q) => q.position === position));
   const open = state.questions.filter((q) => !progress.asked.includes(q.position));
   const left = state.maxQuestions - progress.asked.length;
-  const complete = state.theory.every((q) => choices[q.position] !== undefined);
+  const complete = state.theory.length > 0 && state.theory.every((q) => picks[q.position]?.answer !== undefined && picks[q.position]?.proof !== undefined);
+  const attempt = state.theory.flatMap((q) => [picks[q.position]?.answer ?? -1, picks[q.position]?.proof ?? -1]);
+  const sameAsBefore = progress.lastTry !== null && attempt.join() === progress.lastTry.join();
+  const questionsToGo = Math.max(0, state.minQuestions - progress.asked.length);
+  const pick = (position: number, patch: Pick) => setPicks((current) => ({ ...current, [position]: { ...current[position], ...patch } }));
   const verdict = verdictFor(progress);
   const url = `${getSiteUrl()}${localizedPath(locale, `/weekly/${state.slug}`)}`;
 
@@ -93,6 +99,11 @@ export function WeeklyClient({ initial, isLatest }: { initial: WeeklyCase; isLat
               <li key={q.position} className="text-base leading-snug">
                 <span className="block text-text-secondary">{q.prompt}</span>
                 <span className="font-bold">{q.correct !== null && q.options[q.correct]}</span>
+                {q.proof && (
+                  <span className="mt-1 block text-sm text-text-secondary">
+                    {t("provenBy")} {state.questions.filter((x) => q.proof!.includes(x.position)).map((x) => x.text).join(" / ")}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -112,7 +123,7 @@ export function WeeklyClient({ initial, isLatest }: { initial: WeeklyCase; isLat
               {t("next", { date: new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(new Date(state.nextAt)) })}
             </p>
           )}
-          <div className="mt-2 text-center"><ReportCaseButton target={{ slug: state.slug }} /></div>
+          <div className="mt-2 text-center"><ReportButton item={{ kind: "case", target: state.slug }} /></div>
         </section>
       ) : (
         <>
@@ -173,39 +184,64 @@ export function WeeklyClient({ initial, isLatest }: { initial: WeeklyCase; isLat
               className="mt-8 rounded-[14px] border-2 border-border bg-bg-secondary p-5 sm:p-7"
               onSubmit={(event) => {
                 event.preventDefault();
-                if (complete) play("solve", state.theory.map((q) => choices[q.position]));
+                if (complete && !sameAsBefore) play("solve", attempt);
               }}
             >
               <h2 className="font-display text-2xl uppercase">{t("explain")}</h2>
-              <p className="mt-1 text-base text-text-secondary">{t("attempts", { count: 2 - progress.attempts })}</p>
+              <p className="mt-1 text-base text-text-secondary">{t("explainHelp")} {t("attempts", { count: state.maxAttempts - progress.attempts })}</p>
               {state.theory.map((q) => (
                 <fieldset key={q.position} className="mt-6">
                   <legend className="text-lg font-bold leading-snug">{q.prompt}</legend>
                   <div className="mt-2.5 flex flex-col gap-2">
                     {q.options.map((option, index) => (
-                      <label key={index} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-2.5 text-base leading-snug ${choices[q.position] === index ? "border-accent" : "border-border"}`}>
+                      <label key={index} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-2.5 text-base leading-snug ${picks[q.position]?.answer === index ? "border-accent" : "border-border"}`}>
                         <input
                           type="radio"
                           name={`w-${q.position}`}
                           className="h-5 w-5 shrink-0 accent-accent"
-                          checked={choices[q.position] === index}
-                          onChange={() => setChoices((c) => ({ ...c, [q.position]: index }))}
+                          checked={picks[q.position]?.answer === index}
+                          onChange={() => pick(q.position, { answer: index })}
                         />
                         {option}
                       </label>
                     ))}
                   </div>
+                  {picks[q.position]?.answer !== undefined && (
+                    <label className="mt-3 flex flex-col gap-1.5 text-base font-bold">
+                      {t("proofLabel")}
+                      <select
+                        value={picks[q.position]?.proof ?? ""}
+                        onChange={(event) => pick(q.position, { proof: event.target.value === "" ? undefined : Number(event.target.value) })}
+                        className={`min-h-12 w-full rounded-lg border-2 bg-bg-primary px-3 py-2.5 text-base font-medium ${picks[q.position]?.proof === undefined ? "border-border" : "border-accent"}`}
+                      >
+                        <option value="">{t("proofChoose")}</option>
+                        {asked.map((x) => (
+                          <option key={x.position} value={x.position}>{x.text} {x.answer && t(`answer_${x.answer}`)}</option>
+                        ))}
+                      </select>
+                      {picks[q.position]?.proof !== undefined && (
+                        <span className="border-l-4 border-text-primary pl-3 text-base font-medium leading-snug text-text-primary/90">
+                          {asked.find((x) => x.position === picks[q.position]?.proof)?.reply}
+                        </span>
+                      )}
+                    </label>
+                  )}
                 </fieldset>
               ))}
-              {wrong && <p role="alert" className="mt-5 border-l-4 border-danger pl-3 text-base font-bold">{t("wrong")}</p>}
+              {progress.feedback && sameAsBefore && (
+                <p role="alert" className={`mt-5 border-l-4 pl-3 text-base font-bold ${progress.feedback === "answers" ? "border-danger" : "border-accent"}`}>
+                  {t(`feedback_${progress.feedback}`)}
+                </p>
+              )}
               <div className="mt-6 flex flex-wrap gap-3">
-                <Button type="submit" className="min-h-12 flex-1 text-xl" disabled={!complete || busy}>{busy ? t("busy") : t("submit")}</Button>
+                <Button type="submit" className="min-h-12 flex-1 text-xl" disabled={!complete || busy || sameAsBefore}>{busy ? t("busy") : t("submit")}</Button>
                 <Button type="button" variant="ghost" onClick={() => setIsSolving(false)}>{left > 0 ? t("backToQuestions") : t("backToStory")}</Button>
               </div>
             </form>
           ) : (
             <div className="mt-6 flex flex-col gap-2.5">
-              <Button className="min-h-14 text-xl" onClick={() => setIsSolving(true)} disabled={progress.asked.length === 0}>{t("iKnow")}</Button>
+              <Button className="min-h-14 text-xl" onClick={() => setIsSolving(true)} disabled={questionsToGo > 0}>{t("iKnow")}</Button>
+              {questionsToGo > 0 && <p className="text-center text-base text-text-secondary">{t("askMore", { count: questionsToGo })}</p>}
               <div className="flex flex-wrap justify-center gap-x-4">
                 {progress.hintsUsed < 2 && progress.asked.length > 0 && <Button variant="ghost" disabled={busy} onClick={() => play("hint")}>{t("takeHint")}</Button>}
                 {progress.asked.length > 0 && (

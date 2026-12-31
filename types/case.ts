@@ -72,9 +72,23 @@ export type WeeklyQuestion = {
 
 export type WeeklyCase = CaseCard & {
   maxQuestions: number;
+  /** The possible explanations stay hidden until this many questions are asked. */
+  minQuestions: number;
+  maxAttempts: number;
   questions: WeeklyQuestion[];
-  theory: Array<{ position: number; prompt: string; options: string[]; correct: number | null }>;
-  progress: { asked: number[]; hintsUsed: number; attempts: number; solved: boolean; finished: boolean };
+  /** Empty until minQuestions. `correct` and `proof` (which questions settle it) only once it's over. */
+  theory: Array<{ position: number; prompt: string; options: string[]; correct: number | null; proof: number[] | null }>;
+  progress: {
+    asked: number[];
+    hintsUsed: number;
+    attempts: number;
+    solved: boolean;
+    finished: boolean;
+    /** What the last try was missing. Never says which part. */
+    feedback: "answers" | "proof" | null;
+    /** Answer and evidence for each part in turn, to carry on where you left off. */
+    lastTry: number[] | null;
+  };
   hints: string[];
   solution: string | null;
   nextAt: string | null;

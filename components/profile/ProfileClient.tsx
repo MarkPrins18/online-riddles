@@ -11,6 +11,7 @@ import { getErrorMessage } from "@/lib/errors";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { AccountModal } from "@/components/account/AccountModal";
+import { DeleteAccountCard } from "@/components/account/DeleteAccountCard";
 import { MemoryCard } from "./MemoryCard";
 
 const EMPTY_STATS: Omit<PlayerStats, "user_id" | "updated_at"> = {
@@ -135,6 +136,7 @@ export function ProfileClient() {
       </Card>
 
       <MemoryCard />
+      <DeleteAccountCard email={isRegistered ? status.email : null} />
 
       {accountModalOpen && (
         <AccountModal

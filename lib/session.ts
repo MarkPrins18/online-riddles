@@ -42,3 +42,11 @@ export function storeName(name: string): void {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(NAME_KEY, name);
 }
+
+/** Everything this site kept in the browser, for someone who just deleted their data. The language cookie stays. */
+export function forgetEverythingLocal(): void {
+  if (typeof window === "undefined") return;
+  for (const key of Object.keys(window.localStorage)) {
+    if (key.startsWith("detective-nights:") || key.startsWith("ors-")) window.localStorage.removeItem(key);
+  }
+}

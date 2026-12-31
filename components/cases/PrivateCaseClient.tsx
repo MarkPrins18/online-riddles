@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { ensureAnonymousSession } from "@/lib/supabase/authSession";
 import { getPrivateCase, openPrivateCase, type PrivateCaseView } from "@/lib/supabase/cards";
 import { Button } from "@/components/ui/Button";
-import { ReportCaseButton } from "@/components/ReportCaseButton";
+import { ReportButton } from "@/components/ReportButton";
 import { StartRoomForm } from "./StartRoomForm";
 import { TellerView } from "./TellerView";
 
@@ -69,7 +69,7 @@ export function PrivateCaseClient({ token }: { token: string }) {
           <>
             <Link href="/create" className="rounded-lg border-2 border-accent bg-accent px-4 py-3.5 text-center font-display text-xl uppercase tracking-wide text-ink hover:bg-accent-muted">{t("makeOne")}</Link>
             <Link href="/cases" className="min-h-11 content-center text-center text-base font-bold underline underline-offset-4 hover:text-accent">{t("toCases")}</Link>
-            {!view.isOwner && <div className="text-center"><ReportCaseButton target={{ token }} /></div>}
+            {!view.isOwner && <div className="text-center"><ReportButton item={{ kind: "case", target: token }} /></div>}
           </>
         }
       />
@@ -93,7 +93,7 @@ export function PrivateCaseClient({ token }: { token: string }) {
         <p className="mb-4 mt-2 text-base text-text-primary/90">{t("onlineBody")}</p>
         <StartRoomForm source={{ token }} />
       </section>
-      {!view.isOwner && <div className="mt-4 text-center"><ReportCaseButton target={{ token }} /></div>}
+      {!view.isOwner && <div className="mt-4 text-center"><ReportButton item={{ kind: "case", target: token }} /></div>}
     </article>
   );
 }

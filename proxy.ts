@@ -11,7 +11,7 @@ export const config = {
   // Only the routes actually served from app/[locale] should ever be
   // rewritten/redirected for a locale prefix. Everything else is
   // explicitly excluded so this never touches a route that doesn't exist
-  // under a /nl prefix: /api and /auth (not pages at all), /room and
+  // under a /nl prefix: /api and /auth (not pages at all), /admin, /room and
   // /profile (deliberately kept unprefixed — see i18n/routing.ts and the
   // "Known functionality gaps" entry in CLAUDE.md for why), /icons,
   // /plaatje and /opengraph-image (generated image routes with no file extension in
@@ -19,6 +19,6 @@ export const config = {
   // otherwise catch them), plus Next's own internals and any request for
   // a literal file (robots.txt, sitemap.xml, manifest.webmanifest, ...).
   matcher: [
-    "/((?!api|auth|room|profile|icons|plaatje|opengraph-image|_next|_vercel|.*\\..*).*)",
+    "/((?!api|auth|admin|room|profile|icons|plaatje|opengraph-image|_next|_vercel|.*\\..*).*)",
   ],
 };

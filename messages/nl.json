@@ -25,7 +25,7 @@
     "caseGone": "Zaak niet gevonden",
     "weeklyTitle": "Zaak van de Week: {title}",
     "weeklyFallback": "Zaak van de Week",
-    "weeklyDescription": "Elke maandag een nieuwe zaak om in je eentje te kraken. Kies hooguit tien vragen en vertel wat er is gebeurd.",
+    "weeklyDescription": "Elke maandag een nieuwe zaak om in je eentje te kraken. Stel hooguit tien vragen, vertel wat er is gebeurd en wijs het bewijs aan.",
     "createTitle": "Maak je eigen raadselachtige zaak",
     "createDescription": "Maak een zaak over je vrienden of familie en deel hem met een geheime link. Gratis en zonder account.",
     "privateTitle": "Iemand heeft een zaak voor je",
@@ -505,7 +505,8 @@
     "categorySmileys": "Smileys",
     "categoryGestures": "Gebaren",
     "categoryHearts": "Hartjes",
-    "categoryFun": "Overig"
+    "categoryFun": "Overig",
+    "reported": "Je hebt dit bericht gemeld."
   },
   "ChatIconButton": {
     "openWithUnread": "{count, plural, one {Open overleg, # ongelezen bericht} other {Open overleg, # ongelezen berichten}}",
@@ -609,8 +610,8 @@
   "Profile": {
     "loading": "Laden...",
     "loadError": "Kon je gegevens niet laden. Probeer het opnieuw.",
-    "upgradeTitle": "Zet je statistieken vast",
-    "upgradeBody": "Je speelt nu anoniem. Dat werkt prima om te spelen, maar langetermijnstatistieken (potjes gespeeld, opgeloste zaken) gaan verloren zodra je sessie ooit wisselt. Koppel een account om ze vast te zetten, dezelfde die je ook voor community-packs kunt gebruiken.",
+    "upgradeTitle": "Bewaar je spullen",
+    "upgradeBody": "Je speelt nu zonder account, en dat is prima. Koppel je een e-mailadres, dan raak je je eigen zaken, de lijst met zaken die je kent en je statistieken niet kwijt als je een andere telefoon pakt of je browser leegt.",
     "upgradeCta": "Account koppelen",
     "manageAccount": "Account beheren",
     "statsTitle": "Jouw statistieken",
@@ -624,11 +625,11 @@
     "title": "Privacy & cookies",
     "intro": "Deze pagina legt in gewone taal uit wat DetectiveNights verzamelt, waarom, en hoelang.",
     "dataHeading": "Wat we verzamelen",
-    "dataBody": "De naam die je kiest als je meedoet met een kamer. Wat er in die kamer gebeurt: vragen, antwoorden, oplossingen, hints, chat en stemmen. Bij je eerste actie krijg je een anoniem nummer in een cookie, zodat het spel je herkent. Maak je een account, dan ook je e-mailadres (alleen om je een inlogcode te sturen) en privé-statistieken: potjes, opgeloste zaken en punten. Meld je een zaak, dan bewaren we je melding.",
+    "dataBody": "De naam die je kiest als je meedoet met een kamer. Wat er in die kamer gebeurt: vragen, antwoorden, oplossingen, hints, chat en stemmen. Bij je eerste actie krijg je een anoniem nummer in een cookie, zodat het spel je herkent. Maak je een account, dan ook je e-mailadres (alleen om je een inlogcode te sturen) en privé-statistieken: potjes, opgeloste zaken en punten. Meld je een zaak, bericht of naam, dan bewaren we je melding en de gemelde tekst.",
     "purposeHeading": "Waarom we het verzamelen",
     "purposeBody": "Je naam wordt getoond aan andere spelers in je kamer, dat is nodig om het spel te laten werken. Rate limits die spam en misbruik tegengaan zijn gekoppeld aan je speler of account, niet aan je IP-adres. Een account is volledig optioneel en bestaat alleen zodat je statistieken en content bewaard blijven tussen apparaten.",
     "retentionHeading": "Hoelang we het bewaren",
-    "retentionBody": "Een kamer en alles daarin verdwijnt ongeveer 24 uur na het aanmaken. Je weekzaken en de lijst met zaken die je kent blijven tot je ze wist. Zonder account ruimen we ze na ruim een jaar vanzelf op. Eigen zaken blijven tot je ze verwijdert. Accountgegevens blijven tot je je account laat verwijderen. Dat kan nu nog niet met een knop: stuur ons een mail, dan doen wij het.",
+    "retentionBody": "Een kamer en alles daarin verdwijnt ongeveer 24 uur na het aanmaken. Je weekzaken en de lijst met zaken die je kent blijven tot je ze wist. Zonder account ruimen we ze na ruim een jaar vanzelf op. Eigen zaken blijven tot je ze verwijdert. Accountgegevens blijven tot je je account verwijdert. Dat doe je zelf op de pagina ‘Mijn gegevens’, ook als je geen account hebt en alles van deze browser wilt wissen. Meldingen over ongepaste inhoud bewaren we tot drie maanden nadat we ze hebben bekeken, zonder jouw naam als je je gegevens hebt gewist.",
     "cookiesHeading": "Cookies",
     "cookiesBody": "We plaatsen twee soorten cookies: een die onthoudt wie je bent in het spel (ook zonder account) en een die je taal onthoudt. Daarnaast bewaart je browser een paar dingen zelf, zoals je naam en je laatste kamer. Dit is nodig om het spel te laten werken.",
     "thirdPartyHeading": "Derde partijen",
@@ -780,19 +781,26 @@
     "tag_fear": "dreiging"
   },
   "Report": {
-    "trigger": "Klopt er iets niet aan deze zaak?",
-    "heading": "Wat klopt er niet?",
     "reason_illogical": "De oplossing klopt niet",
     "reason_language": "Taalfout of onduidelijk",
     "reason_offensive": "Kwetsend of ongepast",
-    "reason_private_info": "Gaat over iemand die dit niet wil",
+    "reason_private_info": "Er staat iets persoonlijks in",
     "reason_copyright": "Overgenomen van een ander",
     "reason_other": "Iets anders",
     "note": "Wil je er iets bij zeggen? (hoeft niet)",
     "submit": "Versturen",
     "close": "Sluiten",
     "sent": "Dank je. We kijken ernaar.",
-    "failed": "Versturen lukte niet. Probeer het zo nog eens."
+    "failed": "Versturen lukte niet. Probeer het zo nog eens.",
+    "trigger_case": "Klopt er iets niet aan deze zaak?",
+    "trigger_pack": "Meld dit pack",
+    "trigger_chat": "Meld dit bericht",
+    "trigger_player": "Meld",
+    "heading_case": "Wat klopt er niet?",
+    "heading_pack": "Wat is er mis met dit pack?",
+    "heading_chat": "Wat is er mis met dit bericht?",
+    "heading_player": "Wat is er mis met deze naam?",
+    "sentRoom": "Dank je. We kijken ernaar. Heb je er nu last van? De host kan iemand uit de kamer halen."
   },
   "FinalScreen": {
     "label": "Dat was het!",
@@ -1056,7 +1064,7 @@
     "title": "Zaak van de Week",
     "number": "Zaak van de Week {number}",
     "none": "De eerste weekzaak komt eraan. Kijk maandag nog eens.",
-    "howTo": "Kies de vragen die je wilt stellen, hooguit {max}. Soms levert een antwoord nieuwe vragen op.",
+    "howTo": "Stel hooguit {max} vragen. Soms levert een antwoord nieuwe vragen op. Straks vertel je wat er is gebeurd, en welk antwoord dat bewijst.",
     "choose": "Wat wil je weten?",
     "left": "{count, plural, =0 {geen vragen over} one {nog # vraag} other {nog # vragen}}",
     "noneLeft": "Je vragen zijn op. Zet alles nog eens op een rij.",
@@ -1073,7 +1081,6 @@
     "attempts": "{count, plural, one {Je laatste poging.} other {Je hebt # pogingen.}}",
     "submit": "Dit is mijn verklaring",
     "busy": "Nakijken...",
-    "wrong": "Nog niet alles klopt. Je mag het nog één keer proberen.",
     "backToQuestions": "Eerst nog iets vragen",
     "backToStory": "Terug",
     "error": "Dat lukte niet. Probeer het nog eens.",
@@ -1090,7 +1097,14 @@
     "earlier": "Eerdere weekzaken",
     "next": "De volgende komt {date}.",
     "archive": "Eerdere zaken",
-    "played": "Gespeeld"
+    "played": "Gespeeld",
+    "askMore": "{count, plural, one {Stel eerst nog # vraag.} other {Stel eerst nog # vragen.}}",
+    "explainHelp": "Kies wat er is gebeurd en wijs aan waar je dat uit opmaakt.",
+    "proofLabel": "Welk antwoord bewijst dat?",
+    "proofChoose": "Kies een van je vragen",
+    "feedback_answers": "Je verklaring klopt nog niet helemaal.",
+    "feedback_proof": "Je verklaring klopt! Maar je bewijs is nog niet rond.",
+    "provenBy": "Dat bleek uit:"
   },
   "Create": {
     "heading": "Maak je eigen zaak",
@@ -1174,5 +1188,31 @@
     "more": "Lees meer",
     "reject": "Alleen noodzakelijk",
     "accept": "Tellen mag"
+  },
+  "DeleteAccount": {
+    "title": "Account verwijderen",
+    "titleAnonymous": "Alles wissen",
+    "body": "Je account en alles wat erbij hoort verdwijnt meteen. Daar hoef je ons niet voor te mailen.",
+    "bodyAnonymous": "Je hebt geen account. Je kunt wel alles wissen wat bij deze browser hoort.",
+    "open": "Account verwijderen",
+    "openAnonymous": "Alles wissen",
+    "confirmTitle": "Weet je het zeker?",
+    "what": "Dit gaat weg:",
+    "items": [
+      "je e-mailadres en je naam",
+      "je statistieken en de lijst met zaken die je kent",
+      "zaken en packs die je zelf hebt gemaakt, ook voor mensen met de link",
+      "je plek in een spel dat nu loopt"
+    ],
+    "forever": "Dit kun je niet terugdraaien.",
+    "typeEmail": "Typ {email} om te bevestigen",
+    "confirm": "Ja, verwijder alles",
+    "busy": "Verwijderen...",
+    "cancel": "Toch niet",
+    "wrongEmail": "Dit is niet het e-mailadres van dit account.",
+    "error": "Verwijderen lukte niet. Er is niets weg. Probeer het zo nog eens.",
+    "doneTitle": "Alles is weg",
+    "doneBody": "Een zaak die iemand op dit moment speelt, verdwijnt helemaal zodra dat spel is afgelopen, uiterlijk binnen twee dagen.",
+    "home": "Naar de startpagina"
   }
 }

@@ -25,7 +25,7 @@
     "caseGone": "Case not found",
     "weeklyTitle": "Case of the Week: {title}",
     "weeklyFallback": "Case of the Week",
-    "weeklyDescription": "A new case every Monday to crack on your own. Ask ten questions at most and say what happened.",
+    "weeklyDescription": "A new case every Monday to crack on your own. Ask ten questions at most, say what happened and point to the evidence.",
     "createTitle": "Make your own mystery case",
     "createDescription": "Turn a story about your friends or family into a case and share it with a secret link. Free, no account.",
     "privateTitle": "Someone has a case for you",
@@ -505,7 +505,8 @@
     "categorySmileys": "Smileys",
     "categoryGestures": "Gestures",
     "categoryHearts": "Hearts",
-    "categoryFun": "More"
+    "categoryFun": "More",
+    "reported": "You reported this message."
   },
   "ChatIconButton": {
     "openWithUnread": "{count, plural, one {Open discussion, # unread message} other {Open discussion, # unread messages}}",
@@ -609,8 +610,8 @@
   "Profile": {
     "loading": "Loading...",
     "loadError": "Couldn't load your data. Please try again.",
-    "upgradeTitle": "Lock in your stats",
-    "upgradeBody": "You're playing anonymously right now. That's fine for playing, but long-term stats (games played, cases solved) are lost the moment your session ever changes. Link an account to keep them, the same one you can use for community packs.",
+    "upgradeTitle": "Keep your things",
+    "upgradeBody": "You're playing without an account, and that's fine. If you link an email address, you won't lose the cases you made, the list of cases you know and your stats when you switch phones or clear your browser.",
     "upgradeCta": "Link account",
     "manageAccount": "Manage account",
     "statsTitle": "Your stats",
@@ -624,11 +625,11 @@
     "title": "Privacy & cookies",
     "intro": "This page explains what DetectiveNights collects, why, and for how long, in plain language.",
     "dataHeading": "What we collect",
-    "dataBody": "The name you choose when you join a room. What happens in that room: questions, answers, solutions, hints, chat and votes. With your first action you get an anonymous number in a cookie, so the game recognises you. If you create an account, also your email address (only to send you a sign-in code) and private stats: games, solved cases and points. If you report a case, we keep your report.",
+    "dataBody": "The name you choose when you join a room. What happens in that room: questions, answers, solutions, hints, chat and votes. With your first action you get an anonymous number in a cookie, so the game recognises you. If you create an account, also your email address (only to send you a sign-in code) and private stats: games, solved cases and points. If you report a case, message or name, we keep your report and the reported text.",
     "purposeHeading": "Why we collect it",
     "purposeBody": "Your name is shown to other players in your room so the game works. Rate limits that prevent spam and abuse are tied to your player or account, not your IP address. An account is entirely optional and only exists so your stats and content survive across devices.",
     "retentionHeading": "How long we keep it",
-    "retentionBody": "A room and everything in it disappears about 24 hours after it was made. Your weekly cases and the list of cases you know stay until you wipe them. Without an account we clear them automatically after a little over a year. Cases you made stay until you delete them. Account data stays until you have your account deleted. There's no button for that yet: send us an email and we'll do it.",
+    "retentionBody": "A room and everything in it disappears about 24 hours after it was made. Your weekly cases and the list of cases you know stay until you wipe them. Without an account we clear them automatically after a little over a year. Cases you made stay until you delete them. Account data stays until you delete your account. You can do that yourself on the ‘My data’ page, also if you don't have an account and want to erase everything from this browser. We keep reports about inappropriate content until three months after we've looked at them, without your name if you erased your data.",
     "cookiesHeading": "Cookies",
     "cookiesBody": "We set two kinds of cookies: one that remembers who you are in the game (even without an account) and one that remembers your language. Your browser also keeps a few things itself, such as your name and your last room. The game needs these to work.",
     "thirdPartyHeading": "Third parties",
@@ -780,19 +781,26 @@
     "tag_fear": "menace"
   },
   "Report": {
-    "trigger": "Something wrong with this case?",
-    "heading": "What's wrong?",
     "reason_illogical": "The solution doesn't add up",
     "reason_language": "Language mistake or unclear",
     "reason_offensive": "Offensive or inappropriate",
-    "reason_private_info": "It's about someone who wouldn't want this",
+    "reason_private_info": "It contains something personal",
     "reason_copyright": "Copied from someone else",
     "reason_other": "Something else",
     "note": "Anything to add? (optional)",
     "submit": "Send",
     "close": "Close",
     "sent": "Thanks. We'll take a look.",
-    "failed": "That didn't send. Try again in a moment."
+    "failed": "That didn't send. Try again in a moment.",
+    "trigger_case": "Something wrong with this case?",
+    "trigger_pack": "Report this pack",
+    "trigger_chat": "Report this message",
+    "trigger_player": "Report",
+    "heading_case": "What's wrong?",
+    "heading_pack": "What's wrong with this pack?",
+    "heading_chat": "What's wrong with this message?",
+    "heading_player": "What's wrong with this name?",
+    "sentRoom": "Thanks. We'll take a look. Is it bothering you right now? The host can remove someone from the room."
   },
   "FinalScreen": {
     "label": "That's a wrap!",
@@ -1056,7 +1064,7 @@
     "title": "Case of the Week",
     "number": "Case of the Week {number}",
     "none": "The first weekly case is on its way. Check back on Monday.",
-    "howTo": "Choose which questions to ask, {max} at most. Some answers open up new questions.",
+    "howTo": "Ask {max} questions at most. Some answers open up new questions. After that you say what happened, and which answer proves it.",
     "choose": "What do you want to know?",
     "left": "{count, plural, =0 {no questions left} one {# question left} other {# questions left}}",
     "noneLeft": "You're out of questions. Go over what you know.",
@@ -1073,7 +1081,6 @@
     "attempts": "{count, plural, one {Your last attempt.} other {You have # attempts.}}",
     "submit": "This is my explanation",
     "busy": "Checking...",
-    "wrong": "Not everything is right. You have one more try.",
     "backToQuestions": "Ask something first",
     "backToStory": "Back",
     "error": "That didn't work. Try again.",
@@ -1090,7 +1097,14 @@
     "earlier": "Earlier weekly cases",
     "next": "The next one arrives {date}.",
     "archive": "Earlier cases",
-    "played": "Played"
+    "played": "Played",
+    "askMore": "{count, plural, one {Ask # more question first.} other {Ask # more questions first.}}",
+    "explainHelp": "Choose what happened and point to what tells you so.",
+    "proofLabel": "Which answer proves that?",
+    "proofChoose": "Choose one of your questions",
+    "feedback_answers": "Your explanation isn't quite right yet.",
+    "feedback_proof": "Your explanation is right! But your evidence doesn't hold up yet.",
+    "provenBy": "This gave it away:"
   },
   "Create": {
     "heading": "Make your own case",
@@ -1174,5 +1188,31 @@
     "more": "Read more",
     "reject": "Only what's needed",
     "accept": "Counting is fine"
+  },
+  "DeleteAccount": {
+    "title": "Delete account",
+    "titleAnonymous": "Erase everything",
+    "body": "Your account and everything that belongs to it disappears right away. No need to email us.",
+    "bodyAnonymous": "You don't have an account. You can still erase everything that belongs to this browser.",
+    "open": "Delete account",
+    "openAnonymous": "Erase everything",
+    "confirmTitle": "Are you sure?",
+    "what": "This will be gone:",
+    "items": [
+      "your email address and your name",
+      "your stats and the list of cases you know",
+      "cases and packs you made, also for people with the link",
+      "your seat in a game that's running now"
+    ],
+    "forever": "You can't undo this.",
+    "typeEmail": "Type {email} to confirm",
+    "confirm": "Yes, delete everything",
+    "busy": "Deleting...",
+    "cancel": "Never mind",
+    "wrongEmail": "That's not the email address of this account.",
+    "error": "Deleting didn't work. Nothing is gone. Try again in a moment.",
+    "doneTitle": "Everything is gone",
+    "doneBody": "A case someone is playing right now disappears completely once that game is over, within two days at most.",
+    "home": "Back to the start"
   }
 }

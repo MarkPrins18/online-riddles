@@ -11,7 +11,7 @@ import { rpcErrorCode } from "@/lib/supabase/rpc";
 import { getSiteUrl, localizedPath } from "@/lib/siteUrl";
 import { Button } from "@/components/ui/Button";
 import { CaseLabels } from "@/components/CaseLabels";
-import { ReportCaseButton } from "@/components/ReportCaseButton";
+import { ReportButton } from "@/components/ReportButton";
 import { ShareButton } from "@/components/ShareButton";
 import { StartRoomForm } from "./StartRoomForm";
 import { TellerView } from "./TellerView";
@@ -86,7 +86,7 @@ export function CaseCardClient({ card }: { card: CaseCard }) {
             <Button className="py-3.5 text-xl" onClick={another} disabled={busy}>{busy ? t("busy") : t("another")}</Button>
             {share}
             {error && <p role="alert" className="text-sm text-danger">{error}</p>}
-            <div className="text-center"><ReportCaseButton target={{ slug: card.slug }} /></div>
+            <div className="text-center"><ReportButton item={{ kind: "case", target: card.slug }} /></div>
           </>
         }
       />

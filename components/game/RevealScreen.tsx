@@ -8,7 +8,7 @@ import type { CaseLogEntry } from "@/types/caseLog";
 import type { Puzzle } from "@/types/puzzle";
 import type { Room } from "@/types/room";
 import { Button } from "@/components/ui/Button";
-import { ReportCaseButton } from "@/components/ReportCaseButton";
+import { ReportButton } from "@/components/ReportButton";
 import { SolutionReveal } from "./SolutionReveal";
 
 /**
@@ -102,7 +102,7 @@ export function RevealScreen({
       {children && <div className="mt-5 flex flex-col gap-5">{children}</div>}
 
       <div className="mt-4 text-center">
-        <ReportCaseButton target={{ roomId: room.id }} />
+        <ReportButton item={{ kind: "case", roomId: room.id }} />
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-border bg-bg-primary px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">

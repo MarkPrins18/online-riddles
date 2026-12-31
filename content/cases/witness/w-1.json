@@ -339,7 +339,7 @@
     ],
     "nl": {
       "title": "De bevroren molen",
-      "scenario": "Veilinghuis De Gouden Hamer, acht uur 's ochtends. In het depot staat een lege lijst. De bevroren molen is weg, een schilderijtje dat twee ton waard is en niet groter dan een dienblad. Het regent, dus bijna iedereen heeft een paraplu bij zich, en de koerier staat al klaar met zijn busje. De veiling gaat door, maar iedereen wordt bij de uitgang gecontroleerd. 's Avonds is de zaal leeg en de molen nog steeds zoek. Vier mensen konden 's nachts in het depot: de veilingmeester, de restaurator, de portier en de stagiair.",
+      "scenario": "Veilinghuis De Gouden Hamer, acht uur 's ochtends. In het depot staat een lege lijst. De bevroren molen is weg, een schilderijtje dat twee ton waard is en niet groter dan een dienblad. Het regent, dus bijna iedereen heeft een paraplu bij zich, en de koerier staat al klaar met zijn busje. De veiling gaat door, maar iedereen wordt bij de uitgang gecontroleerd. 's Avonds is de zaal leeg en de molen nog steeds zoek. Vier mensen konden 's nachts in het depot: de veilingmeester, die zelf ook schildert, de restaurator, de portier en de stagiair van de kunstacademie.",
       "solution": "De bevroren molen ging gewoon door de voordeur, ingepakt en met een bon erbij. De restaurator had er 's nachts een vaas tulpen overheen geschilderd, met verf die er met water weer afgaat, en hing het tussen de rommel. Zijn zwager zou het voor een tientje kopen. Maar een mevrouw op rij drie vond de tulpen zo vrolijk dat ze bleef bieden, en de zwager had maar dertig euro bij zich. Nu hangt er twee ton boven een broodtrommel, en wil de restaurator het dolgraag gratis schoonmaken.",
       "statements": [
         {
@@ -379,10 +379,10 @@
         {
           "prompt": "Hoe verliet het schilderij het gebouw?",
           "options": [
-            "In een paraplu, langs de portier",
-            "Aan een touw, door het dakraam",
-            "Vermomd als een ander schilderij",
-            "In een pakket van de koerier"
+            "In een paraplu, met een bezoeker mee",
+            "Door het dakraam, met een helper mee",
+            "In inpakpapier, met een koper mee",
+            "In een kartonnen doos, met de koerier mee"
           ],
           "correct": 2
         },
@@ -399,10 +399,10 @@
         {
           "prompt": "Waar is het schilderij nu?",
           "options": [
-            "Nog in het depot, goed verstopt",
-            "Bij een koper thuis, aan de muur",
-            "Bij de dader thuis, achter een kast",
-            "Op weg naar een koper in het buitenland"
+            "In het depot van het veilinghuis",
+            "In het huis van een bezoeker",
+            "In het huis van de dader",
+            "In een pakket naar het buitenland"
           ],
           "correct": 1
         }
@@ -414,7 +414,7 @@
     },
     "en": {
       "title": "The Frozen Mill",
-      "scenario": "The Golden Gavel auction house, eight in the morning. In the storeroom stands an empty frame. The Frozen Mill is gone, a painting worth two hundred thousand euros and no bigger than a tea tray. It's raining, so nearly everyone has an umbrella, and the courier is already waiting with his van. The auction goes ahead, but everyone is checked on the way out. By evening the room is empty and the mill is still missing. Four people could get into the storeroom at night: the auctioneer, the restorer, the doorman and the intern.",
+      "scenario": "The Golden Gavel auction house, eight in the morning. In the storeroom stands an empty frame. The Frozen Mill is gone, a painting worth two hundred thousand euros and no bigger than a tea tray. It's raining, so nearly everyone has an umbrella, and the courier is already waiting with his van. The auction goes ahead, but everyone is checked on the way out. By evening the room is empty and the mill is still missing. Four people could get into the storeroom at night: the auctioneer, who paints as well, the restorer, the doorman and the intern from the art school.",
       "solution": "The Frozen Mill left by the front door, wrapped up and with a receipt. Overnight the restorer had painted a vase of tulips over it, in paint that comes off with water, and hung it among the junk. His brother-in-law was to buy it for a tenner. But a lady in row three found the tulips so cheerful that she kept on bidding, and the brother-in-law had only brought thirty euros. Now two hundred thousand is hanging above a bread bin, and the restorer is terribly keen to clean it for free.",
       "statements": [
         {
@@ -454,10 +454,10 @@
         {
           "prompt": "How did the painting leave the building?",
           "options": [
-            "In an umbrella, past the doorman",
-            "On a rope, out of the skylight",
-            "Disguised as another painting",
-            "In one of the courier's parcels"
+            "In an umbrella, with a visitor",
+            "Through the skylight, with an accomplice",
+            "In wrapping paper, with a buyer",
+            "In a cardboard box, with the courier"
           ],
           "correct": 2
         },
@@ -474,10 +474,10 @@
         {
           "prompt": "Where is the painting now?",
           "options": [
-            "Still in the storeroom, well hidden",
-            "At a buyer's home, on the wall",
-            "At the culprit's home, behind a cupboard",
-            "On its way to a buyer abroad"
+            "In the auction house's storeroom",
+            "In a visitor's home",
+            "In the culprit's home",
+            "In a parcel on its way abroad"
           ],
           "correct": 1
         }

@@ -630,7 +630,7 @@
     "retentionHeading": "How long we keep it",
     "retentionBody": "A room and everything in it disappears about 24 hours after it was made. Your weekly cases and the list of cases you know stay until you wipe them. Without an account we clear them automatically after a little over a year. Cases you made stay until you delete them. Account data stays until you have your account deleted. There's no button for that yet: send us an email and we'll do it.",
     "cookiesHeading": "Cookies",
-    "cookiesBody": "We set two kinds of cookies: one that remembers who you are in the game (even without an account) and one that remembers your language. Your browser also keeps a few things itself, such as your name and your last room. The game needs these to work. We don't set advertising or tracking cookies.",
+    "cookiesBody": "We set two kinds of cookies: one that remembers who you are in the game (even without an account) and one that remembers your language. Your browser also keeps a few things itself, such as your name and your last room. The game needs these to work.",
     "thirdPartyHeading": "Third parties",
     "thirdPartyBody": "Supabase stores and processes the game's data. Cloudflare serves the site and measures page visits with Web Analytics. That uses no cookies and doesn't follow you across other sites. Resend sends the emails with sign-in codes. Sentry may receive a technical report when something crashes, with the error, the page address and sometimes load times. We don't sell anything and don't show ads.",
     "contactHeading": "Contact",
@@ -641,7 +641,10 @@
     "privateHeading": "Cases you make yourself",
     "privateBody": "A case you make can only be opened with its secret link. It isn't listed and we ask search engines to skip it. Anyone with the link can read it and pass it on. You can turn the link off, edit the case or delete it for good. If a case is reported more than once, it goes offline until we've looked at it.",
     "totalsHeading": "Totals",
-    "totalsBody": "We count per day how often something happens, such as rooms started, cases solved and links shared. These are only numbers. They don't include who it was, which room or which device."
+    "totalsBody": "We count per day how often something happens, such as rooms started, cases solved and links shared. These are only numbers. They don't include who it was, which room or which device.",
+    "analyticsHeading": "Optional visitor statistics",
+    "analyticsBody": "Only if you give permission, Google Analytics uses cookies to count visits to our home and overview pages. We also count that a room was made from the home page. Room codes, names, chat messages and account details are never sent. You can withdraw your permission through Cookie settings at the bottom of the page. Measuring then stops and we remove those cookies.",
+    "cookiesNone": "We don't set advertising or tracking cookies."
   },
   "SiteHeader": {
     "nav": "Main menu",
@@ -958,7 +961,8 @@
     "community": "Riddles by players",
     "profile": "My data",
     "privacy": "Privacy & cookies",
-    "cookies": "We only use cookies the game needs: one for your seat and one for your language. No ads."
+    "cookies": "We only use cookies the game needs: one for your seat and one for your language. No ads.",
+    "cookiesShort": "The game only uses cookies it needs. We only count visits if you agree."
   },
   "Demo": {
     "label": "Try it right here",
@@ -1163,5 +1167,12 @@
     "heading": "{name} is gone.",
     "choose": "Who takes over? They will see the solution.",
     "wait": "The host will pick who takes over. Your questions stay."
+  },
+  "AnalyticsChoice": {
+    "settings": "Cookie settings",
+    "message": "May we use Google Analytics to count how many people visit our public pages? We never measure inside rooms, chats or cases you made yourself.",
+    "more": "Read more",
+    "reject": "Only what's needed",
+    "accept": "Counting is fine"
   }
 }

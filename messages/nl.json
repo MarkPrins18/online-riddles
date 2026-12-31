@@ -630,7 +630,7 @@
     "retentionHeading": "Hoelang we het bewaren",
     "retentionBody": "Een kamer en alles daarin verdwijnt ongeveer 24 uur na het aanmaken. Je weekzaken en de lijst met zaken die je kent blijven tot je ze wist. Zonder account ruimen we ze na ruim een jaar vanzelf op. Eigen zaken blijven tot je ze verwijdert. Accountgegevens blijven tot je je account laat verwijderen. Dat kan nu nog niet met een knop: stuur ons een mail, dan doen wij het.",
     "cookiesHeading": "Cookies",
-    "cookiesBody": "We plaatsen twee soorten cookies: een die onthoudt wie je bent in het spel (ook zonder account) en een die je taal onthoudt. Daarnaast bewaart je browser een paar dingen zelf, zoals je naam en je laatste kamer. Dit is nodig om het spel te laten werken. We plaatsen geen advertentie- of volgcookies.",
+    "cookiesBody": "We plaatsen twee soorten cookies: een die onthoudt wie je bent in het spel (ook zonder account) en een die je taal onthoudt. Daarnaast bewaart je browser een paar dingen zelf, zoals je naam en je laatste kamer. Dit is nodig om het spel te laten werken.",
     "thirdPartyHeading": "Derde partijen",
     "thirdPartyBody": "Supabase bewaart en verwerkt de gegevens van het spel. Cloudflare levert de site en meet bezoek aan pagina's met Web Analytics. Die meting gebruikt geen cookies en volgt je niet over andere sites. Resend verstuurt de mails met inlogcodes. Sentry kan een technische melding krijgen als er iets crasht, met de foutmelding, het adres van de pagina en soms laadtijden. We verkopen niets en tonen geen advertenties.",
     "contactHeading": "Contact",
@@ -641,7 +641,10 @@
     "privateHeading": "Zaken die je zelf maakt",
     "privateBody": "Een eigen zaak is alleen te openen met de geheime link. Hij staat niet in de lijst en we vragen zoekmachines hem over te slaan. Iedereen met de link kan hem wel lezen en doorsturen. Je kunt de link uitzetten, de zaak aanpassen of hem voorgoed verwijderen. Wordt een zaak vaker gemeld, dan gaat hij uit tot we ernaar hebben gekeken.",
     "totalsHeading": "Tellingen",
-    "totalsBody": "We tellen per dag hoe vaak iets gebeurt, zoals gestarte kamers, opgeloste zaken en gedeelde links. Dat zijn alleen aantallen. Er staat niet bij wie het was, in welke kamer of met welk apparaat."
+    "totalsBody": "We tellen per dag hoe vaak iets gebeurt, zoals gestarte kamers, opgeloste zaken en gedeelde links. Dat zijn alleen aantallen. Er staat niet bij wie het was, in welke kamer of met welk apparaat.",
+    "analyticsHeading": "Optionele bezoekersstatistieken",
+    "analyticsBody": "Alleen als je daar toestemming voor geeft, gebruikt Google Analytics cookies om bezoeken aan onze startpagina en overzichtspagina's te tellen. We tellen ook dat er vanaf de startpagina een kamer is gemaakt. Kamercodes, namen, chatberichten en accountgegevens gaan nooit mee. Via Cookie-instellingen onderaan de pagina trek je je toestemming in. Dan stopt het meten en verwijderen we die cookies.",
+    "cookiesNone": "We plaatsen geen advertentie- of volgcookies."
   },
   "SiteHeader": {
     "nav": "Hoofdmenu",
@@ -958,7 +961,8 @@
     "community": "Raadsels van spelers",
     "profile": "Mijn gegevens",
     "privacy": "Privacy & cookies",
-    "cookies": "We gebruiken alleen cookies die nodig zijn om te spelen: één voor je plek in het spel en één voor je taal. Geen advertenties."
+    "cookies": "We gebruiken alleen cookies die nodig zijn om te spelen: één voor je plek in het spel en één voor je taal. Geen advertenties.",
+    "cookiesShort": "Voor het spel gebruiken we alleen noodzakelijke cookies. Bezoek tellen doen we alleen als jij dat goed vindt."
   },
   "Demo": {
     "label": "Probeer het meteen",
@@ -1163,5 +1167,12 @@
     "heading": "{name} is weg.",
     "choose": "Wie vertelt verder? Diegene krijgt de oplossing te zien.",
     "wait": "De host kiest zo wie er verder vertelt. Je vragen blijven staan."
+  },
+  "AnalyticsChoice": {
+    "settings": "Cookie-instellingen",
+    "message": "Mogen we met Google Analytics tellen hoeveel mensen onze openbare pagina's bezoeken? In kamers, chats en eigen zaken meten we nooit.",
+    "more": "Lees meer",
+    "reject": "Alleen noodzakelijk",
+    "accept": "Tellen mag"
   }
 }

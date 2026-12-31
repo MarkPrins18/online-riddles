@@ -81,3 +81,47 @@ Een zaak mag pas gepubliceerd worden als elk antwoord "ja" is:
   `accident`, `addiction`, `animal-harm`, `fear`.
 - `open`: heeft een eigen openbare pagina (Vertelkaart). Laat ongeveer de helft
   op `false`, zodat kamers verse zaken houden.
+
+## Zaak van de Week
+
+Je speelt alleen, tegen vaste antwoorden. Een speler mag 10 van de 14 vragen
+stellen. Na vier vragen mag hij de zaak verklaren: drie vragen met vier opties,
+en bij elk antwoord **het bewijs**, namelijk één van de vragen die hij zelf
+heeft gesteld. Hij heeft drie pogingen en hoort alleen "je verklaring klopt nog
+niet" of "je verklaring klopt, maar je bewijs nog niet".
+
+```json
+{
+  "number": 7,
+  "publishOn": "2027-02-08",
+  "nl": {
+    "title": "...", "scenario": "...", "solution": "...",
+    "questions": [{ "text": "Is ze familie?", "answer": "yes | no | irrelevant", "reply": "Eén zin die iets toevoegt." }],
+    "theory": [{ "prompt": "...", "options": ["", "", "", ""], "correct": 1, "proof": [9, 10] }],
+    "hints": ["duwtje", "duidelijker"]
+  },
+  "en": { "...": "zelfde vorm, zelfde nummers" },
+  "unlocks": { "8": [0, 1] },
+  "review": { "status": "edited", "path": "...", "twist": "...", "clue": "...", "alternative": "..." }
+}
+```
+
+- 14 vragen: 8 meteen zichtbaar, 6 die pas verschijnen na een eerdere vraag
+  (`unlocks`). Vervolgvragen verklappen zelf niets.
+- `proof`: 2 of 3 vragen waarvan het antwoord dit onderdeel echt beslist. Reken
+  elk antwoord mee dat een redelijke speler als bewijs zou noemen, en zorg dat
+  de andere antwoorden dat duidelijk niet zijn. Minstens één bewijs per
+  onderdeel zit achter een vervolgvraag.
+- De drie onderdelen steunen op verschillend bewijs. Wie er één raadt, heeft de
+  andere twee nog niet.
+- **Opties verraden niets.** Alle vier even lang, even concreet, even warm of
+  koel van toon, en alle vier mogelijk als je alleen het verhaal kent. Nooit is
+  de juiste de mooiste, de liefste of de meest precieze.
+
+## Opnieuw testen
+
+Elke Getuigen- en weekzaak wordt na een wijziging blind getest: een lezer die
+de antwoorden niet kent krijgt eerst alleen verhaal en opties (hoe vaak wint
+gokken?) en daarna pas het bewijs (is de zaak dan eerlijk op te lossen?).
+`npm run cases:check` rekent bovendien uit hoe vaak willekeurig klikken wint.
+Dit vervangt geen speelavond met echte mensen.

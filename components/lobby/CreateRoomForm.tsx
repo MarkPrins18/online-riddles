@@ -10,6 +10,7 @@ import { joinRoom } from "@/lib/supabase/players";
 import { joinRoomByCode } from "@/lib/lobby/joinByCode";
 import { storeName, storePlayerId } from "@/lib/session";
 import { useStoredName } from "@/lib/useStoredName";
+import { recordRoomCreated } from "@/lib/analytics/googleTag";
 import { getErrorMessage } from "@/lib/errors";
 
 const INPUT_CLASSES =
@@ -40,6 +41,7 @@ export function CreateRoomForm() {
     const room = await createRoom(supabase, hostId);
     const player = await joinRoom(supabase, room.id, name.trim(), true, userId, hostId);
     storePlayerId(room.code, player.id);
+    recordRoomCreated();
     router.push(`/room/${room.code}`);
   }
 

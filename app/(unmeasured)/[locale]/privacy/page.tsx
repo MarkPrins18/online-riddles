@@ -36,6 +36,7 @@ export default async function PrivacyPage({
   const { locale } = await params;
   if (isLocale(locale)) setRequestLocale(locale);
   const t = await getTranslations("Privacy");
+  const hasAnalytics = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ?? "");
 
   return (
     <main id="main-content" className="flex flex-1 flex-col px-6 pb-14">
@@ -55,7 +56,8 @@ export default async function PrivacyPage({
           <Section heading={t("privateHeading")} body={t("privateBody")} />
           <Section heading={t("totalsHeading")} body={t("totalsBody")} />
           <Section heading={t("retentionHeading")} body={t("retentionBody")} />
-          <Section heading={t("cookiesHeading")} body={t("cookiesBody")} />
+          <Section heading={t("cookiesHeading")} body={hasAnalytics ? t("cookiesBody") : `${t("cookiesBody")} ${t("cookiesNone")}`} />
+          {hasAnalytics && <Section heading={t("analyticsHeading")} body={t("analyticsBody")} />}
           <Section heading={t("thirdPartyHeading")} body={t("thirdPartyBody")} />
           <Section heading={t("contactHeading")} body={t("contactBody")} />
 

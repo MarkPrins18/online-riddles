@@ -24,7 +24,7 @@ export function RiddleCard({
     <Card tone="chrome" className="flex flex-col gap-2">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="font-display text-xl uppercase leading-tight text-text-primary">{puzzle.title}</h3>
+          <h2 className="font-display text-xl uppercase leading-tight text-text-primary">{puzzle.title}</h2>
           {authorName && (
             <p className="text-sm text-text-secondary">{t("by", { name: authorName })}</p>
           )}

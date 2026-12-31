@@ -27,6 +27,16 @@ export async function newUser(): Promise<{ db: Client; userId: string }> {
   return { db, userId: data.user!.id };
 }
 
+/** Someone signed in with an email address. */
+export async function newAccount(): Promise<{ db: Client; userId: string; email: string }> {
+  const email = `t-${crypto.randomUUID()}@example.com`;
+  const made = await admin.auth.admin.createUser({ email, password: "voor-de-test-123", email_confirm: true });
+  if (made.error) throw made.error;
+  const db = createClient<Database>(url, anonKey, options);
+  const { error } = await db.auth.signInWithPassword({ email, password: "voor-de-test-123" });
+  if (error) throw error;
+  return { db, userId: made.data.user!.id, email };
+}
 export type Seat = { db: Client; userId: string; playerId: string; name: string };
 
 /** A room with real, separately signed-in players. The first one is the host. */
@@ -96,6 +106,10 @@ export async function newCase(values: Record<string, unknown> = {}): Promise<str
 /** Leaves the database without test cases, so the site can be tried out on it afterwards. */
 export async function removeTestCases(): Promise<void> {
   if (!enabled) return;
-  const { error } = await admin.from("puzzles").delete().like("slug", "test-%");
-  if (error) throw error;
+  // Rooms hold on to the case they played.
+  await admin.from("rooms").delete().not("id", "is", null);
+  for (const table of ["puzzles", "story_packs"]) {
+    const { error } = await admin.from(table).delete().like("slug", "test-%");
+    if (error) throw error;
+  }
 }

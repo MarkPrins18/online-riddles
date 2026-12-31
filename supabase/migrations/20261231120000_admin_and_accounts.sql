@@ -21,14 +21,16 @@ create unique index if not exists puzzles_weekly_monday on puzzles (publish_at)
 create index if not exists puzzle_votes_user_id_idx on puzzle_votes (user_id);
 create index if not exists players_user_id_idx on players (user_id);
 
--- Being in the admins table isn't enough: an anonymous session is only a
--- cookie, so an admin has to be signed in with their email.
-create or replace function is_admin() returns boolean
-language sql stable security definer set search_path = public, pg_temp as $$
-  select auth.uid() is not null
-    and coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) = false
-    and exists (select 1 from admins where id = auth.uid());
-$$;
+-- The older rules only looked at the admins table; is_admin() (see the previous
+-- migration) also wants a session with an email address behind it.
+do $$
+declare
+  p record;
+begin
+  for p in select tablename, policyname from pg_policies where schemaname = 'public' and policyname like 'admins write %' loop
+    execute format('alter policy %I on %I using ((select is_admin())) with check ((select is_admin()))', p.policyname, p.tablename);
+  end loop;
+end $$;
 
 create or replace function texts_of(list jsonb) returns text[]
 language sql immutable as $$
@@ -117,6 +119,8 @@ begin
     insert into themes default values returning id into t;
     insert into theme_translations (theme_id, locale, name, status) values (t, 'nl', theme, 'reviewed'), (t, 'en', theme_en, 'reviewed');
   end if;
+  -- Never into a player's pack, even if one got hold of this address.
+  update story_packs set slug = 'pack-' || slug || '-' || left(id::text, 8) where slug = pack_slug and is_community;
   insert into story_packs (slug, theme_id, is_published) values (pack_slug, t, kind_input = 'classic')
   on conflict (slug) do update set theme_id = excluded.theme_id, is_published = excluded.is_published returning id into p;
   insert into story_pack_translations (pack_id, locale, name, status) values (p, 'nl', names[1], 'reviewed'), (p, 'en', names[2], 'reviewed')
@@ -391,6 +395,9 @@ begin
     raise exception 'Onbekende zaak' using errcode = 'PC002';
   end if;
   select * into d from case_drafts where id = draft_id_input or (draft_id_input is null and puzzle_id = puzzle_id_input) for update;
+  if d.id is null and draft_id_input is not null then
+    raise exception 'Dit concept is intussen gepubliceerd of weggegooid. Kopieer je tekst en laad de pagina opnieuw.' using errcode = 'AD409';
+  end if;
   if d.id is null then
     if puzzle_id_input is not null and not exists (select 1 from puzzles where id = puzzle_id_input and not is_community) then
       raise exception 'Onbekende zaak' using errcode = 'PC002';
@@ -413,12 +420,22 @@ begin
   update case_drafts set status = status_input, updated_at = now() where id = draft_id_input;
 end $$;
 
-create or replace function admin_discard_draft(draft_id_input uuid) returns void
+drop function if exists admin_discard_draft(uuid);
+create or replace function admin_discard_draft(draft_id_input uuid, version_input int) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  d case_drafts%rowtype;
 begin
   perform require_admin();
-  perform log_admin('concept weggegooid', (select data ->> 'slug' from case_drafts where id = draft_id_input));
-  delete from case_drafts where id = draft_id_input;
+  select * into d from case_drafts where id = draft_id_input for update;
+  if d.id is null then
+    return;
+  end if;
+  if d.version is distinct from version_input then
+    raise exception 'Iemand anders heeft dit concept intussen aangepast. Laad de pagina opnieuw.' using errcode = 'AD409';
+  end if;
+  delete from case_drafts where id = d.id;
+  perform log_admin('concept weggegooid', d.data ->> 'slug');
 end $$;
 
 create or replace function admin_publish_draft(draft_id_input uuid, version_input int) returns uuid
@@ -575,8 +592,7 @@ begin
   if kind_input = 'case' then
     update puzzles set
       suspended_at = case when action_input = 'remove' then coalesce(suspended_at, now()) end,
-      cleared_at = case when action_input = 'remove' then cleared_at else now() end,
-      panel_edited_at = case when is_community then panel_edited_at else now() end
+      cleared_at = case when action_input = 'remove' then cleared_at else now() end
     where id = target_id_input;
   elsif kind_input = 'pack' then
     update story_packs set
@@ -643,16 +659,18 @@ begin
   update case_log set narrator_user_id = me where narrator_user_id = old;
   insert into seen_cases (user_id, puzzle_id, source, seen_at) select me, puzzle_id, source, seen_at from seen_cases where user_id = old
   on conflict (user_id, puzzle_id) do update set seen_at = greatest(seen_cases.seen_at, excluded.seen_at);
+  -- Both started the same case: keep whichever got furthest.
   delete from weekly_progress a using weekly_progress b
-  where a.user_id = me and b.user_id = old and a.puzzle_id = b.puzzle_id and a.finished_at is null;
+  where a.user_id = me and b.user_id = old and a.puzzle_id = b.puzzle_id and a.finished_at is null
+    and (b.finished_at is not null or (b.attempts, cardinality(b.asked)) > (a.attempts, cardinality(a.asked)));
   update weekly_progress a set user_id = me where a.user_id = old and not exists (select 1 from weekly_progress b where b.user_id = me and b.puzzle_id = a.puzzle_id);
   update puzzle_votes a set user_id = me where a.user_id = old and not exists (select 1 from puzzle_votes b where b.user_id = me and b.puzzle_id = a.puzzle_id);
   update pack_favorites a set user_id = me where a.user_id = old and not exists (select 1 from pack_favorites b where b.user_id = me and b.pack_id = a.pack_id);
   update reports a set reporter = me where a.reporter = old and not exists (select 1 from reports b where b.reporter = me and b.kind = a.kind and b.target_id = a.target_id);
   insert into profiles (id, display_name) select me, display_name from profiles where id = old on conflict (id) do nothing;
 
-  select id into my_pack from story_packs where slug = 'private-' || me;
-  select id into old_pack from story_packs where slug = 'private-' || old;
+  select id into my_pack from story_packs where slug = 'private-' || me and created_by = me;
+  select id into old_pack from story_packs where slug = 'private-' || old and created_by = old;
   if old_pack is not null and my_pack is null then
     update story_packs set slug = 'private-' || me where id = old_pack;
   elsif old_pack is not null then
@@ -666,6 +684,14 @@ begin
   delete from auth.users where id = old and is_anonymous;
   return true;
 end $$;
+
+-- Supabase's sign-in log also mentions the address. Searching that log can take
+-- long, so it's not done while someone waits but in the nightly cleanup.
+create table if not exists erased_accounts (
+  user_id uuid primary key,
+  erased_at timestamptz not null default now()
+);
+alter table erased_accounts enable row level security;
 
 -- Deletes the caller and everything of theirs. For an account, the email has
 -- to be typed: a stray click or a borrowed phone isn't enough.
@@ -701,17 +727,27 @@ begin
   -- the host or Narrator role), names, statistics, memory, votes, favourites,
   -- own cases and packs, the email address and every session.
   delete from auth.users where id = me;
+  if mail is not null then
+    insert into erased_accounts (user_id) values (me) on conflict do nothing;
+  end if;
   perform bump_metric(case when mail is null then 'anonymous_erased' else 'account_deleted' end);
 end $$;
 
--- Empty packs of deleted accounts.
+-- Empty packs of deleted accounts, and their traces in the sign-in log.
 create or replace function cleanup_deleted_accounts() returns void
-language sql security definer set search_path = public, pg_temp as $$
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
   delete from story_packs sp where sp.is_community and sp.created_by is null and sp.slug like 'verwijderd-%'
     and not exists (select 1 from puzzles p where p.pack_id = sp.id);
   delete from account_handovers where expires_at < now();
   delete from admin_log where at < now() - interval '1 year';
-$$;
+  begin
+    delete from auth.audit_log_entries l using erased_accounts e where l.payload ->> 'actor_id' = e.user_id::text;
+    delete from erased_accounts;
+  exception when insufficient_privilege or undefined_table then
+    raise warning 'The sign-in log could not be cleaned: %', sqlerrm;
+  end;
+end $$;
 select cron.unschedule(jobid) from cron.job where jobname = 'cleanup-deleted-accounts';
 select cron.schedule('cleanup-deleted-accounts', '41 4 * * *', $$select cleanup_deleted_accounts();$$);
 
@@ -781,7 +817,7 @@ begin
   -- Needs a session (and checks for itself who it is).
   foreach f in array array[
     'admin_overview()', 'admin_list_cases(text, text, text, int)', 'admin_get_case(uuid, uuid)', 'admin_save_draft(jsonb, uuid, uuid, int, text)',
-    'admin_set_draft_status(uuid, text)', 'admin_discard_draft(uuid)', 'admin_publish_draft(uuid, int)', 'admin_set_case_state(uuid, text)',
+    'admin_set_draft_status(uuid, text)', 'admin_discard_draft(uuid, int)', 'admin_publish_draft(uuid, int)', 'admin_set_case_state(uuid, text)',
     'admin_schedule(uuid, date)', 'admin_weekly_plan()', 'admin_add_playtest(uuid, text, int, boolean, int, boolean, text)', 'admin_remove_playtest(uuid)',
     'admin_list_reports(boolean, int)', 'admin_resolve_report(text, uuid, text)', 'start_handover()', 'finish_handover(text)', 'delete_my_account(text)'
   ] loop

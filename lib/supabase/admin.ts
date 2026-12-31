@@ -88,7 +88,8 @@ export const saveDraft = (db: Client, draft: { data: CaseData; draftId: string |
   });
 export const setDraftStatus = (db: Client, draftId: string, status: "writing" | "review") =>
   callRpc<void>(db, "admin_set_draft_status", { draft_id_input: draftId, status_input: status });
-export const discardDraft = (db: Client, draftId: string) => callRpc<void>(db, "admin_discard_draft", { draft_id_input: draftId });
+export const discardDraft = (db: Client, draftId: string, version: number) =>
+  callRpc<void>(db, "admin_discard_draft", { draft_id_input: draftId, version_input: version });
 export const publishDraft = (db: Client, draftId: string, version: number) =>
   callRpc<string>(db, "admin_publish_draft", { draft_id_input: draftId, version_input: version });
 export const setCaseState = (db: Client, puzzleId: string, action: "online" | "offline" | "open" | "closed") =>

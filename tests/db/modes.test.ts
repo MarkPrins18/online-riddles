@@ -4,9 +4,13 @@ import { deletePrivateCase, getCaseCard, getPrivateCase, getWeeklyCase, listCase
 import { castWitnessVote, getWitnessState, replaceWitness, submitWitnessTheory, takeWitnessHint } from "@/lib/supabase/witness";
 import { getRoomPuzzle } from "@/lib/supabase/puzzles";
 import { joinRoom, leaveRoom } from "@/lib/supabase/players";
-import { admin, enabled, newCase, newRoom, newUser, readRoom, testTheme, removeTestCases } from "./helpers";
+import { admin, enabled, newAccount, newCase, newRoom, newUser, readRoom, removeTestCases, testTheme } from "./helpers";
 
-afterAll(removeTestCases);
+let realWitness: string[] = [];
+afterAll(async () => {
+  await removeTestCases();
+  if (enabled) await admin.from("puzzles").update({ retired_at: null }).in("id", realWitness);
+});
 
 async function witnessCase(): Promise<string> {
   const id = await newCase({ kind: "witness" });
@@ -23,7 +27,9 @@ describe.skipIf(!enabled)("witness mode", () => {
   beforeAll(async () => {
     await testTheme();
     // Witness cases aren't tied to themes; make sure only this file's are picked.
-    await admin.from("puzzles").update({ retired_at: new Date().toISOString() }).eq("kind", "witness");
+    // Only these for now; the real ones come back afterwards.
+    const { data } = await admin.from("puzzles").update({ retired_at: new Date().toISOString() }).eq("kind", "witness").is("retired_at", null).select("id");
+    realWitness = data!.map((p) => p.id);
     await Promise.all([witnessCase(), witnessCase()]);
   });
 
@@ -176,7 +182,7 @@ describe.skipIf(!enabled)("private cases", () => {
   it("goes offline after three separate reports, not after three from one person", async () => {
     const maker = await newUser();
     const { token } = await savePrivateCase(maker.db, input);
-    const people = await Promise.all([1, 2, 3].map(() => newUser()));
+    const people = await Promise.all([1, 2, 3].map(() => newAccount()));
     for (let i = 0; i < 3; i++) await reportContent(people[0].db, { kind: "case", target: token! }, "offensive", "");
     expect(await getPrivateCase(people[1].db, token!)).toBeTruthy();
     await reportContent(people[1].db, { kind: "case", target: token! }, "private_info", "");

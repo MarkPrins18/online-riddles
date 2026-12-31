@@ -92,10 +92,18 @@ create table if not exists case_playtests (
   unique (puzzle_id, group_label)
 );
 alter table case_playtests enable row level security;
+-- Being in the admins table isn't enough: an anonymous session is only a
+-- cookie, so an admin has to be signed in with their email.
+create or replace function is_admin() returns boolean
+language sql stable security definer set search_path = public, pg_temp as $$
+  select auth.uid() is not null
+    and coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) = false
+    and exists (select 1 from admins where id = auth.uid());
+$$;
+
 drop policy if exists "admins manage playtests" on case_playtests;
 create policy "admins manage playtests" on case_playtests for all
-  using (exists (select 1 from admins where id = auth.uid()))
-  with check (exists (select 1 from admins where id = auth.uid()));
+  using ((select is_admin())) with check ((select is_admin()));
 
 -- Two guards in one: 'playtested' needs three recorded groups, and someone
 -- editing their own community puzzle through the API can't hand themselves a
@@ -111,7 +119,7 @@ begin
 
   if auth.uid() is null
      or current_setting('app.puzzle_privileged_update', true) = 'on'
-     or exists (select 1 from admins where id = auth.uid()) then
+     or is_admin() then
     return new;
   end if;
 
@@ -1139,10 +1147,26 @@ $$;
 
 -- Private cases live in a hidden, never-publishable pack of their maker, so
 -- the existing ownership rules, word filter and rate limit all apply.
+alter table story_packs add column if not exists suspended_at timestamptz;
+alter table story_packs add column if not exists cleared_at timestamptz;
+
+-- Some addresses mean something: 'private-<user id>' holds that person's own
+-- cases, 'official-...' the site's. Anyone can make a pack and choose its
+-- address, so without this a stranger could sit on one of those first and own
+-- everything that is put in it later.
 create or replace function guard_private_pack() returns trigger
 language plpgsql as $$
+declare
+  private_address constant text := '^private-[0-9a-f-]{36}$';
 begin
-  if new.slug like 'private-%' then
+  if auth.uid() is not null and current_setting('app.puzzle_privileged_update', true) is distinct from 'on' then
+    if tg_op = 'UPDATE' and old.slug ~ private_address then
+      new.slug := old.slug;
+    elsif (tg_op = 'INSERT' or new.slug is distinct from old.slug) and (new.slug ~ private_address or new.slug ~ '^(official|verwijderd)-') then
+      new.slug := 'pack-' || new.slug;
+    end if;
+  end if;
+  if new.slug ~ private_address then
     new.is_published := false;
   end if;
   -- Taken offline after reports: the maker can't lift that themselves.
@@ -1158,6 +1182,9 @@ end $$;
 drop trigger if exists guard_private_pack on story_packs;
 create trigger guard_private_pack before insert or update on story_packs
   for each row execute function guard_private_pack();
+-- And move aside whoever is already sitting there.
+update story_packs set slug = 'pack-' || slug || '-' || left(id::text, 8)
+where is_community and (slug ~ '^official-' or (slug ~ '^private-[0-9a-f-]{36}$' and slug is distinct from 'private-' || created_by));
 
 create or replace function save_private_case(
   id_input uuid, locale_input text, title_input text, scenario_input text, solution_input text,
@@ -1185,13 +1212,16 @@ begin
 
   perform set_config('app.puzzle_privileged_update', 'on', true);
   if pid is null then
-    select id into pack from story_packs where slug = 'private-' || uid;
+    select id into pack from story_packs where slug = 'private-' || uid and created_by = uid;
     if pack is null then
       insert into story_packs (slug, theme_id, is_published, created_by, is_community)
       select 'private-' || uid, tt.theme_id, false, uid, true
       from theme_translations tt where tt.locale = 'nl' order by (lower(tt.name) = 'klassiek') desc limit 1
-      on conflict (slug) do update set slug = excluded.slug
+      on conflict (slug) do update set slug = excluded.slug where story_packs.created_by = uid
       returning id into pack;
+      if pack is null then
+        raise exception 'No place to keep this case';
+      end if;
     end if;
     token := replace(gen_random_uuid()::text, '-', '');
     insert into puzzles (pack_id, difficulty, created_by, is_community, is_private, share_token)
@@ -1330,8 +1360,6 @@ end $$;
 -- (and the chat in them) are gone within a day. Old, handled reports are
 -- removed by cleanup_old_traces().
 alter table puzzles add column if not exists cleared_at timestamptz;
-alter table story_packs add column if not exists suspended_at timestamptz;
-alter table story_packs add column if not exists cleared_at timestamptz;
 create table if not exists reports (
   id uuid primary key default gen_random_uuid(),
   kind text not null check (kind in ('case', 'pack', 'chat', 'player')),
@@ -1411,8 +1439,13 @@ begin
   on conflict (kind, target_id, reporter) do update
     set reason = excluded.reason, note = excluded.note, snapshot = excluded.snapshot, resolved_at = null, resolved_by = null, resolution = null;
 
-  if (select count(*) from reports r where r.kind = kind_input and r.target_id = target and r.reason in ('offensive', 'private_info', 'copyright')
-        and r.created_at > coalesce((select cleared_at from puzzles where id = pid), (select cleared_at from story_packs where id = pack), '-infinity')) >= 3 then
+  -- Three people take something offline until an admin looks. Not three
+  -- browser windows: an anonymous visitor counts from their second day. And
+  -- once an admin has said it's fine, only an admin takes it down.
+  if coalesce((select cleared_at from puzzles where id = pid), (select cleared_at from story_packs where id = pack)) is null
+     and (select count(*) from reports r join auth.users u on u.id = r.reporter
+          where r.kind = kind_input and r.target_id = target and r.reason in ('offensive', 'private_info', 'copyright')
+            and (not u.is_anonymous or u.created_at < now() - interval '1 day')) >= 3 then
     perform set_config('app.puzzle_privileged_update', 'on', true);
     update puzzles set suspended_at = coalesce(suspended_at, now()) where id = pid and is_community;
     update story_packs set suspended_at = coalesce(suspended_at, now()), is_published = false where id = pack;
@@ -1751,7 +1784,7 @@ alter table weekly_progress enable row level security;
 create or replace function weekly_puzzle_id(slug_input text) returns uuid
 language sql stable security definer set search_path = public, pg_temp as $$
   select id from puzzles
-  where kind = 'weekly' and publish_at <= now() and retired_at is null and review_status in ('edited', 'playtested')
+  where kind = 'weekly' and publish_at <= now() and retired_at is null and suspended_at is null and review_status in ('edited', 'playtested')
     and (slug_input is null or slug = slug_input)
   order by publish_at desc limit 1;
 $$;
@@ -1792,7 +1825,7 @@ begin
         select f.text, f.position from case_facts f where f.puzzle_id = pid and f.locale = loc and f.kind = 'hint'
         order by f.position limit coalesce(prog.hints_used, 0)) h),
     'solution', case when done then (select solution from puzzle_translations where puzzle_id = pid and locale = loc) end,
-    'nextAt', (select min(publish_at) from puzzles where kind = 'weekly' and publish_at > now() and retired_at is null
+    'nextAt', (select min(publish_at) from puzzles where kind = 'weekly' and publish_at > now() and retired_at is null and suspended_at is null
                and review_status in ('edited', 'playtested')));
 end $$;
 
@@ -1833,7 +1866,7 @@ begin
     elsif action_input = 'solve' then
       -- value_input: answer and evidence for each of the three parts in turn.
       -- Sending the same try again (a retry on a bad connection) costs nothing.
-      if cardinality(prog.asked) >= 4 and cardinality(value_input) = 6 and value_input is distinct from prog.last_try then
+      if cardinality(prog.asked) >= 4 and cardinality(value_input) = 6 and array_position(value_input, null) is null and value_input is distinct from prog.last_try then
         select bool_and(value_input[t.position * 2 + 1] = t.correct),
                bool_and(value_input[t.position * 2 + 2] = any (t.proof) and value_input[t.position * 2 + 2] = any (prog.asked))
         into answers_right, proof_right
@@ -1860,7 +1893,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
   select case_public_json(p.id, locale_input) || jsonb_build_object(
     'finished', coalesce(w.finished_at is not null, false), 'solved', coalesce(w.solved, false))
   from puzzles p left join weekly_progress w on w.puzzle_id = p.id and w.user_id = auth.uid()
-  where p.kind = 'weekly' and p.publish_at <= now() and p.retired_at is null and p.review_status in ('edited', 'playtested')
+  where p.kind = 'weekly' and p.publish_at <= now() and p.retired_at is null and p.suspended_at is null and p.review_status in ('edited', 'playtested')
   order by p.publish_at desc limit 104;
 $$;
 

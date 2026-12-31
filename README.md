@@ -59,7 +59,7 @@ npm run cases:build   # writes supabase/content/cases.sql
 The Case of the Week publishes itself on its Monday; `/admin` shows how many are
 left and warns below four. Players can report cases, packs, chat messages and
 names. Three separate reports for something harmful take a player-made case
-offline until an admin decides.
+offline until an admin decides (anonymous visitors count from their second day).
 
 ## Numbers
 
@@ -77,9 +77,7 @@ npm run test:load -- 50 5 8 8   # 50 rooms of 5 people at a human pace
 
 `test:db` and `test:load` only run against localhost. They need
 `TEST_SUPABASE_URL`, `TEST_SUPABASE_ANON_KEY` and `TEST_SUPABASE_SERVICE_KEY`;
-`db:local` prints them and writes them to `tests/db/stack/.env`. `test:db`
-takes the official cases offline as one of its tests, so load
-`supabase/content/cases.sql` again if you want to play on that database.
+`db:local` prints them and writes them to `tests/db/stack/.env`.
 
 ## Older import tools (story packs)
 

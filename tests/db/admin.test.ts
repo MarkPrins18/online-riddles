@@ -7,7 +7,7 @@ import { beginCase, queueCase, reportContent } from "@/lib/supabase/caseFlow";
 import { askQuestion } from "@/lib/supabase/questions";
 import { callRpc } from "@/lib/supabase/rpc";
 import type { AnyCase } from "@/lib/content/schema";
-import { admin, enabled, newRoom, newUser, readRoom, url, type Client, removeTestCases } from "./helpers";
+import { admin, enabled, newAccount, newRoom, newUser, readRoom, removeTestCases } from "./helpers";
 
 afterAll(removeTestCases);
 
@@ -21,16 +21,6 @@ const someMonday = () => {
 };
 
 /** A real account: created with an email and signed in, not an anonymous session. */
-async function newAccount(): Promise<{ db: Client; userId: string; email: string }> {
-  const email = `t-${crypto.randomUUID()}@example.com`;
-  const made = await admin.auth.admin.createUser({ email, password: "voor-de-test-123", email_confirm: true });
-  if (made.error) throw made.error;
-  const { createClient } = await import("@supabase/supabase-js");
-  const db = createClient(url, process.env.TEST_SUPABASE_ANON_KEY!, { auth: { persistSession: false, autoRefreshToken: false } }) as unknown as Client;
-  const { error } = await db.auth.signInWithPassword({ email, password: "voor-de-test-123" });
-  if (error) throw error;
-  return { db, userId: made.data.user!.id, email };
-}
 async function newAdmin() {
   const account = await newAccount();
   await admin.from("admins").insert({ id: account.userId });
@@ -109,7 +99,9 @@ describe.skipIf(!enabled)("the admin panel", () => {
     const id = await panel.publishDraft(boss.db, draft.id, draft.version);
     const again = await admin.rpc("import_case", { data: { ...data, difficulty: "hard" } });
     expect(again.data).toContain("overgeslagen");
+    const live = (await admin.from("puzzles").select("id").not("slug", "is", null).is("retired_at", null)).data!.map((p) => p.id);
     await admin.rpc("retire_missing_cases", { slugs: file("classic/a-1.json").map((c) => c.slug) });
+    await admin.from("puzzles").update({ retired_at: null }).in("id", live.filter((x) => x !== id));
     expect((await panel.getCaseFile(boss.db, { puzzleId: id }))!.state).toBe("live");
   });
 
@@ -168,7 +160,7 @@ describe.skipIf(!enabled)("the admin panel", () => {
 
     const maker = await newUser();
     const mine = await savePrivateCase(maker.db, input);
-    const harmful = async () => { for (let i = 0; i < 3; i++) await reportContent((await newUser()).db, { kind: "case", target: mine.token! }, "offensive", ""); };
+    const harmful = async () => { for (let i = 0; i < 3; i++) await reportContent((await newAccount()).db, { kind: "case", target: mine.token! }, "offensive", ""); };
     await harmful();
     const reader = await newUser();
     expect(await getPrivateCase(reader.db, mine.token!)).toBeNull();

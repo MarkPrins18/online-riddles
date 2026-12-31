@@ -211,7 +211,7 @@ export function CaseEditor({ address }: { address: string }) {
           {draft?.status !== "review" && <Button variant="ghost" disabled={busy} onClick={() => run(async () => { const d = await save(); await setDraftStatus(db, d.id, "review"); if (!newKind) await load(); return "Klaargezet voor beoordeling."; })}>Zet klaar voor beoordeling</Button>}
           {draft?.status === "review" && <Button variant="ghost" disabled={busy} onClick={() => run(async () => { await setDraftStatus(db, draft.id, "writing"); await load(); return "Terug naar de schrijver."; })}>Nog niet goed</Button>}
           <Button disabled={busy || problems.length > 0 || (!dirty && !draft)} onClick={publish}>{file?.live ? "Publiceer wijzigingen" : kind === "weekly" ? "Keur goed" : "Keur goed en publiceer"}</Button>
-          {draft && <Button variant="ghost" disabled={busy} onClick={() => window.confirm("Dit concept weggooien? De versie die live staat blijft.") && run(async () => { await discardDraft(db, draft.id); if (file?.live) await load(); else window.location.hash = "zaken"; return "Concept weggegooid."; })}>Gooi concept weg</Button>}
+          {draft && <Button variant="ghost" disabled={busy} onClick={() => window.confirm("Dit concept weggooien? De versie die live staat blijft.") && run(async () => { await discardDraft(db, draft.id, draft.version); if (file?.live) await load(); else window.location.hash = "zaken"; return "Concept weggegooid."; })}>Gooi concept weg</Button>}
           <span aria-live="polite" className={`text-base font-bold ${error ? "text-danger" : ""}`}>{error ?? message}</span>
         </div>
       </div>

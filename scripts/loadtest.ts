@@ -15,7 +15,9 @@ import type { Client } from "@/lib/supabase/rpc";
  * every single event whether everyone in that room got it, and how long that
  * took.
  *
- *   npm run test:load -- <rooms> <players per room> <questions per case>
+ *   npm run test:load -- <rooms> <players per room> <questions per case> <seconds between questions>
+ *
+ * The default pause is a stress test; 8 or more comes close to real people.
  *
  * Only against a local Supabase (same TEST_SUPABASE_* variables as test:db):
  * it creates users and rooms, and would eat the quota of a real project.
@@ -26,7 +28,7 @@ if (!/^http:\/\/(127\.0\.0\.1|localhost)/.test(url) || !key) {
   console.error("Zet TEST_SUPABASE_URL en TEST_SUPABASE_ANON_KEY op een lokale Supabase.");
   process.exit(1);
 }
-const [ROOMS = 20, PLAYERS = 5, QUESTIONS = 6] = process.argv.slice(2).map(Number);
+const [ROOMS = 20, PLAYERS = 5, QUESTIONS = 6, PAUSE = 0.5] = process.argv.slice(2).map(Number);
 const CASES = 2;
 const LATE_MS = 10_000;
 
@@ -134,7 +136,7 @@ async function playRoom(): Promise<void> {
         await timed("antwoorden", () => answerQuestion(narrator.db, asked.id, i % 2 ? "yes" : "no"));
         await everyoneSees(phones, "antwoord", `antwoord:${asked.id}`, answeredAt);
       }));
-      await wait(200 + Math.random() * 600);
+      await wait(PAUSE * 1000 * (0.4 + Math.random() * 1.2));
     }
     await timed("feit afvinken", () => setFactFound(narrator.db, roomId, 0, true));
     // The narrator taps twice, and it still counts once.
@@ -159,10 +161,10 @@ async function playRoom(): Promise<void> {
 }
 
 async function main() {
-  console.log(`${ROOMS} kamers, ${PLAYERS} spelers per kamer (${ROOMS * PLAYERS} live verbindingen), ${CASES} zaken met ${QUESTIONS} vragen\n`);
+  console.log(`${ROOMS} kamers, ${PLAYERS} spelers per kamer (${ROOMS * PLAYERS} live verbindingen), ${CASES} zaken met ${QUESTIONS} vragen, ${PAUSE} s ertussen\n`);
   const start = performance.now();
   const results = await Promise.allSettled(Array.from({ length: ROOMS }, async (_, i) => {
-    await wait(i * 60); // rooms don't start in the same millisecond
+    await wait(i * Math.max(60, (PAUSE * 1000) / 10)); // rooms don't start in the same millisecond
     await playRoom();
   }));
   const failed = results.filter((r) => r.status === "rejected");

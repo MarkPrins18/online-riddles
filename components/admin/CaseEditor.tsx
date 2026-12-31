@@ -176,6 +176,13 @@ export function CaseEditor({ address }: { address: string }) {
                   : <Button variant="ghost" disabled={busy} onClick={() => state("open", "Heeft nu een eigen pagina.")}>Geef een openbare pagina</Button>
               )}
               {kind === "classic" && file.live?.open === true && <a href={`/nl/cases/${file.live.slug}`} target="_blank" rel="noreferrer" className="text-base font-bold underline underline-offset-4">Bekijk de pagina</a>}
+              <a
+                href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(data, null, 2))}`}
+                download={`${String(data.slug)}.json`}
+                className="text-base font-bold underline underline-offset-4"
+              >
+                Download als bestand
+              </a>
               {kind === "weekly" && <a href="#planning" className="text-base font-bold underline underline-offset-4">Naar de weekplanning</a>}
             </section>
           )}

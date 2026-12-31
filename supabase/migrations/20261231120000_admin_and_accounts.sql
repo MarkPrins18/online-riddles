@@ -716,6 +716,55 @@ select cron.unschedule(jobid) from cron.job where jobname = 'cleanup-deleted-acc
 select cron.schedule('cleanup-deleted-accounts', '41 4 * * *', $$select cleanup_deleted_accounts();$$);
 
 -- ===========================================================================
+-- Older functions and tables, brought up to the same standard
+-- ===========================================================================
+-- Deleting a room, a player or a case makes Postgres look for rows pointing
+-- at it. Without an index every one of those looks is a scan of the whole
+-- table, times every player in every room the hourly cleanup removes.
+create index if not exists questions_player_id_idx on questions (player_id);
+create index if not exists questions_puzzle_id_idx on questions (puzzle_id);
+create index if not exists guesses_player_id_idx on guesses (player_id);
+create index if not exists guesses_puzzle_id_idx on guesses (puzzle_id);
+create index if not exists hints_player_id_idx on hints (player_id);
+create index if not exists hints_puzzle_id_idx on hints (puzzle_id);
+create index if not exists chat_messages_player_id_idx on chat_messages (player_id);
+create index if not exists chat_message_reactions_player_id_idx on chat_message_reactions (player_id);
+create index if not exists case_log_puzzle_id_idx on case_log (puzzle_id);
+create index if not exists case_log_solver_user_id_idx on case_log (solver_user_id);
+create index if not exists case_log_narrator_user_id_idx on case_log (narrator_user_id);
+create index if not exists round_secrets_saboteur_id_idx on round_secrets (saboteur_id);
+create index if not exists round_accusations_voter_id_idx on round_accusations (voter_id);
+create index if not exists round_accusations_target_id_idx on round_accusations (target_id);
+create index if not exists board_items_question_id_idx on board_items (question_id);
+create index if not exists board_items_created_by_idx on board_items (created_by);
+create index if not exists board_connections_from_item_id_idx on board_connections (from_item_id);
+create index if not exists board_connections_to_item_id_idx on board_connections (to_item_id);
+create index if not exists board_connections_created_by_idx on board_connections (created_by);
+create index if not exists rooms_queued_puzzle_id_idx on rooms (queued_puzzle_id);
+create index if not exists room_facts_puzzle_id_idx on room_facts (puzzle_id);
+create index if not exists witness_hands_puzzle_id_idx on witness_hands (puzzle_id);
+create index if not exists witness_votes_puzzle_id_idx on witness_votes (puzzle_id);
+create index if not exists witness_tries_puzzle_id_idx on witness_tries (puzzle_id);
+
+-- A function that runs with the owner's rights must not depend on the search
+-- path of whoever calls it. The ones from schema.sql didn't set it.
+do $$
+declare
+  f regprocedure;
+begin
+  for f in
+    select p.oid from pg_proc p
+    where p.pronamespace = 'public'::regnamespace and p.prosecdef and p.proowner = current_user::regrole
+      and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) setting where setting like 'search_path=%')
+  loop
+    execute format('alter function %s set search_path = public, pg_temp', f);
+  end loop;
+end $$;
+
+-- Only the hourly job needs this one.
+revoke execute on function cleanup_stale_rooms() from public, anon, authenticated;
+
+-- ===========================================================================
 -- Permissions
 -- ===========================================================================
 do $$

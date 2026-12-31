@@ -43,3 +43,7 @@ next-env.d.ts
 .vercel
 .env*
 !.env.example
+
+# Local test database (scripts/db-local.sh)
+/tests/db/stack/supabase/.temp
+/tests/db/stack/supabase/.branches

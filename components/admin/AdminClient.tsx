@@ -116,7 +116,7 @@ function Start({ overview }: { overview: Overview | null }) {
   const todo: Array<[boolean, string, string]> = [
     [overview.openReports > 0, `${overview.openReports} ${overview.openReports === 1 ? "open melding" : "open meldingen"}`, "#meldingen"],
     [overview.inReview > 0, `${overview.inReview} ${overview.inReview === 1 ? "zaak wacht" : "zaken wachten"} op beoordeling`, "#zaken/draft"],
-    [low, `Nog ${overview.weeklyAhead} weekzaken op voorraad`, "#planning"],
+    [low, `Nog ${overview.weeklyAhead} ${overview.weeklyAhead === 1 ? "weekzaak" : "weekzaken"} op voorraad`, "#planning"],
   ];
   const open = todo.filter(([needed]) => needed);
   return (
@@ -132,8 +132,8 @@ function Start({ overview }: { overview: Overview | null }) {
         )}
         <p className="mt-5 text-base text-text-secondary">
           {overview.live} zaken staan live. {overview.weeklyUntil ? `De weekzaken zijn gevuld tot en met ${dayLabel(overview.weeklyUntil)}.` : "Er zijn nog geen weekzaken gepland."}
-          {overview.weeklyUnplanned > 0 && ` ${overview.weeklyUnplanned} weekzaken hebben nog geen datum.`}
-          {overview.drafts > 0 && ` ${overview.drafts} concepten zijn nog in de maak.`}
+          {overview.weeklyUnplanned > 0 && ` ${overview.weeklyUnplanned} ${overview.weeklyUnplanned === 1 ? "weekzaak heeft" : "weekzaken hebben"} nog geen datum.`}
+          {overview.drafts > 0 && ` ${overview.drafts} ${overview.drafts === 1 ? "concept is" : "concepten zijn"} nog in de maak.`}
         </p>
       </section>
       <section className="rounded-[10px] border-2 border-border bg-bg-secondary p-6">

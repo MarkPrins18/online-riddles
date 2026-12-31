@@ -24,6 +24,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 | `/room/[code]` | Lobby, game, reveal and results. Classic (one Narrator) and Witnesses (experimental). |
 | `/cases`, `/cases/[slug]` | Public cases to tell with one phone. The solution is only fetched when you become the Narrator. |
 | `/weekly` | Case of the Week: solo, fixed questions and answers, with an archive. |
+| `/admin` | For whoever runs the site (Dutch only): cases, weekly planning, reports. |
 | `/create`, `/private/[token]` | Your own cases, only reachable through a secret link. |
 
 ## Database
@@ -35,25 +36,30 @@ again safely.
 2. `supabase/migrations/*.sql`: in order of their file name
 3. `supabase/content/cases.sql`: the official cases (generated, see below)
 
-When updating a live site: make a backup, run the new migration and
-`cases.sql`, and deploy the app right after. Rooms that are already playing keep
-working on the old version until then.
+Updating a live site, and going back: [`docs/UITROL.md`](docs/UITROL.md)
+(Dutch). In short: database first, then the app.
 
 ## Official cases
 
-The cases live as JSON in `content/cases/`. The database is filled from there,
-so edit them here and not in Supabase. The quality bar, the file format and the
-review steps are in [`content/README.md`](content/README.md).
+The cases start as JSON in `content/cases/`, and the database is filled from
+there. From then on there are two ways to change one:
+
+- in `/admin`: draft, review, publish. A case that was ever published from the
+  panel belongs to the panel: `cases.sql` skips it from then on.
+- in the files, for a whole batch at once. Both ways go through the same check.
+
+The quality bar, the file format and the review steps are in
+[`content/README.md`](content/README.md).
 
 ```bash
 npm run cases:check   # checks every case and prints an overview
 npm run cases:build   # writes supabase/content/cases.sql
 ```
 
-The Case of the Week publishes itself on its `publishOn` date. Case feedback
-from players is in the table `case_reports`; three separate reports for
-something harmful take a player-made case offline until an admin clears
-`puzzles.suspended_at`.
+The Case of the Week publishes itself on its Monday; `/admin` shows how many are
+left and warns below four. Players can report cases, packs, chat messages and
+names. Three separate reports for something harmful take a player-made case
+offline until an admin decides.
 
 ## Numbers
 
@@ -64,12 +70,16 @@ solved, second evenings, shares, ...). Only counts: no players, rooms or devices
 
 ```bash
 npm test              # unit and component tests
-npm run test:db       # rules, access and races, against a local Supabase
+npm run db:local      # a complete throwaway database (needs Docker and psql)
+npm run test:db       # rules, access and races, against that database
+npm run test:load -- 50 5 8 8   # 50 rooms of 5 people at a human pace
 ```
 
-`test:db` creates and retires cases, so it only runs against localhost. It needs
-`TEST_SUPABASE_URL`, `TEST_SUPABASE_ANON_KEY` and `TEST_SUPABASE_SERVICE_KEY`
-(all three are printed by `supabase start`).
+`test:db` and `test:load` only run against localhost. They need
+`TEST_SUPABASE_URL`, `TEST_SUPABASE_ANON_KEY` and `TEST_SUPABASE_SERVICE_KEY`;
+`db:local` prints them and writes them to `tests/db/stack/.env`. `test:db`
+takes the official cases offline as one of its tests, so load
+`supabase/content/cases.sql` again if you want to play on that database.
 
 ## Older import tools (story packs)
 

@@ -16,6 +16,7 @@
     "cases:check": "tsx scripts/cases.ts check",
     "cases:build": "tsx scripts/cases.ts build",
     "test:db": "vitest run tests/db --no-file-parallelism",
+    "db:local": "bash scripts/db-local.sh",
     "test:load": "tsx scripts/loadtest.ts"
   },
   "dependencies": {

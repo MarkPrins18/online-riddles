@@ -14,11 +14,13 @@ import { VoteButtons } from "@/components/community/VoteButtons";
 export function SolutionReveal({
   supabase,
   puzzle,
-  solverName,
+  solved,
+  subtitle,
 }: {
   supabase: SupabaseClient<Database>;
   puzzle: Puzzle;
-  solverName?: string;
+  solved: boolean;
+  subtitle: string;
 }) {
   // puzzle_votes/puzzle_vote_totals don't distinguish official from
   // community puzzles — this works for either, and now doubles as a
@@ -42,30 +44,30 @@ export function SolutionReveal({
       setVoteState({ score: totals.get(puzzle.id)?.score ?? 0, myVote });
     }
 
-    load();
+    load().catch(() => {
+      // Rating is a bonus; the solution doesn't depend on it.
+    });
     return () => {
       cancelled = true;
     };
   }, [supabase, puzzle.id]);
 
   return (
-    <RevealCard
-      label={t("caseClosed")}
-      title={puzzle.title}
-      subtitle={solverName ? t("solvedBy", { name: solverName }) : t("nobodySolved")}
-    >
-      {/* Slammed onto the file once the redaction bar has lifted (delay is
-          in .big-stamp). Decorative: the subtitle already says who solved it. */}
+    <RevealCard label={t("caseClosed")} title={puzzle.title} subtitle={subtitle}>
+      {/* In the flow above the text instead of on top of the title: on a
+          phone it used to cover the words it was celebrating. Decorative,
+          the subtitle already says how the case ended. */}
       <span
         aria-hidden="true"
-        className={`big-stamp text-[30px] sm:text-[44px] ${solverName ? "text-paper" : "text-danger"}`}
-        style={{ left: "calc(100% - 140px)", top: "62px" }}
+        className={`answer-stamp mb-5 inline-block rounded-lg border-4 border-current px-3 py-0.5 font-display text-3xl uppercase tracking-[0.06em] [--stamp-rotate:-4deg] ${
+          solved ? "text-paper" : "text-danger"
+        }`}
       >
-        {solverName ? t("stampSolved") : t("stampUnsolved")}
+        {solved ? t("stampSolved") : t("stampUnsolved")}
       </span>
-      <p className="text-lg leading-relaxed text-text-primary/90">{puzzle.solution}</p>
+      <p className="text-lg leading-relaxed text-text-primary/90 sm:text-xl">{puzzle.solution}</p>
       {voteState && (
-        <div className="mt-5 flex flex-col gap-3 border-t-2 border-dashed border-[#3a3a3a] pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-dashed border-[#3a3a3a] pt-4">
           <p className="text-base font-bold text-text-primary">{t("ratePrompt")}</p>
           <VoteButtons puzzleId={puzzle.id} score={voteState.score} myVote={voteState.myVote} />
         </div>

@@ -1,0 +1,762 @@
+[
+  {
+    "slug": "applaus-voor-tom",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Applaus voor Tom",
+      "scenario": "Tom is vierendertig. Als hij thuis van de wc komt, wordt er voor hem geklapt en gejuicht. Als hij geluk heeft, krijgt hij ook een sticker. Gisteren gebeurde het midden in een restaurant. Zijn vrouw moest vreselijk lachen. Tom werd knalrood.",
+      "solution": "Toms dochter van twee wordt zindelijk. Elke keer als zij op het potje is geweest, klappen papa en mama en mag ze een sticker plakken. Zij denkt nu dat het zo hoort. Dus als papa naar de wc is geweest, klapt zij net zo hard voor hem. Ook in een restaurant.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Degene die klapt is een klein kind"
+        },
+        {
+          "kind": "core",
+          "text": "Dat kind leert zelf op het potje of de wc te gaan"
+        },
+        {
+          "kind": "core",
+          "text": "Ze doet na wat haar ouders bij haar doen"
+        },
+        {
+          "kind": "detail",
+          "text": "De stickers komen van haar eigen stickervel"
+        }
+      ],
+      "hints": [
+        "Er is niets mis met Tom.",
+        "Vraag eens wie er klapt.",
+        "Voor wie is het wél heel knap om naar de wc te gaan?"
+      ]
+    },
+    "en": {
+      "title": "A Round of Applause for Tom",
+      "scenario": "Tom is thirty-four. When he comes out of the toilet at home, he gets clapping and cheering. If he's lucky, he gets a sticker too. Yesterday it happened in the middle of a restaurant. His wife couldn't stop laughing. Tom went bright red.",
+      "solution": "Tom's two-year-old daughter is being potty trained. Every time she uses the potty, Mum and Dad clap and she gets a sticker. By now she thinks that's simply how it works. So when Daddy has been to the toilet, she claps just as hard for him. Restaurants included.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The person clapping is a small child"
+        },
+        {
+          "kind": "core",
+          "text": "That child is being potty trained"
+        },
+        {
+          "kind": "core",
+          "text": "She is copying what her parents do for her"
+        },
+        {
+          "kind": "detail",
+          "text": "The stickers come from her own sticker sheet"
+        }
+      ],
+      "hints": [
+        "There is nothing wrong with Tom.",
+        "Try asking who is clapping.",
+        "For whom is going to the toilet a real achievement?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het applaus is geen grap van een volwassene, maar de serieuze beloning van een peuter.",
+      "clue": "De sticker.",
+      "alternative": "Een pesterij of weddenschap van zijn vrouw. Dan past de sticker slechter. Ouders raden dit snel; daarom kort en makkelijk."
+    }
+  },
+  {
+    "slug": "jas-van-noah",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "De jas van Noah",
+      "scenario": "Het vriest. Noah (13) gaat elke ochtend de deur uit in een dikke, warme jas. Elke middag komt hij in diezelfde jas weer thuis. Toch heeft op school nog nooit iemand die jas gezien. Zijn moeder snapt maar één ding niet: waar komen die blaadjes in de capuchon vandaan?",
+      "solution": "Noah vindt de jas vreselijk, maar zijn moeder staat erop dat hij hem draagt. Zodra hij de hoek om is, trekt hij hem uit en propt hem in een heg. Dan fietst hij rillend naar school. Op de terugweg haalt hij de jas weer op en komt hij netjes ingepakt thuis.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Noah draagt de jas alleen als zijn moeder het ziet"
+        },
+        {
+          "kind": "core",
+          "text": "Hij vindt de jas niet mooi of schaamt zich ervoor"
+        },
+        {
+          "kind": "core",
+          "text": "Onderweg verstopt hij de jas"
+        },
+        {
+          "kind": "detail",
+          "text": "De jas ligt de hele dag in een heg"
+        }
+      ],
+      "hints": [
+        "De jas komt nooit op school aan.",
+        "Wat denken jongens van dertien over een jas die hun moeder heeft uitgezocht?",
+        "Waar haalt een jas blaadjes vandaan?"
+      ]
+    },
+    "en": {
+      "title": "Noah's Coat",
+      "scenario": "It's freezing. Every morning Noah (13) leaves the house in a thick, warm coat. Every afternoon he comes home in that same coat. Yet nobody at school has ever seen it. There is only one thing his mother can't work out: where do those leaves in the hood come from?",
+      "solution": "Noah hates the coat, but his mother insists he wears it. As soon as he's round the corner, he takes it off and stuffs it into a hedge. Then he cycles to school, shivering. On the way back he picks it up again and arrives home nicely wrapped up.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Noah only wears the coat when his mother can see him"
+        },
+        {
+          "kind": "core",
+          "text": "He dislikes the coat or is embarrassed by it"
+        },
+        {
+          "kind": "core",
+          "text": "He hides it along the way"
+        },
+        {
+          "kind": "detail",
+          "text": "The coat spends the day in a hedge"
+        }
+      ],
+      "hints": [
+        "The coat never reaches school.",
+        "How does a thirteen-year-old feel about a coat his mother picked out?",
+        "Where would a coat pick up leaves?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De jas wordt niet tegen de kou gedragen, maar voor zijn moeder.",
+      "clue": "De blaadjes in de capuchon.",
+      "alternative": "Noah spijbelt en is nooit op school. Slim, maar er staat dat niemand de jas heeft gezien, niet Noah. De Verteller kan direct zeggen dat hij gewoon op school is."
+    }
+  },
+  {
+    "slug": "papa-had-het-beloofd",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Papa had het beloofd",
+      "scenario": "Mees (6) zit met oma in het voetbalstadion. Papa heeft beloofd dat hij er ook is. De hele wedstrijd zoekt Mees de tribunes af. Geen papa. Gelukkig krijgt hij in de rust een knuffel van de grote leeuw van de club. 's Avonds komt papa thuis, kletsnat van het zweet. 'Ik was er echt,' zegt hij.",
+      "solution": "Papa zat in het leeuwenpak. Hij was die middag de mascotte van de club. In de rust liep hij speciaal naar de tribune om Mees een dikke knuffel te geven. Mees had dus wel degelijk zijn vader gezien, alleen zag hij de leeuw. In zo'n pak is het bloedheet, vandaar het zweet.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Papa was de mascotte"
+        },
+        {
+          "kind": "core",
+          "text": "Mees kreeg de knuffel van zijn eigen vader"
+        },
+        {
+          "kind": "detail",
+          "text": "Het is heel warm in zo'n pak"
+        }
+      ],
+      "hints": [
+        "Papa spreekt de waarheid.",
+        "Mees keek alleen naar de mensen op de tribune.",
+        "Waarvan zou je bij een voetbalwedstrijd gaan zweten, als je niet voetbalt?"
+      ]
+    },
+    "en": {
+      "title": "Daddy Promised",
+      "scenario": "Miles (6) is at the football stadium with his grandma. Daddy has promised he'll be there too. All through the match Miles searches the stands. No Daddy. Luckily, at half-time he gets a hug from the club's big lion. That evening Daddy comes home drenched in sweat. 'I really was there,' he says.",
+      "solution": "Daddy was inside the lion suit. He was the club mascot that afternoon. At half-time he walked over to the stands especially to give Miles a big hug. So Miles did see his father, only he saw a lion. It gets boiling hot in a suit like that, hence the sweat.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Daddy was the mascot"
+        },
+        {
+          "kind": "core",
+          "text": "The hug Miles got was from his own father"
+        },
+        {
+          "kind": "detail",
+          "text": "It is very hot inside a suit like that"
+        }
+      ],
+      "hints": [
+        "Daddy is telling the truth.",
+        "Miles only looked at the people in the stands.",
+        "What could make you sweat at a football match if you're not playing?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Hij miste zijn vader niet, hij kreeg een knuffel van hem.",
+      "clue": "De knuffel van de leeuw, en papa die nat van het zweet thuiskomt.",
+      "alternative": "Papa was een speler of de scheidsrechter. Verklaart het zweet, maar Mees kijkt de hele wedstrijd en zou hem herkennen. Volwassenen zijn er snel uit; bedoeld om met kinderen te spelen."
+    }
+  },
+  {
+    "slug": "beste-verstopper",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "De beste verstopper",
+      "scenario": "Op zondagmiddag stelt vader vaak zelf voor om verstoppertje te spelen. Zoeken wil hij nooit, verstoppen altijd. Hij is er steengoed in: het duurt minstens een uur voor zijn drie kinderen hem vinden. Dan komt hij opgewekt tevoorschijn, met een rare streep over zijn wang.",
+      "solution": "Vader doet een dutje. Met drie kinderen in huis komt hij daar nooit aan toe, behalve als het zijn taak is om stil te liggen waar niemand hem vindt. Dus neemt hij een kussen mee naar zijn schuilplek. De streep op zijn wang is de afdruk van dat kussen.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Vader slaapt op zijn schuilplek"
+        },
+        {
+          "kind": "core",
+          "text": "Het spel is voor hem een manier om rust te krijgen"
+        },
+        {
+          "kind": "detail",
+          "text": "De streep op zijn wang komt van het kussen"
+        }
+      ],
+      "hints": [
+        "Vader wil niet per se winnen.",
+        "Wat doet hij dat hele uur?",
+        "Wanneer krijg je een streep over je wang?"
+      ]
+    },
+    "en": {
+      "title": "The Champion Hider",
+      "scenario": "On Sunday afternoons it's often Dad who suggests a game of hide-and-seek. He never wants to seek, always to hide. He's brilliant at it: his three children need at least an hour to find him. Then out he comes, in excellent spirits, with a strange line across his cheek.",
+      "solution": "Dad is taking a nap. With three children in the house he never gets the chance, except when it's his job to lie still where nobody can find him. So he takes a pillow to his hiding place. The line on his cheek is the crease from that pillow.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Dad sleeps in his hiding place"
+        },
+        {
+          "kind": "core",
+          "text": "The game is his way of getting some peace"
+        },
+        {
+          "kind": "detail",
+          "text": "The line on his cheek comes from the pillow"
+        }
+      ],
+      "hints": [
+        "Winning isn't really what Dad is after.",
+        "What is he doing for that whole hour?",
+        "When do you get a line across your cheek?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Hij speelt niet mee voor het spel, maar voor het slaapje.",
+      "clue": "De streep over zijn wang en zijn goede humeur daarna.",
+      "alternative": "Hij verstopt zich buiten of gaat stiekem iets doen. De afdruk op zijn wang past dan niet."
+    }
+  },
+  {
+    "slug": "ijs-als-avondeten",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "IJs als avondeten",
+      "scenario": "Een doodgewone dinsdagavond. In de hele straat krijgen kinderen ijs als avondeten. Ze mogen zo veel opscheppen als ze willen, graag zelfs. Op elke tafel branden kaarsjes, maar er is niemand jarig. 'Nog een bolletje?' vraagt een moeder. 'Schiet wel een beetje op.'",
+      "solution": "De stroom is uitgevallen, al urenlang. Daarom branden overal kaarsen: het licht doet het niet. De vriezers doen het ook niet, dus al het ijs begint te smelten. Weggooien is zonde. En koken op een elektrisch fornuis kan toch niet. Dus eet de hele straat ijs.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De stroom is uitgevallen"
+        },
+        {
+          "kind": "core",
+          "text": "Het ijs in de vriezer smelt en moet op"
+        },
+        {
+          "kind": "core",
+          "text": "De kaarsen zijn er voor het licht"
+        },
+        {
+          "kind": "detail",
+          "text": "Koken kan ook niet"
+        }
+      ],
+      "hints": [
+        "Er wordt niets gevierd.",
+        "Waarom moeten ze opschieten?",
+        "Waar gebruik je kaarsen nog meer voor, behalve voor de gezelligheid?"
+      ]
+    },
+    "en": {
+      "title": "Ice Cream for Dinner",
+      "scenario": "An ordinary Tuesday evening. All along the street, children are being given ice cream for dinner. They can have as much as they like; in fact, please do. There are candles burning on every table, but it's nobody's birthday. 'Another scoop?' asks one mother. 'Do hurry up, though.'",
+      "solution": "The power has been out for hours. That's why there are candles everywhere: the lights don't work. Neither do the freezers, so all the ice cream is starting to melt. It would be a shame to throw it away. And you can't cook on an electric stove anyway. So the whole street is eating ice cream.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "There is a power cut"
+        },
+        {
+          "kind": "core",
+          "text": "The ice cream in the freezer is melting and has to be eaten"
+        },
+        {
+          "kind": "core",
+          "text": "The candles are there for light"
+        },
+        {
+          "kind": "detail",
+          "text": "They can't cook either"
+        }
+      ],
+      "hints": [
+        "Nobody is celebrating anything.",
+        "Why do they need to hurry?",
+        "What else are candles for, besides making things cosy?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De kaarsjes zijn geen feestverlichting maar noodverlichting.",
+      "clue": "Kaarsen op elke tafel zonder jarige, en het moet een beetje snel.",
+      "alternative": "Een ijswagen heeft zijn voorraad uitgedeeld. Verklaart het ijs in de hele straat, maar niet de kaarsen."
+    }
+  },
+  {
+    "slug": "straatmuzikanten",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 7,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "De straatmuzikanten",
+      "scenario": "Lotte en Bo (9) spelen blokfluit naast een vol terras. Ze kennen één liedje. De eerste zaterdag hebben ze veertig euro, nog voor het liedje uit is. Daarna oefenen ze de hele week tot het echt mooi klinkt. De zaterdag erop staan ze er weer. Ze verdienen bijna niets.",
+      "solution": "De eerste keer klonk het zo vals dat de mensen op het terras het niet meer uithielden. Ze gaven de meisjes geld, met de vriendelijke vraag of ze ergens anders wilden gaan spelen. Een week later klonk het prima. Niemand had er last van, dus niemand betaalde om het te laten stoppen.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De eerste keer speelden ze heel vals"
+        },
+        {
+          "kind": "core",
+          "text": "Mensen betaalden om ze te laten stoppen of weggaan"
+        },
+        {
+          "kind": "detail",
+          "text": "Na het oefenen stoorde het niemand meer"
+        }
+      ],
+      "hints": [
+        "Het publiek was de tweede keer niet gieriger.",
+        "Hoe klonk het die eerste zaterdag?",
+        "Waar hoopten de mensen op toen ze geld gaven?"
+      ]
+    },
+    "en": {
+      "title": "The Street Musicians",
+      "scenario": "Lottie and Bo (9) are playing the recorder next to a crowded café terrace. They know one tune. On the first Saturday they have forty euros before the tune is even finished. Then they practise all week until it sounds really nice. The next Saturday they're back. They earn almost nothing.",
+      "solution": "The first time, it sounded so awful that the people on the terrace couldn't bear it. They gave the girls money and kindly asked if they would go and play somewhere else. A week later it sounded fine. It didn't bother anyone, so nobody paid to make it stop.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The first time they played terribly"
+        },
+        {
+          "kind": "core",
+          "text": "People paid them to stop or go away"
+        },
+        {
+          "kind": "detail",
+          "text": "After practising, they no longer bothered anyone"
+        }
+      ],
+      "hints": [
+        "The audience wasn't any meaner the second time.",
+        "What did it sound like on that first Saturday?",
+        "What were people hoping for when they gave money?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het geld was geen beloning, maar een afkoopsom.",
+      "clue": "Het geld komt al voordat het liedje uit is, en hoe beter ze spelen, hoe minder ze krijgen.",
+      "alternative": "De eerste keer vonden mensen het schattig. Dan betaal je na het liedje, niet halverwege."
+    }
+  },
+  {
+    "slug": "hoe-dikker-hoe-beter",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Hoe dikker, hoe beter",
+      "scenario": "Het is juni. Zoë (7) loopt de bibliotheek in. Naar de titels kijkt ze niet. Ze tilt de boeken op, voelt hoe zwaar ze zijn en neemt de drie dikste mee. Een ervan gaat over belastingen. Drie weken later brengt ze alles terug. De boeken ruiken dan een beetje naar buiten.",
+      "solution": "Zoë droogt bloemen. Ze legt klaprozen en madeliefjes tussen velletjes papier en stapelt er de zwaarste boeken bovenop die ze kan vinden. Waar die boeken over gaan, maakt haar niets uit. Na een paar weken zijn de bloemen plat en droog, en plakt ze ze in haar schrift.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Zoë leest de boeken niet"
+        },
+        {
+          "kind": "core",
+          "text": "Ze gebruikt de boeken als gewicht"
+        },
+        {
+          "kind": "core",
+          "text": "Ze droogt of perst er bloemen mee"
+        },
+        {
+          "kind": "detail",
+          "text": "De bloemen gaan daarna in een schrift"
+        }
+      ],
+      "hints": [
+        "Wat er in de boeken staat, is niet belangrijk.",
+        "Waarom wil ze juist zware boeken?",
+        "Denk aan de maand, en aan die geur."
+      ]
+    },
+    "en": {
+      "title": "The Thicker the Better",
+      "scenario": "It's June. Zoe (7) walks into the library. She doesn't look at the titles. She picks books up, feels how heavy they are, and takes the three thickest. One of them is about taxes. Three weeks later she brings them all back, smelling faintly of the outdoors.",
+      "solution": "Zoe is pressing flowers. She lays poppies and daisies between sheets of paper and piles the heaviest books she can find on top. What the books are about makes no difference to her. After a few weeks the flowers are flat and dry, and she sticks them in her notebook.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Zoe doesn't read the books"
+        },
+        {
+          "kind": "core",
+          "text": "She uses the books as weights"
+        },
+        {
+          "kind": "core",
+          "text": "She presses or dries flowers with them"
+        },
+        {
+          "kind": "detail",
+          "text": "The flowers end up in a notebook"
+        }
+      ],
+      "hints": [
+        "What's written in the books doesn't matter.",
+        "Why does she want heavy ones?",
+        "Think about the month, and that smell."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Boeken zijn hier geen leesvoer maar een gewicht.",
+      "clue": "Ze voelt hoe zwaar ze zijn, het is juni en de boeken ruiken naar buiten.",
+      "alternative": "Ze gaat erop staan of zitten om ergens bij te kunnen. Goede gok, maar dan telt de dikte en niet het gewicht, en verklaart de geur niets."
+    }
+  },
+  {
+    "slug": "tafelmanieren",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Tafelmanieren",
+      "scenario": "Bij de familie De Groot gaat het er aan tafel levendig aan toe. Iedereen vertelt en iedereen valt elkaar in de rede. Praten met een volle mond mag gewoon. Praten met volle handen, dat gaat niet. En als iemand voor de grap het licht uitdoet, valt elk gesprek meteen stil.",
+      "solution": "De familie De Groot spreekt gebarentaal. Moeder en twee van de kinderen zijn doof, dus aan tafel praat iedereen met zijn handen. Een volle mond is dan geen enkel probleem. Maar met een mes en vork in je handen zeg je weinig. En in het donker kan niemand zien wat je vertelt.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De familie praat in gebarentaal"
+        },
+        {
+          "kind": "core",
+          "text": "Een of meer gezinsleden zijn doof of slechthorend"
+        },
+        {
+          "kind": "detail",
+          "text": "In het donker kun je elkaars gebaren niet zien"
+        }
+      ],
+      "hints": [
+        "Het zijn geen strenge regels. Het kan gewoon niet anders.",
+        "Waar heb je bij het praten licht voor nodig?",
+        "Wat doen hun handen tijdens het praten?"
+      ]
+    },
+    "en": {
+      "title": "Table Manners",
+      "scenario": "Dinner at the Greens' is a lively affair. Everyone has a story and everyone keeps interrupting. Talking with your mouth full is perfectly fine. Talking with your hands full just doesn't work. And if someone turns off the light as a joke, every conversation stops at once.",
+      "solution": "The Greens use sign language. Mum and two of the children are deaf, so at the table everybody talks with their hands. A full mouth is no problem at all. But with a knife and fork in your hands, you can't say much. And in the dark, nobody can see what you're telling them.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The family talks in sign language"
+        },
+        {
+          "kind": "core",
+          "text": "One or more of them are deaf or hard of hearing"
+        },
+        {
+          "kind": "detail",
+          "text": "In the dark you can't see each other's signs"
+        }
+      ],
+      "hints": [
+        "These aren't strict rules. It simply can't be done any other way.",
+        "Why would you need light to talk?",
+        "What are their hands doing while they talk?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het gesprek waar je geluid bij denkt, is stil.",
+      "clue": "Volle handen en het donker maken praten onmogelijk; een volle mond niet.",
+      "alternative": "Het is een gezelschapsspel of een huisregel. Dan zou niet elk gesprek vanzelf stilvallen in het donker. Het woord 'praten' is eerlijk: gebarentaal is praten."
+    }
+  },
+  {
+    "slug": "vrienden-op-de-camping",
+    "theme": "Absurd",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Met handen en voeten",
+      "scenario": "Op een Franse camping worden twee jongens dikke vrienden. Praten gaat moeizaam: met handen en voeten en een paar woordjes schoolfrans. Zo gaat het een week lang. Op de laatste dag stoot de een keihard zijn teen en gilt het uit. De ander staart hem aan. Dan liggen ze allebei dubbel.",
+      "solution": "De jongens komen uit hetzelfde land en spreken gewoon dezelfde taal. Op de eerste dag dacht de een dat de ander Frans was, en andersom. Dus deden ze allebei vreselijk hun best. Pas bij die gestoten teen riep een van de twee iets in zijn eigen taal. En dat verstond de ander uitstekend.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Ze spreken allebei dezelfde taal"
+        },
+        {
+          "kind": "core",
+          "text": "Ze dachten van elkaar dat de ander die taal niet sprak"
+        },
+        {
+          "kind": "core",
+          "text": "Door de gestoten teen riep een van hen iets in zijn eigen taal"
+        },
+        {
+          "kind": "detail",
+          "text": "Geen van beiden is Frans"
+        }
+      ],
+      "hints": [
+        "Het gaat niet om de teen, maar om wat de jongen riep.",
+        "In welke taal roep je iets als je pijn hebt?",
+        "Wat hadden ze elkaar op de eerste dag beter kunnen vragen?"
+      ]
+    },
+    "en": {
+      "title": "Lost for Words",
+      "scenario": "On a campsite in France, two boys become the best of friends. Talking is hard work: lots of waving and pointing, plus a few words of school French. It goes on like that for a week. On the last day one of them stubs his toe, hard, and yells. The other stares at him. Then they both collapse laughing.",
+      "solution": "The boys come from the same country and speak the same language. On the first day each of them assumed the other was French, so they both tried terribly hard. Only when one of them stubbed his toe did he shout something in his own language. And the other understood it perfectly.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "They both speak the same language"
+        },
+        {
+          "kind": "core",
+          "text": "Each thought the other didn't speak it"
+        },
+        {
+          "kind": "core",
+          "text": "The stubbed toe made one of them shout in his own language"
+        },
+        {
+          "kind": "detail",
+          "text": "Neither of them is French"
+        }
+      ],
+      "hints": [
+        "It's not about the toe, but about what the boy yelled.",
+        "Which language do you shout in when something hurts?",
+        "What should they have asked each other on day one?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De taalbarrière waar ze zo hard aan werkten, bestond niet.",
+      "clue": "De een gilt het uit van de pijn, en juist daarop reageert de ander.",
+      "alternative": "De een riep iets dat grappig klonk in de taal van de ander. Verklaart het lachen van de een, niet dat ze allebei omvallen. Reken elke gedeelde taal goed."
+    }
+  },
+  {
+    "slug": "twee-keer-rinkelen",
+    "theme": "Mysterie",
+    "difficulty": "hard",
+    "mood": "mild",
+    "minutes": 12,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Afblijven!",
+      "scenario": "Het is 1965. Op vrijdagavond rinkelt bij de familie Smit de telefoon. Twee keer, dan houdt hij op. Moeder glimlacht en zet de aardappels op. Als een van de kinderen wil opnemen, roept ze: 'Afblijven!' Ze weet wie het is, en ze vindt het fijn dat hij belt.",
+      "solution": "Vader werkt de hele week ver weg. Voor hij op vrijdag in de trein stapt, belt hij vanuit een telefooncel. Twee keer rinkelen betekent: ik kom eraan. Dan hangt hij op en krijgt hij zijn muntje terug. Een gesprek kost geld, maar bellen zonder dat er iemand opneemt is gratis. En de aardappels zijn precies op tijd klaar.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Vader belt om te laten weten dat hij onderweg is"
+        },
+        {
+          "kind": "core",
+          "text": "Twee keer rinkelen is een afgesproken teken"
+        },
+        {
+          "kind": "core",
+          "text": "Als niemand opneemt, kost het niets"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij belt vanuit een telefooncel"
+        }
+      ],
+      "hints": [
+        "De beller hangt zelf op, en dat is de bedoeling.",
+        "Moeder weet na twee keer rinkelen genoeg. Waarom begint ze dan met koken?",
+        "Wat gebeurt er pas als iemand de telefoon opneemt?"
+      ]
+    },
+    "en": {
+      "title": "Don't Touch It!",
+      "scenario": "It's 1965. On Friday evening the telephone rings at the Smiths' house. Twice, and then it stops. Mum smiles and puts the potatoes on. When one of the children reaches for the phone, she shouts: 'Don't touch it!' She knows who it is, and she's glad he's calling.",
+      "solution": "Dad works far away all week. On Fridays, before he gets on the train, he calls from a phone box. Two rings mean: I'm on my way. Then he hangs up and gets his coin back. A conversation costs money, but a call nobody answers is free. And the potatoes are ready just in time.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Dad calls to let them know he's on his way"
+        },
+        {
+          "kind": "core",
+          "text": "Two rings are an agreed signal"
+        },
+        {
+          "kind": "core",
+          "text": "If nobody answers, it costs nothing"
+        },
+        {
+          "kind": "detail",
+          "text": "He calls from a phone box"
+        }
+      ],
+      "hints": [
+        "The caller hangs up himself, and that's the plan.",
+        "Two rings tell Mum all she needs to know. Why does she start cooking?",
+        "What only happens once somebody picks up the phone?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het telefoontje is juist geslaagd als niemand opneemt.",
+      "clue": "Het jaartal, het 'afblijven' en de aardappels die meteen opgaan.",
+      "alternative": "Een geheime minnaar. Dan zou ze niet glimlachend aardappels opzetten waar de kinderen bij zijn. Jonge spelers kennen telefooncellen en gesprekskosten minder goed; daarom moeilijk."
+    }
+  },
+  {
+    "slug": "heel-de-flat-leest-mee",
+    "theme": "Absurd",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 15,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "De hele flat leest mee",
+      "scenario": "In een flat dreunt weer eens harde muziek. Joost weet niet van wie. Hij belt nergens aan, hangt niets op en blijft gewoon op de bank zitten. Toch kan even later de hele flat lezen dat hij wil slapen. Een straat verder kan niemand het lezen. Dan verschijnt er: 'Sorry, buur!' Het wordt stil.",
+      "solution": "Joost veranderde de naam van zijn wifi in 'Muziek uit, ik wil slapen'. Wie in de flat zijn wifi opzoekt, ziet in het lijstje alle netwerken uit de buurt, dus ook dat van Joost. De luidruchtige buur zag het staan, zette de muziek uit en noemde zijn eigen netwerk 'Sorry, buur!'",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Joost zette zijn boodschap in de naam van zijn wifi"
+        },
+        {
+          "kind": "core",
+          "text": "Buren zien die naam in de lijst met netwerken op hun telefoon"
+        },
+        {
+          "kind": "core",
+          "text": "De buur antwoordde op dezelfde manier"
+        },
+        {
+          "kind": "detail",
+          "text": "Verder dan de flat komt het signaal niet"
+        }
+      ],
+      "hints": [
+        "Niemand hoeft uit het raam te kijken.",
+        "Waarom houdt het op zodra je een straat verder bent?",
+        "Bijna elke woning in de flat zendt iets uit, en dat heeft een naam."
+      ]
+    },
+    "en": {
+      "title": "The Whole Building Can Read It",
+      "scenario": "Loud music is booming through a block of flats again. Joe has no idea whose it is. He rings no doorbells, puts up no notes and simply stays on his sofa. Yet soon the whole building can read that he wants to sleep. One street away, nobody can. Then a reply appears: 'Sorry, neighbour!' All goes quiet.",
+      "solution": "Joe changed the name of his wifi to 'Music off, I want to sleep'. Anyone in the building who looks for a wifi connection sees a list of all the networks nearby, including Joe's. The noisy neighbour spotted it, turned the music off and renamed his own network 'Sorry, neighbour!'",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Joe put his message in the name of his wifi"
+        },
+        {
+          "kind": "core",
+          "text": "Neighbours see that name in the list of networks on their phones"
+        },
+        {
+          "kind": "core",
+          "text": "The neighbour answered in the same way"
+        },
+        {
+          "kind": "detail",
+          "text": "The signal doesn't reach beyond the building"
+        }
+      ],
+      "hints": [
+        "Nobody needs to look out of the window.",
+        "Why does it stop working one street away?",
+        "Almost every flat in the building is broadcasting something, and it has a name."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Een bericht aan een onbekende, zonder adres, via de naam van zijn wifi.",
+      "clue": "Hij blijft op de bank, de hele flat kan het lezen, een straat verder niemand.",
+      "alternative": "Een buurtapp of appgroep. Die werkt ook een straat verder. Een geprojecteerde tekst op de muur zou je van buiten zien. Wifi-namen als grap zijn bekend van internet; dit verhaal is eigen."
+    }
+  }
+]

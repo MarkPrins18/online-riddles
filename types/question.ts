@@ -22,4 +22,7 @@ export type Question = {
   lie_confirmed: boolean;
   /** Snippers "Fluistervraag": hidden from everyone but asker and target until the reveal. */
   is_whisper: boolean;
+  /** The first answer, if the narrator corrected it afterwards. */
+  corrected_from: QuestionAnswer | null;
+  corrected_at: string | null;
 };

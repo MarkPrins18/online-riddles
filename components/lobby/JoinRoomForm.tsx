@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { joinRoomByCode } from "@/lib/lobby/joinByCode";
-import { storePlayerId } from "@/lib/session";
+import { storeName, storePlayerId } from "@/lib/session";
+import { useStoredName } from "@/lib/useStoredName";
 import { getErrorMessage } from "@/lib/errors";
 import { Button } from "@/components/ui/Button";
 import type { Room } from "@/types/room";
@@ -17,13 +18,14 @@ export function JoinRoomForm({
   onJoined?: (playerId: string) => void;
 } = {}) {
   const router = useRouter();
-  const [name, setName] = useState("");
+  const [name, setName] = useStoredName();
   const [code, setCode] = useState(presetCode ?? "");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const t = useTranslations("JoinRoomForm");
 
   function finishJoin(room: Room, playerId: string) {
+    storeName(name.trim());
     storePlayerId(room.code, playerId);
     if (onJoined) {
       onJoined(playerId);
@@ -64,6 +66,7 @@ export function JoinRoomForm({
         onChange={(e) => setName(e.target.value)}
         placeholder={t("namePlaceholder")}
         maxLength={24}
+        autoComplete="nickname"
         className="rounded-lg border-2 border-border bg-bg-primary px-3 py-2.5 text-base text-text-primary placeholder:text-text-secondary/60 focus:border-accent"
       />
       {!presetCode && (
@@ -86,7 +89,7 @@ export function JoinRoomForm({
           {error}
         </p>
       )}
-      <Button type="submit" variant="secondary" disabled={isSubmitting || !name.trim() || !code.trim()}>
+      <Button type="submit" className="min-h-14 text-xl" disabled={isSubmitting || !name.trim() || !code.trim()}>
         {isSubmitting ? t("submitting") : t("submit")}
       </Button>
     </form>

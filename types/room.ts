@@ -1,7 +1,13 @@
+import type { DifficultyPref, MoodFilter } from "./case";
+
 export type RoomStatus = "lobby" | "playing" | "revealed" | "finished";
 
-/** "classic": one Verteller answers everyone. "snippers": every player holds part of the solution. */
-export type GameMode = "classic" | "snippers";
+/**
+ * "classic": one Verteller answers everyone. "witness": every player holds
+ * different statements (experimental). "snippers": the older take on that
+ * idea; can't be started anymore, rooms that were playing it can finish.
+ */
+export type GameMode = "classic" | "snippers" | "witness";
 
 export type Room = {
   id: string;
@@ -28,6 +34,19 @@ export type Room = {
   /** Coins mode: a question costs a coin (see lib/game/coins.ts). */
   coins_mode: boolean;
   game_mode: GameMode;
+  /** Points are opt-in; without this the evening is played as one team. */
+  competitive: boolean;
+  corkboard_mode: boolean;
+  mood_filter: MoodFilter;
+  difficulty_pref: DifficultyPref;
+  /** Someone here has seen this case before: everything suitable was used up. */
+  case_is_repeat: boolean;
+  /** Goes up whenever something changed that has to be read through an RPC (key facts, witness votes). */
+  live_rev: number;
+  queued_puzzle_id: string | null;
+  round_has_saboteur: boolean;
+  witness_attempts: number;
+  witness_hints: number;
 };
 
 export type RoomSettingsInput = {
@@ -41,4 +60,8 @@ export type RoomSettingsInput = {
   saboteurMode: boolean;
   coinsMode: boolean;
   gameMode: GameMode;
+  competitive: boolean;
+  corkboardMode: boolean;
+  moodFilter: MoodFilter;
+  difficultyPref: DifficultyPref;
 };

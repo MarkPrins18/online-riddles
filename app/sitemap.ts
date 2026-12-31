@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
+import { listCaseCards, listWeeklyCases } from "@/lib/supabase/cards";
 import { createPublicClient } from "@/lib/supabase/publicClient";
+import { getSiteUrl } from "@/lib/siteUrl";
 
-// No production domain is hardcoded here — set NEXT_PUBLIC_SITE_URL once a
-// domain is chosen so these URLs point at the real deployment instead of
-// localhost (see app/robots.ts).
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+// Rebuilt every hour: a new weekly case or community pack shouldn't have to
+// wait for the next deploy to be found.
+export const revalidate = 3600;
+
+const siteUrl = getSiteUrl();
 
 // Well under Google's 50,000-URL-per-sitemap limit — a single sitemap.ts
 // (no sharding via generateSitemaps) is enough for that. If the published
@@ -34,7 +37,10 @@ function localizedUrls(path: string, entry: LocalizedEntry = {}): MetadataRoute.
 
 const STATIC_ROUTES: MetadataRoute.Sitemap = [
   ...localizedUrls("", { changeFrequency: "weekly", priority: 1 }),
-  ...localizedUrls("/community", { changeFrequency: "daily", priority: 0.8 }),
+  ...localizedUrls("/cases", { changeFrequency: "weekly", priority: 0.9 }),
+  ...localizedUrls("/weekly", { changeFrequency: "weekly", priority: 0.9 }),
+  ...localizedUrls("/create", { changeFrequency: "monthly", priority: 0.6 }),
+  ...localizedUrls("/community", { changeFrequency: "daily", priority: 0.4 }),
   ...localizedUrls("/privacy", { changeFrequency: "yearly", priority: 0.3 }),
 ];
 
@@ -69,5 +75,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("sitemap: failed to load community packs", error);
   }
 
-  return [...STATIC_ROUTES, ...packUrls];
+  let caseUrls: MetadataRoute.Sitemap = [];
+  try {
+    const supabase = createPublicClient();
+    const [weekly, ...pages] = await Promise.all([
+      listWeeklyCases(supabase, "nl"),
+      ...Array.from({ length: 10 }, (_, page) => listCaseCards(supabase, "nl", {}, page * 60, 60)),
+    ]);
+    caseUrls = [
+      ...pages.flat().flatMap((card) => localizedUrls(`/cases/${card.slug}`, { changeFrequency: "monthly", priority: 0.7 })),
+      ...weekly.flatMap((card) =>
+        localizedUrls(`/weekly/${card.slug}`, { lastModified: card.publishedAt ?? undefined, changeFrequency: "yearly", priority: 0.6 })
+      ),
+    ];
+  } catch (error) {
+    console.error("sitemap: failed to load cases", error);
+  }
+
+  return [...STATIC_ROUTES, ...caseUrls, ...packUrls];
 }

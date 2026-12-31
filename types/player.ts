@@ -11,6 +11,10 @@ export type Player = {
   /** Coins mode balance as last written — settle it with lib/game/coins.ts before showing it. */
   coins: number;
   coins_refilled_at: string;
+  /** The case this player already knew and helps to tell. Only counts while it's the room's current case. */
+  co_narrator_puzzle: string | null;
+  /** The case this player asked to swap because they know it. */
+  wants_skip_puzzle: string | null;
 };
 
 export type PlayerPresence = {

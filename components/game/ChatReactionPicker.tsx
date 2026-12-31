@@ -16,15 +16,19 @@ import { isSingleEmoji } from "@/lib/game/emoji";
 export function ChatReactionPicker({
   onPick,
   onClose,
+  onReport,
 }: {
   onPick: (emoji: string) => void;
   onClose: () => void;
+  /** Someone else's message can be reported from the same place. */
+  onReport?: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
   const [customValue, setCustomValue] = useState("");
   const [customError, setCustomError] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("ChatMessageReactions");
+  const tReport = useTranslations("Report");
   const recent = getRecentEmojis();
 
   useEffect(() => {
@@ -135,6 +139,11 @@ export function ChatReactionPicker({
             </p>
           )}
         </div>
+      )}
+      {onReport && (
+        <button type="button" onClick={onReport} className="mt-2 min-h-9 w-full cursor-pointer border-t border-border pt-2 text-left text-sm font-bold text-text-secondary hover:text-text-primary">
+          {tReport("trigger_chat")}
+        </button>
       )}
     </div>
   );

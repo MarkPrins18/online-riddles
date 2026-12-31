@@ -4,7 +4,6 @@ import {
   ACCUSATION_WINDOW_SECONDS,
   didVoteCorrectly,
   isAccusationTimeUp,
-  nextRoundCountdownAnchor,
   secondsUntilAccusationCloses,
   tallyAccusationVotes,
   wasSaboteurIdentified,
@@ -39,25 +38,6 @@ describe("secondsUntilAccusationCloses / isAccusationTimeUp", () => {
     const now = new Date(revealedAt).getTime() + ACCUSATION_WINDOW_SECONDS * 1000;
     expect(isAccusationTimeUp(revealedAt, now)).toBe(true);
     expect(secondsUntilAccusationCloses(revealedAt, now)).toBe(0);
-  });
-});
-
-describe("nextRoundCountdownAnchor", () => {
-  it("returns the reveal time unchanged when no saboteur round applies", () => {
-    const revealedAt = "2026-01-01T00:00:00.000Z";
-    expect(nextRoundCountdownAnchor(revealedAt, false)).toBe(revealedAt);
-  });
-
-  it("pushes the anchor back by the accusation window when it applies", () => {
-    const revealedAt = "2026-01-01T00:00:00.000Z";
-    const anchor = nextRoundCountdownAnchor(revealedAt, true);
-    expect(new Date(anchor as string).getTime()).toBe(
-      new Date(revealedAt).getTime() + ACCUSATION_WINDOW_SECONDS * 1000
-    );
-  });
-
-  it("passes through null", () => {
-    expect(nextRoundCountdownAnchor(null, true)).toBeNull();
   });
 });
 

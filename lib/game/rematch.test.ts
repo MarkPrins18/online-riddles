@@ -1,17 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { Room } from "@/types/room";
-import { DEFAULT_TEAM_LIVES, settingsFromRoom } from "./rematch";
+import { makeRoom as room } from "@/lib/testing/fixtures";
+import { settingsFromRoom } from "./rematch";
+import { DEFAULT_TEAM_LIVES } from "./settings";
 
-function makeRoom(overrides: Partial<Room> = {}): Room {
-  return {
-    id: "room-1",
-    code: "ABC123",
+const makeRoom = (overrides: Partial<Room> = {}) =>
+  room({
     status: "finished",
-    narrator_id: null,
-    current_puzzle_id: null,
     round: 4,
-    round_started_at: null,
-    played_puzzle_ids: ["p1", "p2"],
     round_duration_seconds: 900,
     max_rounds: 5,
     pack_theme_filter: ["theme-a", "theme-b"],
@@ -20,15 +16,14 @@ function makeRoom(overrides: Partial<Room> = {}): Room {
     team_lives_total: 3,
     team_lives_remaining: 0,
     saboteur_mode: true,
-    host_id: "host-1",
-    created_at: "2026-01-01T00:00:00.000Z",
-    revealed_at: null,
-    rematch_code: null,
     coins_mode: true,
-    game_mode: "snippers",
+    game_mode: "classic",
+    competitive: true,
+    corkboard_mode: true,
+    mood_filter: "family",
+    difficulty_pref: "easy",
     ...overrides,
-  };
-}
+  });
 
 describe("settingsFromRoom", () => {
   it("copies every setting a host can pick in the lobby", () => {
@@ -41,8 +36,16 @@ describe("settingsFromRoom", () => {
       teamLives: 3,
       saboteurMode: true,
       coinsMode: true,
-      gameMode: "snippers",
+      gameMode: "classic",
+      competitive: true,
+      corkboardMode: true,
+      moodFilter: "family",
+      difficultyPref: "easy",
     });
+  });
+
+  it("turns a Snippers rematch into Witness, now that Snippers can't be started anymore", () => {
+    expect(settingsFromRoom(makeRoom({ game_mode: "snippers" }))?.gameMode).toBe("witness");
   });
 
   it("uses the configured lives total, not what was left at the end", () => {

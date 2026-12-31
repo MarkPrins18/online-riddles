@@ -14,5 +14,9 @@ export type CaseLogEntry = {
   solver_user_id: string | null;
   narrator_user_id: string | null;
   questions_asked: number;
+  facts_found: number | null;
+  facts_total: number | null;
+  hints_used: number | null;
+  puzzle_id: string | null;
   created_at: string;
 };

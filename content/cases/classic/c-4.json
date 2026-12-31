@@ -1,0 +1,668 @@
+[
+  {
+    "slug": "vreemde-vrouw-in-de-gang",
+    "theme": "Horror",
+    "difficulty": "medium",
+    "mood": "dark",
+    "minutes": 12,
+    "familyFriendly": false,
+    "tags": [
+      "illness",
+      "fear"
+    ],
+    "open": false,
+    "nl": {
+      "title": "De vreemde vrouw in de gang",
+      "scenario": "Elke avond staat er een vreemde vrouw in de gang bij Greet. Ze zegt niets. Ze draagt Greets vest en kijkt minstens zo geschrokken als Greet zelf. Alle deuren zitten op slot. Dochter Anja gelooft haar moeder meteen, en belt niemand. Ze haalt een laken uit de kast. Daarna is de vrouw nooit meer teruggekomen.",
+      "solution": "Greet heeft dementie en herkent zichzelf niet meer in de spiegel. In haar hoofd is ze nog een jonge vrouw, dus die oude dame in de gang moet wel een vreemde zijn. Anja gaat er niet tegenin. Ze hangt een laken over de spiegel en zegt: 'Die mevrouw is naar huis, mam.' En dat is genoeg.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De vreemde vrouw is Greets eigen spiegelbeeld"
+        },
+        {
+          "kind": "core",
+          "text": "Greet herkent zichzelf niet meer, want ze is dement"
+        },
+        {
+          "kind": "core",
+          "text": "Anja hangt het laken over de spiegel"
+        },
+        {
+          "kind": "detail",
+          "text": "In haar hoofd is Greet nog jong"
+        }
+      ],
+      "hints": [
+        "Hoe komt die vrouw aan Greets vest?",
+        "Wat doe je met een laken als er niemand op een bed slaapt?",
+        "Als Greet haar hand opsteekt, doet de vrouw dat ook."
+      ]
+    },
+    "en": {
+      "title": "The Strange Woman in the Hall",
+      "scenario": "Every evening there's a strange woman in Greta's hall. She says nothing. She's wearing Greta's cardigan and looks at least as frightened as Greta herself. All the doors are locked. Greta's daughter Anya believes her at once, and calls nobody. She takes a sheet from the cupboard. After that, the woman never comes back.",
+      "solution": "Greta has dementia and no longer recognises herself in the mirror. In her mind she is still a young woman, so that old lady in the hall has to be a stranger. Anya doesn't argue. She hangs the sheet over the mirror and says, 'That lady's gone home, Mum.' And that's enough.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The strange woman is Greta's own reflection"
+        },
+        {
+          "kind": "core",
+          "text": "Greta no longer recognises herself, because she has dementia"
+        },
+        {
+          "kind": "core",
+          "text": "Anya hangs the sheet over the mirror"
+        },
+        {
+          "kind": "detail",
+          "text": "In her mind Greta is still young"
+        }
+      ],
+      "hints": [
+        "How did that woman get hold of Greta's cardigan?",
+        "What can you do with a sheet, apart from making a bed?",
+        "When Greta raises her hand, so does the woman."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De indringer is Greet zelf; het griezelverhaal wordt een liefdevol gebaar.",
+      "clue": "Hetzelfde vest, dezelfde schrik, en een laken als oplossing.",
+      "alternative": "Een spook of een echte indringer: dan zou Anja iemand bellen in plaats van een laken pakken."
+    }
+  },
+  {
+    "slug": "verse-voetstappen",
+    "theme": "Sci-Fi",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 12,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Verse voetstappen",
+      "scenario": "Ibrahim is zeventig als hij voetstappen in het stof ziet. Ze zijn haarscherp, alsof er net iemand langs is gelopen. Toch is hier in veertig jaar niemand geweest. Hij zet zijn laars in een van de afdrukken. Die past precies. Het enige wat hij hoort, is zijn eigen adem.",
+      "solution": "Ibrahim staat op de maan. Veertig jaar geleden liep hij hier als jonge astronaut, en dit zijn zijn eigen voetstappen. Op de maan is geen wind en geen regen, dus niets wist ze uit. Na veertig jaar zien ze er nog uit alsof hij vanmorgen langskwam. Alleen Ibrahim zelf is veranderd.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Ibrahim is op de maan"
+        },
+        {
+          "kind": "core",
+          "text": "De voetstappen zijn van hemzelf, van lang geleden"
+        },
+        {
+          "kind": "core",
+          "text": "Er is daar geen wind of regen die ze uitwist"
+        },
+        {
+          "kind": "detail",
+          "text": "Hij was vroeger ook al astronaut"
+        }
+      ],
+      "hints": [
+        "Moet een scherpe voetafdruk altijd vers zijn?",
+        "Waardoor verdwijnen voetstappen normaal gesproken? En waar gebeurt dat niet?",
+        "Waarom hoort hij alleen zijn eigen adem? Denk aan wat hij op zijn hoofd heeft."
+      ]
+    },
+    "en": {
+      "title": "Fresh Footprints",
+      "scenario": "Ibrahim is seventy when he sees footprints in the dust. They're razor-sharp, as if someone had only just walked by. Yet nobody has been here for forty years. He places his boot in one of the prints. It fits exactly. The only thing he can hear is his own breathing.",
+      "solution": "Ibrahim is standing on the Moon. Forty years ago he walked here as a young astronaut, and these are his own footprints. There's no wind on the Moon and no rain, so nothing wipes them away. After forty years they still look as if he came by this morning. Only Ibrahim himself has changed.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Ibrahim is on the Moon"
+        },
+        {
+          "kind": "core",
+          "text": "The footprints are his own, from long ago"
+        },
+        {
+          "kind": "core",
+          "text": "There is no wind or rain there to wipe them away"
+        },
+        {
+          "kind": "detail",
+          "text": "He was already an astronaut in his younger days"
+        }
+      ],
+      "hints": [
+        "Does a sharp footprint always have to be a fresh one?",
+        "What usually makes footprints disappear? And where doesn't that happen?",
+        "Why does he hear only his own breathing? Think about what he's wearing on his head."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Een scherpe afdruk lijkt vers, maar op de maan slijt er niets.",
+      "clue": "Stof, laarzen, alleen zijn eigen adem, en een afdruk die precies past.",
+      "alternative": "Een afgesloten grot of bunker: daar blijft stof ook liggen, maar dat verklaart niet waarom hij alleen zijn eigen adem hoort. Zwakste punt: spelers noemen de maan soms al vroeg."
+    }
+  },
+  {
+    "slug": "telefoon-herkent-de-verkeerde",
+    "theme": "Sci-Fi",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "De telefoon kiest de verkeerde",
+      "scenario": "Het is 2051. Op zolder vindt Henk zijn telefoon van vroeger. Hij laadt hem op, maar het ding blijft op slot, wat Henk ook probeert. Dan buigt zijn zoon Thijs zich nieuwsgierig over het scherm, en meteen springt de telefoon open. Thijs heeft geen knop aangeraakt en hem nog nooit eerder gezien.",
+      "solution": "De telefoon gaat open als hij het gezicht van zijn eigenaar ziet. Alleen kent hij Henk zoals die er vijfentwintig jaar geleden uitzag. Die grijze man met die baard zegt hem niets, en zijn code is Henk allang vergeten. Maar Thijs is nu net zo oud als Henk toen, en lijkt sprekend op hem. De telefoon denkt dat zijn baasje eindelijk terug is.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De telefoon herkent gezichten"
+        },
+        {
+          "kind": "core",
+          "text": "Henk ziet er nu te anders uit, want hij is ouder geworden"
+        },
+        {
+          "kind": "core",
+          "text": "Thijs lijkt sprekend op zijn vader van vroeger"
+        },
+        {
+          "kind": "detail",
+          "text": "Thijs is nu even oud als Henk toen was"
+        }
+      ],
+      "hints": [
+        "Thijs raakte niets aan. Wat deed hij wel?",
+        "Hoe zag Henk eruit toen hij de telefoon kocht?",
+        "De telefoon is vijfentwintig jaar lang niet ouder geworden. Henk wel."
+      ]
+    },
+    "en": {
+      "title": "The Phone Picks the Wrong Man",
+      "scenario": "It's 2051. In the attic, Henry finds his phone from the old days. He charges it, but it stays locked, whatever Henry tries. Then his son Tom leans over the screen, curious, and the phone springs open at once. Tom hasn't touched a button, and he has never seen the phone before.",
+      "solution": "The phone opens when it sees its owner's face. But it knows Henry as he looked twenty-five years ago. This grey man with a beard means nothing to it, and Henry forgot his passcode long ago. Tom, though, is now the age Henry was then, and he's the spitting image of him. The phone thinks its owner has finally come back.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The phone recognises faces"
+        },
+        {
+          "kind": "core",
+          "text": "Henry looks too different now, because he has grown older"
+        },
+        {
+          "kind": "core",
+          "text": "Tom looks just like his father used to"
+        },
+        {
+          "kind": "detail",
+          "text": "Tom is now the age Henry was then"
+        }
+      ],
+      "hints": [
+        "Tom didn't touch anything. So what did he do?",
+        "What did Henry look like when he bought the phone?",
+        "The phone hasn't aged a day in twenty-five years. Henry has."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De telefoon vergist zich niet: hij herkent de Henk van toen.",
+      "clue": "Thijs buigt zich over het scherm zonder iets aan te raken, en hij is Henks zoon.",
+      "alternative": "Thijs kende de code: kan niet, want hij raakte geen knop aan. Zwak punt: veel echte telefoons vragen na opladen eerst om een code; de Verteller kan zeggen dat deze dat niet doet."
+    }
+  },
+  {
+    "slug": "schelden-en-tekenen",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 14,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Schelden en tekenen",
+      "scenario": "Twee koningen uit verre landen zijn al twintig jaar in oorlog. Eindelijk zitten ze aan één tafel. Urenlang slingeren ze elkaar de vreselijkste beledigingen naar het hoofd. Tegen de avond tekenen ze ontroerd de vrede. 'Wat een hoffelijke man,' zeggen ze allebei. De enige andere persoon in de kamer drinkt die avond een heel groot glas wijn.",
+      "solution": "De koningen spreken elkaars taal niet. Tussen hen in zit een tolk, en die vertaalt de hele dag met opzet verkeerd. 'Vette pad' wordt 'edele vriend'. 'Ik spuug op uw kroon' wordt 'wat staat die kroon u goed'. Zo horen ze allebei alleen maar aardige dingen. De tolk heeft twee zonen in het leger en wil ze thuis hebben.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De koningen verstaan elkaar niet"
+        },
+        {
+          "kind": "core",
+          "text": "De derde persoon is een tolk"
+        },
+        {
+          "kind": "core",
+          "text": "De tolk vertaalt de beledigingen expres als vriendelijke woorden"
+        },
+        {
+          "kind": "detail",
+          "text": "De tolk doet het om de oorlog te stoppen"
+        }
+      ],
+      "hints": [
+        "Horen de koningen wat er echt gezegd wordt?",
+        "Wat is het werk van die derde persoon?",
+        "Er was maar één iemand die alles begreep, en die gaf wijselijk niet alles door."
+      ]
+    },
+    "en": {
+      "title": "Insults and Signatures",
+      "scenario": "Two kings from faraway lands have been at war for twenty years. At last they sit down at one table. For hours they hurl dreadful insults at each other. By evening, deeply moved, they sign the peace. 'What a courteous man,' they both say. The only other person in the room pours a very large glass of wine.",
+      "solution": "The kings don't speak each other's language. Between them sits an interpreter, who spends the whole day translating wrongly on purpose. 'Fat toad' becomes 'noble friend'. 'I spit on your crown' becomes 'how well that crown suits you'. So each of them hears nothing but kind words. The interpreter has two sons in the army and wants them home.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The kings can't understand each other"
+        },
+        {
+          "kind": "core",
+          "text": "The third person is an interpreter"
+        },
+        {
+          "kind": "core",
+          "text": "The interpreter deliberately turns the insults into friendly words"
+        },
+        {
+          "kind": "detail",
+          "text": "The interpreter does it to end the war"
+        }
+      ],
+      "hints": [
+        "Do the kings hear what is really being said?",
+        "What is that third person's job?",
+        "Only one person understood everything, and wisely didn't pass it all on."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Ze schelden echt, maar geen van beiden hoort een scheldwoord.",
+      "clue": "Verre landen, 'wat een hoffelijk man', en de derde persoon die aan de wijn moet.",
+      "alternative": "Er zat iets in de wijn of het was een spel: verklaart niet waarom ze elkaar hoffelijk vinden."
+    }
+  },
+  {
+    "slug": "trommels-om-vier-uur",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 14,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Trommels om vier uur",
+      "scenario": "Vier uur 's nachts, pikdonker. Yusuf loopt door de straten en slaat zo hard hij kan op zijn trommel. Overal springen lichten aan. Niemand scheldt hem uit. Na een maand houdt hij ermee op, en geven de buren hem geld en koekjes. Volgend jaar komt hij terug. Dan begint hij elf dagen eerder.",
+      "solution": "Het is ramadan. Een maand lang eten en drinken de mensen in deze wijk niet zolang het licht is. Wie wil ontbijten, moet dat dus doen voor het eerste ochtendlicht. Yusuf maakt iedereen op tijd wakker, zoals trommelaars dat in zijn stad al eeuwen doen. Als de maand voorbij is, is het feest, en krijgt hij een bedankje.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Het is ramadan, de vastenmaand"
+        },
+        {
+          "kind": "core",
+          "text": "Hij maakt mensen wakker zodat ze op tijd kunnen eten"
+        },
+        {
+          "kind": "detail",
+          "text": "Zodra het licht wordt, eten ze niet meer"
+        },
+        {
+          "kind": "detail",
+          "text": "Het is een oude traditie"
+        },
+        {
+          "kind": "detail",
+          "text": "De ramadan begint elk jaar ongeveer elf dagen eerder"
+        }
+      ],
+      "hints": [
+        "De mensen willen wakker worden. Wat moeten ze doen voordat het licht wordt?",
+        "Wat duurt precies een maand en valt elk jaar iets eerder?",
+        "Yusuf is de wekker voor het ontbijt."
+      ]
+    },
+    "en": {
+      "title": "Drums at Four in the Morning",
+      "scenario": "Four in the morning, pitch dark. Yusuf walks the streets, beating his drum as hard as he can. Lights come on everywhere. Nobody shouts at him. After a month he stops, and the neighbours give him money and biscuits. Next year he'll be back. Then he'll start eleven days earlier.",
+      "solution": "It's Ramadan. For a month, the people in this neighbourhood don't eat or drink while it's light. So anyone who wants breakfast has to have it before first light. Yusuf wakes everybody in time, as drummers in his city have done for centuries. When the month is over there's a feast, and he gets his thank-you.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "It is Ramadan, the month of fasting"
+        },
+        {
+          "kind": "core",
+          "text": "He wakes people so they can eat in time"
+        },
+        {
+          "kind": "detail",
+          "text": "Once it gets light they no longer eat"
+        },
+        {
+          "kind": "detail",
+          "text": "It is an old tradition"
+        },
+        {
+          "kind": "detail",
+          "text": "Ramadan starts about eleven days earlier each year"
+        }
+      ],
+      "hints": [
+        "The people want to be woken. What do they need to do before it gets light?",
+        "What lasts a month and comes a little earlier every year?",
+        "Yusuf is the alarm clock for breakfast."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Hij verstoort de nacht niet, hij is ieders wekker.",
+      "clue": "Een maand lang, vlak voor zonsopgang, en elk jaar elf dagen eerder.",
+      "alternative": "Een waarschuwing of een protest: dan kreeg hij geen koekjes en lag de datum niet vast."
+    }
+  },
+  {
+    "slug": "een-vrolijke-mars",
+    "theme": "Mysterie",
+    "difficulty": "hard",
+    "mood": "dark",
+    "minutes": 15,
+    "familyFriendly": false,
+    "tags": [
+      "accident",
+      "fear"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Een vrolijke mars",
+      "scenario": "De circustent zit vol. Midden in de trapezeact zet het orkest ineens een vrolijke mars in. Het publiek klapt mee. Onder hun schmink worden de clowns lijkbleek. Dansend en zwaaiend lopen ze naar de uitgang. Tien minuten later staat iedereen buiten en geeft de directeur huilend de dirigent een zoen.",
+      "solution": "Achter de tent was brand uitgebroken. Wie 'brand!' roept, krijgt paniek en gedrang bij de uitgang. Daarom had het circus een afspraak: speelt het orkest deze mars, dan is er gevaar en moet iedereen eruit. Het publiek wist van niets. De clowns lokten de mensen dansend naar buiten, alsof het bij de show hoorde. Niemand raakte gewond.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De mars is een geheim teken voor het personeel"
+        },
+        {
+          "kind": "core",
+          "text": "Er is gevaar, zoals brand"
+        },
+        {
+          "kind": "core",
+          "text": "Het publiek mag het niet merken, anders ontstaat er paniek"
+        },
+        {
+          "kind": "detail",
+          "text": "De clowns doen alsof het naar buiten gaan bij de show hoort"
+        }
+      ],
+      "hints": [
+        "Waarom schrikken de clowns van een vrolijk liedje?",
+        "Wie weet wat de muziek betekent, en wie niet?",
+        "Waarom roept niemand gewoon wat er aan de hand is?"
+      ]
+    },
+    "en": {
+      "title": "A Cheerful March",
+      "scenario": "The circus tent is packed. In the middle of the trapeze act, the band suddenly strikes up a cheerful march. The audience claps along. Under their make-up, the clowns turn white as sheets. Dancing and waving, they head for the exit. Ten minutes later everyone is outside, and the ringmaster, in tears, kisses the conductor.",
+      "solution": "A fire had broken out behind the tent. Shout 'fire!' and you get panic and a crush at the exit. So the circus had an agreement: if the band plays this march, there's danger and everyone has to get out. The audience knew nothing. The clowns danced the people outside as if it were part of the show. Nobody was hurt.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The march is a secret signal to the staff"
+        },
+        {
+          "kind": "core",
+          "text": "There is danger, such as a fire"
+        },
+        {
+          "kind": "core",
+          "text": "The audience mustn't notice, or there would be panic"
+        },
+        {
+          "kind": "detail",
+          "text": "The clowns pretend that going outside is part of the show"
+        }
+      ],
+      "hints": [
+        "Why would a cheerful tune frighten the clowns?",
+        "Who knows what the music means, and who doesn't?",
+        "Why doesn't anyone simply shout what's going on?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De vrolijkste muziek van de avond is het brandalarm.",
+      "clue": "De clowns worden bleek van een vrolijk liedje, en iedereen eindigt buiten.",
+      "alternative": "Een ongeluk op de trapeze waar de muziek van moet afleiden: verklaart niet waarom de hele tent leegloopt."
+    }
+  },
+  {
+    "slug": "vingers-op-het-dak",
+    "theme": "Horror",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [
+      "fear"
+    ],
+    "open": true,
+    "nl": {
+      "title": "Duizend vingers op het dak",
+      "scenario": "Midden in de nacht wordt Amira van zes wakker. Het klinkt alsof er duizend vingers op het dak trommelen. Ze kruipt onder haar bed. Dan hoort ze haar ouders schreeuwen en naar buiten rennen. Als ze door het raam durft te kijken, ziet ze de hele straat op blote voeten dansen. Haar moeder lacht en huilt tegelijk.",
+      "solution": "Het regent. In het dorp is al zeven jaar geen druppel gevallen, dus Amira heeft nog nooit regen gehoord. Voor haar klinkt het eng en vreemd. Voor de grote mensen is het het mooiste geluid van de wereld. De putten lopen weer vol, en ze hoeven niet weg uit hun dorp.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Het regent"
+        },
+        {
+          "kind": "core",
+          "text": "Amira kent geen regen, want het heeft in haar hele leven nog nooit geregend"
+        },
+        {
+          "kind": "detail",
+          "text": "Het dorp wachtte al zeven jaar op regen"
+        }
+      ],
+      "hints": [
+        "Is het geluid gevaarlijk, of is het alleen nieuw voor Amira?",
+        "Waarom zou een heel dorp midden in de nacht van blijdschap naar buiten rennen?",
+        "Jij hebt dit geluid al honderden keren gehoord. In bed is het zelfs gezellig."
+      ]
+    },
+    "en": {
+      "title": "A Thousand Fingers on the Roof",
+      "scenario": "In the middle of the night, six-year-old Amira wakes up. It sounds as if a thousand fingers are drumming on the roof. She crawls under her bed. Then she hears her parents shout and run outside. When she dares to peer through the window, the whole street is dancing barefoot. Her mother is laughing and crying at the same time.",
+      "solution": "It's raining. Not a drop has fallen on the village for seven years, so Amira has never heard rain before. To her it sounds strange and scary. To the grown-ups it's the most beautiful sound in the world. The wells are filling up again, and they won't have to leave their village.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "It is raining"
+        },
+        {
+          "kind": "core",
+          "text": "Amira doesn't know rain, because it has never rained in her lifetime"
+        },
+        {
+          "kind": "detail",
+          "text": "The village had been waiting seven years for rain"
+        }
+      ],
+      "hints": [
+        "Is the sound dangerous, or is it just new to Amira?",
+        "Why would a whole village run outside in the middle of the night for joy?",
+        "You've heard this sound hundreds of times. In bed it's even cosy."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het enge geluid is iets doodgewoons dat een kind nog nooit heeft gehoord.",
+      "clue": "Getrommel op het dak, een kind van zes, en volwassenen die van blijdschap dansen.",
+      "alternative": "Hagel, dieren of een aardbeving: dan zou niemand buiten gaan dansen."
+    }
+  },
+  {
+    "slug": "hoe-gaat-het-met-bobbie",
+    "theme": "Sci-Fi",
+    "difficulty": "medium",
+    "mood": "dark",
+    "minutes": 12,
+    "familyFriendly": false,
+    "tags": [
+      "crime"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Hoe gaat het met Bobbie?",
+      "scenario": "Sara neemt de telefoon op en hoort de stem van haar moeder, in tranen. Ze zegt dat ze een ongeluk heeft gehad en meteen geld nodig heeft. Sara luistert en vraagt dan: 'En hoe gaat het met Bobbie?' 'Goed, lieverd, met Bobbie gaat het goed.' Sara verbreekt de verbinding en belt de politie.",
+      "solution": "Er bestaat helemaal geen Bobbie. Sara vertrouwde het niet en verzon ter plekke een naam. Haar echte moeder had gezegd: 'Wie is Bobbie?' Aan de lijn hing dus een oplichter, die met een computer de stem van haar moeder had nagemaakt. Een paar filmpjes van internet waren daarvoor genoeg. Haar moeder zat gewoon thuis op de bank.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Het is niet haar echte moeder aan de telefoon"
+        },
+        {
+          "kind": "core",
+          "text": "De stem is nagemaakt met een computer (AI)"
+        },
+        {
+          "kind": "core",
+          "text": "De vraag over Bobbie was een strikvraag: haar echte moeder had anders geantwoord"
+        },
+        {
+          "kind": "detail",
+          "text": "De bellers wilden geld aftroggelen"
+        },
+        {
+          "kind": "detail",
+          "text": "Er bestaat geen Bobbie, en haar moeder zat gewoon thuis"
+        }
+      ],
+      "hints": [
+        "Wat had Sara's moeder eigenlijk moeten antwoorden?",
+        "Wie is Bobbie? Of beter: ís er wel een Bobbie?",
+        "De stem klopt precies. Dat bewijst tegenwoordig niet zoveel meer."
+      ]
+    },
+    "en": {
+      "title": "How's Bobby Doing?",
+      "scenario": "Sarah picks up the phone and hears her mother's voice, in tears. She says she's had an accident and needs money right away. Sarah listens, and then asks: 'And how's Bobby doing?' 'Fine, darling, Bobby's fine.' Sarah hangs up and calls the police.",
+      "solution": "There is no Bobby. Sarah didn't trust the call and made up a name on the spot. Her real mother would have said, 'Who's Bobby?' So the person on the line was a con artist, who had used a computer to copy her mother's voice. A few videos from the internet were enough for that. Her mother was at home on the sofa all along.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "It isn't her real mother on the phone"
+        },
+        {
+          "kind": "core",
+          "text": "The voice was faked with a computer (AI)"
+        },
+        {
+          "kind": "core",
+          "text": "The question about Bobby was a trick: her real mother would have answered differently"
+        },
+        {
+          "kind": "detail",
+          "text": "The callers were after money"
+        },
+        {
+          "kind": "detail",
+          "text": "There is no Bobby, and her mother was safe at home"
+        }
+      ],
+      "hints": [
+        "What should Sarah's mother have answered?",
+        "Who is Bobby? Or rather: is there a Bobby at all?",
+        "The voice is a perfect match. These days, that doesn't prove much."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het geruststellende antwoord is juist het verkeerde antwoord.",
+      "clue": "Ze hoort 'de stem' van haar moeder, en belt de politie na het antwoord 'goed'.",
+      "alternative": "Bobbie is een codewoord voor 'ik word bedreigd': sterk alternatief, maar dan zou Sara doorvragen waar haar moeder is en niet zomaar ophangen."
+    }
+  },
+  {
+    "slug": "nog-een-keer",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 14,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Nog één keer",
+      "scenario": "Anton is acht als hij 's nachts op een heuvel iets prachtigs ziet. Dat wil hij nog één keer meemaken. Daarom rookt hij nooit, eet hij elke dag zijn groente op en gaat hij op tijd naar bed. Pas als hij vierentachtig is, loopt hij de heuvel weer op. Eerder had geen zin.",
+      "solution": "Anton zag een komeet, en die komt maar eens in de 76 jaar langs. 'Als je heel oud wordt, zie je hem nog een keer,' zei zijn vader. Dat nam Anton zich voor. Hij leefde zo gezond als hij kon. Op zijn vierentachtigste stond hij er weer, nu met zijn achterkleinkind aan de hand.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Anton zag een komeet (of iets anders aan de hemel dat heel zelden langskomt)"
+        },
+        {
+          "kind": "core",
+          "text": "Die komt pas na tientallen jaren weer terug"
+        },
+        {
+          "kind": "core",
+          "text": "Hij leefde gezond om oud genoeg te worden"
+        },
+        {
+          "kind": "detail",
+          "text": "Het duurt 76 jaar voordat de komeet terug is"
+        }
+      ],
+      "hints": [
+        "Waarom kan Anton niet gewoon volgend jaar teruggaan?",
+        "Wat heeft groente eten te maken met iets nog een keer zien?",
+        "Op de heuvel zelf valt niets te zien. Je moet omhoog kijken."
+      ]
+    },
+    "en": {
+      "title": "One More Time",
+      "scenario": "Anton is eight when, one night on a hill, he sees something wonderful. He wants to see it one more time. So he never smokes, he eats his greens every day and he goes to bed on time. Not until he's eighty-four does he climb the hill again. There was no point in going sooner.",
+      "solution": "Anton saw a comet, and it only comes by once every 76 years. 'If you live to be very old, you'll see it again,' said his father. Anton made up his mind to do just that. He lived as healthily as he could. At eighty-four he stood there again, this time with his great-grandchild by the hand.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Anton saw a comet (or something else in the sky that comes by very rarely)"
+        },
+        {
+          "kind": "core",
+          "text": "It doesn't return for many decades"
+        },
+        {
+          "kind": "core",
+          "text": "He lived healthily so that he would live long enough"
+        },
+        {
+          "kind": "detail",
+          "text": "It takes 76 years for the comet to return"
+        }
+      ],
+      "hints": [
+        "Why can't Anton simply go back next year?",
+        "What does eating greens have to do with seeing something again?",
+        "There's nothing to see on the hill itself. You have to look up."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Gezond leven was geen levensstijl, maar een afspraak met de hemel.",
+      "clue": "'s Nachts op een heuvel, groente eten, en 'eerder had geen zin'.",
+      "alternative": "Een belofte of een graf: verklaart niet waarom hij per se zo oud moest worden."
+    }
+  }
+]

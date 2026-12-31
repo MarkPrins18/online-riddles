@@ -4,20 +4,6 @@ import type { RoundSecret } from "@/types/roundSecret";
 
 type Client = SupabaseClient<Database>;
 
-/** Host-only insert (see RLS) — assigns this round's secret saboteur. */
-export async function assignSaboteur(
-  supabase: Client,
-  params: { roomId: string; round: number; saboteurId: string }
-): Promise<void> {
-  const { error } = await supabase.from("round_secrets").insert({
-    room_id: params.roomId,
-    round: params.round,
-    saboteur_id: params.saboteurId,
-  });
-
-  if (error) throw error;
-}
-
 /**
  * Returns this round's secret — but only ever the caller's own row (if
  * they're the saboteur) or, once the accusation vote has closed, everyone's.

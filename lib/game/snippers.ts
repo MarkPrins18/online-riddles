@@ -32,14 +32,3 @@ export function lieFlagsNeeded(activePlayerCount: number): number {
 export function isFlaggableAnswer(question: Question): boolean {
   return question.answer === "yes" || question.answer === "no" || question.answer === "not_mine";
 }
-
-// After a Snippers reveal everyone reads all six fragments and checks the
-// answers they got for lies — 10 seconds (the classic countdown) is far too
-// short for that, so the next-round countdown starts this much later.
-export const SNIPPERS_LIE_CHECK_SECONDS = 60;
-
-/** Where the next-round countdown starts counting from in a Snippers round. */
-export function snippersNextRoundAnchor(revealedAt: string | null): string | null {
-  if (!revealedAt) return null;
-  return new Date(new Date(revealedAt).getTime() + SNIPPERS_LIE_CHECK_SECONDS * 1000).toISOString();
-}

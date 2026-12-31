@@ -40,6 +40,8 @@ function makePlayer(overrides: Partial<Player> = {}): Player {
     joined_at: "2026-01-01T00:00:00.000Z",
     coins: 5,
     coins_refilled_at: "2026-01-01T00:00:00.000Z",
+    co_narrator_puzzle: null,
+    wants_skip_puzzle: null,
     ...overrides,
   };
 }
@@ -62,6 +64,8 @@ function makeQuestion(overrides: Partial<Question> = {}): Question {
     target_player_id: "daan",
     lie_confirmed: false,
     is_whisper: false,
+    corrected_from: null,
+    corrected_at: null,
     ...overrides,
   };
 }

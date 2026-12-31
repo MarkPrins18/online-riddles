@@ -13,11 +13,13 @@ export function PlayersPanel({
   players,
   narratorId,
   playerId,
+  showScores,
   onOpenDetails,
 }: {
   players: Player[];
   narratorId: string | null;
   playerId: string;
+  showScores: boolean;
   onOpenDetails: () => void;
 }) {
   const t = useTranslations("GamePlayClient");
@@ -25,7 +27,7 @@ export function PlayersPanel({
 
   const ranked = players
     .filter((p) => p.id !== narratorId && !p.is_spectator)
-    .sort((a, b) => b.score - a.score);
+    .sort((a, b) => (showScores ? b.score - a.score : 0));
   const narrator = players.find((p) => p.id === narratorId);
 
   return (
@@ -48,12 +50,12 @@ export function PlayersPanel({
               <span
                 className={`w-[18px] shrink-0 font-display ${index === 0 ? "text-text-primary" : "text-[#8c8578]"}`}
               >
-                {index + 1}
+                {showScores ? index + 1 : "·"}
               </span>
               <span className={`min-w-0 flex-1 truncate ${isMe ? "font-extrabold" : ""}`}>
                 {player.name} {isMe && t("youMarker")}
               </span>
-              <span className="font-extrabold tabular-nums">{player.score}</span>
+              {showScores && <span className="font-extrabold tabular-nums">{player.score}</span>}
             </li>
           );
         })}

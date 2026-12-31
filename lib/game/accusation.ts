@@ -20,20 +20,6 @@ export function isAccusationTimeUp(revealedAt: string | null, now: number): bool
   return deadline !== null && now >= deadline;
 }
 
-/**
- * The "volgende ronde begint over..." countdown normally starts counting
- * from the reveal itself — but a saboteur round needs the accusation
- * window to run first, so the countdown's effective anchor is pushed back
- * by that window instead. Rounds without a saboteur are unaffected.
- */
-export function nextRoundCountdownAnchor(
-  revealedAt: string | null,
-  saboteurRoundApplies: boolean
-): string | null {
-  if (!revealedAt || !saboteurRoundApplies) return revealedAt;
-  return new Date(new Date(revealedAt).getTime() + ACCUSATION_WINDOW_SECONDS * 1000).toISOString();
-}
-
 export type AccusationTally = {
   /** The player with strictly the most votes, or null on a tie/no votes — a tie means nobody was identified. */
   accusedPlayerId: string | null;

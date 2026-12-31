@@ -1,0 +1,646 @@
+[
+  {
+    "slug": "sneeuwbal-in-juli",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Sneeuwbal in juli",
+      "scenario": "Het is juli en drieëndertig graden. Sem (8) komt thuis met een sneeuwbal in zijn hand. Een echte. Hij heeft hem niet uit een vriezer en hij is de stad niet uit geweest. Hij ging alleen mee om zijn zus op te halen van haar training. Zij heeft haar handschoenen nog in haar tas.",
+      "solution": "De zus van Sem traint op de ijsbaan. Daar rijdt een machine rond die het ijs glad schaaft. Al dat schraapsel wordt buiten op een hoop gegooid. Zo ligt er midden in de zomer een berg sneeuw achter de ijshal. Sem maakte er een bal van en rende naar de auto.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Zijn zus schaatst of traint op een ijsbaan"
+        },
+        {
+          "kind": "core",
+          "text": "De sneeuw komt van het ijs van die baan"
+        },
+        {
+          "kind": "detail",
+          "text": "Een machine schaaft het ijs en gooit het schraapsel buiten"
+        }
+      ],
+      "hints": [
+        "De sneeuw is niet uit de lucht gevallen.",
+        "Wat voor training doet zijn zus?",
+        "Waar is het in juli koud genoeg voor handschoenen?"
+      ]
+    },
+    "en": {
+      "title": "A Snowball in July",
+      "scenario": "It's July and thirty-three degrees. Sam (8) comes home with a snowball in his hand. A real one. It didn't come from a freezer, and he hasn't left town. He only went along to pick up his sister from practice. Her gloves are still in her bag.",
+      "solution": "Sam's sister trains at the ice rink. A machine drives around there, shaving the ice smooth, and all the scrapings are dumped in a heap outside. So in the middle of summer there's a pile of snow behind the rink. Sam made a ball out of it and ran to the car.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "His sister skates or trains at an ice rink"
+        },
+        {
+          "kind": "core",
+          "text": "The snow comes from the ice at that rink"
+        },
+        {
+          "kind": "detail",
+          "text": "A machine shaves the ice and the scrapings are dumped outside"
+        }
+      ],
+      "hints": [
+        "The snow didn't fall from the sky.",
+        "What kind of practice does his sister have?",
+        "Where is it cold enough for gloves in July?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Sneeuw hoeft niet uit de lucht te komen: een ijsbaan maakt het zelf, ook in juli.",
+      "clue": "De training van zijn zus, met handschoenen in de zomer.",
+      "alternative": "Een indoor skihal. Bijna even goed; de Verteller mag dat als opgelost rekenen als het bij de training van de zus wordt gelegd. Handschoenen kunnen ook keepershandschoenen zijn, een eerlijk dwaalspoor."
+    }
+  },
+  {
+    "slug": "opas-nieuwe-stoel",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 12,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "De nieuwe stoel van opa",
+      "scenario": "Het is winter. Opa kaart elke zondag met zijn kleindochters. Sinds kort zit hij in een nieuwe stoel, met zijn rug naar het grote raam. 's Middags wint hij bijna alles. Maar na het avondeten verliest hij elk potje. Hij is niet moe. Niemand loopt achter hem langs. De meisjes giechelen wel veel.",
+      "solution": "Als het buiten donker is en binnen licht, wordt het grote raam een spiegel. De meisjes zitten tegenover opa en zien zijn kaarten in het glas achter hem. Overdag werkt dat niet: dan kijk je gewoon naar de tuin. Zijn oude stoel stond aan de andere kant, dus vroeger had hij nergens last van.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De meisjes kunnen opa's kaarten zien"
+        },
+        {
+          "kind": "core",
+          "text": "Het raam achter hem werkt als een spiegel"
+        },
+        {
+          "kind": "core",
+          "text": "Dat gebeurt alleen als het buiten donker is"
+        },
+        {
+          "kind": "detail",
+          "text": "Opa heeft het zelf niet door"
+        }
+      ],
+      "hints": [
+        "Opa speelt 's avonds niet slechter dan 's middags.",
+        "Wat verandert er in de kamer als de avond valt?",
+        "Wat zie je als je 's avonds naar een donker raam kijkt?"
+      ]
+    },
+    "en": {
+      "title": "Grandpa's New Chair",
+      "scenario": "It's winter. Every Sunday Grandpa plays cards with his granddaughters. Lately he has a new chair, with its back to the big window. In the afternoon he wins almost everything. But after dinner he loses every game. He isn't tired. Nobody walks behind him. The girls do giggle a lot, though.",
+      "solution": "When it's dark outside and light inside, the big window turns into a mirror. The girls sit facing Grandpa and can see his cards in the glass behind him. In the daytime it doesn't work: you just see the garden. His old chair was on the other side, so he never had this problem before.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The girls can see Grandpa's cards"
+        },
+        {
+          "kind": "core",
+          "text": "The window behind him acts as a mirror"
+        },
+        {
+          "kind": "core",
+          "text": "It only happens when it's dark outside"
+        },
+        {
+          "kind": "detail",
+          "text": "Grandpa hasn't noticed"
+        }
+      ],
+      "hints": [
+        "Grandpa doesn't play any worse in the evening.",
+        "What changes in the room when night falls?",
+        "What do you see when you look at a dark window in the evening?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het raam is overdag een raam en 's avonds een spiegel.",
+      "clue": "Het is winter, hij zit met zijn rug naar het raam: 's middags winnen en 's avonds verliezen.",
+      "alternative": "Opa ziet slecht bij lamplicht, of laat ze winnen. Dan was het in zijn oude stoel ook gebeurd en is er weinig te giechelen. 'Het is winter' staat erbij omdat het anders na het eten nog licht zou zijn."
+    }
+  },
+  {
+    "slug": "twee-keer-op-stok",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "Twee keer op stok",
+      "scenario": "De kippen van boer Wout gaan vandaag twee keer slapen en worden twee keer wakker. Ziek zijn ze niet. Langs zijn weiland staan die middag tientallen auto's in de berm. De mensen hebben allemaal een rare bril op. Naar de kippen kijkt niemand.",
+      "solution": "Er was een zonsverduistering. Midden op de dag schoof de maan voor de zon en werd het een paar minuten donker. De kippen dachten dat het avond was en gingen op stok. Even later kwam het licht terug en stonden ze weer op. De mensen langs de weg keken door hun speciale brillen omhoog.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Het werd overdag een tijdje donker"
+        },
+        {
+          "kind": "core",
+          "text": "Dat kwam door een zonsverduistering"
+        },
+        {
+          "kind": "core",
+          "text": "De kippen dachten dat het nacht was"
+        },
+        {
+          "kind": "detail",
+          "text": "Met de brillen kun je veilig naar de zon kijken"
+        }
+      ],
+      "hints": [
+        "Boer Wout heeft er niets mee te maken.",
+        "Hoe weet een kip dat het bedtijd is?",
+        "Welke kant keken de mensen met die brillen op?"
+      ]
+    },
+    "en": {
+      "title": "Early to Bed",
+      "scenario": "Today, farmer Walt's chickens go to sleep twice and wake up twice. They aren't ill. That afternoon, dozens of cars are parked along the verge by his field. The people are all wearing odd-looking glasses. Nobody is looking at the chickens.",
+      "solution": "There was a solar eclipse. In the middle of the day the moon slid in front of the sun, and for a few minutes it went dark. The chickens thought it was evening and went to roost. Soon the light came back and up they got again. The people by the road were looking up through their special glasses.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "It went dark for a while during the day"
+        },
+        {
+          "kind": "core",
+          "text": "That was because of a solar eclipse"
+        },
+        {
+          "kind": "core",
+          "text": "The chickens thought it was night"
+        },
+        {
+          "kind": "detail",
+          "text": "The glasses make it safe to look at the sun"
+        }
+      ],
+      "hints": [
+        "Farmer Walt has nothing to do with it.",
+        "How does a chicken know it's bedtime?",
+        "Which way were the people with the glasses looking?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het werd die dag twee keer nacht.",
+      "clue": "De rare brillen, en kippen die op het licht afgaan.",
+      "alternative": "De boer speelde met de lampen in de stal. Dan staan er geen auto's met mensen met brillen. Kippen gaan bij een totale verduistering echt op stok."
+    }
+  },
+  {
+    "slug": "de-bijrijder",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "De bijrijder",
+      "scenario": "Anouk heeft geen rijbewijs. Toch wordt er elke dag in duizenden auto's op haar gemopperd. Zelf merkt ze daar niets van. Soms neemt ze een taxi. Als ze dan zegt: 'Hier naar links,' kijkt de chauffeur verbaasd naar zijn dashboard.",
+      "solution": "Anouk is de stem van een navigatiesysteem. Jaren geleden heeft ze in een studio alle zinnetjes ingesproken: links, rechts, probeer om te keren. Nu praat ze in duizenden auto's, en krijgt ze de schuld als iemand verkeerd rijdt. De taxichauffeur dacht dat zijn eigen navigatie iets zei.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Anouk is de stem van de navigatie"
+        },
+        {
+          "kind": "detail",
+          "text": "Ze heeft de zinnen van tevoren ingesproken"
+        },
+        {
+          "kind": "core",
+          "text": "De chauffeur herkent haar stem van zijn eigen apparaat"
+        },
+        {
+          "kind": "detail",
+          "text": "Mensen mopperen op haar als ze verkeerd rijden"
+        }
+      ],
+      "hints": [
+        "Anouk zit niet zelf in die duizenden auto's.",
+        "De taxichauffeur herkent iets, maar niet haar gezicht.",
+        "Wie zegt er in een auto nog meer 'hier naar links'?"
+      ]
+    },
+    "en": {
+      "title": "The Passenger",
+      "scenario": "Annie has no driving licence. Yet every day, people in thousands of cars grumble at her. She never notices a thing. Now and then she takes a taxi. When she says, 'Turn left here,' the driver looks at his dashboard in surprise.",
+      "solution": "Annie is the voice of a satnav. Years ago she recorded all the phrases in a studio: turn left, turn right, make a U-turn. Now she talks in thousands of cars, and gets the blame when someone goes the wrong way. The taxi driver thought his own satnav had spoken.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Annie is the voice of the satnav"
+        },
+        {
+          "kind": "detail",
+          "text": "She recorded the phrases beforehand"
+        },
+        {
+          "kind": "core",
+          "text": "The driver knows her voice from his own device"
+        },
+        {
+          "kind": "detail",
+          "text": "People grumble at her when they go the wrong way"
+        }
+      ],
+      "hints": [
+        "Annie isn't in those thousands of cars herself.",
+        "The taxi driver recognises something, but not her face.",
+        "Who else says 'turn left' in a car?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Ze rijdt overal mee zonder er te zijn: alleen haar stem zit in de auto.",
+      "clue": "De chauffeur kijkt naar zijn dashboard als zij de weg wijst.",
+      "alternative": "Ze leest de verkeersinformatie op de radio. Past bij het mopperen, maar niet bij 'hier naar links' en het dashboard. De Verteller kan radio 'heel warm' noemen."
+    }
+  },
+  {
+    "slug": "de-volle-tafel",
+    "theme": "Absurd",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "De volle tafel",
+      "scenario": "Eva is op vakantie in Bulgarije. In een klein eethuis wijst ze op de kaart de soep aan. De oude ober glimlacht en schudt zijn hoofd. De salade dan? Hij schudt zijn hoofd. De vis? De kip? De taart? Steeds hetzelfde. Een kwartier later staat haar tafel helemaal vol.",
+      "solution": "In Bulgarije schudden veel mensen hun hoofd als ze ja bedoelen, en knikken ze voor nee. Eva dacht dat alles op was en wees steeds iets anders aan. De ober zei elke keer vriendelijk: ja, komt eraan. Hij vond wel dat ze een flinke eetlust had.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Hoofdschudden betekent daar ja"
+        },
+        {
+          "kind": "core",
+          "text": "Eva dacht dat de ober nee zei"
+        },
+        {
+          "kind": "core",
+          "text": "De ober schreef alles op wat ze aanwees"
+        },
+        {
+          "kind": "detail",
+          "text": "Knikken betekent er juist nee"
+        }
+      ],
+      "hints": [
+        "De ober is aardig en maakt geen grapje.",
+        "Hij dacht dat Eva heel veel honger had.",
+        "Betekent hoofdschudden overal hetzelfde?"
+      ]
+    },
+    "en": {
+      "title": "A Table for One",
+      "scenario": "Eva is on holiday in Bulgaria. In a small restaurant she points to the soup on the menu. The old waiter smiles and shakes his head. The salad, then? He shakes his head. The fish? The chicken? The cake? Same again. Fifteen minutes later her table is completely covered in food.",
+      "solution": "In Bulgaria, many people shake their head to say yes and nod to say no. Eva thought everything was sold out, so she kept pointing at something else. Each time, the waiter was kindly telling her: yes, coming right up. He did think she had quite an appetite.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Shaking your head means yes there"
+        },
+        {
+          "kind": "core",
+          "text": "Eva thought the waiter was saying no"
+        },
+        {
+          "kind": "core",
+          "text": "The waiter took down everything she pointed at"
+        },
+        {
+          "kind": "detail",
+          "text": "Nodding, in turn, means no"
+        }
+      ],
+      "hints": [
+        "The waiter is friendly and isn't playing a joke.",
+        "He thought Eva was very hungry indeed.",
+        "Does shaking your head mean the same thing everywhere?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Al die keren 'nee' waren 'ja'.",
+      "clue": "De ober glimlacht erbij, en het verhaal speelt in Bulgarije.",
+      "alternative": "De ober kreeg medelijden en bracht wat er nog was. Past minder bij precies zo'n volle tafel en zijn glimlach. Wie het gebruik al kent, raadt het meteen; wie niet, kan er via de vragen komen."
+    }
+  },
+  {
+    "slug": "dag-banaan",
+    "theme": "Absurd",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Dag, Banaan!",
+      "scenario": "Op de eerste vakantiedag valt vader op zijn buik in slaap op het strand. Zijn dochters smeren hem heel zorgvuldig in. Vanaf de volgende dag roepen vreemden bij het zwembad: 'Dag, Banaan!' In het restaurant doet niemand dat. Vader snapt er niets van. Zijn dochters weten van niets, zeggen ze.",
+      "solution": "De dochters hebben met zonnebrand het woord BANAAN op zijn rug gesmeerd, en de rest overgeslagen. Vader werd die middag knalrood, behalve waar de crème zat. Nu staat er in witte letters BANAAN op zijn rug. Zelf kan hij dat niet zien. In het restaurant heeft hij een overhemd aan.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Er staat een woord op zijn rug"
+        },
+        {
+          "kind": "core",
+          "text": "Zijn dochters schreven het met zonnebrandcrème"
+        },
+        {
+          "kind": "core",
+          "text": "De rest van zijn rug is verbrand of bruin, de letters bleven wit"
+        },
+        {
+          "kind": "detail",
+          "text": "Met een shirt aan is er niets te zien"
+        }
+      ],
+      "hints": [
+        "De vreemden kennen hem niet. Ze lezen iets.",
+        "Wat draagt vader wel in het restaurant, en niet bij het zwembad?",
+        "De dochters smeerden heel zorgvuldig, maar niet overal."
+      ]
+    },
+    "en": {
+      "title": "Morning, Banana!",
+      "scenario": "On the first day of the holiday, Dad falls asleep on his stomach on the beach. His daughters put sun cream on him, very carefully. From the next day on, strangers at the pool call out: 'Morning, Banana!' Nobody does it in the restaurant. Dad is baffled. His daughters say they have no idea.",
+      "solution": "His daughters wrote the word BANANA on his back in sun cream and left out the rest. Dad went bright red that afternoon, except where the cream was. Now his back says BANANA in white letters. He can't see it himself. In the restaurant he wears a shirt.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "There is a word on his back"
+        },
+        {
+          "kind": "core",
+          "text": "His daughters wrote it in sun cream"
+        },
+        {
+          "kind": "core",
+          "text": "The rest of his back is burnt or tanned, the letters stayed white"
+        },
+        {
+          "kind": "detail",
+          "text": "With a shirt on, you can't see it"
+        }
+      ],
+      "hints": [
+        "The strangers don't know him. They are reading something.",
+        "What does Dad wear in the restaurant but not at the pool?",
+        "The daughters were very careful, but they didn't cover everything."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De zorgvuldige dochters beschermden hem niet, ze schreven op hem.",
+      "clue": "Op zijn buik, heel zorgvuldig ingesmeerd, en in het restaurant gebeurt het niet.",
+      "alternative": "Hij draagt een gele zwembroek of de dochters hebben het rondverteld. Dan zou het hem opvallen, of zou het in het restaurant ook gebeuren."
+    }
+  },
+  {
+    "slug": "gaten-in-de-post",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Gaten in de post",
+      "scenario": "Aan de rand van het bos staat een brievenbus. De brieven die eruit komen, zitten soms vol gaten. Van één envelop is het hele adres verdwenen. Er is niets gestolen, het slot is heel en de gleuf is te smal voor een muis. Het gebeurt alleen na een natte nacht. De enveloppen voelen plakkerig.",
+      "solution": "De daders zijn slakken. Na een regenbui kruipen ze langs de paal omhoog en door de smalle gleuf naar binnen. Daar is het donker en vochtig, en er ligt eten klaar: slakken knabbelen graag aan papier. De plakkerige sporen op de enveloppen zijn hun slijm.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Slakken eten van de brieven"
+        },
+        {
+          "kind": "detail",
+          "text": "Ze kruipen door de gleuf naar binnen"
+        },
+        {
+          "kind": "core",
+          "text": "Ze komen tevoorschijn als het nat is"
+        },
+        {
+          "kind": "detail",
+          "text": "Het plakkerige spul is slijm"
+        }
+      ],
+      "hints": [
+        "Er komt geen mens aan te pas.",
+        "Wie gaat er juist op pad als het heeft geregend?",
+        "De daders zijn langzaam en laten een glimmend spoor achter."
+      ]
+    },
+    "en": {
+      "title": "Holes in the Post",
+      "scenario": "There's a postbox at the edge of the woods. The letters that come out of it are sometimes full of holes. On one envelope the whole address has vanished. Nothing is stolen, the lock is intact and the slot is too narrow for a mouse. It only happens after a wet night. The envelopes feel sticky.",
+      "solution": "The culprits are snails. After rain they crawl up the post and in through the narrow slot. Inside it's dark and damp, and dinner is served: snails like to nibble on paper. The sticky trails on the envelopes are their slime.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Snails are eating the letters"
+        },
+        {
+          "kind": "detail",
+          "text": "They crawl in through the slot"
+        },
+        {
+          "kind": "core",
+          "text": "They come out when it's wet"
+        },
+        {
+          "kind": "detail",
+          "text": "The sticky stuff is slime"
+        }
+      ],
+      "hints": [
+        "No human is involved.",
+        "Who likes to go out just after it has rained?",
+        "The culprits are slow and leave a shiny trail."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De brievenbus wordt niet vernield, er wordt gegeten.",
+      "clue": "Alleen na een natte nacht, en plakkerige enveloppen.",
+      "alternative": "Regen lekt naar binnen en lost het papier op. Sterke concurrent, maar dan krijg je natte vlekken en geen gaten, en niets plakkerigs. Insecten zijn warm. Gebeurt echt met brievenbussen in Engeland; als raadsel eigen werk."
+    }
+  },
+  {
+    "slug": "sorry-in-het-gras",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 15,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Sorry in het gras",
+      "scenario": "Na een week regen kijkt meneer Postma uit zijn slaapkamerraam. In zijn gazon staat met enorme letters SORRY. Er is niets geverfd, gemaaid of platgetrapt. De buurjongen schoot laatst een bal door zijn kas. Maar die jongen logeert al twee weken bij zijn opa. Toch weet Postma dat hij het was.",
+      "solution": "Voordat hij ging logeren, strooide de jongen gazonmest in de vorm van letters over het gazon. Toen was er nog niets te zien. Pas na een week regen ging het gras daar harder groeien en werd het donkerder groen. Zo verscheen zijn excuus vanzelf, terwijl hij allang weg was.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De jongen maakte de letters al voordat hij vertrok"
+        },
+        {
+          "kind": "core",
+          "text": "Hij strooide iets waardoor gras harder groeit, zoals mest"
+        },
+        {
+          "kind": "core",
+          "text": "De letters werden pas later zichtbaar"
+        },
+        {
+          "kind": "detail",
+          "text": "De regen hielp een handje"
+        }
+      ],
+      "hints": [
+        "Niemand heeft de jongen geholpen.",
+        "Wanneer moet hij het gedaan hebben?",
+        "De letters zijn van gras. Alleen is dat gras net iets anders."
+      ]
+    },
+    "en": {
+      "title": "Sorry in the Grass",
+      "scenario": "After a week of rain, Mr Porter looks out of his bedroom window. Written across his lawn, in enormous letters, is the word SORRY. Nothing has been painted, mown or trampled. The boy next door recently kicked a ball through his greenhouse. But he's been staying with his grandad for two weeks. Still, Mr Porter knows it was him.",
+      "solution": "Before he left, the boy sprinkled fertiliser over the lawn in the shape of letters. At that point there was nothing to see. Only after a week of rain did the grass there grow faster and turn a darker green. And so his apology appeared all by itself, long after he had gone.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The boy made the letters before he left"
+        },
+        {
+          "kind": "core",
+          "text": "He sprinkled something that makes grass grow faster, such as fertiliser"
+        },
+        {
+          "kind": "core",
+          "text": "The letters only became visible later"
+        },
+        {
+          "kind": "detail",
+          "text": "The rain helped things along"
+        }
+      ],
+      "hints": [
+        "Nobody helped the boy.",
+        "When must he have done it?",
+        "The letters are made of grass. It's just slightly different grass."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De boodschap is weken eerder geschreven en moest nog groeien.",
+      "clue": "De week regen, en de jongen die al twee weken weg is.",
+      "alternative": "Iemand anders deed het voor hem, of hij kwam stiekem terug. Dan blijft de vraag hoe, want er is niets geverfd, gemaaid of platgetrapt. Graszaad of plantenvoeding telt ook als goed."
+    }
+  },
+  {
+    "slug": "tweede-verjaardag",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "dark",
+    "minutes": 12,
+    "familyFriendly": false,
+    "tags": [
+      "death",
+      "illness",
+      "grief"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Twee keer jarig",
+      "scenario": "Karim wordt één keer per jaar ouder, net als iedereen. Toch viert hij elk jaar twee keer zijn verjaardag. Op de tweede steekt hij eerst een kaars aan. Die is voor iemand van wie hij de naam niet weet. 'Zonder die persoon was er geen taart,' zegt hij.",
+      "solution": "Karim was ernstig ziek en kreeg net op tijd een donorhart. Het kwam van iemand die was overleden. Wie dat was, mocht hij niet weten. De dag van de operatie noemt hij zijn tweede verjaardag, want toen begon zijn leven opnieuw. De kaars is voor de donor.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Karim kreeg een orgaan van een donor"
+        },
+        {
+          "kind": "core",
+          "text": "De donor was een onbekende die is overleden"
+        },
+        {
+          "kind": "core",
+          "text": "De tweede verjaardag is de dag waarop zijn leven werd gered"
+        },
+        {
+          "kind": "detail",
+          "text": "Het was een hart"
+        }
+      ],
+      "hints": [
+        "De tweede datum heeft niets met zijn geboorte te maken.",
+        "Die onbekende heeft hem nooit ontmoet, maar wel zijn leven gered.",
+        "Karim lag die dag in het ziekenhuis."
+      ]
+    },
+    "en": {
+      "title": "Two Birthdays",
+      "scenario": "Karim turns a year older once a year, just like everyone else. Yet he celebrates two birthdays every year. On the second one, he lights a candle first. It's for someone whose name he doesn't know. 'Without that person, there would be no cake,' he says.",
+      "solution": "Karim was seriously ill and received a donor heart just in time. It came from someone who had died. He wasn't allowed to know who. He calls the day of the operation his second birthday, because that's when his life began again. The candle is for the donor.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Karim received an organ from a donor"
+        },
+        {
+          "kind": "core",
+          "text": "The donor was a stranger who had died"
+        },
+        {
+          "kind": "core",
+          "text": "The second birthday is the day his life was saved"
+        },
+        {
+          "kind": "detail",
+          "text": "It was a heart"
+        }
+      ],
+      "hints": [
+        "The second date has nothing to do with when he was born.",
+        "That stranger never met him, but did save his life.",
+        "Karim was in hospital that day."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De tweede verjaardag viert geen geboorte, maar een gered leven dat een ander kostte.",
+      "clue": "De kaars voor een onbekende zonder wie er geen taart zou zijn.",
+      "alternative": "Een onbekende redder, bijvoorbeeld bij een ongeluk of brand. Goede route en deels warm; de kaars wijst erop dat die persoon er niet meer is. Kies hem bewust: kan gevoelig liggen."
+    }
+  }
+]

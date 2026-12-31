@@ -47,13 +47,17 @@ export async function listThemes(supabase: Client, locale: string): Promise<Them
 export async function listOfficialThemeOptions(supabase: Client, locale: string): Promise<Theme[]> {
   const { data, error } = await supabase
     .from("story_packs")
-    .select("theme_id")
+    .select("theme_id, puzzles!inner(id)")
     .eq("is_published", true)
-    .eq("is_community", false);
+    .eq("is_community", false)
+    // A theme whose cases have all been retired would be an empty promise.
+    .eq("puzzles.kind", "classic")
+    .is("puzzles.retired_at", null)
+    .limit(1, { referencedTable: "puzzles" });
 
   if (error) throw error;
 
-  const usedIds = new Set((data ?? []).map((row) => row.theme_id));
+  const usedIds = new Set(((data ?? []) as unknown as Array<{ theme_id: string }>).map((row) => row.theme_id));
   if (usedIds.size === 0) return [];
 
   const all = await listThemes(supabase, locale);

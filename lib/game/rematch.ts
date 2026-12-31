@@ -1,7 +1,6 @@
 import type { Room, RoomSettingsInput } from "@/types/room";
+import { DEFAULT_TEAM_LIVES } from "./settings";
 
-/** Same default the lobby starts with when a host hasn't picked a value. */
-export const DEFAULT_TEAM_LIVES = 5;
 
 /**
  * Reads a room's stored settings back into the lobby's form shape — used to
@@ -25,6 +24,11 @@ export function settingsFromRoom(room: Room): RoomSettingsInput | null {
     teamLives: room.team_lives_total ?? DEFAULT_TEAM_LIVES,
     saboteurMode: room.saboteur_mode,
     coinsMode: room.coins_mode,
-    gameMode: room.game_mode,
+    // Snippers can't be started anymore; a rematch of one becomes Witness.
+    gameMode: room.game_mode === "snippers" ? "witness" : room.game_mode,
+    competitive: room.competitive,
+    corkboardMode: room.corkboard_mode,
+    moodFilter: room.mood_filter,
+    difficultyPref: room.difficulty_pref,
   };
 }

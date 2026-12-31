@@ -5,7 +5,6 @@ import {
   lieFlagsNeeded,
   myOpenQuestion,
   secondsUntilExpirable,
-  snippersNextRoundAnchor,
 } from "./snippers";
 
 function makeQuestion(overrides: Partial<Question> = {}): Question {
@@ -26,6 +25,8 @@ function makeQuestion(overrides: Partial<Question> = {}): Question {
     target_player_id: "daan",
     lie_confirmed: false,
     is_whisper: false,
+    corrected_from: null,
+    corrected_at: null,
     ...overrides,
   };
 }
@@ -72,12 +73,5 @@ describe("isFlaggableAnswer", () => {
     expect(isFlaggableAnswer(makeQuestion({ answer: "not_mine" }))).toBe(true);
     expect(isFlaggableAnswer(makeQuestion({ answer: "expired" }))).toBe(false);
     expect(isFlaggableAnswer(makeQuestion({ answer: null }))).toBe(false);
-  });
-});
-
-describe("snippersNextRoundAnchor", () => {
-  it("pushes the countdown back by the lie-check window", () => {
-    expect(snippersNextRoundAnchor("2026-01-01T00:00:00.000Z")).toBe("2026-01-01T00:01:00.000Z");
-    expect(snippersNextRoundAnchor(null)).toBeNull();
   });
 });

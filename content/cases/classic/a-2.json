@@ -1,0 +1,761 @@
+[
+  {
+    "slug": "bewaker-van-zaal-vier",
+    "theme": "Crime",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "open": true,
+    "nl": {
+      "title": "De bewaker van zaal vier",
+      "scenario": "Een dief verkent een museum. Overal zitten bewakers te gapen, te kletsen of koffie te drinken. Behalve in zaal vier. Drie dagen lang gluurt de dief om het hoekje, en drie dagen lang komt die ene niet van zijn stoel. De dief geeft het op. Had hij het bordje maar gelezen.",
+      "solution": "De bewaker in zaal vier is geen mens. Hij is een kunstwerk: een levensecht beeld van een museumbewaker op een stoel. Op het bordje ernaast staan de titel en de naam van de kunstenaar. De dief liep dus met een grote boog om de enige zaal waar niemand oplette.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De bewaker in zaal vier is niet echt, maar een beeld."
+        },
+        {
+          "kind": "core",
+          "text": "Hij hoort bij de tentoongestelde kunst."
+        },
+        {
+          "kind": "detail",
+          "text": "Zaal vier was juist de makkelijkste zaal voor een dief."
+        }
+      ],
+      "hints": [
+        "Die in zaal vier is niet strenger dan de andere bewakers.",
+        "Hij heeft in drie dagen ook niets gegeten en niet geknipperd.",
+        "Waar hangen in een museum bordjes bij?"
+      ]
+    },
+    "en": {
+      "title": "The Guard in Room Four",
+      "scenario": "A thief is scouting a museum. Everywhere he looks, guards are yawning, chatting or drinking coffee. Except in room four. For three days the thief peers round the corner, and for three days that one never leaves his chair. The thief gives up. If only he had read the sign.",
+      "solution": "The guard in room four isn't a person. He's a work of art: a lifelike sculpture of a museum guard on a chair. The sign beside him gives the title and the artist's name. The thief had been steering clear of the only room where nobody was watching.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The guard in room four isn't real, but a sculpture."
+        },
+        {
+          "kind": "core",
+          "text": "He is part of the art on display."
+        },
+        {
+          "kind": "detail",
+          "text": "Room four was actually the easiest room for a thief."
+        }
+      ],
+      "hints": [
+        "The one in room four isn't stricter than the other guards.",
+        "In three days he hasn't eaten or blinked either.",
+        "What do you usually find next to a sign in a museum?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De beste bewaker van het museum is een beeld.",
+      "clue": "Hij komt drie dagen niet van zijn stoel, en er is een bordje.",
+      "alternative": "Een bordje 'pas op, alarm'. Dan zou lezen de dief juist afschrikken, terwijl hij spijt moet hebben. Er bestaan echte beelden van museumbewakers; het raadsel is eigen."
+    }
+  },
+  {
+    "slug": "bezoek-om-drie-uur",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 7,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Bezoek om drie uur 's nachts",
+      "scenario": "Een groot vrachtschip vaart 's nachts voor de kust. Vanuit een klein bootje klimt een vreemde man langs een touwladder aan boord. Hij loopt naar de stuurhut en bepaalt vanaf dat moment waar het schip heen gaat. De kapitein heeft hem nog nooit gezien. Hij schenkt een kop koffie voor hem in.",
+      "solution": "De man is een loods. Hij kent elke zandbank en stroming voor de haven, en helpt grote schepen veilig naar binnen. Daarvoor komt hij met een klein bootje langszij, ook midden in de nacht. De kapitein had hem zelf laten komen en was blij dat hij er was.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De man is een loods: hij brengt schepen veilig de haven in."
+        },
+        {
+          "kind": "core",
+          "text": "De kapitein verwachtte hem en wilde zijn hulp."
+        },
+        {
+          "kind": "detail",
+          "text": "Hij kent het water daar beter dan de kapitein."
+        }
+      ],
+      "hints": [
+        "Er wordt niemand bedreigd aan boord.",
+        "De man doet dit elke week, bij steeds andere schepen.",
+        "Wat is er lastig aan een groot schip vlak voor een haven?"
+      ]
+    },
+    "en": {
+      "title": "A Visitor at Three in the Morning",
+      "scenario": "A huge cargo ship is sailing off the coast at night. From a tiny boat, a strange man climbs aboard up a rope ladder. He walks to the bridge, and from then on he decides where the ship goes. The captain has never seen him before. He pours the man a cup of coffee.",
+      "solution": "The man is a harbour pilot. He knows every sandbank and current outside the port, and helps big ships get in safely. To do that he comes alongside in a small boat, even in the middle of the night. The captain had asked for him and was glad to see him.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "It's the man's job to guide ships into the harbour."
+        },
+        {
+          "kind": "core",
+          "text": "The captain was expecting him and wanted his help."
+        },
+        {
+          "kind": "detail",
+          "text": "He knows these waters better than the captain does."
+        }
+      ],
+      "hints": [
+        "Nobody on board is being threatened.",
+        "The man does this every week, on a different ship each time.",
+        "What's tricky about a huge ship just outside a harbour?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Wat op een kaping lijkt, is de dagelijkse gang van zaken.",
+      "clue": "Voor de kust, en de kapitein schenkt koffie in.",
+      "alternative": "Een inspecteur of de eigenaar van het schip. Die bepalen niet zelf de koers. Kinderen kennen het woord 'loods' misschien niet; 'iemand die de weg wijst' is genoeg."
+    }
+  },
+  {
+    "slug": "geen-seconde-te-verliezen",
+    "theme": "Crime",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "open": true,
+    "nl": {
+      "title": "Geen seconde te verliezen",
+      "scenario": "Drie bankrovers hebben overal aan gedacht. Hun snelle auto staat pal voor de bank, motor aan, portieren open. Alle drie rennen ze naar binnen. Twee minuten later staan ze buiten met zakken vol geld. Een kwartier later pakt de politie ze op, bij de bushalte.",
+      "solution": "Hun vluchtauto was gestolen. Terwijl ze binnen waren, kwam er een autodief langs. Die zag een dure auto met een draaiende motor, open portieren en niemand erin, en reed ermee weg. De rovers stonden op straat met hun zakken geld en probeerden het toen maar met de bus.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Hun auto was weg toen ze buiten kwamen."
+        },
+        {
+          "kind": "core",
+          "text": "Iemand anders had hem gestolen."
+        },
+        {
+          "kind": "detail",
+          "text": "Door hun eigen plan was dat heel makkelijk."
+        }
+      ],
+      "hints": [
+        "In de bank ging alles goed.",
+        "Waarom staan mensen met een snelle auto bij een bushalte?",
+        "Een open auto met de motor aan is ook voor anderen handig."
+      ]
+    },
+    "en": {
+      "title": "Not a Second to Lose",
+      "scenario": "Three bank robbers have thought of everything. Their fast car is right outside the bank, engine running, doors open. All three rush inside. Two minutes later they're back on the street with bags full of money. A quarter of an hour later the police pick them up, at the bus stop.",
+      "solution": "Their getaway car had been stolen. While they were inside, a car thief came by. He saw an expensive car with the engine running, the doors open and nobody in it, and drove off. The robbers were left on the pavement with their bags of money, so they tried the bus.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Their car was gone when they came out."
+        },
+        {
+          "kind": "core",
+          "text": "Somebody else had stolen it."
+        },
+        {
+          "kind": "detail",
+          "text": "Their own plan had made that very easy."
+        }
+      ],
+      "hints": [
+        "Everything inside the bank went well.",
+        "Why would people with a fast car be at a bus stop?",
+        "An open car with the engine running is handy for other people too."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De slimste voorbereiding maakt de rovers zelf slachtoffer van een dief.",
+      "clue": "Motor aan, portieren open, alle drie naar binnen.",
+      "alternative": "De auto is weggesleept of had pech. Weggesleept komt dichtbij, maar in twee minuten onwaarschijnlijk, en dan doen de open portieren niets."
+    }
+  },
+  {
+    "slug": "naam-in-de-ontbijtzaal",
+    "theme": "Spionage",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 11,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "De naam in de ontbijtzaal",
+      "scenario": "Een agente zoekt een spion in een hotel. Ze weet niet hoe hij eruitziet, en hij logeert er onder een valse naam. Alleen zijn echte naam kent ze. In de volle ontbijtzaal roept ze die één keer, keihard. Niemand geeft antwoord. Toch loopt ze recht op een man met een krant af.",
+      "solution": "Als iemand keihard een naam roept, kijk je op. Dat deed de hele ontbijtzaal. Alleen de man met de krant las strak door. Hij had geleerd om nooit te reageren op zijn echte naam. Juist daardoor was hij de enige die opviel.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Alle andere gasten keken op toen ze riep."
+        },
+        {
+          "kind": "core",
+          "text": "De man met de krant reageerde als enige helemaal niet."
+        },
+        {
+          "kind": "core",
+          "text": "Hij hield zich in omdat hij zijn eigen naam hoorde."
+        }
+      ],
+      "hints": [
+        "De krant zelf is niet belangrijk.",
+        "Kijk ook eens naar de andere gasten. Wat deden die?",
+        "Wat doe jij als er ineens iemand door een zaal schreeuwt?"
+      ]
+    },
+    "en": {
+      "title": "A Name at Breakfast",
+      "scenario": "An agent is looking for a spy in a hotel. She doesn't know what he looks like, and he's staying there under a false name. All she knows is his real one. In the crowded breakfast room she shouts it once, at the top of her voice. Nobody answers. Yet she walks straight up to a man with a newspaper.",
+      "solution": "When someone shouts a name, you look up. The whole breakfast room did. Only the man with the newspaper kept on reading. He had been trained never to react to his real name. And that made him the only one who stood out.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "All the other guests looked up when she shouted."
+        },
+        {
+          "kind": "core",
+          "text": "The man with the newspaper was the only one who didn't react at all."
+        },
+        {
+          "kind": "core",
+          "text": "He held back because he heard his own name."
+        }
+      ],
+      "hints": [
+        "The newspaper itself doesn't matter.",
+        "Think about the other guests as well. What did they do?",
+        "What do you do when somebody suddenly shouts across a room?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Niet reageren is de reactie die hem verraadt.",
+      "clue": "Keihard roepen in een volle zaal, en een man die leest.",
+      "alternative": "Hij schrok of hield zijn krant ondersteboven. Dat is een kleine toevallige fout; de echte verklaring volgt uit zijn training. Een speler die 'hij deed alsof hij niets hoorde' zegt, heeft hem."
+    }
+  },
+  {
+    "slug": "lek-op-de-negende",
+    "theme": "Spionage",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Het lek op de negende",
+      "scenario": "Een speelgoedfabriek bedenkt elke maandag nieuwe plannen, in de vergaderzaal op de negende verdieping. Elke dinsdag weet de concurrent ervan. Er zijn geen microfoons, de computers zijn schoon en iedereen houdt zijn mond. De beveiliger merkt maar één ding op: als het mistig is, lekt er niets uit.",
+      "solution": "De concurrent kijkt gewoon naar binnen. In het gebouw aan de overkant zit iemand met een verrekijker, die door het raam meeleest wat er op het grote bord in de vergaderzaal wordt geschreven. Bij mist ziet hij niets. Sinds er gordijnen hangen, is het lek dicht.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Iemand van de concurrent kijkt van buiten door het raam mee."
+        },
+        {
+          "kind": "core",
+          "text": "Bij mist kan hij niets zien."
+        },
+        {
+          "kind": "detail",
+          "text": "Hij leest mee op het grote bord in de vergaderzaal."
+        },
+        {
+          "kind": "detail",
+          "text": "Hij zit in een gebouw aan de overkant."
+        }
+      ],
+      "hints": [
+        "Niemand binnen het bedrijf is een verrader.",
+        "Er wordt niets afgeluisterd.",
+        "Wat kun je bij mist niet, en bij helder weer wel?"
+      ]
+    },
+    "en": {
+      "title": "The Leak on the Ninth Floor",
+      "scenario": "Every Monday, a toy company comes up with new plans in the meeting room on the ninth floor. Every Tuesday, a rival knows all about them. There are no microphones, the computers are clean and nobody talks. The security guard notices just one thing: when it's foggy, nothing leaks out.",
+      "solution": "The rival simply looks in. In the building across the street sits someone with binoculars, reading through the window whatever gets written on the big board in the meeting room. When it's foggy he can't see a thing. Curtains went up, and the leak was fixed.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Someone working for the rival is watching through the window from outside."
+        },
+        {
+          "kind": "core",
+          "text": "When it's foggy he can't see anything."
+        },
+        {
+          "kind": "detail",
+          "text": "He reads the big board in the meeting room."
+        },
+        {
+          "kind": "detail",
+          "text": "He sits in a building across the street."
+        }
+      ],
+      "hints": [
+        "Nobody inside the company is a traitor.",
+        "Nobody is listening in.",
+        "What can't you do in fog that you can do on a clear day?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het geheim lekt niet door een microfoon, maar door het raam.",
+      "clue": "Bij mist lekt er niets uit.",
+      "alternative": "Een drone of een liplezer. Beide zijn ook 'van buiten naar binnen kijken' en tellen als goed voor het eerste kernfeit."
+    }
+  },
+  {
+    "slug": "even-bij-daglicht",
+    "theme": "Crime",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 9,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "open": true,
+    "nl": {
+      "title": "Even bij daglicht",
+      "scenario": "Bij de juwelier staan een man en een vrouw aan de toonbank. Zij past ring na ring, hij straalt. Met de duurste loopt hij even naar buiten, om hem bij daglicht te bekijken. De juwelier vindt het best: zij blijft immers staan. Na een kwartier vraagt hij haar waar haar man blijft.",
+      "solution": "Hij is helemaal haar man niet. Ze was gewoon een andere klant. De man had haar in de winkel gevraagd om wat ringen te passen, omdat zijn verloofde precies zulke handen zou hebben. De juwelier dacht dat ze bij elkaar hoorden en liet hem gaan. Met de ring.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De man en de vrouw kennen elkaar niet."
+        },
+        {
+          "kind": "core",
+          "text": "De man is een oplichter en komt niet terug."
+        },
+        {
+          "kind": "detail",
+          "text": "Hij had haar gevraagd om ringen te passen voor zijn zogenaamde verloofde."
+        }
+      ],
+      "hints": [
+        "De vrouw heeft niets verkeerd gedaan.",
+        "De juwelier neemt iets aan wat niemand heeft gezegd.",
+        "Wat weet die vrouw eigenlijk van de man?"
+      ]
+    },
+    "en": {
+      "title": "In Daylight",
+      "scenario": "A man and a woman are standing at a jeweller's counter. She tries on ring after ring, he beams. He takes the most expensive one outside for a moment, to see it in daylight. The jeweller doesn't mind: she's still here, after all. After a quarter of an hour he asks her where her husband has got to.",
+      "solution": "He isn't her husband at all. She was just another customer. The man had asked her in the shop to try on a few rings, because his fiancée supposedly had hands just like hers. The jeweller took them for a couple and let him walk out. With the ring.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The man and the woman don't know each other."
+        },
+        {
+          "kind": "core",
+          "text": "The man is a con artist and isn't coming back."
+        },
+        {
+          "kind": "detail",
+          "text": "He had asked her to try on rings for his supposed fiancée."
+        }
+      ],
+      "hints": [
+        "The woman has done nothing wrong.",
+        "The jeweller is assuming something nobody ever said.",
+        "What does this woman actually know about the man?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het stel is geen stel.",
+      "clue": "Alleen de juwelier noemt hem 'haar man'; het verhaal zelf zegt dat nergens.",
+      "alternative": "Hij laat zijn eigen vrouw ervoor opdraaien. Dan had de politie via haar zo zijn naam, dus dat is een slecht plan."
+    }
+  },
+  {
+    "slug": "een-prachtig-uitzicht",
+    "theme": "Crime",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Een prachtig uitzicht",
+      "scenario": "Een vrouw zegt dat ze vorige zomer vanuit haar raam zag wie er in het park een tas stal. In februari komt de rechter zelf kijken. Vanuit de stoel bij het raam ziet hij het bankje haarscherp. De zaak lijkt rond. Dan vraagt de advocaat van de verdachte: 'Wilt u in juni nog eens terugkomen?'",
+      "solution": "Voor het raam staat een grote boom. In februari is hij kaal en kijk je er zo doorheen. Maar de tas werd in de zomer gestolen, en dan zit hij vol blad. De vrouw kan het bankje toen nooit hebben gezien. In juni kijkt de rechter tegen een groene muur aan.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Tussen het raam en het bankje staat een boom of ander groen."
+        },
+        {
+          "kind": "core",
+          "text": "In de zomer nemen de bladeren het uitzicht weg."
+        },
+        {
+          "kind": "core",
+          "text": "De vrouw kan de diefstal dus niet hebben gezien."
+        }
+      ],
+      "hints": [
+        "De advocaat wil geen tijd rekken.",
+        "Het raam, de stoel en het bankje staan nog op dezelfde plek.",
+        "Wat ziet er in een park in juni heel anders uit dan in februari?"
+      ]
+    },
+    "en": {
+      "title": "A Perfect View",
+      "scenario": "A woman says that last summer, from her window, she saw who stole a bag in the park. In February the judge comes to look for himself. From the chair by the window he can see the bench as clear as day. The case seems settled. Then the defence lawyer asks: 'Would you mind coming back in June?'",
+      "solution": "There's a big tree outside the window. In February it's bare and you can see right through it. But the bag was stolen in summer, when the tree is thick with leaves. The woman can't possibly have seen the bench. In June, the judge will be staring at a wall of green.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "There's a tree or other greenery between the window and the bench."
+        },
+        {
+          "kind": "core",
+          "text": "In summer the leaves block the view."
+        },
+        {
+          "kind": "core",
+          "text": "So the woman can't have seen the theft."
+        }
+      ],
+      "hints": [
+        "The lawyer isn't trying to buy time.",
+        "The window, the chair and the bench haven't moved.",
+        "What looks completely different in a park in June than in February?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het uitzicht klopt, maar in het verkeerde seizoen.",
+      "clue": "De diefstal was in de zomer, het bezoek is in februari, de advocaat wil juni.",
+      "alternative": "De laagstaande of felle zon. Een slimme gok die dezelfde redenering volgt (ander seizoen, ander zicht), maar in de zomer is het juist langer licht. Verteller: 'warm, het gaat om het seizoen'."
+    }
+  },
+  {
+    "slug": "de-verkeerde-koffer",
+    "theme": "Mysterie",
+    "difficulty": "hard",
+    "mood": "mild",
+    "minutes": 15,
+    "familyFriendly": false,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "De verkeerde koffer",
+      "scenario": "Op het vliegveld pakt Ruben per ongeluk de verkeerde koffer van de band. Hij lijkt sprekend op de zijne. Pas thuis merkt hij het, en hij zoekt op het label van wie die koffer is. Daar staat zijn eigen adres. Ruben ritst de koffer dicht en zegt er thuis nooit een woord over.",
+      "solution": "De koffer is van zijn vrouw. Ze hadden ooit twee dezelfde gekocht. Zij zou dat weekend bij haar zus zijn, maar zat stiekem in hetzelfde vliegtuig. Ruben kan er niets van zeggen, want zelf was hij zogenaamd op cursus. Zij kwam thuis met zíjn koffer, en hield ook haar mond.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De koffer is van zijn eigen vrouw."
+        },
+        {
+          "kind": "core",
+          "text": "Zij zat stiekem in hetzelfde vliegtuig."
+        },
+        {
+          "kind": "core",
+          "text": "Ruben zwijgt omdat hij zelf ook heeft gelogen over waar hij was."
+        },
+        {
+          "kind": "detail",
+          "text": "Ze hadden samen twee dezelfde koffers gekocht."
+        }
+      ],
+      "hints": [
+        "Het label klopt. Alleen is het niet Rubens koffer.",
+        "Wie heeft er nog meer hetzelfde adres?",
+        "Ruben zwijgt niet uit liefde. Wat zou hij zelf moeten uitleggen?"
+      ]
+    },
+    "en": {
+      "title": "The Wrong Suitcase",
+      "scenario": "At the airport, Ruben accidentally takes the wrong suitcase off the belt. It looks just like his. He only notices when he gets home, and checks the label to see whose it is. It has his own address on it. Ruben zips the case shut and never says a word about it at home.",
+      "solution": "The suitcase is his wife's. They once bought two of the same. She was supposed to be at her sister's that weekend, but was secretly on the same plane. Ruben can't say anything, because he was supposedly away on a course. She came home with his suitcase, and kept quiet too.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The suitcase belongs to his own wife."
+        },
+        {
+          "kind": "core",
+          "text": "She was secretly on the same plane."
+        },
+        {
+          "kind": "core",
+          "text": "Ruben keeps quiet because he had lied about where he was too."
+        },
+        {
+          "kind": "detail",
+          "text": "They had bought two identical suitcases together."
+        }
+      ],
+      "hints": [
+        "The label is right. It just isn't Ruben's suitcase.",
+        "Who else has the same address?",
+        "Ruben isn't keeping quiet out of love. What would he have to explain himself?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De vreemde van wie de koffer is, slaapt naast hem. En hij mag zelf ook niets zeggen.",
+      "clue": "Dezelfde koffer, hetzelfde adres, en dat hij er thuis over zwijgt.",
+      "alternative": "Zijn vrouw wilde hem verrassen. Dan had hij er wel iets over gezegd. Dat ze in hetzelfde vliegtuig zaten is wel toeval, maar het is het uitgangspunt en niet de verklaring."
+    }
+  },
+  {
+    "slug": "boodschappen-op-vrijdag",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 11,
+    "familyFriendly": false,
+    "tags": [
+      "illness"
+    ],
+    "open": true,
+    "nl": {
+      "title": "Boodschappen op vrijdag",
+      "scenario": "Elke vrijdag betaalt mevrouw Aalbers haar boodschappen met briefjes die zo nep zijn als wat. De kruidenier telt ze ernstig na, bedankt haar en geeft wisselgeld terug. Niet uit de kassa, maar uit een doosje eronder. Mevrouw Aalbers gaat tevreden naar huis. De kruidenier ook.",
+      "solution": "Mevrouw Aalbers is erg vergeetachtig geworden en raakte haar echte geld steeds kwijt. Maar zelf boodschappen doen maakt haar gelukkig. Daarom gaf haar dochter haar speelgeld, en sprak ze met de kruidenier af dat hij meedoet. Het wisselgeld is ook speelgeld. De dochter betaalt later de echte rekening.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Mevrouw Aalbers heeft dementie of is erg vergeetachtig, en weet niet dat het geld nep is."
+        },
+        {
+          "kind": "core",
+          "text": "De kruidenier weet het en speelt het spel mee."
+        },
+        {
+          "kind": "core",
+          "text": "Iemand anders betaalt de echte rekening."
+        },
+        {
+          "kind": "detail",
+          "text": "Het wisselgeld is ook nep."
+        }
+      ],
+      "hints": [
+        "Er wordt niemand opgelicht.",
+        "In het doosje zit ook geen echt geld.",
+        "Mevrouw Aalbers denkt dat ze gewoon betaalt. Wie wil dat zo houden?"
+      ]
+    },
+    "en": {
+      "title": "Friday's Groceries",
+      "scenario": "Every Friday, Mrs Aalbers pays for her groceries with banknotes that couldn't look more fake. The grocer counts them solemnly, thanks her and gives her change. Not from the till, but from a little box underneath it. Mrs Aalbers goes home happy. So does the grocer.",
+      "solution": "Mrs Aalbers has become very forgetful and kept losing her real money. But doing her own shopping makes her happy. So her daughter gave her play money, and arranged for the grocer to go along with it. The change is play money too. Her daughter pays the real bill later.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Mrs Aalbers has dementia or is very forgetful, and doesn't know the money is fake."
+        },
+        {
+          "kind": "core",
+          "text": "The grocer knows and plays along."
+        },
+        {
+          "kind": "core",
+          "text": "Somebody else pays the real bill."
+        },
+        {
+          "kind": "detail",
+          "text": "The change is fake as well."
+        }
+      ],
+      "hints": [
+        "Nobody is being cheated.",
+        "The money in the little box isn't real either.",
+        "Mrs Aalbers believes she's simply paying. Who would want to keep it that way?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Vals geld is hier geen bedrog, maar zorg.",
+      "clue": "Het wisselgeld komt uit een apart doosje, en de kruidenier is tevreden.",
+      "alternative": "De kruidenier wast vals geld wit. Dan hoeven de briefjes juist niet overduidelijk nep te zijn. Of: hij doet het uit medelijden en betaalt zelf; dat is bijna goed, vraag door naar wie de rekening betaalt."
+    }
+  },
+  {
+    "slug": "koffie-op-het-bureau",
+    "theme": "Crime",
+    "difficulty": "medium",
+    "mood": "dark",
+    "minutes": 12,
+    "familyFriendly": false,
+    "tags": [
+      "crime",
+      "violence"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Koffie op het bureau",
+      "scenario": "Een rechercheur legt een foto op tafel. Daarop ligt een vrouw roerloos op de keukenvloer, haar blouse vol rode vlekken. De man tegenover hem kent de foto. Hij heeft er gisteren tienduizend euro voor betaald. Hij breekt en bekent. In de kamer ernaast drinkt de vrouw van de foto een kop koffie.",
+      "solution": "De vrouw is zijn echtgenote, en hij had een huurmoordenaar op haar afgestuurd. Alleen was die huurmoordenaar een agent in burger. De politie waarschuwde haar, en samen maakten ze een nepfoto, met tomatensaus. De man geloofde de foto en betaalde. Meer bewijs was er niet nodig.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De man wilde de vrouw laten vermoorden."
+        },
+        {
+          "kind": "core",
+          "text": "De ingehuurde moordenaar werkte voor de politie."
+        },
+        {
+          "kind": "core",
+          "text": "De foto is in scène gezet; de vrouw deed alsof ze dood was."
+        },
+        {
+          "kind": "detail",
+          "text": "De betaling was het bewijs tegen hem."
+        }
+      ],
+      "hints": [
+        "De vrouw is niet gewond geweest, en weet precies wat er speelt.",
+        "Waarvoor dacht de man dat hij betaalde?",
+        "Van wie zou hij die foto hebben gekregen?"
+      ]
+    },
+    "en": {
+      "title": "Coffee at the Station",
+      "scenario": "A detective puts a photo on the table. It shows a woman lying motionless on a kitchen floor, red stains all over her blouse. The man across from him knows the photo. Yesterday he paid ten thousand euros for it. He breaks down and confesses. In the next room, the woman from the photo is drinking coffee.",
+      "solution": "The woman is his wife, and he had sent a hitman after her. But the hitman was an undercover police officer. The police warned her, and together they staged a photo, using tomato sauce. The man believed the picture and paid up. That was all the evidence they needed.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The man wanted to have the woman killed."
+        },
+        {
+          "kind": "core",
+          "text": "The killer he hired was working for the police."
+        },
+        {
+          "kind": "core",
+          "text": "The photo was staged; the woman was playing dead."
+        },
+        {
+          "kind": "detail",
+          "text": "His payment was the evidence against him."
+        }
+      ],
+      "hints": [
+        "The woman was never hurt, and knows exactly what's going on.",
+        "What did the man think he was paying for?",
+        "Who might have given him that photo?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het slachtoffer van de moord heeft er zelf aan meegewerkt.",
+      "clue": "De man betaalde voor de foto, en de vrouw drinkt koffie op het politiebureau.",
+      "alternative": "Hij is afgeperst met een nepfoto. Dan is hij slachtoffer en valt er niets te bekennen. De politietruc bestaat in het echt; het raadsel is eigen."
+    }
+  },
+  {
+    "slug": "koffertje-aan-zijn-pols",
+    "theme": "Spionage",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "open": true,
+    "nl": {
+      "title": "Het koffertje aan zijn pols",
+      "scenario": "Elke maandag loopt Anton tussen twee bewakers dwars door de stad, met een koffertje aan zijn pols geketend. Op een dag wordt hij overvallen. Het koffertje is weg. Met lood in zijn schoenen meldt hij zich bij de geheime dienst. Zijn baas zit glunderend een boodschappentas uit te pakken. 'Uitstekend gewerkt, Anton.'",
+      "solution": "Anton was de afleiding. In het koffertje zaten alleen oude kranten, maar dat had niemand hem verteld. De echte geheime papieren gingen op hetzelfde moment met een collega mee in de tram, onder in een boodschappentas. De dieven hadden al die tijd op de verkeerde gelet. Zo was het ook bedoeld.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "In het koffertje zat niets van waarde."
+        },
+        {
+          "kind": "core",
+          "text": "Anton moest de aandacht trekken."
+        },
+        {
+          "kind": "core",
+          "text": "De echte papieren gingen ondertussen op een onopvallende manier mee."
+        },
+        {
+          "kind": "detail",
+          "text": "Anton wist het zelf niet."
+        }
+      ],
+      "hints": [
+        "De baas glundert niet alleen omdat Anton ongedeerd is.",
+        "Er is niets belangrijks verloren gegaan. Kijk eens naar die boodschappentas.",
+        "Waarom zou je iets geheims zó opvallend vervoeren?"
+      ]
+    },
+    "en": {
+      "title": "Chained to His Wrist",
+      "scenario": "Every Monday, Anton walks right across the city between two guards, a briefcase chained to his wrist. One day he is robbed. The briefcase is gone. With a heavy heart he reports to the secret service. His boss, beaming, is unpacking a shopping bag. 'Excellent work, Anton.'",
+      "solution": "Anton was the decoy. There was nothing but old newspapers in the briefcase, but nobody had told him that. The real secret papers were travelling by tram at that very moment, at the bottom of a colleague's shopping bag. The thieves had been watching the wrong man all along. That was the whole idea.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "There was nothing of value in the briefcase."
+        },
+        {
+          "kind": "core",
+          "text": "Anton's job was to draw attention."
+        },
+        {
+          "kind": "core",
+          "text": "Meanwhile the real papers travelled in some inconspicuous way."
+        },
+        {
+          "kind": "detail",
+          "text": "Anton himself didn't know."
+        }
+      ],
+      "hints": [
+        "The boss isn't beaming just because Anton is unhurt.",
+        "Nothing important has been lost. Take another look at that shopping bag.",
+        "Why would you carry something secret in such an obvious way?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het belangrijkste koffertje van de stad is leeg, en dat is de bedoeling.",
+      "clue": "Iets geheims dat zo opvallend door de stad gaat, en een baas die glunderend een boodschappentas uitpakt.",
+      "alternative": "Er zat een zender of vals nieuws in het koffertje. De boodschappentas wijst een andere kant op; 'Anton was lokaas' mag de Verteller als warm aanmerken, daarna doorvragen naar de echte papieren."
+    }
+  }
+]

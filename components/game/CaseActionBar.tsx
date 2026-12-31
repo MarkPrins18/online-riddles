@@ -28,6 +28,7 @@ export function CaseActionBar({
   playerName,
   round,
   guesses,
+  showExamples = false,
   coins,
 }: {
   supabase: SupabaseClient<Database>;
@@ -37,6 +38,8 @@ export function CaseActionBar({
   playerName: string;
   round: number;
   guesses: Guess[];
+  /** Before the first question: a few openers for whoever doesn't know where to begin. */
+  showExamples?: boolean;
   /** Set in coins mode: my own row, who I can give a coin to, and the shared clock. */
   coins?: { me: Player; teammates: Player[]; now: number };
 }) {
@@ -78,6 +81,11 @@ export function CaseActionBar({
             </button>
           }
         />
+      )}
+      {showExamples && mode === "ask" && (
+        <p className="text-sm text-text-secondary">
+          {t("exampleQuestions")}
+        </p>
       )}
       <MyGuessFeedback guesses={guesses} playerId={playerId} />
     </div>

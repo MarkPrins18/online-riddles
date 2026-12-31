@@ -46,7 +46,7 @@ export function RevealCard({
     >
       <div className="border-b-2 border-dashed border-[#3a3a3a] px-6 py-5 text-text-primary sm:px-8">
         <p className={`text-sm font-extrabold ${LABEL_TONE[tone]}`}>{label}</p>
-        <h2 className="mt-1 font-display text-4xl uppercase leading-[0.95] sm:text-5xl">{title}</h2>
+        <h1 className="mt-1 font-display text-4xl uppercase leading-[0.95] sm:text-5xl">{title}</h1>
         {subtitle && <p className="mt-2 text-base font-bold">{subtitle}</p>}
       </div>
       {children && <div className="px-6 py-6 sm:px-8">{children}</div>}

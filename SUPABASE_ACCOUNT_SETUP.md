@@ -14,11 +14,12 @@ zowel voor spelers als voor het e-mailsjabloon-beheer verwarrend bleek.
 Eén flow, geen keuzes: Supabase beslist zelf bij het invullen van de code
 of dit een nieuw account is of een bestaand account waarop wordt ingelogd.
 
-## Wat werkt al zonder onderstaande stap
+## Wat werkt al zonder onderstaande stappen
 
-Anoniem spelen, browsen en community-content insturen, én inloggen/account
-maken met een code per e-mail — dat laatste werkt direct met Supabase's
-eigen standaardmailer, zonder verdere configuratie.
+Anoniem spelen, browsen en zaken maken. Inloggen met een code werkt **nog
+niet**: Supabase's standaardmails bevatten alleen een link en geen code,
+terwijl de app om de code vraagt. Stap 2 is dus verplicht. (Eerder stond hier
+dat het zonder configuratie werkte; dat klopte niet.)
 
 ## Stap 1 — Custom SMTP instellen (aanbevolen voor productie)
 
@@ -42,24 +43,37 @@ eigen SMTP-provider:
 Dit ontgrendelt ook het bewerken van de e-mailsjablonen op de gratis laag
 (banner: *"Set up custom SMTP to edit templates"*).
 
-## Stap 2 — Het "Magic Link"-sjabloon aanpassen (optioneel, styling)
+## Stap 2: twee sjablonen aanpassen (verplicht)
 
-Dit is het enige sjabloon dat deze feature daadwerkelijk gebruikt (via
-`signInWithOtp`/`verifyOtp` in `lib/supabase/accountAuth.ts`) — "Confirm
-sign up" en "Change Email Address" zijn hier niet van toepassing, want er
-wordt nergens `auth.signUp()` of `updateUser({email})` aangeroepen.
+Supabase kiest zelf welk sjabloon het stuurt, en gebruikt er twee:
 
-1. Ga naar **Authentication → Emails → Magic Link**.
-2. Klik op **"Source"** om de ruwe HTML te bewerken.
-3. Zorg dat de mail de variabele `{{ .Token }}` prominent toont (de code
-   die de speler in de app moet invullen) — de standaardtekst benadrukt
-   vooral een klikbare link, die deze flow niet gebruikt (er wordt geen
-   `emailRedirectTo` meegegeven, dus zo'n link zou nergens correct heen
-   gaan).
-4. Klik **Save changes**.
+- **Confirm sign up**: iemand gebruikt dit e-mailadres voor het eerst.
+- **Magic Link**: iemand heeft al een account en logt opnieuw in.
 
-Geen URL Configuration-stap nodig: zonder klik-door-link speelt Site
-URL/Redirect URLs voor deze feature geen rol.
+Doe bij allebei hetzelfde (**Authentication → Emails**):
+
+1. Klik op **Source**.
+2. Zet de code erin en haal de link weg, bijvoorbeeld:
+
+   ```html
+   <h2>Je code voor Detective Nights</h2>
+   <p>Your code for Detective Nights</p>
+   <p style="font-size:28px;letter-spacing:4px"><strong>{{ .Token }}</strong></p>
+   <p>Vul deze code in op de site. Niet aangevraagd? Dan hoef je niets te doen.<br>
+   Enter this code on the site. Didn't ask for it? You can ignore this email.</p>
+   ```
+
+3. **Save changes**.
+
+De link moet weg omdat de app er niets mee doet: wie erop klikt, komt niet
+ingelogd op de site terecht, en sommige mailprogramma's openen links vanzelf
+en verbruiken daarmee de code. "Change Email Address" wordt niet gebruikt.
+
+Gecontroleerd tegen een lokale Supabase met e-mailbevestiging aan (de
+standaard op een echt project): zonder deze stap komt er bij een nieuw adres
+geen code, met deze stap werken een nieuw en een bestaand account allebei.
+
+Een URL Configuration-stap is niet nodig.
 
 De lengte van `{{ .Token }}` zelf (**Authentication → Providers → Email
 → "OTP Length"**, standaard 6, instelbaar per project) staat los van deze
@@ -69,6 +83,9 @@ erop moet worden aangepast.
 
 ## Testen
 
+Test met een adres dat nog nooit is gebruikt én daarna nog eens met hetzelfde
+adres; dat zijn de twee sjablonen.
+
 1. Open de app, ga naar de community-tab of `/profile` → "Account" →
    vul een e-mailadres in → "Stuur code".
 2. Check de inbox van dat e-mailadres — de mail moet de code
@@ -77,3 +94,12 @@ erop moet worden aangepast.
 4. De "Account"-knop zou nu je e-mailadres moeten tonen in plaats van
    "Account", zonder pagina-herlaad nodig (de modal ververst zijn eigen
    status direct na een geslaagde verificatie).
+5. Had je al gespeeld voordat je inlogde? Dan staan je zaken en "Zaken die je
+   al kent" op `/profile` er nog. Supabase maakt bij het inloggen een nieuwe
+   gebruiker aan; `start_handover`/`finish_handover` in de database zetten
+   alles over van de anonieme speler naar het account.
+
+## Account verwijderen
+
+Dat doet een speler zelf op `/profile`, met het eigen e-mailadres als
+bevestiging (`delete_my_account`). Er is niets voor in te stellen.

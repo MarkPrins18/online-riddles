@@ -1,0 +1,14 @@
+{
+  // A throwaway local Supabase for the database tests (npm run db:local). It
+  // lives here and not in /supabase, because the CLI would then run the files
+  // in supabase/migrations on an empty database, before schema.sql.
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "detective-nights-test",
+  "api": { "port": 54321, "max_rows": 1000 },
+  "db": { "port": 54322, "major_version": 17, "seed": { "enabled": false } },
+  "auth": {
+    "enable_anonymous_sign_ins": true,
+    "rate_limit": { "anonymous_users": 10000, "sign_in_sign_ups": 10000, "token_refresh": 10000 },
+    "email": { "enable_confirmations": false, "max_frequency": "1s" }
+  }
+}

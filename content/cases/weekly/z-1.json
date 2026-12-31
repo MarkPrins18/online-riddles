@@ -1,0 +1,1756 @@
+[
+  {
+    "slug": "aftellen-om-acht-uur",
+    "number": 1,
+    "publishOn": "2026-12-28",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "nl": {
+      "title": "Aftellen om acht uur",
+      "scenario": "Op oudejaarsavond zet verpleegkundige Noor in zorgcentrum De Lindehof alle klokken vier uur vooruit, zodra ze denkt dat niemand kijkt. Op het dorpsplein ligt het vuurwerk al klaar. Om acht uur telt de huiskamer luidkeels af. Er wordt gezoend, er wordt gezongen, en tien minuten later is iedereen op zijn kamer. Tevreden doet Noor het licht uit en rijdt naar huis. Eén ding is haar ontgaan: niemand heeft zijn schoenen uitgetrokken.",
+      "solution": "De bewoners weten het al jaren. De avonddienst mag pas weg als iedereen op zijn kamer is, en thuis zitten twee kinderen op Noor te wachten. Dus spelen ze elk jaar de overtuigendste middernacht die je ooit hebt gezien, en gaan ze keurig naar boven. Zodra haar koplampen van het terrein zijn, tikt de nachtportier drie keer op de verwarming. Dan gaan de deuren weer open en begint beneden het feest pas echt. Noor denkt dat ze iedereen voor de gek houdt. Zij is de enige die erin trapt.",
+      "questions": [
+        {
+          "text": "Zijn de bewoners in de war?",
+          "answer": "no",
+          "reply": "Meneer De Wit versloeg vanmiddag nog de dominee met schaken. Twee keer."
+        },
+        {
+          "text": "Doet Noor dit voor het eerst?",
+          "answer": "no",
+          "reply": "Voor de zesde keer. Volgens haar heeft nog nooit iemand er iets van gemerkt."
+        },
+        {
+          "text": "Is Noor streng voor de bewoners?",
+          "answer": "no",
+          "reply": "Ze heeft een goed hart, een licht schuldgevoel en nog nooit iemand iets verboden."
+        },
+        {
+          "text": "Is er die avond iets verdwenen?",
+          "answer": "yes",
+          "reply": "Een schaal oliebollen en de bingotrommel. Noor merkt het pas in het nieuwe jaar."
+        },
+        {
+          "text": "Hadden de bewoners koude voeten?",
+          "answer": "no",
+          "reply": "De verwarming staat op vierentwintig graden. Het was dus een keuze."
+        },
+        {
+          "text": "Blijft er iemand van het personeel achter?",
+          "answer": "yes",
+          "reply": "De nachtportier. Hij kijkt strak naar zijn kruiswoordpuzzel en heeft niets gezien."
+        },
+        {
+          "text": "Deed iedereen mee met aftellen?",
+          "answer": "yes",
+          "reply": "Uit volle borst. En intussen keken ze allemaal stiekem of Noor erin trapte, net als elk jaar."
+        },
+        {
+          "text": "Was er om acht uur buiten al vuurwerk te horen?",
+          "answer": "no",
+          "reply": "Eén verdwaalde knal. De helft van de huiskamer hoort zoiets niet eens meer."
+        },
+        {
+          "text": "Heeft Noor het achteraf ooit opgebiecht?",
+          "answer": "no",
+          "reply": "Nooit. Dat hoeft ook niet: de bewoners beginnen er onder elkaar elk jaar in november al over."
+        },
+        {
+          "text": "Waren de bewoners van plan naar buiten te gaan?",
+          "answer": "no",
+          "reply": "Het vriest. Eén trap naar beneden is ver genoeg."
+        },
+        {
+          "text": "Controleert de portier of iedereen op zijn kamer blijft?",
+          "answer": "no",
+          "reply": "Hij tikt alleen drie keer op de verwarmingsbuis, zodra er een auto van het terrein is."
+        },
+        {
+          "text": "Moest Noor na acht uur nog even blijven?",
+          "answer": "yes",
+          "reply": "Tot de laatste bewoner op zijn kamer is, eerder mag ze niet weg. En thuis zitten twee kinderen klaar met papieren toeters."
+        },
+        {
+          "text": "Mopperde er iemand dat hij al naar boven moest?",
+          "answer": "no",
+          "reply": "'Die twee kinderen van Noor horen vanavond hun moeder thuis te hebben,' zegt meneer De Wit. Hun tekeningen hangen boven elk bed."
+        },
+        {
+          "text": "Slaapt iedereen om middernacht?",
+          "answer": "no",
+          "reply": "Beneden is het harder dan om acht uur. Met dezelfde mensen, op één na."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Wat weten de bewoners van de klokken?",
+          "options": [
+            "Niets: het is voor iedereen echt twaalf uur",
+            "Iets: een paar weten het, de rest trapt erin",
+            "Alles: iedereen weet het al een paar jaar",
+            "Alles: iedereen ontdekte het pas vanavond"
+          ],
+          "correct": 2,
+          "proof": [
+            6,
+            8
+          ]
+        },
+        {
+          "prompt": "Waarom zijn ze zo snel op hun kamer?",
+          "options": [
+            "Zo kan Noor vroeg naar haar eigen huis",
+            "Zo krijgen ze van Noor geen standje",
+            "Zo krijgt Noor geen last met haar chef",
+            "Zo zien ze straks het vuurwerk goed"
+          ],
+          "correct": 0,
+          "proof": [
+            11,
+            12
+          ]
+        },
+        {
+          "prompt": "Wat doen de bewoners als Noor weg is?",
+          "options": [
+            "Ze lopen samen naar het dorpsplein",
+            "Ze gaan samen weer naar beneden",
+            "Ze vieren het samen op elkaars kamers",
+            "Ze laten samen hun familie binnen"
+          ],
+          "correct": 1,
+          "proof": [
+            9,
+            13
+          ]
+        }
+      ],
+      "hints": [
+        "Niemand trekt zijn schoenen uit. Wat ben je dan nog van plan?",
+        "Vraag niet alleen wat de bewoners weten, maar ook wat er met Noor gebeurt als zij allemaal boven zijn."
+      ]
+    },
+    "en": {
+      "title": "Countdown at Eight",
+      "scenario": "On New Year's Eve, nurse Nora puts every clock in the Lindenhof care home forward four hours, as soon as she thinks nobody is looking. The fireworks are already laid out on the village square. At eight the whole lounge counts down at the top of its voice. There's kissing, there's singing, and ten minutes later everyone is in their room. Satisfied, Nora turns out the light and drives home. One thing has escaped her: nobody has taken their shoes off.",
+      "solution": "The residents have known for years. The evening shift can't leave until everyone is in their room, and Nora has two children waiting at home. So every year they put on the most convincing midnight you've ever seen and trot off upstairs. As soon as her headlights have left the drive, the night porter taps three times on the radiator. The doors open again and downstairs the real party begins. Nora thinks she's fooling everybody. She's the only one who falls for it.",
+      "questions": [
+        {
+          "text": "Are the residents confused?",
+          "answer": "no",
+          "reply": "Only this afternoon Mr White beat the vicar at chess. Twice."
+        },
+        {
+          "text": "Is this the first time Nora has done it?",
+          "answer": "no",
+          "reply": "It's the sixth. As far as she knows, nobody has ever noticed a thing."
+        },
+        {
+          "text": "Is Nora strict with the residents?",
+          "answer": "no",
+          "reply": "She has a good heart, a slightly guilty conscience, and has never forbidden anyone anything."
+        },
+        {
+          "text": "Did anything go missing that evening?",
+          "answer": "yes",
+          "reply": "A plate of doughnuts and the bingo drum. Nora won't notice until next year."
+        },
+        {
+          "text": "Did the residents have cold feet?",
+          "answer": "no",
+          "reply": "The heating is set to twenty-four degrees. So it was a choice."
+        },
+        {
+          "text": "Do any of the staff stay behind?",
+          "answer": "yes",
+          "reply": "The night porter. He is staring hard at his crossword and hasn't seen a thing."
+        },
+        {
+          "text": "Did everybody join in the countdown?",
+          "answer": "yes",
+          "reply": "At full volume. And all the while they were secretly watching whether Nora fell for it, just like every year."
+        },
+        {
+          "text": "Could you hear any fireworks outside at eight?",
+          "answer": "no",
+          "reply": "One stray bang. Half the lounge can't even hear that sort of thing any more."
+        },
+        {
+          "text": "Has Nora ever owned up afterwards?",
+          "answer": "no",
+          "reply": "Never. She needn't bother: among themselves, the residents start talking about it every November."
+        },
+        {
+          "text": "Were the residents planning to go outside?",
+          "answer": "no",
+          "reply": "It's freezing. One flight of stairs down is far enough."
+        },
+        {
+          "text": "Does the porter check that everyone stays in their room?",
+          "answer": "no",
+          "reply": "All he does is tap three times on the radiator pipe, as soon as a car has left the drive."
+        },
+        {
+          "text": "Did Nora have to stay on after eight?",
+          "answer": "yes",
+          "reply": "Until the last resident is in their room. She can't leave before that. And at home two children are waiting with paper party blowers."
+        },
+        {
+          "text": "Did anyone grumble about going upstairs so soon?",
+          "answer": "no",
+          "reply": "'Those two children of Nora's should have their mother home tonight,' says Mr White. Their drawings hang above every bed."
+        },
+        {
+          "text": "Is everyone asleep by midnight?",
+          "answer": "no",
+          "reply": "It's louder downstairs than it was at eight. With the same people, minus one."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "What do the residents know about the clocks?",
+          "options": [
+            "Nothing: they all believe it's midnight",
+            "A little: a few know, the rest are fooled",
+            "Everything: they've all known for years",
+            "Everything: they all found out tonight"
+          ],
+          "correct": 2,
+          "proof": [
+            6,
+            8
+          ]
+        },
+        {
+          "prompt": "Why are they in their rooms so quickly?",
+          "options": [
+            "So that Nora can get home early",
+            "So that Nora won't tell them off",
+            "So that Nora's boss won't be cross",
+            "So that they can see the fireworks"
+          ],
+          "correct": 0,
+          "proof": [
+            11,
+            12
+          ]
+        },
+        {
+          "prompt": "What do the residents do once Nora has gone?",
+          "options": [
+            "They head to the village square",
+            "They all go back downstairs",
+            "They party in each other's rooms",
+            "They let their families come in"
+          ],
+          "correct": 1,
+          "proof": [
+            9,
+            13
+          ]
+        }
+      ],
+      "hints": [
+        "Nobody takes their shoes off. What does that say about their plans?",
+        "Don't only ask what the residents know. Ask what it means for Nora once they're all upstairs."
+      ]
+    },
+    "unlocks": {
+      "8": [
+        1
+      ],
+      "9": [
+        4
+      ],
+      "10": [
+        5
+      ],
+      "11": [
+        2,
+        10
+      ],
+      "12": [
+        11
+      ],
+      "13": [
+        3,
+        10
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "1 (sixth year running), which opens 8 (Nora never owned up, but among themselves they discuss it every November: proves they have all known for years; 6 also proves it); 2 (Nora is kind, not strict), which opens 11 (she can't leave until all are in their rooms, and two children are waiting: proves it is for Nora's sake; 12 also proves it); 5 (the night porter stays), which opens 10 (three taps when the car has gone), which opens 13 (at midnight it is louder downstairs, same people: proves they go back down; 9 also proves it). Seven questions, three to spare.",
+      "twist": "The person who thinks she is fooling everyone is the only one being fooled, out of kindness.",
+      "clue": "She only 'thinks' nobody is looking, and everyone goes to their room with their shoes on.",
+      "alternative": "The residents are confused and really believe it is midnight, or they only want to avoid a telling-off. But they are sharp (0), talk about the clocks every November (8), and say her children should have their mother home (12)."
+    }
+  },
+  {
+    "slug": "de-eenden-van-de-kasteelvijver",
+    "number": 2,
+    "publishOn": "2027-01-04",
+    "theme": "Spionage",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "nl": {
+      "title": "De eenden van de Kasteelvijver",
+      "scenario": "Elke ochtend om acht uur gaat Viktor op hetzelfde bankje bij de vijver zitten en strooit hij brood. Elke ochtend stormen de eenden op hem af alsof ze in weken niets hebben gehad. Gisteravond was er nog wintermarkt aan de overkant van het water. Vandaag dobberen de eenden rustig verder en kijken ze hem nauwelijks aan. Viktor vouwt zijn krant op en wandelt kalm het park uit. Een uur later zit hij met een vals paspoort in de trein naar de grens.",
+      "solution": "De eenden zaten vol. Iemand had ze om zes uur al een hele zak brood gevoerd, in het donker en in de vrieskou. Dat doet geen wandelaar. Dat doet iemand die urenlang op één plek moet zitten zonder op te vallen. Viktor herkende de truc, want het was de zijne: hij was een spion, en vanaf zijn bankje hield hij de achterdeur van een ministerie in de gaten. Zijn achtervolgers hadden aan alles gedacht, behalve aan veertig eenden zonder trek.",
+      "questions": [
+        {
+          "text": "Waren de eenden ziek?",
+          "answer": "no",
+          "reply": "Kerngezond, van snavel tot staart."
+        },
+        {
+          "text": "Had Viktor ander brood bij zich dan anders?",
+          "answer": "no",
+          "reply": "Zelfde bakker, zelfde papieren zak, zelfde korstjes."
+        },
+        {
+          "text": "Zag Viktor een bekend gezicht in het park?",
+          "answer": "no",
+          "reply": "Een paar wandelaars, een jogger, iemand op een bank. Hij had ze geen van allen eerder gezien."
+        },
+        {
+          "text": "Maakt het uit waar het bankje staat?",
+          "answer": "yes",
+          "reply": "Vijf meter naar links en hij had er niets aan gehad."
+        },
+        {
+          "text": "Was het park 's nachts dicht?",
+          "answer": "yes",
+          "reply": "Het hek gaat om zes uur open. In december is het dan nog aardedonker."
+        },
+        {
+          "text": "Houdt Viktor van eenden?",
+          "answer": "no",
+          "reply": "Hij vindt het lawaaiige beesten. Maar een man met brood stelt niemand vragen."
+        },
+        {
+          "text": "Waren de eenden ergens van geschrokken?",
+          "answer": "no",
+          "reply": "Een geschrokken eend maakt herrie. Deze lagen er loom bij, kopje in de veren."
+        },
+        {
+          "text": "Waren de eenden gisteravond bij de wintermarkt?",
+          "answer": "yes",
+          "reply": "Een paar. Er waaide weleens een stukje wafel het water in, maar niemand heeft erop gelet."
+        },
+        {
+          "text": "Liet Viktor bij het bankje iets achter voor een ander?",
+          "answer": "no",
+          "reply": "Viktor werkte alleen. Het enige wat hij hier meenam, zat in zijn hoofd: wie er hoe laat op het werk kwam."
+        },
+        {
+          "text": "Zat hij daar voor het uitzicht op de vijver?",
+          "answer": "no",
+          "reply": "Hij keek over het water heen, naar de achterdeur van een ministerie. Hij wist precies wie daar 's ochtends naar binnen ging, en wie liever niet gezien werd."
+        },
+        {
+          "text": "Zit er weleens een ander op Viktors bankje?",
+          "answer": "no",
+          "reply": "Dat niet. Maar vandaag zat er wel iemand schuin tegenover, al sinds het hek openging, in de vrieskou en met vrij zicht op Viktor."
+        },
+        {
+          "text": "Had die ander ook een krant bij zich?",
+          "answer": "no",
+          "reply": "Alleen een grote papieren zak van de bakker. Toen Viktor aankwam, was die leeg."
+        },
+        {
+          "text": "Waren de eenden Viktors brood gewoon zat?",
+          "answer": "no",
+          "reply": "Ze hoefden van niemand meer iets. Twee uur eerder vochten ze nog om elke korst."
+        },
+        {
+          "text": "Had Viktor zijn krant al uit?",
+          "answer": "no",
+          "reply": "Hadden de eenden honger gehad, dan had hij rustig doorgelezen, tot iemand hem op de schouder tikte."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Waarom komen de eenden vandaag niet?",
+          "options": [
+            "Iemand heeft ze gisteravond nog gevoerd",
+            "Iemand heeft ze vanochtend al gevoerd",
+            "Iemand heeft ze gisteravond opgejaagd",
+            "Iemand heeft ze vanochtend opgejaagd"
+          ],
+          "correct": 1,
+          "proof": [
+            11,
+            12
+          ]
+        },
+        {
+          "prompt": "Wat leidde Viktor daaruit af?",
+          "options": [
+            "Dat iemand zijn plekje wilde overnemen",
+            "Dat iemand hem probeerde te waarschuwen",
+            "Dat iemand zijn verstopplek had gevonden",
+            "Dat iemand hem daar zat op te wachten"
+          ],
+          "correct": 3,
+          "proof": [
+            10,
+            13
+          ]
+        },
+        {
+          "prompt": "Wat deed Viktor elke ochtend op dat bankje?",
+          "options": [
+            "Hij keek wie er een gebouw binnenging",
+            "Hij keek of iemand hem was gevolgd",
+            "Hij liet iets achter voor een ander",
+            "Hij wachtte op een teken van iemand"
+          ],
+          "correct": 0,
+          "proof": [
+            8,
+            9
+          ]
+        }
+      ],
+      "hints": [
+        "Met de eenden is niets mis, en met het brood ook niet. Wat blijft er dan over?",
+        "Vraag niet alleen wat er met de eenden is gebeurd, maar ook wanneer. En wie was er toen in het park?"
+      ]
+    },
+    "en": {
+      "title": "The Ducks on Castle Pond",
+      "scenario": "Every morning at eight, Viktor sits down on the same bench by the pond and scatters bread. Every morning the ducks charge at him as if they haven't eaten in weeks. Last night there was a winter market on the far side of the water. Today the ducks go on drifting about and barely give him a glance. Viktor folds his newspaper and strolls out of the park. An hour later he is on a train to the border with a false passport.",
+      "solution": "The ducks were full. Somebody had already fed them an entire bag of bread at six, in the dark and the bitter cold. No one out for a stroll does that. It's what you do when you have to sit in one spot for hours without being noticed. Viktor knew the trick, because it was his own: he was a spy, and from his bench he watched the back door of a ministry. The people hunting him had thought of everything, except forty ducks with no appetite.",
+      "questions": [
+        {
+          "text": "Were the ducks ill?",
+          "answer": "no",
+          "reply": "In perfect health, from beak to tail."
+        },
+        {
+          "text": "Had Viktor brought different bread from usual?",
+          "answer": "no",
+          "reply": "Same baker, same paper bag, same crusts."
+        },
+        {
+          "text": "Did Viktor see a familiar face in the park?",
+          "answer": "no",
+          "reply": "A few people walking, a jogger, someone on a bench. He had never seen any of them before."
+        },
+        {
+          "text": "Does it matter where the bench is?",
+          "answer": "yes",
+          "reply": "Five metres to the left and it would have been no use to him."
+        },
+        {
+          "text": "Is the park closed at night?",
+          "answer": "yes",
+          "reply": "The gate opens at six. In December it's still pitch dark by then."
+        },
+        {
+          "text": "Is Viktor fond of ducks?",
+          "answer": "no",
+          "reply": "He finds them a noisy lot. But nobody questions a man with a bag of bread."
+        },
+        {
+          "text": "Had something frightened the ducks?",
+          "answer": "no",
+          "reply": "A frightened duck makes a racket. These were dozing, heads tucked under their wings."
+        },
+        {
+          "text": "Were the ducks near the winter market last night?",
+          "answer": "yes",
+          "reply": "A few of them. The odd bit of waffle blew into the water, but nobody was paying attention."
+        },
+        {
+          "text": "Did Viktor leave things at the bench for someone else?",
+          "answer": "no",
+          "reply": "Viktor worked alone. The only thing he took away from here was in his head: who turned up for work, and when."
+        },
+        {
+          "text": "Did he sit there for the view of the pond?",
+          "answer": "no",
+          "reply": "He was looking across the water, at the back door of a ministry. He knew exactly who went in each morning, and who would rather not be seen."
+        },
+        {
+          "text": "Does anyone else ever sit on Viktor's bench?",
+          "answer": "no",
+          "reply": "Not on his. But today someone had been sitting diagonally opposite ever since the gate opened, in the freezing cold and with a clear view of Viktor."
+        },
+        {
+          "text": "Did that other person have a newspaper too?",
+          "answer": "no",
+          "reply": "Just a large paper bag from the baker's. By the time Viktor arrived, it was empty."
+        },
+        {
+          "text": "Were the ducks just tired of Viktor's bread?",
+          "answer": "no",
+          "reply": "They wouldn't have taken it from anybody. Two hours earlier they were still fighting over every crust."
+        },
+        {
+          "text": "Had Viktor finished his newspaper?",
+          "answer": "no",
+          "reply": "If the ducks had been hungry, he'd have gone on reading in peace, until somebody tapped him on the shoulder."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Why don't the ducks come today?",
+          "options": [
+            "Somebody fed them late last night",
+            "Somebody fed them early this morning",
+            "Somebody chased them last night",
+            "Somebody chased them this morning"
+          ],
+          "correct": 1,
+          "proof": [
+            11,
+            12
+          ]
+        },
+        {
+          "prompt": "What did Viktor conclude from it?",
+          "options": [
+            "That someone wanted to take over his spot",
+            "That someone was trying to warn him",
+            "That someone had found his hiding place",
+            "That someone was lying in wait for him"
+          ],
+          "correct": 3,
+          "proof": [
+            10,
+            13
+          ]
+        },
+        {
+          "prompt": "What did Viktor do on that bench every morning?",
+          "options": [
+            "He watched who went into a building",
+            "He checked whether he'd been followed",
+            "He left something for someone else",
+            "He waited for a signal from someone"
+          ],
+          "correct": 0,
+          "proof": [
+            8,
+            9
+          ]
+        }
+      ],
+      "hints": [
+        "There's nothing wrong with the ducks, and nothing wrong with the bread. So what does that leave?",
+        "Don't only ask what happened to the ducks. Ask when. And who was in the park at the time?"
+      ]
+    },
+    "unlocks": {
+      "8": [
+        3,
+        5
+      ],
+      "9": [
+        3
+      ],
+      "10": [
+        4
+      ],
+      "11": [
+        10
+      ],
+      "12": [
+        0,
+        6
+      ],
+      "13": [
+        2,
+        10
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "6 (not frightened, just drowsy); 4 (the gate opens at six, still dark), which opens 10 (nobody takes his bench, but someone has been sitting across from it since the gate opened, with a clear view of Viktor: proves the ambush; 13 also proves it); 11 (that person's large baker's bag is empty by eight: proves they were fed this morning; 12 also proves it); 3 (the position of the bench matters), which opens 9 (he looks past the pond at the back door of a ministry: proves he was watching a building; 8 also proves it). Six questions, four to spare.",
+      "twist": "The ducks give away the ambush: whoever was waiting for the spy used the spy's own cover and fed them until they were full.",
+      "clue": "The ducks normally charge at him 'as if they haven't eaten in weeks'; today they are not afraid or gone, just not interested.",
+      "alternative": "Visitors to the winter market fed the ducks (7 leaves that open), or a contact was sending him a warning. But at six the ducks were still fighting over crusts (12), Viktor worked alone (8), and someone was sitting with a view of his bench (10)."
+    }
+  },
+  {
+    "slug": "het-zilveren-lepeltje",
+    "number": 3,
+    "publishOn": "2027-01-11",
+    "theme": "Crime",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "nl": {
+      "title": "Het zilveren lepeltje",
+      "scenario": "Eén keer per jaar, altijd op 21 december, klimt er midden in de nacht een man door het badkamerraam van een huis in een stille straat. Hij steekt één zilveren lepeltje in zijn zak. De bewoonster ligt wakker en hoort alles: het gekraak, een vallende shampoofles, een gesmoorde vloek. Ze belt niemand. Ze schuift alleen een stukje op. De volgende ochtend ligt het lepeltje weer in de la.",
+      "solution": "De inbreker is haar man, en hij woont er gewoon. Eenenvijftig jaar geleden was hij een echte dief, maar geen beste. Hij klom door dat raam, had precies één lepeltje te pakken en toen ging het licht aan. Zij belde de politie niet, maar zette thee. De zomer daarna trouwden ze. Meer dan dat lepeltje heeft hij in zijn leven niet gestolen. Sindsdien steelt hij nog één keer per jaar, altijd hetzelfde lepeltje, en kruipt daarna naast haar in bed. Elk jaar doet hij er iets langer over. Het raam laat zij op een kier.",
+      "questions": [
+        {
+          "text": "Kent de bewoonster de man?",
+          "answer": "yes",
+          "reply": "Ze herkent hem aan zijn manier van vloeken."
+        },
+        {
+          "text": "Is het lepeltje veel waard?",
+          "answer": "no",
+          "reply": "Een opkoper geeft er nog geen tientje voor. Zij zou het voor geen duizend euro wegdoen."
+        },
+        {
+          "text": "Heeft hij het raam opengebroken?",
+          "answer": "no",
+          "reply": "Dat staat die ene nacht altijd op een kier. Ze is niet wreed."
+        },
+        {
+          "text": "Is ze bang voor hem?",
+          "answer": "no",
+          "reply": "Haar enige zorg is dat hij van de wastafel glijdt."
+        },
+        {
+          "text": "Klimt hij ook bij andere huizen naar binnen?",
+          "answer": "no",
+          "reply": "Alleen nog bij dit huis."
+        },
+        {
+          "text": "Heeft de datum een betekenis?",
+          "answer": "yes",
+          "reply": "De andere 364 dagen laat dat raam hem koud."
+        },
+        {
+          "text": "Staat 21 december aangekruist op haar kalender?",
+          "answer": "yes",
+          "reply": "Met rode pen. Waarom, staat er niet bij."
+        },
+        {
+          "text": "Zijn ze broer en zus, of moeder en zoon?",
+          "answer": "no",
+          "reply": "Geen druppel bloed gemeen. Alleen hun koppigheid."
+        },
+        {
+          "text": "Had hij ook gewoon kunnen aanbellen?",
+          "answer": "yes",
+          "reply": "Dan had hij zijn eigen naam naast de bel zien staan. Het lepeltje tikt in zijn zak tegen de huissleutel."
+        },
+        {
+          "text": "Is hij een goede inbreker?",
+          "answer": "no",
+          "reply": "Hij heeft het ooit een paar maanden echt geprobeerd. Zijn totale buit uit die tijd weegt twintig gram."
+        },
+        {
+          "text": "Is er op 21 december weleens iets misgegaan?",
+          "answer": "yes",
+          "reply": "De allereerste keer. Het licht ging aan, en een onbekende vrouw vroeg of hij iets zocht."
+        },
+        {
+          "text": "Heeft hij ooit vastgezeten?",
+          "answer": "no",
+          "reply": "Op die eerste 21 december raakte zij de telefoon niet aan. Ze vroeg hoe hij heette en zette thee."
+        },
+        {
+          "text": "Klimt hij door hetzelfde raam weer naar buiten?",
+          "answer": "no",
+          "reply": "Hij hoeft alleen nog de gang over, naar zijn eigen kussen."
+        },
+        {
+          "text": "Ligt er in huis iets beters om mee te nemen?",
+          "answer": "yes",
+          "reply": "De rest van de cassette. Die wilde hij ooit ook hebben, maar verder dan één lepeltje is hij in zijn leven niet gekomen."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Wie is de man?",
+          "options": [
+            "De man met wie ze ooit verloofd was",
+            "De man van wie ze gescheiden is",
+            "De man met wie ze nog getrouwd is",
+            "De man die in het huis ernaast woont"
+          ],
+          "correct": 2,
+          "proof": [
+            8,
+            12
+          ]
+        },
+        {
+          "prompt": "Waarom doet hij dit altijd op 21 december?",
+          "options": [
+            "Op die dag zijn ze ooit getrouwd",
+            "Op die dag viert zij haar verjaardag",
+            "Op die dag vergat hij ooit zijn sleutel",
+            "Op die dag hebben ze elkaar ontmoet"
+          ],
+          "correct": 3,
+          "proof": [
+            10,
+            11
+          ]
+        },
+        {
+          "prompt": "Waarom pakt hij steeds dat ene lepeltje?",
+          "options": [
+            "Het is het eerste dat hij haar gaf",
+            "Het is het enige dat hij ooit stal",
+            "Het is het eerste dat ze samen kochten",
+            "Het is het laatste van de hele set"
+          ],
+          "correct": 1,
+          "proof": [
+            9,
+            13
+          ]
+        }
+      ],
+      "hints": [
+        "Ze schuift een stukje op. Waar ligt ze op dat moment, en voor wie maakt ze plaats?",
+        "Vraag eens wat er lang geleden op 21 december is gebeurd. En wat voor man hij toen was."
+      ]
+    },
+    "en": {
+      "title": "The Silver Teaspoon",
+      "scenario": "Once a year, always on 21 December, a man climbs through the bathroom window of a house in a quiet street in the middle of the night. He slips one silver teaspoon into his pocket. The woman who lives there lies awake and hears it all: the creaking, a falling shampoo bottle, a stifled curse. She doesn't call anyone. She just shifts over a little. The next morning the teaspoon is back in the drawer.",
+      "solution": "The burglar is her husband, and he lives there. Fifty-one years ago he was a real thief, but not a good one. He climbed through that window and had got hold of exactly one teaspoon when the light went on. She didn't ring the police, she put the kettle on. The following summer they were married. That teaspoon is all he has ever stolen in his life. Since then he has gone thieving once a year, always for the same spoon, before crawling into bed beside her. It takes him a little longer every time. She leaves the window ajar.",
+      "questions": [
+        {
+          "text": "Does the woman know the man?",
+          "answer": "yes",
+          "reply": "She recognises him by the way he swears."
+        },
+        {
+          "text": "Is the teaspoon worth a lot?",
+          "answer": "no",
+          "reply": "A dealer wouldn't give you ten euros for it. She wouldn't part with it for a thousand."
+        },
+        {
+          "text": "Did he force the window?",
+          "answer": "no",
+          "reply": "On that one night it's always left ajar. She's not cruel."
+        },
+        {
+          "text": "Is she afraid of him?",
+          "answer": "no",
+          "reply": "Her only worry is that he'll slip off the washbasin."
+        },
+        {
+          "text": "Does he climb into other houses too?",
+          "answer": "no",
+          "reply": "Only this one, these days."
+        },
+        {
+          "text": "Does the date mean something?",
+          "answer": "yes",
+          "reply": "The other 364 days, that window leaves him cold."
+        },
+        {
+          "text": "Is 21 December marked on her calendar?",
+          "answer": "yes",
+          "reply": "In red pen. It doesn't say why."
+        },
+        {
+          "text": "Are they brother and sister, or mother and son?",
+          "answer": "no",
+          "reply": "Not a drop of blood in common. Only their stubbornness."
+        },
+        {
+          "text": "Could he simply have rung the bell?",
+          "answer": "yes",
+          "reply": "He'd have found his own name next to it. In his pocket, the teaspoon clinks against the house key."
+        },
+        {
+          "text": "Is he a good burglar?",
+          "answer": "no",
+          "reply": "He gave it a serious try once, for a few months. His entire haul from those days weighs twenty grams."
+        },
+        {
+          "text": "Has anything ever gone wrong on 21 December?",
+          "answer": "yes",
+          "reply": "The very first time. The light went on, and a woman he'd never seen before asked if he was looking for something."
+        },
+        {
+          "text": "Has he ever been to prison?",
+          "answer": "no",
+          "reply": "On that first 21 December she never touched the telephone. She asked his name and put the kettle on."
+        },
+        {
+          "text": "Does he climb back out through the same window?",
+          "answer": "no",
+          "reply": "He only has the landing left to cross, to his own pillow."
+        },
+        {
+          "text": "Is there anything better in the house to take?",
+          "answer": "yes",
+          "reply": "The rest of the cutlery. He once meant to have that too, but in his whole life he never got further than one spoon."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Who is the man?",
+          "options": [
+            "The man she was once engaged to",
+            "The man she is divorced from",
+            "The man she is still married to",
+            "The man who lives next door"
+          ],
+          "correct": 2,
+          "proof": [
+            8,
+            12
+          ]
+        },
+        {
+          "prompt": "Why does he always do this on 21 December?",
+          "options": [
+            "That was the day they got married",
+            "That was the day she was born",
+            "That was the day he forgot his key",
+            "That was the day they first met"
+          ],
+          "correct": 3,
+          "proof": [
+            10,
+            11
+          ]
+        },
+        {
+          "prompt": "Why does he always take that one teaspoon?",
+          "options": [
+            "It's the first thing he gave her",
+            "It's the only thing he ever stole",
+            "It's the first thing they ever bought",
+            "It's the last one left of the set"
+          ],
+          "correct": 1,
+          "proof": [
+            9,
+            13
+          ]
+        }
+      ],
+      "hints": [
+        "She shifts over a little. Where is she at that moment, and who is she making room for?",
+        "Ask what happened on 21 December long ago. And what sort of man he was back then."
+      ]
+    },
+    "unlocks": {
+      "8": [
+        0,
+        2
+      ],
+      "9": [
+        4
+      ],
+      "10": [
+        5
+      ],
+      "11": [
+        9,
+        10
+      ],
+      "12": [
+        8,
+        3
+      ],
+      "13": [
+        1,
+        4,
+        9
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "0 (she knows him), which opens 8 (his own name is next to the bell: proves he is her husband and lives there; 12 also proves it); 5 (the date matters), which opens 10 (the very first time, a woman he had never seen turned on the light: proves they met that night; 11 also proves it); 4 (only this house, these days), which opens 9 (a poor burglar whose whole haul weighs twenty grams: proves the spoon is all he ever stole; 13 also proves it). Six questions, four to spare.",
+      "twist": "The burglar breaks into his own home: every year he re-enacts the failed burglary at which he met his wife.",
+      "clue": "She does not call anyone but 'shifts over a little': she is making room in bed.",
+      "alternative": "An ex or an old flame with a sentimental ritual around a gift. But his name is by the doorbell (8), he goes to his own pillow (12), and the date goes back to a real burglary at this house (10)."
+    }
+  },
+  {
+    "slug": "het-valse-alarm-van-otto",
+    "number": 4,
+    "publishOn": "2027-01-18",
+    "theme": "Sci-Fi",
+    "difficulty": "hard",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": false,
+    "tags": [],
+    "nl": {
+      "title": "Het valse alarm van Otto",
+      "scenario": "Aan boord van ruimteschip Meridiaan is het sinds dinsdag volmaakt stil. Zo stil dat je je eigen hart hoort kloppen. En juist nu laat boordcomputer Otto elk halfuur een loeiend alarm horen, ook midden in de nacht. Er is geen brand, geen lek en geen meteoriet, en dat weet iedereen. De reis duurt nog acht maanden en de vier bemanningsleden zien scheel van de slaap. Toch stemmen ze allemaal hetzelfde: het alarm blijft aan.",
+      "solution": "Dinsdag vielen de ventilatoren uit. Vandaar de stilte. In gewichtloosheid stijgt warme lucht niet op, dus wie roerloos ligt te slapen, krijgt langzaam een bel van zijn eigen adem om zijn hoofd. Lucht genoeg aan boord, alleen niet waar je neus zit. Otto's alarm meldt niets. Het moet de slapers alleen kwaad genoeg maken om te woelen, te zwaaien en een kussen naar de luidspreker te gooien. Precies dat brengt de lucht weer in beweging. Tot de reparatie klaar is, houdt hun slechte humeur hen in leven.",
+      "questions": [
+        {
+          "text": "Is Otto kapot?",
+          "answer": "no",
+          "reply": "Otto doet precies wat hem is gevraagd. Daar is hij irritant goed in."
+        },
+        {
+          "text": "Is het contact met de aarde verbroken?",
+          "answer": "no",
+          "reply": "De aarde belt elke dag. De moeder van de piloot ook."
+        },
+        {
+          "text": "Is er dinsdag iets stukgegaan?",
+          "answer": "yes",
+          "reply": "Iets waar nooit iemand naar luisterde, tot het ophield."
+        },
+        {
+          "text": "Is er te weinig zuurstof aan boord?",
+          "answer": "no",
+          "reply": "De tanks zitten vol. Genoeg voor een heel jaar."
+        },
+        {
+          "text": "Is het koud geworden in het schip?",
+          "answer": "no",
+          "reply": "Het is overal twintig graden. Alleen beweegt het lintje aan het luchtrooster sinds dinsdag niet meer."
+        },
+        {
+          "text": "Is het alarm overdag net zo nodig als 's nachts?",
+          "answer": "no",
+          "reply": "Overdag is het vooral slecht voor het humeur."
+        },
+        {
+          "text": "Dreigt er een botsing?",
+          "answer": "no",
+          "reply": "De eerstvolgende steen komt over elf jaar langs."
+        },
+        {
+          "text": "Wordt iedereen wakker van het alarm?",
+          "answer": "yes",
+          "reply": "Zelfs de piloot, en die sliep ooit door een lancering heen."
+        },
+        {
+          "text": "Zou een zacht belletje ook werken?",
+          "answer": "no",
+          "reply": "Hebben ze geprobeerd. Iedereen werd wakker en bleef lekker liggen, en dat hielp niets."
+        },
+        {
+          "text": "Is er in het schip iets van het probleem te zien?",
+          "answer": "yes",
+          "reply": "Laat een kruimel los en hij blijft voor je neus hangen. Er is lucht genoeg, die gaat alleen nergens meer heen."
+        },
+        {
+          "text": "Staan de motoren stil?",
+          "answer": "yes",
+          "reply": "Al maanden. Zo'n schip glijdt vanzelf wel door."
+        },
+        {
+          "text": "Merkt de bemanning zelf iets van het gevaar?",
+          "answer": "no",
+          "reply": "Wie wakker is, heeft nergens last van. Wie slaapt, ligt na een uur in zijn eigen adem, en slaapt gewoon door."
+        },
+        {
+          "text": "Kan dit op aarde ook gebeuren?",
+          "answer": "no",
+          "reply": "Daar gaat je warme adem vanzelf omhoog, weg van je kussen. Hier bestaat geen 'omhoog'."
+        },
+        {
+          "text": "Moet de bemanning na het alarm iets controleren?",
+          "answer": "no",
+          "reply": "Geen meter, geen knop. Woelen, zwaaien en weer gaan liggen is genoeg."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Waarom is het sinds dinsdag zo stil?",
+          "options": [
+            "De motoren doen het niet meer",
+            "De koeling doet het niet meer",
+            "De waterpompen doen het niet meer",
+            "De ventilatoren doen het niet meer"
+          ],
+          "correct": 3,
+          "proof": [
+            4,
+            9
+          ]
+        },
+        {
+          "prompt": "Welk gevaar loopt de bemanning?",
+          "options": [
+            "De lucht in het hele schip wordt slecht",
+            "De lucht rond een slaper wordt slecht",
+            "De hitte in het hele schip loopt op",
+            "De kou rond een slaper neemt toe"
+          ],
+          "correct": 1,
+          "proof": [
+            11,
+            12
+          ]
+        },
+        {
+          "prompt": "Wat moet het alarm voor elkaar krijgen?",
+          "options": [
+            "Dat iedereen flink beweegt",
+            "Dat iedereen licht slaapt",
+            "Dat iedereen iets terugroept",
+            "Dat iedereen de meters afleest"
+          ],
+          "correct": 0,
+          "proof": [
+            8,
+            13
+          ]
+        }
+      ],
+      "hints": [
+        "Het is stil sinds dinsdag. Welk geluid hoor je in een ruimteschip normaal gesproken altijd?",
+        "Vraag niet alleen wat er stuk is, maar ook wie er last van heeft. En wanneer."
+      ]
+    },
+    "en": {
+      "title": "Otto's False Alarm",
+      "scenario": "On board the spaceship Meridian there has been perfect silence since Tuesday. So quiet that you can hear your own heartbeat. And now, of all times, Otto the ship's computer sounds a howling alarm every half hour, even in the middle of the night. There is no fire, no leak and no meteorite, and everybody knows it. There are eight months of the journey left and the four crew members are cross-eyed with tiredness. Yet they all vote the same way: the alarm stays on.",
+      "solution": "On Tuesday the fans failed. Hence the silence. In weightlessness warm air doesn't rise, so anyone lying perfectly still in their sleep slowly gathers a bubble of their own breath around their head. Plenty of air on board, just not where your nose is. Otto's alarm isn't reporting anything. It only has to make the sleepers cross enough to thrash about, wave their arms and throw a pillow at the loudspeaker. That is exactly what gets the air moving again. Until the repair is done, their bad temper is keeping them alive.",
+      "questions": [
+        {
+          "text": "Is Otto broken?",
+          "answer": "no",
+          "reply": "Otto is doing precisely what he was asked to do. He's irritatingly good at that."
+        },
+        {
+          "text": "Have they lost contact with Earth?",
+          "answer": "no",
+          "reply": "Earth calls every day. So does the pilot's mother."
+        },
+        {
+          "text": "Did something break on Tuesday?",
+          "answer": "yes",
+          "reply": "Something nobody ever listened to, until it stopped."
+        },
+        {
+          "text": "Is there too little oxygen on board?",
+          "answer": "no",
+          "reply": "The tanks are full. Enough for a whole year."
+        },
+        {
+          "text": "Has it turned cold on the ship?",
+          "answer": "no",
+          "reply": "It's twenty degrees everywhere. But the ribbon on the air grille hasn't moved since Tuesday."
+        },
+        {
+          "text": "Is the alarm as necessary by day as it is by night?",
+          "answer": "no",
+          "reply": "By day it's mainly bad for morale."
+        },
+        {
+          "text": "Is there a collision coming?",
+          "answer": "no",
+          "reply": "The next rock is due past in eleven years."
+        },
+        {
+          "text": "Does the alarm wake everybody?",
+          "answer": "yes",
+          "reply": "Even the pilot, who once slept through a launch."
+        },
+        {
+          "text": "Would a gentle bell work too?",
+          "answer": "no",
+          "reply": "They tried that. Everyone woke up, stayed nicely tucked in, and it didn't help one bit."
+        },
+        {
+          "text": "Is there any sign of the problem on board?",
+          "answer": "yes",
+          "reply": "Let go of a crumb and it hangs in front of your nose. There's plenty of air, it just isn't going anywhere any more."
+        },
+        {
+          "text": "Are the engines off?",
+          "answer": "yes",
+          "reply": "They have been for months. A ship like this simply glides on."
+        },
+        {
+          "text": "Do the crew notice the danger themselves?",
+          "answer": "no",
+          "reply": "Anyone awake is perfectly all right. Anyone asleep is lying in their own breath after an hour, and simply sleeps on."
+        },
+        {
+          "text": "Could this happen on Earth too?",
+          "answer": "no",
+          "reply": "There, your warm breath rises by itself, away from your pillow. Out here there is no 'up'."
+        },
+        {
+          "text": "Do the crew have to check something after the alarm?",
+          "answer": "no",
+          "reply": "No gauge, no button. Thrashing, flailing and lying down again will do."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Why has it been so quiet since Tuesday?",
+          "options": [
+            "The engines have stopped working",
+            "The cooling has stopped working",
+            "The water pumps have stopped working",
+            "The fans have stopped working"
+          ],
+          "correct": 3,
+          "proof": [
+            4,
+            9
+          ]
+        },
+        {
+          "prompt": "What danger are the crew in?",
+          "options": [
+            "The air in the whole ship is going bad",
+            "The air around a sleeper is going bad",
+            "The heat in the whole ship is rising",
+            "The cold around a sleeper is growing"
+          ],
+          "correct": 1,
+          "proof": [
+            11,
+            12
+          ]
+        },
+        {
+          "prompt": "What is the alarm meant to achieve?",
+          "options": [
+            "That everybody moves about",
+            "That everybody sleeps lightly",
+            "That everybody shouts back",
+            "That everybody reads the gauges"
+          ],
+          "correct": 0,
+          "proof": [
+            8,
+            13
+          ]
+        }
+      ],
+      "hints": [
+        "It has been quiet since Tuesday. Which sound can you normally always hear on a spaceship?",
+        "Don't only ask what is broken. Ask who it affects. And when."
+      ]
+    },
+    "unlocks": {
+      "8": [
+        0
+      ],
+      "9": [
+        2,
+        4
+      ],
+      "10": [
+        2
+      ],
+      "11": [
+        5
+      ],
+      "12": [
+        3,
+        9
+      ],
+      "13": [
+        0,
+        11
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "2 (something that always made a sound stopped on Tuesday), which opens 9 (a crumb hangs still, the air no longer goes anywhere: proves the fans; 4 also proves it); 5 (the alarm matters most at night), which opens 11 (nobody awake notices, but a sleeper ends up in their own breath: proves the danger is local; 12 also proves it); 0 (Otto does what he was asked), which opens 8 (waking up without moving did not help: proves the alarm must make them move; 13 also proves it). Six questions, four to spare.",
+      "twist": "The alarm does not warn of danger, it is the remedy: it makes sleepers move, so that they do not lie in a bubble of their own breath.",
+      "clue": "The perfect silence since Tuesday: on a spaceship that means the fans have stopped.",
+      "alternative": "The engines fell silent (but they have been off for months, 10), the air in the whole ship is running out, or the alarm only keeps everyone from sleeping too deeply. But anyone awake is fine (11), and a gentle bell that woke them all did not help (8)."
+    }
+  },
+  {
+    "slug": "de-achtste-naam",
+    "number": 5,
+    "publishOn": "2027-01-25",
+    "theme": "Horror",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 7,
+    "familyFriendly": false,
+    "tags": [
+      "fear"
+    ],
+    "nl": {
+      "title": "De achtste naam",
+      "scenario": "In het dorpsschooltje van Dennenoord leest meester Floris elke ochtend acht namen voor. Zeven kinderen zeggen 'hier'. Bij de achtste naam, Lotte, is het even stil. Dan roept de hele klas in koor: 'Hier!' Onder haar naam hangt een rood jasje. Haar stoel is leeg. Op de klassenfoto is naast de meester een plekje opengelaten. Een bezoekster van het ministerie vraagt waar Lotte is. Zeven kinderen kijken naar de grond.",
+      "solution": "Lotte heeft nooit bestaan. Een school met minder dan acht leerlingen moet dicht, en na de zomer waren er nog maar zeven. Dus verzon de klas er een bij. Lotte heeft een jas, een rapport en een verkoudheid die altijd opspeelt als er iemand komt kijken. Het hele dorp doet mee. De bezoekster vond het prijskaartje in het jasje, dacht even na en vulde in: acht leerlingen. Lotte gaat volgend jaar over. Ze is goed in rekenen, maar volgens haar rapport mag ze best wat vaker haar vinger opsteken.",
+      "questions": [
+        {
+          "text": "Is Lotte overleden?",
+          "answer": "no",
+          "reply": "Er is in het hele dorp nog nooit een traan om haar gelaten."
+        },
+        {
+          "text": "Is Lotte ziek?",
+          "answer": "no",
+          "reply": "Volgens de briefjes is ze vaak verkouden. Gek genoeg altijd als er bezoek komt."
+        },
+        {
+          "text": "Zijn de kinderen bang voor Lotte?",
+          "answer": "no",
+          "reply": "Integendeel. Met haar heeft nog nooit iemand ruzie gehad."
+        },
+        {
+          "text": "Is het rode jasje weleens gedragen?",
+          "answer": "no",
+          "reply": "De mouwen zijn nog stijf en kraaknieuw. Over de maat heeft de klas gestemd."
+        },
+        {
+          "text": "Leest de meester haar naam per ongeluk nog voor?",
+          "answer": "no",
+          "reply": "Hij leest er met opzet acht voor. Met zeven had hij geen oog dichtgedaan."
+        },
+        {
+          "text": "Werd de meester zenuwachtig van de bezoekster?",
+          "answer": "yes",
+          "reply": "Zodra ze naar Lotte vroeg, ging hij heel grondig het bord schoonvegen."
+        },
+        {
+          "text": "Spookt het in de school?",
+          "answer": "no",
+          "reply": "Alleen de verwarming kreunt weleens."
+        },
+        {
+          "text": "Weten de ouders van de klas wat er met Lotte is?",
+          "answer": "yes",
+          "reply": "Allemaal. Maar ze houden hun mond zodra er een vreemde bij staat."
+        },
+        {
+          "text": "Krijgt Lotte taart als ze jarig is?",
+          "answer": "yes",
+          "reply": "Een grote. Toen de bakker vroeg op welke dag dat was, moest het hele dorp daar eerst over vergaderen."
+        },
+        {
+          "text": "Zou iemand er last van hebben als hij Lotte oversloeg?",
+          "answer": "yes",
+          "reply": "De andere zeven. Die zitten dan binnenkort elke dag een uur in de bus."
+        },
+        {
+          "text": "Zat Lotte vorig jaar ook al in de klas?",
+          "answer": "no",
+          "reply": "Ze kwam pas na de zomer. Het ging tussen de namen Lotte en Sofie, en het werd Lotte, met vier stemmen tegen drie."
+        },
+        {
+          "text": "Kwam de bezoekster speciaal voor Lotte?",
+          "answer": "no",
+          "reply": "Ze kwam voor haar formulier. Bovenaan het aantal leerlingen, en daaronder: openhouden of sluiten."
+        },
+        {
+          "text": "Bleef de bezoekster lang?",
+          "answer": "no",
+          "reply": "Tien minuten. In de mouw van het rode jasje vond ze een prijskaartje. Ze duwde het voorzichtig terug en schreef een acht op."
+        },
+        {
+          "text": "Zei de bezoekster nog iets bij het weggaan?",
+          "answer": "yes",
+          "reply": "'Haal dat prijskaartje er even af,' fluisterde ze. Op haar formulier stond gewoon een acht."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Wie is Lotte?",
+          "options": [
+            "Een kind dat onlangs is overleden",
+            "Een kind dat vorig jaar is verhuisd",
+            "Een kind dat nooit echt heeft bestaan",
+            "Een kind dat hier nog moet komen"
+          ],
+          "correct": 2,
+          "proof": [
+            3,
+            8,
+            10
+          ]
+        },
+        {
+          "prompt": "Waarom moet haar naam op de lijst blijven?",
+          "options": [
+            "Anders moet de hele school sluiten",
+            "Anders krijgt de school minder geld",
+            "Anders is de klas haar helemaal kwijt",
+            "Anders krijgen haar ouders problemen"
+          ],
+          "correct": 0,
+          "proof": [
+            9,
+            11
+          ]
+        },
+        {
+          "prompt": "Hoe loopt het bezoek af?",
+          "options": [
+            "Ze ontdekt niets en noteert acht leerlingen",
+            "Ze ontdekt iets en noteert zeven leerlingen",
+            "Ze ontdekt niets en noteert zeven leerlingen",
+            "Ze ontdekt iets en noteert acht leerlingen"
+          ],
+          "correct": 3,
+          "proof": [
+            12,
+            13
+          ]
+        }
+      ],
+      "hints": [
+        "Denk niet meteen aan een spook. Waarom zou iemand van het ministerie een dorpsschooltje bezoeken?",
+        "Er zitten zeven kinderen in de klas en er staan acht namen op de lijst. Wat gaat er mis als dat er zeven zijn?"
+      ]
+    },
+    "en": {
+      "title": "The Eighth Name",
+      "scenario": "At the little village school in Pinewood, Mr Finch reads out eight names every morning. Seven children say 'here'. At the eighth name, Lottie, there is a short silence. Then the whole class calls out together: 'Here!' A red jacket hangs beneath her name. Her chair is empty. In the class photo, a gap has been left beside the teacher. A visitor from the ministry asks where Lottie is. Seven children look at the floor.",
+      "solution": "Lottie has never existed. A school with fewer than eight pupils has to close, and after the summer there were only seven. So the class made one up. Lottie has a jacket, a school report and a cold that always flares up when someone comes to inspect. The whole village is in on it. The visitor found the price tag in the jacket, thought for a moment and wrote down: eight pupils. Lottie is moving up a year. She's good at sums, though her report says she could put her hand up more often.",
+      "questions": [
+        {
+          "text": "Is Lottie dead?",
+          "answer": "no",
+          "reply": "Nobody in the village has ever shed a tear over her."
+        },
+        {
+          "text": "Is Lottie ill?",
+          "answer": "no",
+          "reply": "According to the notes she often has a cold. Oddly enough, always when there are visitors."
+        },
+        {
+          "text": "Are the children afraid of Lottie?",
+          "answer": "no",
+          "reply": "Quite the opposite. Nobody has ever had an argument with her."
+        },
+        {
+          "text": "Has the red jacket ever been worn?",
+          "answer": "no",
+          "reply": "The sleeves are still stiff and brand new. The class took a vote on the size."
+        },
+        {
+          "text": "Is the teacher still reading out her name by mistake?",
+          "answer": "no",
+          "reply": "He reads out eight on purpose. With seven, he wouldn't have slept a wink."
+        },
+        {
+          "text": "Did the visitor make the teacher nervous?",
+          "answer": "yes",
+          "reply": "The moment she asked about Lottie, he started wiping the board very thoroughly."
+        },
+        {
+          "text": "Is the school haunted?",
+          "answer": "no",
+          "reply": "Only the radiators groan now and then."
+        },
+        {
+          "text": "Do the children's parents know what the story is with Lottie?",
+          "answer": "yes",
+          "reply": "All of them. But they go quiet the moment a stranger is around."
+        },
+        {
+          "text": "Does Lottie get a cake on her birthday?",
+          "answer": "yes",
+          "reply": "A big one. When the baker asked which day that was, the whole village had to hold a meeting to decide."
+        },
+        {
+          "text": "Would it matter to anyone if he skipped Lottie?",
+          "answer": "yes",
+          "reply": "To the other seven. They'd soon be spending an hour a day on the bus."
+        },
+        {
+          "text": "Was Lottie in the class last year too?",
+          "answer": "no",
+          "reply": "She only came after the summer. It was between the names Lottie and Sophie, and Lottie won, four votes to three."
+        },
+        {
+          "text": "Had the visitor come specially for Lottie?",
+          "answer": "no",
+          "reply": "She had come to fill in her form. The number of pupils at the top, and below it: keep open or close."
+        },
+        {
+          "text": "Did the visitor stay long?",
+          "answer": "no",
+          "reply": "Ten minutes. Up the sleeve of the red jacket she came across a price tag. She gently pushed it back in and wrote down an eight."
+        },
+        {
+          "text": "Did the visitor say anything as she left?",
+          "answer": "yes",
+          "reply": "'Do take that price tag off,' she whispered. Her form simply said eight."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Who is Lottie?",
+          "options": [
+            "A child who died not long ago",
+            "A child who moved away last year",
+            "A child who never really existed",
+            "A child who hasn't arrived yet"
+          ],
+          "correct": 2,
+          "proof": [
+            3,
+            8,
+            10
+          ]
+        },
+        {
+          "prompt": "Why does her name have to stay on the register?",
+          "options": [
+            "Otherwise the school has to close",
+            "Otherwise the school gets less money",
+            "Otherwise the class loses her for good",
+            "Otherwise her parents get into trouble"
+          ],
+          "correct": 0,
+          "proof": [
+            9,
+            11
+          ]
+        },
+        {
+          "prompt": "How does the visit end?",
+          "options": [
+            "She finds nothing and records eight pupils",
+            "She finds something and records seven pupils",
+            "She finds nothing and records seven pupils",
+            "She finds something and records eight pupils"
+          ],
+          "correct": 3,
+          "proof": [
+            12,
+            13
+          ]
+        }
+      ],
+      "hints": [
+        "Don't jump to ghosts. Why would someone from the ministry visit a village school?",
+        "There are seven children in the class and eight names on the register. What goes wrong if that becomes seven?"
+      ]
+    },
+    "unlocks": {
+      "8": [
+        3,
+        5
+      ],
+      "9": [
+        4
+      ],
+      "10": [
+        8
+      ],
+      "11": [
+        1,
+        9
+      ],
+      "12": [
+        11
+      ],
+      "13": [
+        12
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "3 (the jacket was never worn, which would also fit a newcomer), which opens 8 (the village had to hold a meeting to pick her birthday: proves she was made up; 10 also proves it); 4 (he reads out eight on purpose), which opens 9 (skip her and the other seven would soon spend an hour a day on the bus: proves the school would close; 11 also proves it); 11 (keep open or close), which opens 12 (she finds the price tag and still writes eight: proves she knows and lets it pass; 13 also proves it). Six questions, four to spare.",
+      "twist": "The ghost pupil is not a ghost but an invention: the class made up an eighth child to keep the school open.",
+      "clue": "Seven children, eight names, and a visitor from the ministry who asks after the eighth.",
+      "alternative": "A classmate who died or moved away and was kept on the register. But nobody ever wept for her (0), her birthday had to be decided in a meeting (8), and the children voted on her name after the summer (10)."
+    }
+  },
+  {
+    "slug": "lippen-op-de-achterste-rij",
+    "number": 6,
+    "publishOn": "2027-02-01",
+    "theme": "Mysterie",
+    "difficulty": "hard",
+    "mood": "dark",
+    "minutes": 8,
+    "familyFriendly": false,
+    "tags": [
+      "death",
+      "grief"
+    ],
+    "nl": {
+      "title": "Lippen op de achterste rij",
+      "scenario": "Op een begrafenis vertelt een zoon over zijn vader. Dat hij floot bij de afwas. Dat hij nooit sorry zei, maar dat je fietsband dan ineens geplakt was. Op de achterste rij zit een vrouw die niemand kan plaatsen. Haar lippen bewegen woord voor woord met hem mee. Bij de laatste zin knikt ze. Nog voor de koffie is ze weg. Vier dagen later zit ze bij een andere begrafenis, weer achterin.",
+      "solution": "De vrouw heeft elk woord van die toespraak geschreven. Dat is haar werk: ze schrijft voor mensen die er zelf niet uitkomen. De vader heeft ze nooit ontmoet. Dat gefluit en die geplakte banden kent ze van drie uur aan de keukentafel van de zoon. Ze komt altijd luisteren of haar zinnen klinken alsof ze van een ander zijn. En ze vertrekt voor de koffie, want ze heeft beloofd te zwijgen. 'Dit had niemand anders kunnen schrijven,' zegt een tante tegen de zoon. Dan staat zij al bij de bushalte.",
+      "questions": [
+        {
+          "text": "Is ze familie?",
+          "answer": "no",
+          "reply": "Ze staat op geen enkele foto in het album."
+        },
+        {
+          "text": "Heeft ze verdriet?",
+          "answer": "no",
+          "reply": "Ze is wel ontroerd. Maar vooral luistert ze heel scherp."
+        },
+        {
+          "text": "Was de vader lang ziek geweest?",
+          "answer": "no",
+          "reply": "Hij was negentig en had net zijn toetje op."
+        },
+        {
+          "text": "Wist de zoon dat ze er zou zijn?",
+          "answer": "yes",
+          "reply": "Hij keek één keer naar de achterste rij, en daarna met opzet niet meer."
+        },
+        {
+          "text": "Komt ze voor een erfenis?",
+          "answer": "no",
+          "reply": "Ze raakt zelfs de cake niet aan."
+        },
+        {
+          "text": "Sprak de zoon een bekende tekst uit, zoals een gedicht of een gebed?",
+          "answer": "no",
+          "reply": "Deze woorden waren nog nooit voor publiek uitgesproken."
+        },
+        {
+          "text": "Zit ze met opzet achterin?",
+          "answer": "yes",
+          "reply": "Daar hoor je het best of iedereen het kan verstaan."
+        },
+        {
+          "text": "Klopt het wat de zoon over zijn vader vertelt?",
+          "answer": "yes",
+          "reply": "Tot en met de fietsband."
+        },
+        {
+          "text": "Kende ze de vader al lang?",
+          "answer": "no",
+          "reply": "Ze heeft hem nooit ontmoet, en ook nooit een brief van hem gelezen. Toch weet ze welk liedje hij floot."
+        },
+        {
+          "text": "Is ze een oude vriendin van de zoon?",
+          "answer": "no",
+          "reply": "Ze zat één keer drie uur lang aan zijn keukentafel. Alles wat ze van de vader weet, hoorde ze daar."
+        },
+        {
+          "text": "Had de zoon zijn toespraak goed geoefend?",
+          "answer": "yes",
+          "reply": "Vanaf dinsdag. Toen las hij hem voor het eerst, en was zij al bij de vierde versie."
+        },
+        {
+          "text": "Werd er ook gelachen bij die toespraak?",
+          "answer": "yes",
+          "reply": "Bij de fietsband. Dat deed haar goed: met die fietsband was haar allereerste versie begonnen."
+        },
+        {
+          "text": "Ergerde de familie zich aan haar?",
+          "answer": "no",
+          "reply": "Ze hebben geen idee wie ze is. Dat weet alleen de zoon, en die liet haar beloven dat ze het verzwijgt, wie er ook naar vraagt."
+        },
+        {
+          "text": "Moest ze op tijd weg voor een andere afspraak?",
+          "answer": "no",
+          "reply": "Ze had de hele middag vrij. Maar bij de koffie vraagt er altijd iemand waar je de overledene van kende, en eerlijk antwoorden mag ze niet."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Hoe kan ze woord voor woord meepraten?",
+          "options": [
+            "Ze heeft de tekst met de zoon geoefend",
+            "Ze heeft de tekst voor de zoon geschreven",
+            "Ze heeft de tekst voor de zoon verbeterd",
+            "Ze heeft de tekst al eens eerder gehoord"
+          ],
+          "correct": 1,
+          "proof": [
+            10,
+            11
+          ]
+        },
+        {
+          "prompt": "Hoe kende ze de vader?",
+          "options": [
+            "Ze kende hem nog van heel vroeger",
+            "Ze kende hem uit zijn laatste weken",
+            "Ze kende hem alleen uit verhalen",
+            "Ze kende hem alleen uit brieven"
+          ],
+          "correct": 2,
+          "proof": [
+            8,
+            9
+          ]
+        },
+        {
+          "prompt": "Waarom is ze voor de koffie al weg?",
+          "options": [
+            "Ze wil geen ruzie met de familie krijgen",
+            "Ze wil haar volgende afspraak niet missen",
+            "Ze wil geen gesprek met de zoon krijgen",
+            "Ze wil geen vragen van de gasten krijgen"
+          ],
+          "correct": 3,
+          "proof": [
+            12,
+            13
+          ]
+        }
+      ],
+      "hints": [
+        "Ze knikt bij de laatste zin. Wie knikt er zo, aan het eind van andermans verhaal?",
+        "Staar je niet blind op de vader. Wat heeft ze eigenlijk met de zoon te maken?"
+      ]
+    },
+    "en": {
+      "title": "Lips in the Back Row",
+      "scenario": "At a funeral, a son is talking about his father. How he whistled over the washing-up. How he never said sorry, but your bike tyre would suddenly be mended. In the back row sits a woman nobody can place. Her lips move along with his, word for word. At the last sentence she nods. Before the coffee is served, she's gone. Four days later she is at another funeral, at the back again.",
+      "solution": "The woman wrote every word of that speech. It's her job: she writes for people who can't find the words themselves. She never met the father. She knows about the whistling and the mended tyres from three hours at the son's kitchen table. She always comes to hear whether her sentences sound as if they belong to someone else. And she leaves before the coffee, because she has promised to keep quiet. 'Nobody else could have written that,' an aunt tells the son. By then she's already at the bus stop.",
+      "questions": [
+        {
+          "text": "Is she family?",
+          "answer": "no",
+          "reply": "She isn't in a single photo in the album."
+        },
+        {
+          "text": "Is she grieving?",
+          "answer": "no",
+          "reply": "She is moved, yes. But above all she is listening very closely."
+        },
+        {
+          "text": "Had the father been ill for long?",
+          "answer": "no",
+          "reply": "He was ninety and had just finished his pudding."
+        },
+        {
+          "text": "Did the son know she would be there?",
+          "answer": "yes",
+          "reply": "He glanced at the back row once, and after that he made a point of not looking."
+        },
+        {
+          "text": "Is she there for an inheritance?",
+          "answer": "no",
+          "reply": "She doesn't even touch the cake."
+        },
+        {
+          "text": "Was the son reciting something well known, like a poem or a prayer?",
+          "answer": "no",
+          "reply": "These words had never been spoken to an audience before."
+        },
+        {
+          "text": "Is she sitting at the back on purpose?",
+          "answer": "yes",
+          "reply": "It's the best place to hear whether everybody can follow it."
+        },
+        {
+          "text": "Is it true what the son says about his father?",
+          "answer": "yes",
+          "reply": "Right down to the bike tyre."
+        },
+        {
+          "text": "Had she known the father for long?",
+          "answer": "no",
+          "reply": "She never met him, and she never read a letter of his either. Yet she knows which tune he used to whistle."
+        },
+        {
+          "text": "Is she an old friend of the son's?",
+          "answer": "no",
+          "reply": "She once spent three hours at his kitchen table. Everything she knows about the father, she heard there."
+        },
+        {
+          "text": "Had the son practised his speech?",
+          "answer": "yes",
+          "reply": "From Tuesday on. That's when he first read it, and by then she was on her fourth draft."
+        },
+        {
+          "text": "Did anyone laugh during the speech?",
+          "answer": "yes",
+          "reply": "At the bike tyre. That pleased her: her very first draft had opened with that bike tyre."
+        },
+        {
+          "text": "Was the family annoyed by her?",
+          "answer": "no",
+          "reply": "They have no idea who she is. Only the son knows, and he made her promise to keep it quiet, whoever asks."
+        },
+        {
+          "text": "Did she have to leave for another appointment?",
+          "answer": "no",
+          "reply": "Her whole afternoon was free. But over coffee someone always asks how you knew the deceased, and she isn't allowed to answer honestly."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "How can she mouth along word for word?",
+          "options": [
+            "She rehearsed the speech with the son",
+            "She wrote the speech for the son",
+            "She corrected the speech for the son",
+            "She had heard the speech before"
+          ],
+          "correct": 1,
+          "proof": [
+            10,
+            11
+          ]
+        },
+        {
+          "prompt": "How did she know the father?",
+          "options": [
+            "She knew him from a long time ago",
+            "She knew him from his final weeks",
+            "She knew him only from stories",
+            "She knew him only from letters"
+          ],
+          "correct": 2,
+          "proof": [
+            8,
+            9
+          ]
+        },
+        {
+          "prompt": "Why is she gone before the coffee?",
+          "options": [
+            "She wants to avoid a row with the family",
+            "She wants to make her next appointment",
+            "She wants to avoid talking to the son",
+            "She wants to avoid questions from guests"
+          ],
+          "correct": 3,
+          "proof": [
+            12,
+            13
+          ]
+        }
+      ],
+      "hints": [
+        "She nods at the last sentence. Who nods like that at the end of someone else's story?",
+        "Don't get stuck on the father. What does she actually have to do with the son?"
+      ]
+    },
+    "unlocks": {
+      "8": [
+        0,
+        1
+      ],
+      "9": [
+        3
+      ],
+      "10": [
+        9
+      ],
+      "11": [
+        6
+      ],
+      "12": [
+        3,
+        9
+      ],
+      "13": [
+        12
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "0 (not family), which opens 8 (never met him, never read a letter); 3 (the son expected her), which opens 9 (no old friend: everything she knows about the father she heard at the kitchen table: proves she knew him only from stories; 8 also proves it); 10 (he first read it when she was on her fourth draft: proves she wrote it; 11 also proves it); 12 (the son made her promise not to tell: proves she is avoiding questions); 13 (her afternoon was free, but someone always asks: also proves it). Seven questions, three to spare.",
+      "twist": "The stranger who seems to have a secret bond with the dead man never met him: she wrote the son's speech.",
+      "clue": "Her lips move along word for word, and at the last sentence she nods, like someone checking her own work.",
+      "alternative": "A secret lover or daughter, or someone who merely coached the son. But she never met the father (8), is not grieving (1), and had written four drafts before the son read a word (10)."
+    }
+  }
+]

@@ -1,0 +1,743 @@
+[
+  {
+    "slug": "lelijkste-lamp-van-de-veiling",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "De lelijkste lamp van de veiling",
+      "scenario": "Op een veiling wil niemand die spuuglelijke lamp hebben. Behalve Marleen in de zaal, en een onbekende aan de telefoon. Ze jagen elkaar op tot negenhonderd euro. Marleen wint. Stralend komt ze thuis met de lamp. Haar man Joost kijkt ernaar, legt zijn telefoon weg en kreunt.",
+      "solution": "De onbekende aan de telefoon was haar eigen man. Joost wilde Marleen verrassen met net zo'n lamp als in hun eerste huurkamer, en Marleen had voor hem hetzelfde bedacht. Zonder het te weten hebben ze tegen elkaar geboden, met geld uit dezelfde spaarpot.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Joost was de bieder aan de telefoon."
+        },
+        {
+          "kind": "core",
+          "text": "Ze wisten niet dat ze tegen elkaar aan het bieden waren."
+        },
+        {
+          "kind": "detail",
+          "text": "Ze wilden elkaar allebei met de lamp verrassen."
+        }
+      ],
+      "hints": [
+        "Joost vindt de lamp helemaal niet lelijk.",
+        "Vraag eens wat Joost die middag aan het doen was.",
+        "Joost heeft die lamp eerder op de dag ook bijna gekocht."
+      ]
+    },
+    "en": {
+      "title": "The Ugliest Lamp at the Auction",
+      "scenario": "Nobody at the auction wants the hideous lamp. Nobody except Marleen in the room, and a stranger bidding by phone. They push each other all the way up to nine hundred euros. Marleen wins. She comes home beaming, lamp in hand. Her husband Joost looks at it, puts down his phone and groans.",
+      "solution": "The stranger on the phone was her own husband. Joost wanted to surprise Marleen with a lamp just like the one in their first rented room, and Marleen had the same idea for him. Without knowing it, they had been bidding against each other, with money from the same savings account.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Joost was the bidder on the phone."
+        },
+        {
+          "kind": "core",
+          "text": "They didn't know they were bidding against each other."
+        },
+        {
+          "kind": "detail",
+          "text": "Each wanted to surprise the other with the lamp."
+        }
+      ],
+      "hints": [
+        "Joost doesn't think the lamp is ugly at all.",
+        "Ask what Joost was doing that afternoon.",
+        "Joost very nearly bought that lamp himself today."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De tegenstander op de veiling zit gewoon thuis op de bank: het is haar man.",
+      "clue": "De onbekende belde, en Joost legt juist zijn telefoon weg als hij kreunt.",
+      "alternative": "Joost kreunt om de prijs of de lelijke lamp. Dat kan, maar verklaart niet wie er zo graag tegen haar opbood."
+    }
+  },
+  {
+    "slug": "de-losgeldbrief",
+    "theme": "Crime",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "De losgeldbrief",
+      "scenario": "Zaterdagochtend vindt Koen een brief van uitgeknipte krantenletters. 'Wij hebben hem. Doe wat wij zeggen, of je ziet hem nooit meer terug.' Koen belt de politie niet. Hij pakt een rode pen, verbetert twee spelfouten, schuift de brief onder een deur door en begint beslag te kloppen.",
+      "solution": "De ontvoerders zijn zijn eigen kinderen, en hun slachtoffer is Koens oude knuffelbeer. De eis: pannenkoeken als ontbijt. Koen zag aan de spelfouten meteen wie de brief had geplakt. Hij schoof hem nagekeken terug onder de deur van de kinderkamer en ging het losgeld bakken.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De brief is gemaakt door zijn kinderen."
+        },
+        {
+          "kind": "core",
+          "text": "Er is geen mens ontvoerd, maar een knuffel of ander ding."
+        },
+        {
+          "kind": "detail",
+          "text": "Het losgeld is een stapel pannenkoeken."
+        }
+      ],
+      "hints": [
+        "Koen schrikt geen moment van de brief.",
+        "De daders zijn dichterbij dan je denkt. Let op die deur.",
+        "Wie maakt er spelfouten en is dol op pannenkoeken?"
+      ]
+    },
+    "en": {
+      "title": "The Ransom Note",
+      "scenario": "On Saturday morning, Koen finds a note made of letters cut from a newspaper. 'We have him. Do as we say, or you will never see him again.' Koen doesn't call the police. He takes a red pen, corrects two spelling mistakes, slides the note under a door and starts whisking batter.",
+      "solution": "The kidnappers are his own children, and their victim is Koen's old teddy bear. Their demand: pancakes for breakfast. The spelling mistakes told Koen at once who had made the note. He slid it back under their bedroom door, neatly marked, and went off to cook the ransom.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "His children made the note."
+        },
+        {
+          "kind": "core",
+          "text": "No person was kidnapped, only a cuddly toy or some other object."
+        },
+        {
+          "kind": "detail",
+          "text": "The ransom is a stack of pancakes."
+        }
+      ],
+      "hints": [
+        "The note doesn't frighten Koen for a second.",
+        "The culprits are closer than you think. Remember that door.",
+        "Who makes spelling mistakes and loves pancakes?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Een misdaad blijkt een spelletje van de kinderen in hetzelfde huis.",
+      "clue": "De rode pen, de spelfouten, de deur in huis en het beslag.",
+      "alternative": "Een grap van een vriend. Maar dan schuif je de brief niet onder een deur terug en ga je niet bakken."
+    }
+  },
+  {
+    "slug": "een-goede-vangst",
+    "theme": "Crime",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 7,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Een goede vangst",
+      "scenario": "In een volle trein laat een zakkenroller zijn hand in de jas van een andere reiziger glijden. Raak! Op het perron bekijkt hij zijn buit: een portemonnee. Hij heeft hem nog niet eens opengedaan, maar weet al hoeveel erin zit. En hij is woedend.",
+      "solution": "Het is zijn eigen portemonnee. De reiziger naast hem was ook een zakkenroller, en die had hem een paar minuten eerder beroofd zonder dat hij het merkte. De dief heeft dus zijn eigen geld teruggestolen.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De gestolen portemonnee is van de zakkenroller zelf."
+        },
+        {
+          "kind": "core",
+          "text": "De andere reiziger had hem eerder van hem gestolen."
+        },
+        {
+          "kind": "detail",
+          "text": "Hij had niet gemerkt dat hij beroofd was."
+        }
+      ],
+      "hints": [
+        "Zijn woede heeft niets te maken met hoeveel geld erin zit.",
+        "Hoe kun je weten wat er in een dichte portemonnee zit?",
+        "De andere reiziger is ook niet zo onschuldig."
+      ]
+    },
+    "en": {
+      "title": "A Good Catch",
+      "scenario": "On a packed train, a pickpocket slips his hand into another passenger's coat. Got it! On the platform he takes a look at his prize: a wallet. He hasn't even opened it, but he already knows how much is inside. And he is furious.",
+      "solution": "It is his own wallet. The passenger next to him was a pickpocket too, and had robbed him a few minutes earlier without him noticing a thing. All the thief has done is steal his own money back.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The stolen wallet belongs to the pickpocket himself."
+        },
+        {
+          "kind": "core",
+          "text": "The other passenger had stolen it from him earlier."
+        },
+        {
+          "kind": "detail",
+          "text": "He hadn't noticed that he'd been robbed."
+        }
+      ],
+      "hints": [
+        "His anger has nothing to do with how much money is in it.",
+        "How could you know what's inside a closed wallet?",
+        "The other passenger isn't so innocent either."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De dief is zelf het slachtoffer van een andere dief.",
+      "clue": "Hij weet wat erin zit zonder hem open te doen.",
+      "alternative": "Hij had het slachtoffer zien pinnen. Dan weet hij het bedrag, maar is hij niet woedend."
+    }
+  },
+  {
+    "slug": "grap-van-de-gastheer",
+    "theme": "Spionage",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "De grap van de gastheer",
+      "scenario": "Een bedrijf ontvangt buitenlandse gasten. Ze zeggen dat ze geen Nederlands verstaan, dus er is een tolk. Tijdens het eten vertelt de gastheer een flauwe grap. De tolk vertaalt hem keurig. Iedereen lacht, de een wat eerder dan de ander. Meteen daarna fluistert de gastheer tegen zijn collega: 'Vanaf nu zeggen we niets meer waar zij bij zijn.'",
+      "solution": "Een van de gasten lachte te vroeg: direct na de grap, nog voordat de tolk begon te vertalen. Hij verstond dus gewoon Nederlands en had dat verzwegen. Zo kon hij alles meeluisteren wat de gastheren onderling zeiden, terwijl zij dachten dat niemand hen begreep.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Een van de gasten verstaat stiekem wel Nederlands."
+        },
+        {
+          "kind": "core",
+          "text": "Hij lachte al voordat de grap vertaald was."
+        },
+        {
+          "kind": "detail",
+          "text": "Hij wilde de gastheren ongemerkt afluisteren."
+        }
+      ],
+      "hints": [
+        "Met de grap zelf is niets mis. Het gaat om wat hij losmaakte.",
+        "Een van de gasten heeft zich verraden, zonder een woord te zeggen.",
+        "Wanneer kun je om een vertaalde grap pas lachen?"
+      ]
+    },
+    "en": {
+      "title": "The Host's Joke",
+      "scenario": "A Dutch company is entertaining guests from abroad. The guests say they don't understand Dutch, so there is an interpreter. Over dinner, the host tells a feeble joke. The interpreter translates it perfectly. Everybody laughs, some a little sooner than others. Straight afterwards, the host whispers to a colleague: 'From now on, not a word while they're in the room.'",
+      "solution": "One of the guests laughed too soon: right after the joke, before the interpreter had started translating. So he understood Dutch perfectly well and had kept quiet about it. That way he could listen in on everything the hosts said to each other, while they thought nobody could follow.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "One of the guests secretly does understand Dutch."
+        },
+        {
+          "kind": "core",
+          "text": "He laughed before the joke had been translated."
+        },
+        {
+          "kind": "detail",
+          "text": "He wanted to eavesdrop on the hosts unnoticed."
+        }
+      ],
+      "hints": [
+        "There's nothing wrong with the joke itself. It's about the reaction.",
+        "One of the guests gave himself away without saying a word.",
+        "How soon can you laugh at a joke that has to be translated?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Niet wat er gezegd werd is verdacht, maar wanneer er gelachen werd.",
+      "clue": "Er is een tolk nodig, en toch lacht de een wat eerder dan de ander.",
+      "alternative": "De tolk vertaalde verkeerd. Maar dan was de tolk het probleem, en niet de gasten zelf."
+    }
+  },
+  {
+    "slug": "geen-foutje-te-vinden",
+    "theme": "Crime",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 10,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Geen foutje te vinden",
+      "scenario": "Een sollicitant laat zijn schooldiploma uit 2009 controleren. Het papier klopt, het stempel klopt, de handtekening klopt. Er staat geen foutje in. De directeur van de school kijkt er even naar. 'Ik heb er dat jaar honderdtwaalf getekend,' zegt ze, 'en ik schaam me nog steeds.' Dan belt ze de politie.",
+      "solution": "Het diploma is vals. In 2009 liet de school alle diploma's drukken met een spelfout erin, en dat ontdekte ze pas na de uitreiking. De vervalser zag de fout ook, dacht dat het een slordigheidje was en verbeterde hem. Zijn diploma was het enige zonder fout, en dus kon het niet echt zijn.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Het diploma is een vervalsing."
+        },
+        {
+          "kind": "core",
+          "text": "Op alle echte diploma's van dat jaar staat een fout."
+        },
+        {
+          "kind": "core",
+          "text": "Op dit diploma ontbreekt die fout."
+        }
+      ],
+      "hints": [
+        "Let goed op waar de directeur zich voor schaamt.",
+        "Het probleem is niet wat er op het diploma staat, maar wat er ontbreekt.",
+        "De echte diploma's zijn minder netjes dan deze."
+      ]
+    },
+    "en": {
+      "title": "Not a Single Mistake",
+      "scenario": "A job applicant has his school diploma from 2009 checked. The paper is right, the stamp is right, the signature is right. There isn't a single mistake in it. The head teacher takes a brief look. 'I signed a hundred and twelve of these that year,' she says, 'and I'm still embarrassed.' Then she calls the police.",
+      "solution": "The diploma is a fake. In 2009 the school had all its diplomas printed with a spelling mistake, and only found out after handing them over. The forger spotted the mistake too, took it for a bit of sloppiness and corrected it. His was the only diploma without the error, so it couldn't be real.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The diploma is a forgery."
+        },
+        {
+          "kind": "core",
+          "text": "Every genuine diploma from that year contains a mistake."
+        },
+        {
+          "kind": "core",
+          "text": "That mistake is missing from this one."
+        }
+      ],
+      "hints": [
+        "Think about what exactly the head teacher is embarrassed about.",
+        "The problem isn't what the diploma says, but what's missing.",
+        "The real diplomas are less perfect than this one."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Foutloos is hier juist het bewijs van bedrog.",
+      "clue": "'Er staat geen foutje in' en de directeur die zich schaamt voor alle diploma's die ze tekende.",
+      "alternative": "De directeur herkent de naam niet als leerling. Dat verklaart niet waarom ze zich schaamt. Het idee van een te goede vervalsing bestaat vaker; de invulling met de schaamte is eigen."
+    }
+  },
+  {
+    "slug": "nieuwe-van-de-bibliotheek",
+    "theme": "Spionage",
+    "difficulty": "hard",
+    "mood": "mild",
+    "minutes": 15,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "De nieuwe van de bibliotheek",
+      "scenario": "Twee spionnen geven elkaar twee jaar lang berichten door, zonder dat iemand iets merkt. Dan begint Femke als vrijwilliger in de stadsbibliotheek. Binnen een week is het contact verbroken en zit een van de spionnen vast. Femke weet van niets. Ze heeft niets verplaatst en niets weggegooid. Ze is gewoon heel netjes.",
+      "solution": "De spionnen gebruikten een saai oud bibliotheekboek dat niemand leende. Met potloodstreepjes onder letters schreven ze elkaar berichten. Femke moest oude boeken opknappen en gumde alle streepjes keurig uit. Ook het laatste bericht, een waarschuwing om te vluchten. Dat is dus nooit aangekomen.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De berichten stonden in een boek uit de bibliotheek."
+        },
+        {
+          "kind": "core",
+          "text": "Ze waren in het boek zelf geschreven of aangestreept."
+        },
+        {
+          "kind": "core",
+          "text": "Femke maakte het boek schoon en wiste ze zo zonder het te weten."
+        },
+        {
+          "kind": "detail",
+          "text": "Het laatste bericht was een waarschuwing."
+        }
+      ],
+      "hints": [
+        "Femke is geen agent en heeft niemand verraden.",
+        "De spionnen ontmoetten elkaar nooit. Ze kwamen wel op dezelfde plek.",
+        "Wat doet een netjes mens als er in een boek is geschreven?"
+      ]
+    },
+    "en": {
+      "title": "The New Volunteer",
+      "scenario": "For two years, two spies pass each other messages without anyone noticing. Then Femke starts as a volunteer at the city library. Within a week, contact is broken and one of the spies is behind bars. Femke knows nothing about it. She hasn't moved anything or thrown anything away. She's just a very tidy person.",
+      "solution": "The spies used a dull old library book that nobody ever borrowed. They wrote to each other by putting small pencil marks under letters. Femke's job was to smarten up old books, and she carefully rubbed out every mark. That included the last message, a warning to run. It never arrived.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The messages were in a library book."
+        },
+        {
+          "kind": "core",
+          "text": "They were written or marked in the book itself."
+        },
+        {
+          "kind": "core",
+          "text": "Femke cleaned up the book and wiped them out without knowing."
+        },
+        {
+          "kind": "detail",
+          "text": "The last message was a warning."
+        }
+      ],
+      "hints": [
+        "Femke isn't an agent and she didn't betray anyone.",
+        "The spies never met. They did visit the same place.",
+        "What does a tidy person do when someone has written in a book?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Geen contraspionage maar een gum maakt een eind aan het netwerk.",
+      "clue": "De bibliotheek, en dat Femke zo netjes is.",
+      "alternative": "Femke zette het boek op een andere plek of gooide een briefje weg. Het verhaal sluit allebei uit: ze heeft niets verplaatst en niets weggegooid."
+    }
+  },
+  {
+    "slug": "met-oprechte-deelneming",
+    "theme": "Crime",
+    "difficulty": "medium",
+    "mood": "dark",
+    "minutes": 10,
+    "familyFriendly": false,
+    "tags": [
+      "death",
+      "crime"
+    ],
+    "open": true,
+    "nl": {
+      "title": "Met oprechte deelneming",
+      "scenario": "Een bezorger brengt Irene een rouwkrans. Op het lint staat: 'Sterkte met het verlies van je man.' Irene schiet in de lach en wijst naar buiten. Daar staat haar man Hugo de heg te knippen. Foutje, denkt ze. Diezelfde avond is Hugo dood, en de politie weet meteen bij wie ze moet zijn.",
+      "solution": "De krans was geen vergissing. Hij kwam alleen een dag te vroeg. Hugo's zakenpartner had de moord gepland en vast bloemen besteld, om straks mee te kunnen rouwen. De bloemist bezorgde ze op de verkeerde dag. De afzender wist dus al van Hugo's dood toen Hugo nog leefde.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Wie de krans stuurde, wist vooraf dat Hugo zou sterven."
+        },
+        {
+          "kind": "core",
+          "text": "De afzender is de moordenaar."
+        },
+        {
+          "kind": "core",
+          "text": "De krans werd te vroeg bezorgd."
+        },
+        {
+          "kind": "detail",
+          "text": "De bloemen moesten hem onschuldig laten lijken."
+        }
+      ],
+      "hints": [
+        "De krans was wel degelijk voor Irene bedoeld.",
+        "Er ging iets mis, maar niet met het adres.",
+        "Hoe kan iemand bloemen sturen voor een dode die nog leeft?"
+      ]
+    },
+    "en": {
+      "title": "With Deepest Sympathy",
+      "scenario": "A courier brings Irene a funeral wreath. The ribbon says: 'So sorry for the loss of your husband.' Irene bursts out laughing and points outside, where her husband Hugo is trimming the hedge. Some mix-up, she thinks. That same evening Hugo is dead, and the police know straight away whose door to knock on.",
+      "solution": "The wreath wasn't a mix-up. It was simply a day early. Hugo's business partner had planned the murder and ordered flowers in advance, so he could join in the mourning. The florist delivered them on the wrong day. The sender knew about Hugo's death while Hugo was still alive.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Whoever sent the wreath knew beforehand that Hugo would die."
+        },
+        {
+          "kind": "core",
+          "text": "The sender is the murderer."
+        },
+        {
+          "kind": "core",
+          "text": "The wreath was delivered too early."
+        },
+        {
+          "kind": "detail",
+          "text": "The flowers were meant to make him look innocent."
+        }
+      ],
+      "hints": [
+        "The wreath really was meant for Irene.",
+        "Something went wrong, but not with the address.",
+        "How can anyone send flowers for a dead man who's still alive?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De vergissing zit in de datum, niet in het adres.",
+      "clue": "De krans komt vóór de dood, en de politie vindt de dader meteen.",
+      "alternative": "De krans was een dreigement. Sterk alternatief, maar een dreiger zet zijn naam er niet bij, en dan weet de politie niet direct wie het was. Verteller: 'was het een dreigement?' duidelijk met nee beantwoorden."
+    }
+  },
+  {
+    "slug": "hond-op-het-schilderij",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 9,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "De hond op het schilderij",
+      "scenario": "Uit het stadhuis verdwijnt een somber oud schilderij. Twee maanden later hangt het ineens weer op zijn plek. Geen kras, geen briefje. De burgemeester loopt er al twintig jaar langs. Nu blijft hij stokstijf staan. 'Was die lucht altijd al zo blauw?' vraagt hij. 'En sinds wanneer staat daar een hond op?'",
+      "solution": "De hond stond er altijd al op, maar hij ging schuil onder een dikke laag vuil en roet. De dief is een restaurator die zich kapot ergerde aan dat verwaarloosde doek. Ze nam het mee, maakte het in het geheim schoon en hing het weer netjes op.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De hond was er altijd al, maar was door het vuil niet te zien."
+        },
+        {
+          "kind": "core",
+          "text": "Het schilderij is meegenomen om het schoon te maken."
+        },
+        {
+          "kind": "detail",
+          "text": "De dief herstelt schilderijen voor haar werk."
+        }
+      ],
+      "hints": [
+        "Het is echt hetzelfde schilderij, geen kopie.",
+        "De dief heeft niets aan het schilderij toegevoegd.",
+        "Waarom zag het schilderij er vroeger zo somber uit?"
+      ]
+    },
+    "en": {
+      "title": "The Dog in the Painting",
+      "scenario": "A gloomy old painting vanishes from the town hall. Two months later it's suddenly back in its place. Not a scratch, no note. The mayor has walked past it for twenty years. Now he stops dead. 'Was that sky always so blue?' he asks. 'And since when is there a dog in it?'",
+      "solution": "The dog had always been there, hidden under a thick layer of dirt and soot. The thief is an art restorer who couldn't bear to see the canvas so neglected. She took it away, cleaned it in secret and hung it neatly back on the wall.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The dog was always there, but dirt was hiding it."
+        },
+        {
+          "kind": "core",
+          "text": "The painting was taken so it could be cleaned."
+        },
+        {
+          "kind": "detail",
+          "text": "The thief restores paintings for a living."
+        }
+      ],
+      "hints": [
+        "It really is the same painting, not a copy.",
+        "The thief didn't add anything to the painting.",
+        "Why did the painting look so gloomy before?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De dief stal het schilderij om er goed voor te zorgen.",
+      "clue": "Het was somber, en nu is de lucht blauw en is er ineens een hond te zien.",
+      "alternative": "Iemand hing een kopie terug en voegde een grapje toe. Dat verklaart de hond, maar niet waarom ook de lucht ineens blauw is. Hint 1 en 2 sluiten het uit."
+    }
+  },
+  {
+    "slug": "de-proefrit",
+    "theme": "Crime",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 9,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "open": false,
+    "nl": {
+      "title": "De proefrit",
+      "scenario": "Fleur reageert op een advertentie voor een tweedehands auto. De verkoper geeft haar de sleutel voor een proefrit. In het donker vindt ze zonder zoeken het knopje van de lichten, en weg is ze. Ze komt niet meer terug. De verkoper wacht een uur, vloekt en gaat naar huis. De politie belt hij niet.",
+      "solution": "Het was haar eigen auto. Drie weken eerder was hij gestolen, en op de foto bij de advertentie herkende ze de deuk in het portier. Fleur maakte dus een proefrit naar huis. De verkoper was de dief. Hij kon moeilijk gaan klagen dat zijn gestolen auto gestolen was.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De auto was van Fleur zelf."
+        },
+        {
+          "kind": "core",
+          "text": "Hij was eerder van haar gestolen."
+        },
+        {
+          "kind": "core",
+          "text": "De verkoper zwijgt omdat hij zelf fout zit."
+        }
+      ],
+      "hints": [
+        "Fleur vindt zelf dat ze niets verkeerds doet.",
+        "Waarom zou een verkoper geen aangifte durven doen?",
+        "Fleur heeft vaker in deze auto gereden."
+      ]
+    },
+    "en": {
+      "title": "The Test Drive",
+      "scenario": "Fleur answers an ad for a second-hand car. The seller hands her the key for a test drive. In the dark, her hand goes straight to the switch for the headlights, and off she goes. She never comes back. The seller waits an hour, swears and goes home. He doesn't call the police.",
+      "solution": "It was her own car. It had been stolen three weeks earlier, and in the photo with the ad she recognised the dent in the door. So Fleur took it for a test drive all the way home. The seller was the thief. He could hardly complain that his stolen car had been stolen.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The car was Fleur's own."
+        },
+        {
+          "kind": "core",
+          "text": "It had been stolen from her."
+        },
+        {
+          "kind": "core",
+          "text": "The seller keeps quiet because he's the one in the wrong."
+        }
+      ],
+      "hints": [
+        "Fleur doesn't feel she's doing anything wrong.",
+        "Why wouldn't a seller dare to report this?",
+        "Fleur has driven this car before."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De vrouw die een auto lijkt te stelen, haalt haar eigen auto terug.",
+      "clue": "Ze vindt blind het lichtknopje, en de verkoper belt de politie niet.",
+      "alternative": "De auto was gestolen en Fleur is ook een dief. Dan is het toeval dat ze de knopjes kent. Komt in het nieuws weleens echt voor; niet als raadsel bekend."
+    }
+  },
+  {
+    "slug": "hoe-laat-is-het",
+    "theme": "Crime",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 15,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Hoe laat is het?",
+      "scenario": "Nachttrein naar het oosten, 1974. Bij het vertrek zetten vier reizigers samen hun horloge gelijk. 's Nachts verdwijnt een ketting. Bij het eindpunt maakt een inspecteur de vier wakker. Alle vier zeggen ze dat ze de hele reis hebben geslapen. Hij vraagt alleen hoe laat het op hun horloge is. Drie antwoorden zijn fout. De vierde man wordt gearresteerd.",
+      "solution": "'s Nachts reed de trein een andere tijdzone in, waar het een uur later is. Drie reizigers sliepen echt, dus hun horloge liep een uur achter. De vierde had onderweg een stationsklok gezien en het zijne uit gewoonte verzet. Hij was dus wakker geweest, en had daarover gelogen. De ketting zat in zijn tas.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Onderweg veranderde de tijd, omdat de trein een andere tijdzone in reed."
+        },
+        {
+          "kind": "core",
+          "text": "De vierde man had zijn horloge onderweg aangepast."
+        },
+        {
+          "kind": "core",
+          "text": "Hij was dus wakker geweest, terwijl hij zei dat hij sliep."
+        }
+      ],
+      "hints": [
+        "Met de drie andere horloges is niets mis.",
+        "Eigenlijk is het gek dat de vierde man het goede antwoord geeft.",
+        "Wat gebeurt er met de tijd als je ver naar het oosten reist?"
+      ]
+    },
+    "en": {
+      "title": "What Time Is It?",
+      "scenario": "The night train heading east, 1974. At departure, four passengers set their watches to the same time. During the night a necklace disappears. At the last stop, an inspector wakes the four. All of them say they slept the whole way. He only asks what time it is by their watches. Three answers are wrong. He arrests the fourth man.",
+      "solution": "During the night the train entered another time zone, where it's an hour later. Three passengers really were asleep, so their watches were an hour slow. The fourth had seen a station clock along the way and changed his out of habit. So he had been awake, and he had lied about it. The necklace was in his bag.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The time changed along the way, because the train entered another time zone."
+        },
+        {
+          "kind": "core",
+          "text": "The fourth man had adjusted his watch along the way."
+        },
+        {
+          "kind": "core",
+          "text": "So he had been awake, although he said he was asleep."
+        }
+      ],
+      "hints": [
+        "There's nothing wrong with the other three watches.",
+        "It's actually odd that the fourth man gets it right.",
+        "What happens to the time when you travel far to the east?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het goede antwoord is het verdachte antwoord.",
+      "clue": "Een nachttrein naar het oosten, en drie horloges die allemaal fout lopen.",
+      "alternative": "De vierde had zijn horloge al bij vertrek verzet. Het verhaal sluit dat uit: bij het vertrek liepen alle vier de horloges gelijk."
+    }
+  },
+  {
+    "slug": "post-op-de-mat",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "intense",
+    "minutes": 11,
+    "familyFriendly": false,
+    "tags": [
+      "fear"
+    ],
+    "open": true,
+    "nl": {
+      "title": "Post op de mat",
+      "scenario": "Bijna elke ochtend vindt Vera een dreigbrief op de mat bij de voordeur. Haar zus Linde, die bij haar inwoont, troost haar. Op een avond valt er sneeuw. Als Vera naar bed gaat, is het weer droog en is de mat leeg. 's Ochtends ligt er een brief. Vera kijkt naar buiten, en wordt pas echt bang.",
+      "solution": "In de sneeuw stond geen enkele voetstap. Er was die nacht dus niemand bij de voordeur geweest. De brief was van binnenuit op de mat gelegd, en behalve Vera woonde er maar één iemand in huis. Linde schreef de brieven zelf. Ze wilde dat Vera uit angst zou verhuizen, zodat zij het huis kreeg.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Er stonden geen voetstappen in de sneeuw."
+        },
+        {
+          "kind": "core",
+          "text": "De brief is van binnenuit op de mat gelegd."
+        },
+        {
+          "kind": "core",
+          "text": "Haar zus Linde schrijft de dreigbrieven."
+        },
+        {
+          "kind": "detail",
+          "text": "Linde wilde het huis voor zichzelf."
+        }
+      ],
+      "hints": [
+        "Het gaat er niet om wat er in de brief staat.",
+        "Vera wordt bang van iets wat ze buiten níét ziet.",
+        "Als er niemand naar de deur is gelopen, waar kwam de brief dan vandaan?"
+      ]
+    },
+    "en": {
+      "title": "Letters on the Mat",
+      "scenario": "Almost every morning, Vera finds a threatening letter on the mat inside the front door. Her sister Linde, who lives with her, comforts her. One evening it snows. By the time Vera goes to bed the snow has stopped and the mat is empty. In the morning there's a letter. Vera looks outside, and only then is she truly afraid.",
+      "solution": "There wasn't a single footprint in the snow. Nobody had been to the front door that night. The letter had been put on the mat from inside the house, and only one other person lived there. Linde wrote the letters herself. She wanted to frighten Vera into moving out, so she could have the house.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "There were no footprints in the snow."
+        },
+        {
+          "kind": "core",
+          "text": "The letter was put on the mat from inside the house."
+        },
+        {
+          "kind": "core",
+          "text": "Her sister Linde writes the threatening letters."
+        },
+        {
+          "kind": "detail",
+          "text": "Linde wanted the house for herself."
+        }
+      ],
+      "hints": [
+        "What the letter says doesn't matter.",
+        "Vera is frightened by something she does not see outside.",
+        "If nobody walked up to the door, where did the letter come from?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het gevaar komt niet van buiten, het woont in huis.",
+      "clue": "De sneeuw, de lege mat bij het slapengaan, en dat Linde bij haar inwoont.",
+      "alternative": "Er staat een onbekende in de tuin. Even griezelig, maar dan zijn de sneeuw en de lege mat overbodig. Sneeuw zonder voetstappen is een klassiek motief; ervaren spelers zien dit snel."
+    }
+  }
+]

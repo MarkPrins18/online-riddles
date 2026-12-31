@@ -1,0 +1,1754 @@
+[
+  {
+    "slug": "het-beste-paard-van-de-zaal",
+    "number": 7,
+    "publishOn": "2027-02-08",
+    "theme": "Absurd",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "nl": {
+      "title": "Het beste paard van de zaal",
+      "scenario": "Elk jaar danst er met carnaval een paard in zaal De Zwaan: twee mensen in één pak, en niemand danst beter. Het paard wint de prijs, buigt en verdwijnt door de achterdeur, met de kop er nog op. Wie erin zitten, heeft Toos van de kostuumverhuur nooit verklapt. Vandaag heeft ze slecht nieuws voor de voorkant: de achterkant is ziek. 'Er willen genoeg anderen,' zegt Toos. Maar nee, dan blijft de voorkant ook thuis. 'Zal ik je vertellen wie het is?' vraagt ze. 'Hoeft niet,' zegt de voorkant.",
+      "solution": "De twee helften zijn buren die al twaalf jaar niet met elkaar praten, vanwege een te kort geknipte heg. Het eerste jaar had Toos nog maar één pak over, dus verhuurde ze het twee keer: de kop aan de een, de staart aan de ander. Nog dezelfde avond wisten ze het allebei. De achterkant keek urenlang naar twee laarzen die hij kende van over de heg. De voorkant herkende het geneurie achter zijn rug. Ze zeiden niets, want dan moesten ze ermee ophouden. Vanavond staat er bij de zieke een pan soep op de stoep. Er zit geen briefje bij. Achter de heg duikt iemand net iets te laat weg.",
+      "questions": [
+        {
+          "text": "Doen ze het om de prijs?",
+          "answer": "no",
+          "reply": "De prijs is een rookworst van een meter. Er hangen er inmiddels zeven bij Toos in de schuur."
+        },
+        {
+          "text": "Huren ze elk jaar hetzelfde pak?",
+          "answer": "yes",
+          "reply": "Vier poten, één glitterstaart. Toos heeft er onderhand vier nieuwe knieën in gezet."
+        },
+        {
+          "text": "Zien ze elkaar ook buiten carnaval?",
+          "answer": "yes",
+          "reply": "Bijna elke dag, of ze nu willen of niet."
+        },
+        {
+          "text": "Komen ze samen naar de zaal?",
+          "answer": "no",
+          "reply": "De een komt om acht uur, de ander om kwart over. Toos ritst ze in het donker aan elkaar vast."
+        },
+        {
+          "text": "Praten ze met elkaar in het pak?",
+          "answer": "no",
+          "reply": "Geen woord. De achterkant neuriet wel."
+        },
+        {
+          "text": "Zijn het oude vrienden?",
+          "answer": "no",
+          "reply": "De een knipte de heg van de ander een halve meter te kort. Zo hebben ze elkaar leren kennen."
+        },
+        {
+          "text": "Wilden ze per se een paard zijn?",
+          "answer": "no",
+          "reply": "Het eerste jaar had Toos verder alleen kale rekken. Dus verhuurde ze haar ene paard 's ochtends van voren en 's middags van achteren."
+        },
+        {
+          "text": "Is de achterkant er slecht aan toe?",
+          "answer": "no",
+          "reply": "Een flinke griep. Over een week danst hij weer."
+        },
+        {
+          "text": "Praten ze buiten het pak wel met elkaar?",
+          "answer": "no",
+          "reply": "Alleen op papier. Ze wonen muur aan muur en schrijven elkaar brieven over de vuilnisbakken."
+        },
+        {
+          "text": "Blijft die kop de hele avond op?",
+          "answer": "yes",
+          "reply": "Veiliger zo. Ze zouden geen van beiden opkijken van wie er tevoorschijn kwam, maar dan moesten ze er iets over zeggen."
+        },
+        {
+          "text": "Kan de voorkant dat geneurie horen?",
+          "answer": "yes",
+          "reply": "De allereerste avond wist hij al van wie dat deuntje was. En de achterkant herkende diezelfde avond de laarzen voor zijn neus."
+        },
+        {
+          "text": "Had Toos een plannetje met die twee?",
+          "answer": "no",
+          "reply": "Welnee. Ze wilde haar laatste pak kwijt, en het liefst twee keer betaald."
+        },
+        {
+          "text": "Oefenen ze van tevoren?",
+          "answer": "no",
+          "reply": "Nooit. Toch maken ze elk jaar op dezelfde tel dezelfde fout."
+        },
+        {
+          "text": "Gaan ze na afloop samen iets drinken?",
+          "answer": "no",
+          "reply": "Buiten gaat de een linksaf en de ander rechtsaf. Een van de twee loopt daardoor tien minuten om."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Wie zitten er in het paard?",
+          "options": [
+            "Twee broers met een oude ruzie",
+            "Een directeur en zijn conciërge",
+            "Twee buren met een oude ruzie",
+            "Twee dansleraren uit één dorp"
+          ],
+          "correct": 2,
+          "proof": [
+            5,
+            8
+          ]
+        },
+        {
+          "prompt": "Wie van de twee weet met wie hij danst?",
+          "options": [
+            "Ze weten het allebei van elkaar",
+            "Ze weten het geen van beiden",
+            "Alleen de voorkant weet het",
+            "Alleen de achterkant weet het"
+          ],
+          "correct": 0,
+          "proof": [
+            9,
+            10
+          ]
+        },
+        {
+          "prompt": "Hoe kwamen ze samen in één pak terecht?",
+          "options": [
+            "Toos wilde ze bij elkaar brengen",
+            "De andere pakken waren al weg",
+            "De voorkant had om hem gevraagd",
+            "Hun namen kwamen uit een hoed"
+          ],
+          "correct": 1,
+          "proof": [
+            6,
+            11
+          ]
+        }
+      ],
+      "hints": [
+        "De voorkant wil niet horen wie de ander is. Vraag eens hoe goed die twee elkaar kennen als het geen carnaval is.",
+        "Twee mensen kunnen allebei iets weten en er allebei over zwijgen. En Toos is een aardig mens, maar ze heeft ook gewoon een winkel."
+      ]
+    },
+    "en": {
+      "title": "The Best Horse in the House",
+      "scenario": "Every carnival a horse dances at The Swan: two people in one costume, and nobody dances better. It wins the prize, bows and leaves by the back door, head still on. Toos from the costume shop has never let slip who is inside. Today she has bad news for the front half: the back half is ill. 'Plenty of others would love to,' says Toos. But no, in that case the front half is staying at home too. 'Shall I tell you who it is?' she asks. 'No need,' says the front half.",
+      "solution": "The two halves are neighbours who haven't spoken for twelve years, all because of a hedge cut too short. That first year Toos had only one costume left, so she hired it out twice: the head to one man, the tail to the other. By the end of the evening they both knew. The back half had spent hours looking at a pair of boots he knew from across the hedge. The front half recognised the humming behind him. They said nothing, because then they would have had to stop. Tonight there is a pan of soup on the sick man's doorstep. There's no note. Behind the hedge, somebody ducks just a little too late.",
+      "questions": [
+        {
+          "text": "Do they do it for the prize?",
+          "answer": "no",
+          "reply": "The prize is a metre of smoked sausage. There are seven of them hanging in Toos's shed by now."
+        },
+        {
+          "text": "Do they hire the same costume every year?",
+          "answer": "yes",
+          "reply": "Four legs, one glittery tail. Toos has had to put in four new knees by now."
+        },
+        {
+          "text": "Do they see each other outside carnival?",
+          "answer": "yes",
+          "reply": "Nearly every day, whether they like it or not."
+        },
+        {
+          "text": "Do they arrive at the hall together?",
+          "answer": "no",
+          "reply": "One comes at eight, the other at a quarter past. Toos zips them together in the dark."
+        },
+        {
+          "text": "Do they talk to each other inside the costume?",
+          "answer": "no",
+          "reply": "Not a word. The back half does hum."
+        },
+        {
+          "text": "Are they old friends?",
+          "answer": "no",
+          "reply": "One of them cut the other's hedge half a metre too short. That's how they met."
+        },
+        {
+          "text": "Were they set on being a horse?",
+          "answer": "no",
+          "reply": "That first year Toos had nothing else on the rails. So she hired out her one horse: the front in the morning and the back in the afternoon."
+        },
+        {
+          "text": "Is the back half in a bad way?",
+          "answer": "no",
+          "reply": "A nasty flu. In a week he'll be dancing again."
+        },
+        {
+          "text": "Do they talk when they're out of the costume?",
+          "answer": "no",
+          "reply": "Only on paper. They share a wall, and write each other letters about the bins."
+        },
+        {
+          "text": "Does the head stay on all evening?",
+          "answer": "yes",
+          "reply": "It's safer that way. Neither of them would be surprised by who came out, but then they'd have to say something about it."
+        },
+        {
+          "text": "Can the front half hear the humming?",
+          "answer": "yes",
+          "reply": "On the very first night he already knew whose tune it was. And that same night the back half recognised the boots in front of his nose."
+        },
+        {
+          "text": "Did Toos have a plan for those two?",
+          "answer": "no",
+          "reply": "Not at all. She wanted her last costume out of the door, and preferably paid for twice."
+        },
+        {
+          "text": "Do they rehearse?",
+          "answer": "no",
+          "reply": "Never. And yet every year they make the same mistake on the same beat."
+        },
+        {
+          "text": "Do they go for a drink together afterwards?",
+          "answer": "no",
+          "reply": "Outside, one turns left and the other turns right. For one of them that means a ten-minute detour."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Who is inside the horse?",
+          "options": [
+            "Two brothers with an old quarrel",
+            "A headmaster and his caretaker",
+            "Two neighbours with an old quarrel",
+            "Two dance teachers from one town"
+          ],
+          "correct": 2,
+          "proof": [
+            5,
+            8
+          ]
+        },
+        {
+          "prompt": "Which of them knows who he is dancing with?",
+          "options": [
+            "Both halves of the horse know",
+            "Neither half of the horse knows",
+            "Only the front half knows it",
+            "Only the back half knows it"
+          ],
+          "correct": 0,
+          "proof": [
+            9,
+            10
+          ]
+        },
+        {
+          "prompt": "How did they end up in one costume?",
+          "options": [
+            "Toos wanted to bring them together",
+            "The other costumes had all gone",
+            "The front half had asked for him",
+            "Their names came out of a hat"
+          ],
+          "correct": 1,
+          "proof": [
+            6,
+            11
+          ]
+        }
+      ],
+      "hints": [
+        "The front half doesn't want to be told who the other is. Ask how well those two know each other when it isn't carnival.",
+        "Two people can both know something and both keep quiet about it. And Toos is a kind soul, but she also has a shop to run."
+      ]
+    },
+    "unlocks": {
+      "8": [
+        2
+      ],
+      "9": [
+        3
+      ],
+      "10": [
+        4
+      ],
+      "11": [
+        6
+      ],
+      "12": [
+        0,
+        1
+      ],
+      "13": [
+        3,
+        7
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "2 (they see each other daily, like it or not); 5 or 8 (no old friends: a hedge, wall to wall, so neighbours); 4 then 10, or 3 then 9 (both have known since the first night); 6 or 11 (one costume left, no plan). Six questions.",
+      "twist": "The perfect dancing pair are two feuding neighbours who both know exactly who is in the other half, and keep dancing by never saying so.",
+      "clue": "The front half refuses to dance with anyone else, yet says 'No need' when Toos offers to name the back half.",
+      "alternative": "Toos as matchmaker. Tempting, but she only had one costume left and wanted it paid for twice (6, 11). Feuding brothers fit until the hedge: that is how they met (5)."
+    }
+  },
+  {
+    "slug": "de-kraan-van-de-attache",
+    "number": 8,
+    "publishOn": "2027-02-15",
+    "theme": "Spionage",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "nl": {
+      "title": "De kraan van de attaché",
+      "scenario": "Al vijf maanden lekt de keukenkraan van attaché Bertil. Tik, tik, tik, dag en nacht, op een stalen gootsteen. Wie op bezoek komt, moet er harder om praten. 'Morgen bel ik de loodgieter,' zegt Bertil dan. Op een zondagavond komt hij terug van een weekend aan zee. Het slot is heel, er is niets verdwenen en er ligt geen briefje. Maar in de keuken is het stil. De kraan is gemaakt. Bertil zet zijn koffer neer. 'Eindelijk,' zegt hij.",
+      "solution": "Bertil vermoedde al langer dat er in zijn keuken werd meegeluisterd, maar een microfoontje vond hij niet. Dus sneed hij een inkeping in het leertje van de kraan en wachtte af. Een gewoon mens kan maanden met getik leven. Iemand die het de hele dag versterkt in zijn koptelefoon krijgt, kan dat niet. De afluisteraars van het gastland hielden het vijf maanden vol. Toen stuurden ze twee man met een tang. Nu weet Bertil dat ze er zijn, en zij weten niet dat hij het weet. Elke avond leest hij aan het aanrecht nieuws voor dat hij zelf heeft bedacht. De ontvangst is uitstekend.",
+      "questions": [
+        {
+          "text": "Lag Bertil wakker van het getik?",
+          "answer": "no",
+          "reply": "Hij slaapt al jaren met oordopjes."
+        },
+        {
+          "text": "Konden anderen bij zijn huissleutel?",
+          "answer": "yes",
+          "reply": "Er hing een reservesleutel aan een spijker in het trappenhuis. Het halve pand wist dat."
+        },
+        {
+          "text": "Is Bertil handig?",
+          "answer": "yes",
+          "reply": "Een kraan maakt hij in vier minuten. Er eentje laten lekken kostte hem afgelopen herfst een hele avond."
+        },
+        {
+          "text": "Blijft Bertil in dit huis wonen?",
+          "answer": "yes",
+          "reply": "Nog twee jaar. Elke avond leest hij in de keuken iets voor wat hij die middag heeft verzonnen."
+        },
+        {
+          "text": "Laat Bertil nu een ander slot op de deur zetten?",
+          "answer": "no",
+          "reply": "Het oude doet het nog prima, vindt hij. De reservesleutel mag ook blijven hangen."
+        },
+        {
+          "text": "Is Bertil een belangrijk man?",
+          "answer": "yes",
+          "reply": "Op zijn visitekaartje staat iets over orkesten en tentoonstellingen. Op zijn visitekaartje wel, ja."
+        },
+        {
+          "text": "Had hij ooit echt een loodgieter gebeld?",
+          "answer": "no",
+          "reply": "Het nummer hangt op de koelkast. Het hangt er goed."
+        },
+        {
+          "text": "Was het vakkundig gedaan?",
+          "answer": "yes",
+          "reply": "Meer dan dat. Zelfs de vlekken op het aanrecht waren weggepoetst, en de vingerafdrukken ook."
+        },
+        {
+          "text": "Klaagden de buren over het getik?",
+          "answer": "no",
+          "reply": "De buren niet. Wel een man met een koptelefoon, drie straten verderop. Hier geboren, hier in dienst, en doodmoe."
+        },
+        {
+          "text": "Is het een oude kraan?",
+          "answer": "no",
+          "reply": "Hij was zo goed als nieuw en kurkdroog, tot Bertil er een inkeping in sneed."
+        },
+        {
+          "text": "Praat Bertil thuis weleens over zijn werk?",
+          "answer": "yes",
+          "reply": "Vanaf nu meer dan ooit. Er klopt alleen geen woord van."
+        },
+        {
+          "text": "Gaat Bertil aangifte doen?",
+          "answer": "no",
+          "reply": "Bij wie? Hij weet voor wie zijn bezoekers werken: de geheime dienst van het land waar hij te gast is."
+        },
+        {
+          "text": "Wisten anderen dat hij dit weekend weg was?",
+          "answer": "yes",
+          "reply": "Hij had het drie keer hardop aangekondigd, vlak naast het aanrecht. Voor de zekerheid in de taal van het gastland."
+        },
+        {
+          "text": "Is Bertil echt blij dat het getik voorbij is?",
+          "answer": "yes",
+          "reply": "Dolblij. Anders had hij zijn eigen kraan maandenlang voor niets gesaboteerd."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Wie heeft de kraan gemaakt?",
+          "options": [
+            "De eigenaar van het gebouw",
+            "Spionnen van het gastland",
+            "De buurvrouw van beneden",
+            "Spionnen uit eigen land"
+          ],
+          "correct": 1,
+          "proof": [
+            8,
+            11,
+            12
+          ]
+        },
+        {
+          "prompt": "Hoe kwam het dat de kraan lekte?",
+          "options": [
+            "Het leertje was versleten",
+            "Indringers hadden hem geraakt",
+            "Bertil draaide hem te hard dicht",
+            "Bertil had hem zelf ontregeld"
+          ],
+          "correct": 3,
+          "proof": [
+            2,
+            9,
+            13
+          ]
+        },
+        {
+          "prompt": "Wat is Bertil nu van plan?",
+          "options": [
+            "Thuis verzonnen nieuws vertellen",
+            "Thuis nergens meer over praten",
+            "De hele keuken laten doorzoeken",
+            "Zo snel mogelijk gaan verhuizen"
+          ],
+          "correct": 0,
+          "proof": [
+            3,
+            10
+          ]
+        }
+      ],
+      "hints": [
+        "Bezoekers moesten harder praten door dat getik. Wie zou daar nog meer last van hebben, zonder ooit op bezoek te komen?",
+        "Hij zegt 'eindelijk', maar hij heeft nooit een loodgieter gebeld. Waar zat hij dan op te wachten? En hoe is het lekken eigenlijk begonnen?"
+      ]
+    },
+    "en": {
+      "title": "The Attaché's Tap",
+      "scenario": "For five months now, attaché Bertil's kitchen tap has been dripping. Tick, tick, tick, day and night, into a steel sink. Visitors have to raise their voices over it. 'I'll ring the plumber tomorrow,' Bertil always says. One Sunday evening he comes back from a weekend by the sea. The lock is intact, nothing is missing and there is no note. But the kitchen is silent. The tap has been mended. Bertil puts down his suitcase. 'At last,' he says.",
+      "solution": "Bertil had long suspected that someone was listening in on his kitchen, but he never found a microphone. So he cut a notch in the tap's washer and waited. An ordinary person can live with ticking for months. Someone who gets it amplified through headphones all day can't. The eavesdroppers from his host country held out for five months. Then they sent two men with a spanner. Now Bertil knows they are there, and they don't know that he knows. Every evening he stands at the sink and reads out news he has made up himself. Reception is excellent.",
+      "questions": [
+        {
+          "text": "Did the ticking keep Bertil awake?",
+          "answer": "no",
+          "reply": "He has slept with earplugs for years."
+        },
+        {
+          "text": "Could other people get hold of his key?",
+          "answer": "yes",
+          "reply": "There was a spare on a nail in the stairwell. Half the building knew about it."
+        },
+        {
+          "text": "Is Bertil good with his hands?",
+          "answer": "yes",
+          "reply": "He can mend a tap in four minutes. Getting one to drip took him a whole evening last autumn."
+        },
+        {
+          "text": "Is Bertil going to go on living here?",
+          "answer": "yes",
+          "reply": "For another two years. Every evening he reads something aloud in the kitchen that he made up that afternoon."
+        },
+        {
+          "text": "Is Bertil having the lock changed now?",
+          "answer": "no",
+          "reply": "The old one still works fine, he says. The spare key can stay where it is, too."
+        },
+        {
+          "text": "Is Bertil an important man?",
+          "answer": "yes",
+          "reply": "His business card says something about orchestras and exhibitions. His business card does, yes."
+        },
+        {
+          "text": "Had he ever actually rung a plumber?",
+          "answer": "no",
+          "reply": "The number is on the fridge. It looks nice there."
+        },
+        {
+          "text": "Was it a professional job?",
+          "answer": "yes",
+          "reply": "More than that. Even the stains on the worktop had been wiped away, and the fingerprints too."
+        },
+        {
+          "text": "Did the neighbours complain about the ticking?",
+          "answer": "no",
+          "reply": "Not the neighbours. But a man with headphones did, three streets away. Born here, on the payroll here, and worn out."
+        },
+        {
+          "text": "Is it an old tap?",
+          "answer": "no",
+          "reply": "It was as good as new and bone dry, until Bertil cut a notch in it."
+        },
+        {
+          "text": "Does Bertil ever talk about his work at home?",
+          "answer": "yes",
+          "reply": "From now on, more than ever. It's just that none of it is true."
+        },
+        {
+          "text": "Is Bertil going to report it to the police?",
+          "answer": "no",
+          "reply": "What would be the use? He knows who his visitors work for: the secret service of the country he is a guest in."
+        },
+        {
+          "text": "Did others know he'd be away this weekend?",
+          "answer": "yes",
+          "reply": "He'd announced it out loud three times, right next to the sink. In the language of his host country, to be on the safe side."
+        },
+        {
+          "text": "Is Bertil really glad the ticking is over?",
+          "answer": "yes",
+          "reply": "Overjoyed. Otherwise he'd have sabotaged his own tap for months for nothing."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Who mended the tap?",
+          "options": [
+            "The landlord of the building",
+            "Spies from his host country",
+            "The neighbour from downstairs",
+            "Spies from his own country"
+          ],
+          "correct": 1,
+          "proof": [
+            8,
+            11,
+            12
+          ]
+        },
+        {
+          "prompt": "Why was the tap dripping?",
+          "options": [
+            "The washer had worn out",
+            "Intruders had knocked it",
+            "Bertil shut it off too hard",
+            "Bertil had tampered with it"
+          ],
+          "correct": 3,
+          "proof": [
+            2,
+            9,
+            13
+          ]
+        },
+        {
+          "prompt": "What does Bertil mean to do now?",
+          "options": [
+            "To tell made-up news at home",
+            "To say nothing more at home",
+            "To have the kitchen searched",
+            "To move out as soon as he can"
+          ],
+          "correct": 0,
+          "proof": [
+            3,
+            10
+          ]
+        }
+      ],
+      "hints": [
+        "Visitors had to talk louder because of the ticking. Who else might that bother, without ever coming to visit?",
+        "He says 'at last', but he never rang a plumber. So what was he waiting for? And how did the dripping start in the first place?"
+      ]
+    },
+    "unlocks": {
+      "8": [
+        0
+      ],
+      "9": [
+        4,
+        6
+      ],
+      "10": [
+        5
+      ],
+      "11": [
+        1,
+        7
+      ],
+      "12": [
+        5,
+        7
+      ],
+      "13": [
+        6
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "6 (never rang a plumber); 2, 9 or 13 (he spoiled the tap himself); 0 then 8, or 7 then 11 (the host country's listeners could not stand the ticking); 5 then 10, or 3 (he now feeds them invented news). Six questions.",
+      "twist": "The dripping tap was a trap: only somebody listening through headphones would be driven to break in and mend it.",
+      "clue": "Visitors have to raise their voices over the ticking, and Bertil says 'At last' about a repair he never ordered.",
+      "alternative": "A landlord or neighbour using the spare key (1). But the fingerprints were wiped (7) and the only person bothered wore headphones (8). His own service would also listen; 8 and 11 name the host country."
+    }
+  },
+  {
+    "slug": "negen-keer-geflitst",
+    "number": 9,
+    "publishOn": "2027-02-22",
+    "theme": "Crime",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": false,
+    "tags": [],
+    "nl": {
+      "title": "Negen keer geflitst",
+      "scenario": "Vijf uur 's ochtends, een lege straat. Joop rijdt vijf kilometer per uur te hard langs de flitspaal. Flits! Hij keert bij de rotonde, komt terug en wordt weer geflitst. Zo gaat hij door tot hij er negen heeft. Dan schenkt hij tevreden koffie in uit zijn thermoskan. In deze stad krijg je bij elke boete de foto erbij. Maar bij Joop valt er niet één op de mat, en dat verbaast hem niets. Tien dagen later gaat de bel. Er staat iemand op de stoep met negen enveloppen.",
+      "solution": "Joops broer Arie heeft geen telefoon en gooit alle post in de kachel, behalve die van de overheid. Daar is hij bang voor. Drie uitnodigingen waren al in rook opgegaan. Maar Joops auto stond nog op Aries naam, dus de boetes gingen naar Arie, mét foto. Bij elke flits hield Joop een ander vel papier voor de voorruit: 'Arie, moeder wordt zaterdag negentig. Kom. Neem taart mee.' Arie legde de foto's eerst verkeerd neer en las dat moeder een taart werd. Toen legde hij ze goed en liep naar de bakker. Joop betaalde alle boetes. Moeder heeft de foto's ingelijst.",
+      "questions": [
+        {
+          "text": "Had Joop haast?",
+          "answer": "no",
+          "reply": "Hij had een thermoskan, twee boterhammen en de hele ochtend de tijd."
+        },
+        {
+          "text": "Staat de auto op Joops naam?",
+          "answer": "no",
+          "reply": "Overgenomen, maar nooit overgeschreven. Dat stond al jaren op zijn lijstje."
+        },
+        {
+          "text": "Was er die nacht iets gestolen in de stad?",
+          "answer": "no",
+          "reply": "Zelfs de honden sliepen."
+        },
+        {
+          "text": "Was er iets mis met de flitspaal?",
+          "answer": "no",
+          "reply": "Vorige maand nog gekeurd. Joop had er speciaal naar geïnformeerd."
+        },
+        {
+          "text": "Zijn de negen foto's allemaal hetzelfde?",
+          "answer": "no",
+          "reply": "Zelfde auto, zelfde brede grijns. Maar achter de voorruit is er telkens iets anders."
+        },
+        {
+          "text": "Vond Joop de boetes zonde van het geld?",
+          "answer": "no",
+          "reply": "Hij betaalde ze alle negen zelf. Hij had er een potje voor."
+        },
+        {
+          "text": "Had Joop bezoek verwacht?",
+          "answer": "yes",
+          "reply": "De koffie stond al klaar. Hij kent zijn gast al eenenzestig jaar, en vroeger sliepen ze in één stapelbed."
+        },
+        {
+          "text": "Doet Joop dit voor de lol?",
+          "answer": "no",
+          "reply": "Het kon niet anders. Degene om wie het gaat heeft geen telefoon, en alles zonder stempel van de overheid gaat daar ongelezen de kachel in."
+        },
+        {
+          "text": "Is Joop eerlijk aan die auto gekomen?",
+          "answer": "yes",
+          "reply": "Netjes overgenomen. Alleen krijgt de vorige eigenaar nu zijn boetes. Zelfde achternaam, zelfde neus, zelfde moeder."
+        },
+        {
+          "text": "Zit er iemand naast Joop in de auto?",
+          "answer": "no",
+          "reply": "Er ligt alleen een stapel papier. Op elke foto houdt hij één vel omhoog, met één woord. Onder andere 'zaterdag', 'kom' en 'taart'."
+        },
+        {
+          "text": "Heeft Joop zoiets weleens eerder gedaan?",
+          "answer": "no",
+          "reply": "Eerst schreef hij drie gewone brieven. Er stond geen officieel stempel op, dus er is er niet één gelezen. Ze brandden wel goed."
+        },
+        {
+          "text": "Had het ook een maand later gekund?",
+          "answer": "no",
+          "reply": "Zaterdag over een week hingen de slingers al, en was er nog één stoel vrij."
+        },
+        {
+          "text": "Was de bezoeker boos?",
+          "answer": "yes",
+          "reply": "Vier enveloppen lang. Daarna werd het anders."
+        },
+        {
+          "text": "Was één flits ook genoeg geweest?",
+          "answer": "no",
+          "reply": "Zo'n foto is grijs en korrelig. Daar krijg je maar weinig op."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Wie staat er op de stoep?",
+          "options": [
+            "Een oude vlam van hem",
+            "Een agent in burger",
+            "Een oude baas van hem",
+            "Een broer van hem"
+          ],
+          "correct": 3,
+          "proof": [
+            6,
+            8
+          ]
+        },
+        {
+          "prompt": "Waar was het Joop om te doen?",
+          "options": [
+            "Bewijs van waar hij toen was",
+            "Een waarschuwing aan iemand",
+            "Een uitnodiging aan iemand",
+            "Bewijs dat de flitspaal loog"
+          ],
+          "correct": 2,
+          "proof": [
+            9,
+            11
+          ]
+        },
+        {
+          "prompt": "Waarom deed hij het op zo'n omslachtige manier?",
+          "options": [
+            "De ander leest alleen officiële post",
+            "De ander stuurt al zijn post terug",
+            "Hij weet niet waar de ander woont",
+            "Hij mag de ander niet benaderen"
+          ],
+          "correct": 0,
+          "proof": [
+            7,
+            10
+          ]
+        }
+      ],
+      "hints": [
+        "Negen boetes, negen foto's, en niet één ervan komt bij Joop terecht. Bij wie dan wel, en waarom?",
+        "Er zijn mensen die een brief van een bekende niet openmaken, maar een boete wel. En kijk eens goed wat er per foto verandert."
+      ]
+    },
+    "en": {
+      "title": "Flashed Nine Times",
+      "scenario": "Five in the morning, an empty street. Joop drives past the speed camera at five kilometres an hour over the limit. Flash! He turns at the roundabout, comes back and gets flashed again. He keeps going until he has nine. Then he contentedly pours himself a coffee from his flask. In this town every fine comes with the photo. But not one lands on Joop's doormat, and that doesn't surprise him. Ten days later the bell rings. Someone is standing on the doorstep with nine envelopes.",
+      "solution": "Joop's brother Arie has no telephone and throws all his post in the stove, except what comes from the government. That sort frightens him. Three invitations had already gone up in smoke. But Joop's car was still registered to Arie, so the fines went to Arie, photos included. At every flash Joop held a different sheet of paper up to the windscreen: 'Arie, Mother turns ninety on Saturday. Come. Bring cake.' Arie laid the photos out wrong at first and read that Mother was turning into a cake. Then he got them in order and walked to the baker's. Joop paid all the fines. Mother has had the photos framed.",
+      "questions": [
+        {
+          "text": "Was Joop in a hurry?",
+          "answer": "no",
+          "reply": "He had a flask, two sandwiches and all morning."
+        },
+        {
+          "text": "Is the car registered in Joop's name?",
+          "answer": "no",
+          "reply": "He took it over but never changed the papers. It had been on his to-do list for years."
+        },
+        {
+          "text": "Had anything been stolen in town that night?",
+          "answer": "no",
+          "reply": "Even the dogs were asleep."
+        },
+        {
+          "text": "Was there something wrong with the camera?",
+          "answer": "no",
+          "reply": "It was inspected only last month. Joop had made a point of asking."
+        },
+        {
+          "text": "Are the nine photos all the same?",
+          "answer": "no",
+          "reply": "Same car, same broad grin. But each time there is something different behind the windscreen."
+        },
+        {
+          "text": "Did Joop think the fines were a waste of money?",
+          "answer": "no",
+          "reply": "He paid all nine himself. He had a jar for it."
+        },
+        {
+          "text": "Was Joop expecting a visitor?",
+          "answer": "yes",
+          "reply": "The coffee was ready. He has known his guest for sixty-one years, and they used to share a bunk bed."
+        },
+        {
+          "text": "Is Joop doing this for fun?",
+          "answer": "no",
+          "reply": "There was no other way. The person it's about has no telephone, and anything without a government stamp goes into the stove unread."
+        },
+        {
+          "text": "Did Joop come by the car honestly?",
+          "answer": "yes",
+          "reply": "He took it over fair and square. The only thing is, its previous owner now gets his fines. Same surname, same nose, same mother."
+        },
+        {
+          "text": "Is anyone sitting next to Joop in the car?",
+          "answer": "no",
+          "reply": "There's only a pile of paper. In each photo he is holding up one sheet, with one word on it. Among them 'Saturday', 'come' and 'cake'."
+        },
+        {
+          "text": "Has Joop ever done anything like this before?",
+          "answer": "no",
+          "reply": "First he wrote three ordinary letters. They had no official stamp on them, so not one was ever read. They did burn nicely."
+        },
+        {
+          "text": "Could it have waited another month?",
+          "answer": "no",
+          "reply": "By the Saturday after next the streamers would be up, with one chair still free."
+        },
+        {
+          "text": "Was the visitor angry?",
+          "answer": "yes",
+          "reply": "For about four envelopes. After that, things changed."
+        },
+        {
+          "text": "Would a single flash have been enough?",
+          "answer": "no",
+          "reply": "Those photos are grey and grainy. You can't fit much on one."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Who is on the doorstep?",
+          "options": [
+            "An old flame of his",
+            "A plain-clothes cop",
+            "An old boss of his",
+            "A brother of his"
+          ],
+          "correct": 3,
+          "proof": [
+            6,
+            8
+          ]
+        },
+        {
+          "prompt": "What was Joop after?",
+          "options": [
+            "Proof of where he had been",
+            "A warning for somebody",
+            "An invitation for somebody",
+            "Proof that the camera lied"
+          ],
+          "correct": 2,
+          "proof": [
+            9,
+            11
+          ]
+        },
+        {
+          "prompt": "Why did he do it in such a roundabout way?",
+          "options": [
+            "The other person reads only official post",
+            "The other person returns all his letters",
+            "He doesn't know where the other person lives",
+            "He isn't allowed to contact the other person"
+          ],
+          "correct": 0,
+          "proof": [
+            7,
+            10
+          ]
+        }
+      ],
+      "hints": [
+        "Nine fines, nine photos, and not one of them reaches Joop. So who does get them, and why?",
+        "Some people won't open a letter from someone they know, but they will open a fine. And look closely at what changes from photo to photo."
+      ]
+    },
+    "unlocks": {
+      "8": [
+        1
+      ],
+      "9": [
+        4
+      ],
+      "10": [
+        2,
+        5
+      ],
+      "11": [
+        0
+      ],
+      "12": [
+        6
+      ],
+      "13": [
+        3,
+        4
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "1 then 8, or 6 (the fines go to the car's previous owner: his brother); 4 then 9, or 0 then 11 (one word per photo, streamers and a free chair: an invitation); 7, or 5 then 10 (only official post gets opened). Six questions.",
+      "twist": "The fines are the envelopes: Joop uses the speed camera to post an invitation to a brother who opens nothing but official mail.",
+      "clue": "Every fine comes with its photo, and Joop isn't surprised that none of them lands on his own doormat.",
+      "alternative": "An alibi: nine photos with a time on them. But nothing was stolen (2) and he didn't need nine for that; what changes each time is behind the windscreen (4)."
+    }
+  },
+  {
+    "slug": "elke-ochtend-dichterbij",
+    "number": 10,
+    "publishOn": "2027-03-01",
+    "theme": "Horror",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": false,
+    "tags": [
+      "fear"
+    ],
+    "nl": {
+      "title": "Elke ochtend dichterbij",
+      "scenario": "Marit heeft een huisje op een helling gekocht. 'Hou hem een beetje in de gaten,' had de oude eigenaar gezegd, met een knik naar de vogelverschrikker in het veld. Ze had gelachen. Maar na weken regen staat hij op een ochtend dichterbij dan gisteren. De dag erna weer. Overdag dreunen in het dal de graafmachines, 's nachts ligt ze wakker. De keukendeur begint te klemmen. Op de vijfde ochtend kan ze de knopen op zijn jas tellen. Ze grijpt de hond en rent.",
+      "solution": "De vogelverschrikker had geen centimeter bewogen. Het huis wel. In het dal was voor een nieuwe weg de voet van de helling weggegraven, en sindsdien gleed het huis heel langzaam omlaag, met Marit erin. Hij stond als enige vast, want zijn paal was in de rots geslagen. Daar had de oude eigenaar voor gezorgd. Die vertrouwde de helling nooit en wilde een vast punt om naar te meten: dertig passen vanaf de keukendeur. Die ochtend waren het er vijfentwintig. In de nacht daarna schoof het lege huis rakelings langs hem heen, het dal in. Toen de zon opkwam, stond er op de hele helling nog één figuur overeind.",
+      "questions": [
+        {
+          "text": "Stonden er voetsporen bij de vogelverschrikker?",
+          "answer": "no",
+          "reply": "Ze strooide meel om hem heen. Het bleef glad en wit."
+        },
+        {
+          "text": "Verbeeldde Marit het zich?",
+          "answer": "no",
+          "reply": "Ze telde de passen vanaf haar keukendeur. Elke dag eentje minder."
+        },
+        {
+          "text": "Zag iemand anders hem van zijn plek komen?",
+          "answer": "no",
+          "reply": "De postbode keek elke dag, vanaf de overkant van het dal. De vogelverschrikker stond stil, zei hij. Haar schoorsteen niet."
+        },
+        {
+          "text": "Is er iets vreemds aan de vogelverschrikker zelf?",
+          "answer": "no",
+          "reply": "Een paal, een oude jas en een zak stro. In zijn hoed broedt een merel."
+        },
+        {
+          "text": "Kwam het gewoon door al die regen?",
+          "answer": "no",
+          "reply": "Vorig voorjaar was het nog veel natter, en toen verschoof er niets. Maar toen was er in het dal nog geen schep de grond in gegaan."
+        },
+        {
+          "text": "Valt er op dat veld iets te oogsten?",
+          "answer": "no",
+          "reply": "Gras en keien. Zelfs de kraaien vliegen door."
+        },
+        {
+          "text": "Heeft Marit ruzie met iemand in de buurt?",
+          "answer": "no",
+          "reply": "De dichtstbijzijnde buur woont een halfuur verderop en brengt weleens eieren."
+        },
+        {
+          "text": "Was de hond bang voor de vogelverschrikker?",
+          "answer": "no",
+          "reply": "Integendeel. Hij wilde 's nachts niet meer naar binnen en sliep aan zijn voeten."
+        },
+        {
+          "text": "Kan de wind hem hebben verschoven?",
+          "answer": "no",
+          "reply": "Zijn paal is diep in de rots geslagen. Niets op deze helling staat zo onwrikbaar op zijn plek als hij."
+        },
+        {
+          "text": "Werd het 's nachts stil in het dal?",
+          "answer": "yes",
+          "reply": "Bij het donker reed de laatste vrachtwagen weg, vol grond uit de voet van haar helling. Daar komt een nieuwe weg. Zo verdween er elke dag wat houvast."
+        },
+        {
+          "text": "Was hij daar neergezet voor de vogels?",
+          "answer": "no",
+          "reply": "De oude eigenaar liep er elke zondag met een meetlint heen, vanaf de keukendeur."
+        },
+        {
+          "text": "Meende de oude eigenaar wat hij zei?",
+          "answer": "yes",
+          "reply": "In de keukenkast hangt nog een briefje van hem. 'Dertig passen. Zijn het er minder, wacht dan niet.'"
+        },
+        {
+          "text": "Had ze nog een dag kunnen wachten?",
+          "answer": "no",
+          "reply": "Nog geen nacht."
+        },
+        {
+          "text": "Kwam ze ongedeerd weg?",
+          "answer": "yes",
+          "reply": "Met de hond, haar jas en één pantoffel. De andere is nooit gevonden."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Waarom stond hij elke dag dichterbij?",
+          "options": [
+            "Het huis gleed naar hem toe",
+            "Iemand verzette hem 's nachts",
+            "Het veld gleed naar het huis",
+            "De wind duwde hem vooruit"
+          ],
+          "correct": 0,
+          "proof": [
+            2,
+            8
+          ]
+        },
+        {
+          "prompt": "Wat zat er uiteindelijk achter?",
+          "options": [
+            "De regen van de laatste weken",
+            "Een oude mijngang onder het veld",
+            "Het graafwerk beneden in het dal",
+            "Een wrok van de oude eigenaar"
+          ],
+          "correct": 2,
+          "proof": [
+            4,
+            9
+          ]
+        },
+        {
+          "prompt": "Waarom stond de vogelverschrikker daar?",
+          "options": [
+            "Om de kraaien weg te houden",
+            "Om een afstand te bewaken",
+            "Om de grens aan te geven",
+            "Om vreemden af te schrikken"
+          ],
+          "correct": 1,
+          "proof": [
+            10,
+            11
+          ]
+        }
+      ],
+      "hints": [
+        "Als twee dingen dichter bij elkaar komen, is dat niet altijd de schuld van het ding waar je naar kijkt.",
+        "Waarom zou een keukendeur ineens gaan klemmen? En waarom zou iemand een vogelverschrikker zetten in een veld waar niets groeit?"
+      ]
+    },
+    "en": {
+      "title": "Closer Every Morning",
+      "scenario": "Marit has bought a little house on a hillside. 'Keep an eye on him,' the old owner had said, nodding at the scarecrow in the field. She had laughed. But after weeks of rain, one morning he is standing closer than he was yesterday. The next day, closer again. By day the diggers rumble down in the valley, by night she lies awake. The kitchen door starts to stick. On the fifth morning she can count the buttons on his coat. She grabs the dog and runs.",
+      "solution": "The scarecrow hadn't moved an inch. The house had. Down in the valley the foot of the slope had been dug away for a new road, and ever since then the house had been sliding downhill, very slowly, with Marit inside. He alone stood firm, because his post had been driven into the rock. The old owner had seen to that. He never trusted the slope and wanted a fixed point to measure from: thirty paces from the kitchen door. That morning it was twenty-five. The following night the empty house slid past him, close enough to touch, and down into the valley. When the sun came up, one figure was still standing on the whole hillside.",
+      "questions": [
+        {
+          "text": "Were there footprints around the scarecrow?",
+          "answer": "no",
+          "reply": "She sprinkled flour all round him. It stayed smooth and white."
+        },
+        {
+          "text": "Was Marit imagining it?",
+          "answer": "no",
+          "reply": "She counted the paces from her kitchen door. Every day there was one fewer."
+        },
+        {
+          "text": "Did anyone else see him move?",
+          "answer": "no",
+          "reply": "The postman looked every day, from across the valley. The scarecrow stood still, he said. Her chimney didn't."
+        },
+        {
+          "text": "Is there anything strange about the scarecrow himself?",
+          "answer": "no",
+          "reply": "A post, an old coat and a sack of straw. A blackbird is nesting in his hat."
+        },
+        {
+          "text": "Was it simply all that rain?",
+          "answer": "no",
+          "reply": "Last spring was far wetter, and nothing shifted then. But back then nobody had put a spade in the ground down in the valley."
+        },
+        {
+          "text": "Is anything grown in that field?",
+          "answer": "no",
+          "reply": "Grass and boulders. Even the crows don't bother to stop."
+        },
+        {
+          "text": "Has Marit fallen out with anyone nearby?",
+          "answer": "no",
+          "reply": "The nearest neighbour lives half an hour away and sometimes brings eggs."
+        },
+        {
+          "text": "Was the dog afraid of the scarecrow?",
+          "answer": "no",
+          "reply": "Quite the opposite. The dog refused to come in at night and slept at the scarecrow's feet."
+        },
+        {
+          "text": "Could the wind have shifted him?",
+          "answer": "no",
+          "reply": "His post was driven deep into the rock. Nothing on this hillside is as sure to stay put as he is."
+        },
+        {
+          "text": "Did it go quiet in the valley at night?",
+          "answer": "yes",
+          "reply": "At dusk the last lorry drove off, loaded with earth from the foot of her slope, to make room for a new road. Every day a bit more support was gone."
+        },
+        {
+          "text": "Had he been put there to scare birds?",
+          "answer": "no",
+          "reply": "Every Sunday the old owner walked out to him with a tape measure, starting at the kitchen door."
+        },
+        {
+          "text": "Was the old owner being serious?",
+          "answer": "yes",
+          "reply": "There's still a note of his inside the kitchen cupboard. 'Thirty paces. If it's fewer, don't wait.'"
+        },
+        {
+          "text": "Could she have waited another day?",
+          "answer": "no",
+          "reply": "Not even another night."
+        },
+        {
+          "text": "Did she get away unharmed?",
+          "answer": "yes",
+          "reply": "With the dog, her coat and one slipper. The other was never found."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Why was he closer every day?",
+          "options": [
+            "The house slid towards him",
+            "Someone moved him at night",
+            "The field slid towards her",
+            "The wind pushed him along"
+          ],
+          "correct": 0,
+          "proof": [
+            2,
+            8
+          ]
+        },
+        {
+          "prompt": "What was behind it in the end?",
+          "options": [
+            "The rain of the past few weeks",
+            "An old mine under the field",
+            "The digging down in the valley",
+            "A grudge of the old owner's"
+          ],
+          "correct": 2,
+          "proof": [
+            4,
+            9
+          ]
+        },
+        {
+          "prompt": "Why was the scarecrow there?",
+          "options": [
+            "To keep the crows at bay",
+            "To keep track of a distance",
+            "To mark the boundary line",
+            "To frighten strangers away"
+          ],
+          "correct": 1,
+          "proof": [
+            10,
+            11
+          ]
+        }
+      ],
+      "hints": [
+        "When two things get closer together, it isn't always the fault of the one you're looking at.",
+        "Why would a kitchen door suddenly start to stick? And why would anyone put a scarecrow in a field where nothing grows?"
+      ]
+    },
+    "unlocks": {
+      "8": [
+        3
+      ],
+      "9": [
+        4,
+        6
+      ],
+      "10": [
+        5
+      ],
+      "11": [
+        1,
+        3
+      ],
+      "12": [
+        7
+      ],
+      "13": [
+        0,
+        7
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "3 then 8, or 2 (he is fixed in rock, her chimney moves: the house slides); 6 then 9, or 4 (the valley works took away the foot of the slope); 5 then 10, or 1 then 11 (the owner was serious: the scarecrow was a measuring point). Six questions.",
+      "twist": "The scarecrow never moved: Marit's house was sliding towards him, and he had been put there to show exactly that.",
+      "clue": "The kitchen door starts to stick, and the old owner told her to keep an eye on the scarecrow.",
+      "alternative": "The field slid towards the house. Same landslide, but his post stands in rock and the postman saw the chimney move (2, 8). The rain is the obvious cause, yet last spring was wetter and nothing shifted (4)."
+    }
+  },
+  {
+    "slug": "grijze-poes-vermist",
+    "number": 11,
+    "publishOn": "2027-03-08",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [],
+    "nl": {
+      "title": "Grijze poes vermist",
+      "scenario": "Door de hele wijk hangen posters met een foto. 'Vermist: Mimi, grijze poes. Zoekt de warmte op. Kijk achter uw wasmachine, in uw schuur en onder uw bed. Niet oppakken, niet roepen, meteen bellen!' Drie dagen lang zoekt iedereen mee. Op de vierde dag belt een buurvrouw aan bij Wilma, om haar sterkte te wensen. Op de vensterbank ligt Mimi te slapen. 'O gelukkig, gevonden!' roept de buurvrouw. 'Nee,' zegt Wilma zacht. 'Zoekt u alstublieft verder.'",
+      "solution": "Wilma zoekt geen poes maar Harry, haar vogelspin. Hij is zo groot als een schoteltje, heel verlegen en ongeveer zo gevaarlijk als een wesp. Op de eerste poster stond dat gewoon. Toen las haar zus hem. Ze trok haar voeten op de bank en kwam er niet meer af. Wie weet wat hij zoekt, durft niet meer te zoeken. Dus werd Harry een poes. Op de foto staat trouwens de dader: Mimi sliep graag op zijn warme glazen bak, tot het deksel bezweek. Die avond wil de buurvrouw haar laarzen aantrekken. De linker is bezet. Harry is weer thuis, en de tulpen zijn voor haar.",
+      "questions": [
+        {
+          "text": "Is Mimi weg geweest?",
+          "answer": "no",
+          "reply": "Ze komt al jaren niet verder dan de tuinstoel."
+        },
+        {
+          "text": "Zoekt Wilma een andere kat?",
+          "answer": "no",
+          "reply": "Ze heeft er één, en die ligt binnen te ronken."
+        },
+        {
+          "text": "Komen er veel mensen bij Wilma over de vloer?",
+          "answer": "yes",
+          "reply": "Haar zus, haar nichtje, haar kaartclub, en die week ook nog een monteur."
+        },
+        {
+          "text": "Zoekt ze iets wat leeft?",
+          "answer": "yes",
+          "reply": "Jazeker. Het is alleen geen prater."
+        },
+        {
+          "text": "Klopt de rest van de poster wel?",
+          "answer": "yes",
+          "reply": "De plekken om te zoeken kloppen precies. De foto wat minder."
+        },
+        {
+          "text": "Is er bij Wilma thuis iets misgegaan?",
+          "answer": "yes",
+          "reply": "Maandagavond, tussen acht en tien. Toen ze thuiskwam, lag er een deksel op de grond."
+        },
+        {
+          "text": "Heeft Wilma de poster alleen gemaakt?",
+          "answer": "no",
+          "reply": "Haar zus las eerst een eerlijke versie. Ze trok haar voeten op de bank en wilde nergens meer onder kijken."
+        },
+        {
+          "text": "Heeft Wilma iets gedaan wat verboden is?",
+          "answer": "no",
+          "reply": "Ze heeft een aankoopbon, een verzorgingsboekje en een schoon geweten."
+        },
+        {
+          "text": "Is wat ze zoekt gevaarlijk?",
+          "answer": "no",
+          "reply": "Het bijt ongeveer zo hard als een wesp steekt. Alleen is een wesp zelden zo harig, en nooit zo groot als een schoteltje."
+        },
+        {
+          "text": "Is het snel?",
+          "answer": "yes",
+          "reply": "Over een gladde vloer wel. Met acht poten kom je een heel eind."
+        },
+        {
+          "text": "Is er bij Wilma ingebroken?",
+          "answer": "no",
+          "reply": "De deur zat op slot en Wilma stond op haar koor te zingen. Alleen Mimi was thuis."
+        },
+        {
+          "text": "Slaapt Mimi altijd op de vensterbank?",
+          "answer": "no",
+          "reply": "Tot maandag sliep ze op een warme glazen bak. Toen begaf het deksel het, onder zeven kilo kat."
+        },
+        {
+          "text": "Krijgt de vinder een beloning?",
+          "answer": "yes",
+          "reply": "Een bos tulpen. Voor de vinder, niet voor wat er gevonden wordt."
+        },
+        {
+          "text": "Kijken de buren echt achter hun wasmachine?",
+          "answer": "yes",
+          "reply": "Allemaal. Hadden ze geweten wat Wilma weet, dan had niemand er een hand achter gestoken."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Wat is Wilma echt kwijt?",
+          "options": [
+            "Een groene leguaan",
+            "Een tweede huiskat",
+            "Een tamme vogelspin",
+            "Een boa constrictor"
+          ],
+          "correct": 2,
+          "proof": [
+            8,
+            9
+          ]
+        },
+        {
+          "prompt": "Waarom stond er niet op de poster wat ze echt zocht?",
+          "options": [
+            "Dan had ze een boete gekregen",
+            "Dan had niemand durven zoeken",
+            "Dan had niemand haar geloofd",
+            "Dan had een ander het gehouden"
+          ],
+          "correct": 1,
+          "proof": [
+            6,
+            13
+          ]
+        },
+        {
+          "prompt": "Door wie is het zoekgeraakt?",
+          "options": [
+            "Door Wilma zelf",
+            "Door haar nichtje",
+            "Door een monteur",
+            "Door Mimi de kat"
+          ],
+          "correct": 3,
+          "proof": [
+            10,
+            11
+          ]
+        }
+      ],
+      "hints": [
+        "De poster klopt bijna helemaal. Lees de instructies nog eens: past alles wat daar staat het best bij een poes?",
+        "Vraag of het leeft, en daarna hoe het eruitziet. En vraag wat er die maandagavond thuis gebeurde."
+      ]
+    },
+    "en": {
+      "title": "Missing: One Grey Cat",
+      "scenario": "There are posters with a photo all over the neighbourhood. 'Missing: Mimi, grey cat. Likes warm places. Please look behind your washing machine, in your shed and under your bed. Don't pick up, don't call out, ring at once!' For three days everybody helps to search. On the fourth day a neighbour rings Wilma's doorbell to wish her luck. On the windowsill lies Mimi, fast asleep. 'Oh good, you've found her!' cries the neighbour. 'No,' says Wilma quietly. 'Please keep looking.'",
+      "solution": "Wilma isn't looking for a cat but for Harry, her tarantula. He is the size of a saucer, very shy and about as dangerous as a wasp. The first poster simply said so. Then her sister read it. She pulled her feet up onto the sofa and refused to come down. People who know what they are looking for don't dare to look. So Harry became a cat. The photo, by the way, shows the culprit: Mimi liked to sleep on his warm glass tank, until the lid gave way. That evening the neighbour goes to put on her boots. The left one is occupied. Harry is home again, and the tulips are hers.",
+      "questions": [
+        {
+          "text": "Has Mimi been away at all?",
+          "answer": "no",
+          "reply": "She hasn't gone further than the garden chair in years."
+        },
+        {
+          "text": "Is Wilma looking for another cat?",
+          "answer": "no",
+          "reply": "She has just the one, and it's indoors, snoring."
+        },
+        {
+          "text": "Does Wilma get a lot of visitors?",
+          "answer": "yes",
+          "reply": "Her sister, her niece, her card club, and that week a repairman as well."
+        },
+        {
+          "text": "Is she looking for something alive?",
+          "answer": "yes",
+          "reply": "Certainly. It just isn't a talker."
+        },
+        {
+          "text": "Is the rest of the poster true?",
+          "answer": "yes",
+          "reply": "The places to look are exactly right. The photo, not so much."
+        },
+        {
+          "text": "Did something go wrong at Wilma's house?",
+          "answer": "yes",
+          "reply": "On Monday evening, between eight and ten. When she got home, there was a lid on the floor."
+        },
+        {
+          "text": "Did Wilma make the poster on her own?",
+          "answer": "no",
+          "reply": "Her sister read an honest version first. She pulled her feet up onto the sofa and refused to look under anything."
+        },
+        {
+          "text": "Has Wilma done anything illegal?",
+          "answer": "no",
+          "reply": "She has a receipt, a care booklet and a clear conscience."
+        },
+        {
+          "text": "Is the thing she's looking for dangerous?",
+          "answer": "no",
+          "reply": "Its bite is about as bad as a wasp's sting. Though a wasp is rarely that hairy, and never the size of a saucer."
+        },
+        {
+          "text": "Is it fast?",
+          "answer": "yes",
+          "reply": "Across a smooth floor it is. Eight legs will get you a long way."
+        },
+        {
+          "text": "Was there a break-in at Wilma's?",
+          "answer": "no",
+          "reply": "The door was locked and Wilma was singing with her choir. Only Mimi was at home."
+        },
+        {
+          "text": "Does Mimi always sleep on the windowsill?",
+          "answer": "no",
+          "reply": "Until Monday she slept on a warm glass tank. Then the lid gave way, under seven kilos of cat."
+        },
+        {
+          "text": "Is there a reward for the finder?",
+          "answer": "yes",
+          "reply": "A bunch of tulips. For the finder, not for what gets found."
+        },
+        {
+          "text": "Are the neighbours really looking behind their washing machines?",
+          "answer": "yes",
+          "reply": "All of them. If they'd known what Wilma knows, not one of them would have put a hand back there."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "What has Wilma really lost?",
+          "options": [
+            "A green iguana",
+            "A second grey cat",
+            "A pet tarantula",
+            "A boa constrictor"
+          ],
+          "correct": 2,
+          "proof": [
+            8,
+            9
+          ]
+        },
+        {
+          "prompt": "Why didn't the poster say what she was really looking for?",
+          "options": [
+            "She would have been fined",
+            "Nobody would have dared look",
+            "Nobody would have believed her",
+            "Someone would have kept it"
+          ],
+          "correct": 1,
+          "proof": [
+            6,
+            13
+          ]
+        },
+        {
+          "prompt": "Who is to blame for its disappearance?",
+          "options": [
+            "Wilma herself",
+            "Her own niece",
+            "A repairman",
+            "Mimi the cat"
+          ],
+          "correct": 3,
+          "proof": [
+            10,
+            11
+          ]
+        }
+      ],
+      "hints": [
+        "The poster is almost entirely true. Read the instructions again: do they really suit a cat best?",
+        "Ask whether it's alive, and then what it looks like. And ask what happened at home that Monday evening."
+      ]
+    },
+    "unlocks": {
+      "8": [
+        3
+      ],
+      "9": [
+        3
+      ],
+      "10": [
+        5
+      ],
+      "11": [
+        0
+      ],
+      "12": [
+        3,
+        5
+      ],
+      "13": [
+        2,
+        4,
+        6
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "3 (alive); 8 or 9 (hairy, eight legs: a tarantula); 6, or 4 then 13 (with the truth nobody dares to look); 5 then 10, or 0 then 11 (no break-in, only the cat was home; the lid gave way under her). Six questions.",
+      "twist": "The missing cat is a tarantula, and the cat on the poster is the one who let it out.",
+      "clue": "'Don't pick up, don't call out' and 'behind your washing machine': odd advice for a cat, perfect for something that crawls.",
+      "alternative": "A snake, the first thing most people think of. It fits the warm places, but not eight hairy legs (8, 9)."
+    }
+  },
+  {
+    "slug": "een-van-jullie-is-een-robot",
+    "number": 12,
+    "publishOn": "2027-03-15",
+    "theme": "Sci-Fi",
+    "difficulty": "hard",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": true,
+    "tags": [],
+    "nl": {
+      "title": "Een van jullie is een robot",
+      "scenario": "Vier astronauten gaan op reis naar Saturnus. Vlak voor vertrek horen ze: 'Een van jullie is een robot. Zo echt dat je het niet ziet. Misschien weet hij het zelf niet eens.' Een jaar lang houden ze elkaar scherp in de gaten. Dan legt dokter Ilse tijdens het eten haar vork neer. 'Ik ben het,' zegt ze. Vanaf die avond is het rustig aan boord. Na de landing geeft de bedenker van de reis iedereen een hand. Bij Ilse blijft hij staan. 'Van u had ik het niet verwacht.'",
+      "solution": "Er was geen robot. De bedenkers wilden er ooit een meesturen, maar eerst weten of mensen dat zouden verdragen. Dus maakten ze vier mensen wijs dat er al een aan boord was. Ilse wist na een week beter: als arts had ze vier gewone harten gehoord, dat van haarzelf meegeteld. Ze zweeg, tot de argwaan niet meer uit te houden was. Toen gaf ze de anderen de robot waar ze zo naar zochten. Daar had geen enkel draaiboek rekening mee gehouden. De drie waren er even stil van. Daarna vroegen ze of ze het koud had, en of ze meedeed met kaarten. Mensen verdragen dus best een robot. Zelfs een die niet tegen haar verlies kan.",
+      "questions": [
+        {
+          "text": "Had Ilse de anderen ooit onderzocht?",
+          "answer": "yes",
+          "reply": "In de eerste week al, van top tot teen. Wat ze vond, hield ze voor zich."
+        },
+        {
+          "text": "Was er ruzie voordat ze het zei?",
+          "answer": "yes",
+          "reply": "Over de thermostaat, over de afwas en over wie er verdacht goed kon hoofdrekenen."
+        },
+        {
+          "text": "Was er één iemand die ze het meest verdachten?",
+          "answer": "no",
+          "reply": "Iedereen kwam aan de beurt, Ilse ook. 'Dit wantrouwen moet ophouden,' schreef ze die ochtend in haar logboek."
+        },
+        {
+          "text": "Kreeg iemand onderweg een geheime opdracht?",
+          "answer": "no",
+          "reply": "De berichten van de aarde gingen over bouten, bacteriën en verjaardagen."
+        },
+        {
+          "text": "Deden de anderen daarna anders tegen Ilse?",
+          "answer": "yes",
+          "reply": "Ze vroegen haar voor het eerst of ze het koud had."
+        },
+        {
+          "text": "Hield de bedenker onderweg contact?",
+          "answer": "yes",
+          "reply": "Hij luisterde elke avond mee, met een formulier erbij. Er stond maar één vraag op: verdragen mensen een robot aan tafel?"
+        },
+        {
+          "text": "Was er een trucje om de robot te herkennen?",
+          "answer": "no",
+          "reply": "Niet volgens het boekje. Volgens het boekje kon hij zelfs niezen."
+        },
+        {
+          "text": "Is het belangrijk dat ze naar Saturnus gingen?",
+          "answer": "irrelevant",
+          "reply": "Jupiter had ook gekund. Maar de ringen waren mooi."
+        },
+        {
+          "text": "Is er onderweg iemand naar de dokter geweest?",
+          "answer": "yes",
+          "reply": "Iedereen, Ilse zelf ook. Op de röntgenfoto's: een oude skibreuk, een ingeslikte knoop en vier doodgewone geraamtes. Dat laatste hield ze voor zich."
+        },
+        {
+          "text": "Wist de bedenker wie van de vier de robot was?",
+          "answer": "no",
+          "reply": "Er viel niets te weten. Er stapten vier mensen in en er stapten vier mensen uit."
+        },
+        {
+          "text": "Had Ilse het zelf ook pas net ontdekt?",
+          "answer": "no",
+          "reply": "Dat ze zelf een robot was, geloofde ze geen seconde. Maar wie een antwoord heeft, houdt op met iedereen te verdenken. Meer wilde ze niet."
+        },
+        {
+          "text": "Komt er nog zo'n reis?",
+          "answer": "yes",
+          "reply": "Over drie jaar. Hoeveel robots er dan mee mogen, hing helemaal af van hoe deze vier zich zouden gedragen."
+        },
+        {
+          "text": "Zijn ze na de reis vrienden gebleven?",
+          "answer": "yes",
+          "reply": "Elk najaar eten ze samen. Ilse krijgt dan een flesje smeerolie, met een strik erom."
+        },
+        {
+          "text": "Was de bedenker verrast door wat Ilse zei?",
+          "answer": "yes",
+          "reply": "Zijn koffie ging over het hele bedieningspaneel."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Wie van de vier was de robot?",
+          "options": [
+            "Alleen dokter Ilse",
+            "Helemaal niemand",
+            "Een van de anderen",
+            "Alle vier samen"
+          ],
+          "correct": 1,
+          "proof": [
+            8,
+            9
+          ]
+        },
+        {
+          "prompt": "Waarom zei Ilse dat zij het was?",
+          "options": [
+            "Ze wilde de argwaan stoppen",
+            "Ze was het zelf gaan geloven",
+            "Ze wilde een ander beschermen",
+            "Ze had er opdracht voor gekregen"
+          ],
+          "correct": 0,
+          "proof": [
+            2,
+            10
+          ]
+        },
+        {
+          "prompt": "Waarom kreeg de bemanning dit te horen?",
+          "options": [
+            "Om te zien of ze de robot vonden",
+            "Om ze op elkaar te laten letten",
+            "Om ze onderweg bezig te houden",
+            "Om te zien of ze een robot dulden"
+          ],
+          "correct": 3,
+          "proof": [
+            5,
+            11
+          ]
+        }
+      ],
+      "hints": [
+        "Wie aan boord kon als eerste weten hoe het zat? En waarom zou zo iemand een jaar lang zwijgen?",
+        "Vergelijk de weken voor en na die avond aan tafel. En vergeet de bedenkers niet: die hadden zelf ook een vraag."
+      ]
+    },
+    "en": {
+      "title": "One of You Is a Robot",
+      "scenario": "Four astronauts set off for Saturn. Just before departure they are told: 'One of you is a robot. So lifelike that you can't tell. The robot may not even know it.' For a year they watch one another like hawks. Then, over dinner, Doctor Ilse puts down her fork. 'It's me,' she says. From that evening on, all is calm on board. After the landing, the planner of the voyage shakes everyone's hand. At Ilse he pauses for a moment. 'I hadn't expected it of you.'",
+      "solution": "There was no robot. The planners hoped to send one along some day, but first they wanted to know whether people would put up with it. So they made four humans believe there was already one on board. Ilse knew better within a week: as the doctor she had listened to four ordinary hearts, her own included. She kept quiet, until the suspicion became unbearable. Then she gave the others the robot they were so keen to find. No script had allowed for that. The other three went quiet for a moment. Then they asked if she was cold, and whether she wanted to join them for cards. So people can live with a robot. Even one who's a sore loser.",
+      "questions": [
+        {
+          "text": "Had Ilse ever examined the others?",
+          "answer": "yes",
+          "reply": "In the very first week, from head to toe. She kept what she found to herself."
+        },
+        {
+          "text": "Were there quarrels before she said it?",
+          "answer": "yes",
+          "reply": "About the thermostat, about the washing-up and about who was suspiciously good at mental arithmetic."
+        },
+        {
+          "text": "Was there one person they suspected most?",
+          "answer": "no",
+          "reply": "They all took turns, Ilse included. 'This distrust has to stop,' she wrote in her log that morning."
+        },
+        {
+          "text": "Was anyone given a secret order along the way?",
+          "answer": "no",
+          "reply": "The messages from Earth were about bolts, bacteria and birthdays."
+        },
+        {
+          "text": "Did the others treat Ilse differently afterwards?",
+          "answer": "yes",
+          "reply": "For the first time, they asked her if she was cold."
+        },
+        {
+          "text": "Did the planner stay in touch along the way?",
+          "answer": "yes",
+          "reply": "He listened in every evening, with a form in front of him. It had only one question on it: will people put up with a robot at the table?"
+        },
+        {
+          "text": "Was there a trick for spotting the robot?",
+          "answer": "no",
+          "reply": "Not according to the manual. According to the manual it could even sneeze."
+        },
+        {
+          "text": "Does it matter that they went to Saturn?",
+          "answer": "irrelevant",
+          "reply": "Jupiter would have done just as well. But the rings were lovely."
+        },
+        {
+          "text": "Did anyone have to see the doctor on the way?",
+          "answer": "yes",
+          "reply": "Everyone, Ilse herself included. On the X-rays: an old skiing fracture, a swallowed button and four perfectly ordinary skeletons. She kept that last part to herself."
+        },
+        {
+          "text": "Did the planner know which of the four was the robot?",
+          "answer": "no",
+          "reply": "There was nothing to know. Four human beings got in and four human beings got out."
+        },
+        {
+          "text": "Had Ilse only just found out herself?",
+          "answer": "no",
+          "reply": "She never believed for a second that she was a robot. But people who have their answer stop suspecting everyone. That was all she wanted."
+        },
+        {
+          "text": "Will there be another voyage like it?",
+          "answer": "yes",
+          "reply": "In three years. How many robots would be allowed on that one depended entirely on how these four behaved."
+        },
+        {
+          "text": "Did they stay friends after the voyage?",
+          "answer": "yes",
+          "reply": "They have dinner together every autumn. Ilse gets a little bottle of oil, with a bow on it."
+        },
+        {
+          "text": "Was the planner surprised by what Ilse said?",
+          "answer": "yes",
+          "reply": "His coffee went all over the control panel."
+        }
+      ],
+      "theory": [
+        {
+          "prompt": "Which of the four was the robot?",
+          "options": [
+            "Only Doctor Ilse",
+            "Not a single one",
+            "One of the others",
+            "All four of them"
+          ],
+          "correct": 1,
+          "proof": [
+            8,
+            9
+          ]
+        },
+        {
+          "prompt": "Why did Ilse say it was her?",
+          "options": [
+            "She wanted the suspicion gone",
+            "She had come to believe it",
+            "She wanted to shield someone",
+            "She had been ordered to say it"
+          ],
+          "correct": 0,
+          "proof": [
+            2,
+            10
+          ]
+        },
+        {
+          "prompt": "Why was the crew told this?",
+          "options": [
+            "To see if they'd spot the robot",
+            "To have them watch each other",
+            "To keep them occupied on the way",
+            "To see if they'd accept a robot"
+          ],
+          "correct": 3,
+          "proof": [
+            5,
+            11
+          ]
+        }
+      ],
+      "hints": [
+        "Who on board could be the first to know how things stood? And why would that person keep quiet for a year?",
+        "Compare the weeks before and after that evening at dinner. And don't forget the planners: they had a question of their own."
+      ]
+    },
+    "unlocks": {
+      "8": [
+        0,
+        6
+      ],
+      "9": [
+        3,
+        6
+      ],
+      "10": [
+        1,
+        4
+      ],
+      "11": [
+        7,
+        5
+      ],
+      "12": [
+        4
+      ],
+      "13": [
+        5,
+        3
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "path": "0 then 8, or 6 then 9 (four ordinary skeletons, four human beings in and out); 1 or 4 then 10, or 2 (she never believed it, she wanted the suspicion to stop); 5, or 7 then 11 (the planners wanted to know whether people would put up with a robot). Six questions.",
+      "twist": "There was no robot at all: the doctor knew it from week one and 'confessed' to give the others peace.",
+      "clue": "It is the doctor who confesses, the one person on board who examines everyone; and calm follows, not panic.",
+      "alternative": "Ilse really is the robot, or has come to believe it. But she kept what she found in week one to herself (0) and never believed her own words (10). Protecting one suspect sounds nicer, but everybody was suspected in turn (2)."
+    }
+  }
+]

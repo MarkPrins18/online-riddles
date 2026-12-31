@@ -8,14 +8,16 @@ import { ensureAnonymousSession } from "@/lib/supabase/authSession";
 import { createRoom } from "@/lib/supabase/rooms";
 import { joinRoom } from "@/lib/supabase/players";
 import { joinRoomByCode } from "@/lib/lobby/joinByCode";
-import { storePlayerId } from "@/lib/session";
+import { storeName, storePlayerId } from "@/lib/session";
+import { useStoredName } from "@/lib/useStoredName";
+import { recordRoomCreated } from "@/lib/analytics/googleTag";
 import { getErrorMessage } from "@/lib/errors";
 
 const INPUT_CLASSES =
   "min-w-0 flex-[1_1_180px] rounded-[10px] border-2 border-border bg-bg-primary px-3.5 py-3 text-[17px] text-text-primary placeholder:text-text-secondary/60 focus:border-accent focus:outline-none";
 
 const BUTTON_CLASSES =
-  "shrink-0 cursor-pointer rounded-[10px] border-2 border-accent bg-accent px-5 py-3 font-display text-xl uppercase tracking-[0.03em] text-ink transition-colors hover:bg-accent-muted disabled:cursor-not-allowed";
+  "flex-auto sm:flex-none shrink-0 cursor-pointer rounded-[10px] border-2 border-accent bg-accent px-5 py-3 font-display text-xl uppercase tracking-[0.03em] text-ink transition-colors hover:bg-accent-muted disabled:cursor-not-allowed";
 
 /**
  * The homepage's single start form: a name, then either "start a room"
@@ -25,7 +27,7 @@ const BUTTON_CLASSES =
 export function CreateRoomForm() {
   const router = useRouter();
   const [mode, setMode] = useState<"create" | "join">("create");
-  const [name, setName] = useState("");
+  const [name, setName] = useStoredName();
   const [code, setCode] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,6 +41,7 @@ export function CreateRoomForm() {
     const room = await createRoom(supabase, hostId);
     const player = await joinRoom(supabase, room.id, name.trim(), true, userId, hostId);
     storePlayerId(room.code, player.id);
+    recordRoomCreated();
     router.push(`/room/${room.code}`);
   }
 
@@ -59,6 +62,7 @@ export function CreateRoomForm() {
 
     setIsSubmitting(true);
     setError(null);
+    storeName(name.trim());
     try {
       await (mode === "create" ? handleCreate() : handleJoin());
     } catch (err) {
@@ -89,6 +93,7 @@ export function CreateRoomForm() {
           onChange={(e) => setName(e.target.value)}
           placeholder={t("namePlaceholder")}
           maxLength={24}
+          autoComplete="nickname"
           className={INPUT_CLASSES}
         />
         {mode === "create" && (

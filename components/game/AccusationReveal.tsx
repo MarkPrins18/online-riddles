@@ -22,12 +22,15 @@ export function AccusationReveal({
   accusations,
   playerId,
   wasSolved,
+  showPoints,
 }: {
   players: Player[];
   saboteurId: string;
   accusations: RoundAccusation[];
   playerId: string;
   wasSolved: boolean;
+  /** Only when the group plays for points. */
+  showPoints: boolean;
 }) {
   const [counting, setCounting] = useState(true);
   const t = useTranslations("AccusationReveal");
@@ -81,7 +84,7 @@ export function AccusationReveal({
       </p>
       {nearMiss && <p className="mt-2 text-base text-text-secondary">{t("nearMiss")}</p>}
 
-      {iAmSaboteur ? (
+      {!showPoints ? null : iAmSaboteur ? (
         <p className="mt-3 text-sm text-text-secondary">
           {t("saboteurOutcome", { points: saboteurBonus })}
         </p>

@@ -1,17 +1,23 @@
 import { useTranslations } from "next-intl";
 import type { Player } from "@/types/player";
+import { ReportButton } from "@/components/ReportButton";
 import { Badge } from "@/components/ui/Badge";
 
 export function ScoreBoard({
   players,
   onKick,
   onlinePlayerIds,
+  showScores,
+  myId,
 }: {
   players: Player[];
   onKick?: (playerId: string) => void;
   onlinePlayerIds?: Set<string>;
+  showScores: boolean;
+  /** Set where names can be reported: everyone's but your own. */
+  myId?: string;
 }) {
-  const ranked = [...players].sort((a, b) => b.score - a.score);
+  const ranked = [...players].sort((a, b) => (showScores ? b.score - a.score : 0));
   const t = useTranslations("PlayerList");
 
   return (
@@ -19,9 +25,11 @@ export function ScoreBoard({
       {ranked.map((player, index) => (
         <li key={player.id} className="flex items-center justify-between gap-2 py-2.5">
           <div className="flex min-w-0 items-center gap-2">
-            <span className={`w-5 shrink-0 font-display ${index === 0 ? "text-text-primary" : "text-[#8c8578]"}`}>
-              {index + 1}
-            </span>
+            {showScores && (
+              <span className={`w-5 shrink-0 font-display ${index === 0 ? "text-text-primary" : "text-[#a39b8b]"}`}>
+                {index + 1}
+              </span>
+            )}
             {onlinePlayerIds && (
               <span
                 className={`h-2.5 w-2.5 shrink-0 rounded-full ${
@@ -46,7 +54,8 @@ export function ScoreBoard({
             )}
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <span className="text-base font-extrabold tabular-nums text-text-primary">{player.score}</span>
+            {showScores && <span className="text-base font-extrabold tabular-nums text-text-primary">{player.score}</span>}
+            {myId && player.id !== myId && <ReportButton item={{ kind: "player", target: player.id }} />}
             {onKick && !player.is_host && (
               <button
                 type="button"

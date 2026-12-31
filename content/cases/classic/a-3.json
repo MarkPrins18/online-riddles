@@ -1,0 +1,801 @@
+[
+  {
+    "slug": "pechvogel-van-het-station",
+    "theme": "Crime",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 7,
+    "familyFriendly": true,
+    "tags": [],
+    "open": true,
+    "nl": {
+      "title": "De pechvogel van het station",
+      "scenario": "'Zwarte paraplu, laten liggen in de trein.' Voor de achtste keer dit jaar staat meneer Snel bij de gevonden voorwerpen op het station. Voor de achtste keer krijgt hij er een mee. De medewerkster heeft medelijden met hem. Tot ze bedenkt dat ze hem nog nooit heeft gezien als het droog was.",
+      "solution": "Meneer Snel is nooit een paraplu kwijtgeraakt. Als het regent en hij geen paraplu bij zich heeft, loopt hij naar het loket en vraagt om een zwarte. Er blijven zoveel zwarte paraplu's in de trein liggen dat er altijd wel een klaarligt. Zo blijft hij droog, onder die van een ander.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Meneer Snel is helemaal geen paraplu kwijt."
+        },
+        {
+          "kind": "core",
+          "text": "Hij neemt paraplu's van anderen mee omdat het regent."
+        },
+        {
+          "kind": "detail",
+          "text": "Een zwarte ligt er altijd wel."
+        }
+      ],
+      "hints": [
+        "Meneer Snel is niet vergeetachtig.",
+        "Het is geen toeval dat hij om een zwarte vraagt.",
+        "Wanneer heb je ineens een paraplu nodig?"
+      ]
+    },
+    "en": {
+      "title": "The Unluckiest Man at the Station",
+      "scenario": "'Black umbrella, left on the train.' For the eighth time this year, Mr Snel is standing at the station's lost property desk. For the eighth time, he walks away with one. The woman behind the desk feels sorry for him. Until it strikes her that she has never once seen him on a dry day.",
+      "solution": "Mr Snel has never lost an umbrella. When it rains and he hasn't got one with him, he goes to the desk and asks for a black one. So many black umbrellas get left on trains that there's always one waiting. That's how he stays dry, under somebody else's.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Mr Snel hasn't lost an umbrella at all."
+        },
+        {
+          "kind": "core",
+          "text": "He takes other people's umbrellas because it's raining."
+        },
+        {
+          "kind": "detail",
+          "text": "There's always a black one in stock."
+        }
+      ],
+      "hints": [
+        "Mr Snel isn't forgetful.",
+        "It's no accident that he asks for a black one.",
+        "When do you suddenly need an umbrella?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De pechvogel is een slimmerik die nooit iets verloor.",
+      "clue": "Hij komt alleen als het regent, en vraagt om de gewoonste paraplu die er is.",
+      "alternative": "Bij regen neem je een paraplu mee, dus dan vergeet je hem ook. Slim bezwaar; maar dan kom je hem pas later halen, ook op droge dagen."
+    }
+  },
+  {
+    "slug": "een-telefoontje",
+    "theme": "Crime",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 6,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "open": true,
+    "nl": {
+      "title": "Eén telefoontje",
+      "scenario": "In een piepklein dorp stapt een gemaskerde jongen de enige bank binnen. 'Geld! Alles!' De vrouw achter de balie vult rustig zijn tas. Als hij weg is, pleegt ze één telefoontje. Niet naar de politie. Tien minuten later brengt hij alles terug, met rode oren.",
+      "solution": "In dat dorp kent iedereen elkaar. De vrouw herkende de jongen meteen aan zijn stem, masker of geen masker. Ze belde zijn moeder. Die stond hem thuis al op te wachten. Tien minuten later leverde hij het geld weer in, en zei hij sorry.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De vrouw herkende de jongen ondanks zijn masker."
+        },
+        {
+          "kind": "core",
+          "text": "Ze belde zijn moeder, of een ander familielid."
+        },
+        {
+          "kind": "detail",
+          "text": "Zijn stem verraadde hem."
+        }
+      ],
+      "hints": [
+        "Er is niets mis met het geld.",
+        "Hoe goed ken je elkaar in een piepklein dorp?",
+        "Van wie krijg je nog erger op je kop dan van de politie?"
+      ]
+    },
+    "en": {
+      "title": "One Phone Call",
+      "scenario": "In a tiny village, a boy in a mask walks into the only bank. 'Money! All of it!' The woman at the counter calmly fills his bag. When he's gone, she makes a single phone call. Not to the police. Ten minutes later he brings everything back, his ears bright red.",
+      "solution": "In that village, everybody knows everybody. The woman recognised the boy's voice at once, mask or no mask. She rang his mother, who was waiting for him when he got home. Ten minutes later he handed the money back and said he was sorry.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The woman recognised the boy in spite of his mask."
+        },
+        {
+          "kind": "core",
+          "text": "She called his mother, or another member of his family."
+        },
+        {
+          "kind": "detail",
+          "text": "His voice gave him away."
+        }
+      ],
+      "hints": [
+        "There's nothing wrong with the money.",
+        "How well do people know each other in a tiny village?",
+        "Who can give you an even worse telling-off than the police?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Niet de politie maar zijn moeder lost de bankroof op.",
+      "clue": "Een piepklein dorp, en rode oren.",
+      "alternative": "Ze belde de jongen zelf. Dan nog moet ze hem herkend hebben; bijna goed. De zaak is licht en vooral grappig, geschikt als eerste ronde."
+    }
+  },
+  {
+    "slug": "huis-van-tante-greta",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 7,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Het huis van tante Greta",
+      "scenario": "Tante Greta verhuist naar Spanje en geeft haar huis weg. 'Aan degene die het afgelopen jaar het vaakst voor mijn deur stond.' Haar drie neven maken er ruzie over. Maar de notaris wijst iemand anders aan. Die is stomverbaasd. Hij kent niet eens haar voornaam.",
+      "solution": "De winnaar is de pakketbezorger. Tante Greta bestelde van alles, en dus stond hij bijna elke dag met een doos voor haar deur. Hij kende haar alleen als 'De Wit, nummer veertien'. Haar neven kwamen alleen met kerst.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De winnaar kwam voor zijn werk aan de deur, niet op bezoek."
+        },
+        {
+          "kind": "core",
+          "text": "Hij bracht haar pakketjes of post."
+        },
+        {
+          "kind": "detail",
+          "text": "De neven kwamen bijna nooit."
+        }
+      ],
+      "hints": [
+        "De winnaar is geen familie en geen vriend.",
+        "Tante Greta zei niet: wie het vaakst op bezoek kwam.",
+        "Hij kende wel haar achternaam en haar huisnummer."
+      ]
+    },
+    "en": {
+      "title": "Aunt Greta's House",
+      "scenario": "Aunt Greta is moving to Spain and giving her house away. 'To whoever stood at my front door most often this past year.' Her three nephews argue about it. But the lawyer names somebody else. The winner is astonished. He doesn't even know her first name.",
+      "solution": "The winner is the parcel courier. Aunt Greta was always ordering things, so he stood at her door with a box almost every day. He only knew her as 'De Wit, number fourteen'. Her nephews only ever came at Christmas.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The winner came to the door for his work, not to visit."
+        },
+        {
+          "kind": "core",
+          "text": "He brought her parcels or post."
+        },
+        {
+          "kind": "detail",
+          "text": "The nephews hardly ever came."
+        }
+      ],
+      "hints": [
+        "The winner is neither family nor a friend.",
+        "Aunt Greta didn't say: whoever visited me most.",
+        "He did know her surname and her house number."
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Wie het vaakst aan de deur staat, is niet wie op bezoek komt.",
+      "clue": "'Voor mijn deur stond', en hij kent haar voornaam niet.",
+      "alternative": "De krantenjongen of de buurman. Krantenjongen of postbode is goed te rekenen; een buurman kent haar voornaam."
+    }
+  },
+  {
+    "slug": "lokaal-twaalf",
+    "theme": "Mysterie",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 7,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Lokaal twaalf",
+      "scenario": "Maandagavond. Tien mensen zitten in een klaslokaal. De docent zegt goedenavond, loopt weer naar buiten en draait de deur achter zich op slot. Niemand roept, niemand bonst. Na twintig minuten gaat de deur open. Iedereen klapt voor een vrouw van wie de knot is losgeraakt.",
+      "solution": "Het is het examen van een cursus sloten openmaken. De opdracht was simpel: kom het lokaal uit zonder sleutel. De vrouw trok een speld uit haar knot en kreeg als eerste het slot open. Daarom klapten de anderen. De docent stond op de gang te wachten, met koffie en de diploma's.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Ze leren hoe je een slot openmaakt zonder sleutel."
+        },
+        {
+          "kind": "core",
+          "text": "De docent sloot ze expres op, als opdracht."
+        },
+        {
+          "kind": "core",
+          "text": "De vrouw heeft de deur zelf opengekregen."
+        }
+      ],
+      "hints": [
+        "Iedereen in het lokaal vindt dit volkomen normaal.",
+        "De docent heeft de deur niet weer opengedaan.",
+        "Wat kun je met een haarspeld, behalve je haar opsteken?"
+      ]
+    },
+    "en": {
+      "title": "Room Twelve",
+      "scenario": "Monday evening. Ten people are sitting in a classroom. The teacher says good evening, walks back out and locks the door behind him. Nobody shouts, nobody bangs on the door. Twenty minutes later the door opens. Everyone claps for a woman whose bun has come undone.",
+      "solution": "It's the final exam of a lock-picking course. The task was simple: get out of the room without a key. The woman pulled a pin from her bun and was the first to get the lock open. That's why the others clapped. The teacher was waiting in the corridor, with coffee and the certificates.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "They're learning how to open a lock without a key."
+        },
+        {
+          "kind": "core",
+          "text": "The teacher locked them in on purpose, as an assignment."
+        },
+        {
+          "kind": "core",
+          "text": "The woman got the door open herself."
+        }
+      ],
+      "hints": [
+        "Everyone in the room finds this perfectly normal.",
+        "It wasn't the teacher who opened the door again.",
+        "What can you do with a hairpin, apart from putting your hair up?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Opgesloten worden is hier de les.",
+      "clue": "Niemand schrikt, en van de vrouw voor wie iedereen klapt is de knot losgeraakt.",
+      "alternative": "Een escaperoom. Ligt heel dichtbij en verklaart bijna alles, behalve het klaslokaal en de docent. Verteller: 'warm, maar ze zijn hier om iets te leren'."
+    }
+  },
+  {
+    "slug": "veiligste-kantoor-van-de-stad",
+    "theme": "Spionage",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 11,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "open": true,
+    "nl": {
+      "title": "Het veiligste kantoor van de stad",
+      "scenario": "Bij kantoor Brandsma gaat geen papiertje in de prullenbak. Alles gaat in een stalen container met een slot erop. Elke vrijdag haalt een busje die op om alles te vernietigen, en Brandsma betaalt daar netjes voor. Sinds ze zo voorzichtig zijn, kent hun grootste concurrent al hun geheimen.",
+      "solution": "Het bedrijf met het busje is nep. Het is opgezet door de concurrent zelf. Er is nooit een velletje vernietigd: ze namen de container elke vrijdag mee en lazen alles op hun gemak door. Brandsma gaf zijn geheimen dus zelf weg, en betaalde er nog voor ook.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De ophalers van het papier zijn zelf de spionnen."
+        },
+        {
+          "kind": "core",
+          "text": "De papieren werden niet vernietigd, maar gelezen."
+        },
+        {
+          "kind": "detail",
+          "text": "Brandsma betaalde de dieven elke week."
+        }
+      ],
+      "hints": [
+        "Op het kantoor zelf werkt geen verrader.",
+        "Het lek begon pas toen de container kwam.",
+        "Heeft iemand van Brandsma ooit gezien dat het papier werd versnipperd?"
+      ]
+    },
+    "en": {
+      "title": "The Safest Office in Town",
+      "scenario": "At Brandsma's office, not a scrap of paper goes in the bin. Everything goes into a steel container with a lock on it. Every Friday a van collects it so the contents can be destroyed, and Brandsma duly pays the bill. Ever since they became so careful, their biggest rival has known all their secrets.",
+      "solution": "The company with the van is a fake. It was set up by the rival itself. Not a single sheet was ever destroyed: every Friday they took the container away and read everything at their leisure. Brandsma was giving its secrets away, and paying for the privilege.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The people collecting the paper are the spies."
+        },
+        {
+          "kind": "core",
+          "text": "The papers weren't destroyed, but read."
+        },
+        {
+          "kind": "detail",
+          "text": "Brandsma was paying the thieves every week."
+        }
+      ],
+      "hints": [
+        "There's no traitor working in the office itself.",
+        "The leak only started when the container arrived.",
+        "Has anyone from Brandsma ever actually seen the paper being shredded?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De beveiliging is het lek, en ze betalen ervoor.",
+      "clue": "Het lek begon juist 'sinds ze zo voorzichtig zijn'.",
+      "alternative": "Iemand breekt het slot van de container open. Kan, maar verklaart niet waarom het pas begon toen alles veilig leek, en het busje kan er makkelijker bij."
+    }
+  },
+  {
+    "slug": "alle-deuren-dicht",
+    "theme": "Crime",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 15,
+    "familyFriendly": true,
+    "tags": [
+      "crime"
+    ],
+    "open": true,
+    "nl": {
+      "title": "Alle deuren dicht",
+      "scenario": "In een museum verdwijnt een klein, beroemd schilderij. Meteen gaan alle deuren dicht. Elke bezoeker wordt gefouilleerd. Niets. Het museum wordt doorzocht. Niets. De volgende middag loopt de dief met het schilderij naar buiten, in een tasje van het museum. De bewaker houdt de deur voor hem open.",
+      "solution": "De dief had het schilderij in de museumwinkel gehangen, tussen de ingelijste kopieën van datzelfde schilderij. Daar viel het niemand op. De volgende dag kwam hij terug en kocht het gewoon, voor vijfentwintig euro. Met een tasje en een kassabon liep hij zo langs de bewaker.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Het schilderij was verstopt in de museumwinkel."
+        },
+        {
+          "kind": "core",
+          "text": "Het hing daar tussen de kopieën, dus iedereen dacht dat het nep was."
+        },
+        {
+          "kind": "core",
+          "text": "De dief kocht het de volgende dag gewoon."
+        }
+      ],
+      "hints": [
+        "De bewaker is niet omgekocht en denkt dat alles klopt.",
+        "Het schilderij hing de hele tijd open en bloot in het gebouw.",
+        "Waar in een museum krijg je een tasje mee?"
+      ]
+    },
+    "en": {
+      "title": "Every Door Shut",
+      "scenario": "A small, famous painting disappears in a museum. At once, every door is shut. Every visitor is searched. Nothing. The museum is searched. Nothing. The next afternoon the thief walks out with the painting, in one of the museum's own bags. The guard holds the door open for him.",
+      "solution": "The thief had hung the painting in the museum shop, among the framed copies of that very same painting. Nobody noticed it there. The next day he came back and simply bought it, for twenty-five euros. With a bag and a receipt, he strolled right past the guard.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The painting was hidden in the museum shop."
+        },
+        {
+          "kind": "core",
+          "text": "It hung there among the copies, so everyone took it for a fake."
+        },
+        {
+          "kind": "core",
+          "text": "The thief simply bought it the next day."
+        }
+      ],
+      "hints": [
+        "The guard hasn't been bribed and thinks everything is in order.",
+        "The painting was hanging in plain view in the building the whole time.",
+        "Where in a museum do they give you a bag?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Het meesterwerk verlaat het museum via de kassa.",
+      "clue": "Het tasje van het museum en de bewaker die de deur openhoudt.",
+      "alternative": "De dief werkt in het museum. Dan is het tasje overbodig en zou een bewaker juist nu extra letten op spullen die naar buiten gaan. Wel een beetje geloof nodig dat niemand de winkel goed bekijkt."
+    }
+  },
+  {
+    "slug": "een-nacht-te-vroeg",
+    "theme": "Crime",
+    "difficulty": "medium",
+    "mood": "dark",
+    "minutes": 14,
+    "familyFriendly": false,
+    "tags": [
+      "crime",
+      "fear"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Eén nacht te vroeg",
+      "scenario": "Na zes jaar cel komt Dennis dinsdagochtend vrij. Zijn tas staat al ingepakt. Maar maandagnacht breekt hij uit, over de achtermuur. 'Hij had alleen maar hoeven slapen,' zucht de directeur. Ze kijkt naar buiten. Bij de poort aan de voorkant staat al sinds gisteravond een auto met vier mannen erin.",
+      "solution": "Dennis had zijn oude bende verraden, en die wist op welke ochtend hij vrijkwam. Vanuit zijn celraam zag hij hun auto staan. Ze wachtten hem op om wraak te nemen. Hij durfde dus niet door de poort. Daarom ging hij een nacht eerder, en langs de andere kant. Liever weer gezocht door de politie dan gevonden door hen.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Dennis was bang voor de mannen die hem bij de poort opwachtten."
+        },
+        {
+          "kind": "detail",
+          "text": "Zij wisten wanneer hij vrij zou komen."
+        },
+        {
+          "kind": "core",
+          "text": "Hij brak uit om hen te ontlopen, niet om eerder vrij te zijn."
+        },
+        {
+          "kind": "detail",
+          "text": "Hij had zijn oude bende verraden."
+        }
+      ],
+      "hints": [
+        "Dennis had geen haast om vrij te zijn.",
+        "De mannen in de auto hebben hem niet helpen ontsnappen.",
+        "Wat is er gevaarlijk aan een dag waarop iedereen weet waar je naar buiten komt?"
+      ]
+    },
+    "en": {
+      "title": "One Night Too Soon",
+      "scenario": "After six years in prison, Dennis is due to be released on Tuesday morning. His bag is already packed. But on Monday night he escapes, over the back wall. 'All he had to do was sleep,' sighs the governor. She looks outside. At the front gate, a car with four men in it has been waiting since last night.",
+      "solution": "Dennis had betrayed his old gang, and they knew which morning he'd be released. From his cell window he saw their car. They were waiting for him, to get their revenge. He didn't dare walk out through the gate. So he left a night early, on the other side. Better to be hunted by the police again than found by them.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Dennis was afraid of the men waiting for him at the gate."
+        },
+        {
+          "kind": "detail",
+          "text": "They knew when he was going to be released."
+        },
+        {
+          "kind": "core",
+          "text": "He escaped to avoid them, not to be free sooner."
+        },
+        {
+          "kind": "detail",
+          "text": "He had betrayed his old gang."
+        }
+      ],
+      "hints": [
+        "Dennis was in no hurry to be free.",
+        "The men in the car didn't help him escape.",
+        "What's dangerous about a day when everyone knows where you'll be coming out?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Hij vluchtte niet uit de gevangenis, maar voor wat er buiten de poort stond.",
+      "clue": "De auto met vier mannen aan de voorkant, en hij gaat over de achtermuur.",
+      "alternative": "De mannen kwamen hem helpen. Maar hij is al weg, en zij staan er nog. Strenge spelers vragen waarom hij geen bescherming vroeg; antwoord: dat durfde hij niet."
+    }
+  },
+  {
+    "slug": "opdracht-van-nora",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "dark",
+    "minutes": 15,
+    "familyFriendly": false,
+    "tags": [
+      "fear"
+    ],
+    "open": true,
+    "nl": {
+      "title": "De opdracht van Nora",
+      "scenario": "Nora huurt een privédetective in om een week lang een vrouw te volgen. Die vrouw is Nora zelf. Ze wandelt, winkelt en kijkt geen enkele keer om. Na een week krijgt ze zijn verslag. Over haar staat er geen woord in. Nora leest het, en slaapt voor het eerst in maanden goed.",
+      "solution": "Nora had het gevoel dat iemand haar achtervolgde, maar als ze omkeek zag ze nooit iemand. Daarom liet ze de detective op afstand meelopen. Hij hoefde niet op haar te letten, maar op wie er nog meer achter haar aan liep. In het verslag stond een naam, met foto's. Genoeg voor de politie.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Nora dacht dat iemand anders haar achtervolgde."
+        },
+        {
+          "kind": "core",
+          "text": "De detective moest niet op haar letten, maar op wie er achter haar aan liep."
+        },
+        {
+          "kind": "detail",
+          "text": "Er liep echt iemand achter haar aan, en met het verslag kon ze naar de politie."
+        }
+      ],
+      "hints": [
+        "Nora is niet benieuwd naar zichzelf.",
+        "In het verslag staat wel iets over een ander.",
+        "Wat ziet iemand die een eind achter je loopt, en jij niet?"
+      ]
+    },
+    "en": {
+      "title": "Nora's Assignment",
+      "scenario": "Nora hires a private detective to follow a woman for a week. That woman is Nora herself. She walks, she shops, and she never once looks back. After a week she gets his report. There isn't a word about her in it. Nora reads it, and sleeps well for the first time in months.",
+      "solution": "Nora had the feeling someone was following her, but whenever she looked back there was nobody there. So she had the detective walk some distance behind. He wasn't there to watch her, but to see who else was on her trail. The report contained a name, with photos. Enough for the police.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Nora thought somebody else was following her."
+        },
+        {
+          "kind": "core",
+          "text": "The detective wasn't there to watch her, but to see who was walking behind her."
+        },
+        {
+          "kind": "detail",
+          "text": "Someone really was following her, and with the report she could go to the police."
+        }
+      ],
+      "hints": [
+        "Nora isn't curious about herself.",
+        "The report does say something about someone else.",
+        "What can a person walking well behind you see that you can't?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Ze laat niet zichzelf volgen, maar degene die haar volgt.",
+      "clue": "Het verslag gaat niet over haar, ze kijkt nooit om, en ze sliep maandenlang slecht.",
+      "alternative": "Ze wilde een alibi, of bewijs dat ze haar man trouw is. Dan zou het verslag juist wél over haar gaan."
+    }
+  },
+  {
+    "slug": "man-met-slechte-smaak",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 11,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "De man met de slechte smaak",
+      "scenario": "Een oudere heer reist alle kleine veilingen af. Hij koopt schilderijen die niemand wil hebben. Hoe lelijker, hoe liever, en de prijs kan hem niet schelen. Thuis kijkt hij naar de handtekening in de hoek, zucht diep en gooit het doek in de kachel.",
+      "solution": "Hij heeft die lelijke schilderijen zelf gemaakt. Inmiddels is hij een beroemd kunstenaar, maar als student verkocht hij van alles voor een paar tientjes. Voor dat geknoei schaamt hij zich. Daarom koopt hij alles terug, voordat iemand ontdekt van wie het is.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Hij heeft de schilderijen zelf gemaakt."
+        },
+        {
+          "kind": "core",
+          "text": "Hij schaamt zich ervoor en wil dat niemand ze nog ziet."
+        },
+        {
+          "kind": "detail",
+          "text": "Tegenwoordig is hij een beroemd kunstenaar."
+        }
+      ],
+      "hints": [
+        "De man vindt de schilderijen zelf ook afschuwelijk.",
+        "Hij zoekt steeds werk van dezelfde schilder.",
+        "Van wiens oude werk wil je het liefst dat niemand het ooit nog ziet?"
+      ]
+    },
+    "en": {
+      "title": "The Man with Terrible Taste",
+      "scenario": "An elderly gentleman travels round all the little auctions. He buys paintings nobody else wants. The uglier the better, and he doesn't care about the price. At home he looks at the signature in the corner, sighs deeply and throws the canvas into the stove.",
+      "solution": "He painted those ugly pictures himself. These days he's a famous artist, but as a student he sold all sorts of things for next to nothing. He's ashamed of those early daubs. So he's buying them all back, before anyone finds out who made them.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "He made the paintings himself."
+        },
+        {
+          "kind": "core",
+          "text": "He's ashamed of them and wants nobody to see them again."
+        },
+        {
+          "kind": "detail",
+          "text": "These days he's a famous artist."
+        }
+      ],
+      "hints": [
+        "The man thinks the paintings are dreadful too.",
+        "He's always looking for work by the same painter.",
+        "Whose old work would you most want nobody ever to see again?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Hij verzamelt geen lelijke kunst, hij ruimt zijn eigen verleden op.",
+      "clue": "Hij kijkt naar de handtekening en zucht.",
+      "alternative": "Hij maakt het werk van één schilder zeldzaam om de rest duur te verkopen. Verrassend goed alternatief; de zucht en 'hoe lelijker, hoe liever' passen er slechter bij."
+    }
+  },
+  {
+    "slug": "verkocht-voor-een-euro",
+    "theme": "Mysterie",
+    "difficulty": "medium",
+    "mood": "mild",
+    "minutes": 14,
+    "familyFriendly": true,
+    "tags": [],
+    "open": false,
+    "nl": {
+      "title": "Verkocht voor één euro",
+      "scenario": "Anna kan haar schulden niet betalen. Vandaag wordt haar boerderij geveild, en die moet weg, voor welke prijs dan ook. Het hele dorp zit in de zaal. 'Wie biedt?' Doodse stilte. Alleen de bakker steekt zijn hand op. 'Eén euro.' Verkocht. Anna valt hem huilend om de hals.",
+      "solution": "Het dorp had afgesproken dat niemand anders zou bieden. De bakker kocht de boerderij voor één euro en gaf die meteen terug aan Anna. De anderen waren er niet om te kopen, maar om elke stoel bezet te houden. Zo kwam er geen vreemde tussen die wel wilde bieden.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De dorpelingen hadden afgesproken om niet te bieden."
+        },
+        {
+          "kind": "core",
+          "text": "De bakker geeft de boerderij terug aan Anna."
+        },
+        {
+          "kind": "detail",
+          "text": "De zaal zat expres vol, zodat er geen vreemden bij konden."
+        }
+      ],
+      "hints": [
+        "Met de boerderij is niets mis. Die is veel geld waard.",
+        "Anna huilt niet van verdriet.",
+        "Waarom komt een heel dorp naar een veiling om dan te zwijgen?"
+      ]
+    },
+    "en": {
+      "title": "Sold for One Euro",
+      "scenario": "Anna can't pay her debts. Today her farm is being auctioned, and it has to go, whatever the price. The whole village is in the hall. 'Who will start the bidding?' Dead silence. Only the baker puts his hand up. 'One euro.' Sold. Anna throws her arms around him in tears.",
+      "solution": "The village had agreed that nobody else would bid. The baker bought the farm for one euro and gave it straight back to Anna. The others hadn't come to buy, but to fill every seat. That way, no stranger could get in and make a real offer.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The villagers had agreed not to bid."
+        },
+        {
+          "kind": "core",
+          "text": "The baker gives the farm back to Anna."
+        },
+        {
+          "kind": "detail",
+          "text": "The hall was full on purpose, to keep strangers out."
+        }
+      ],
+      "hints": [
+        "There's nothing wrong with the farm. It's worth a lot of money.",
+        "Anna isn't crying because she's sad.",
+        "Why would a whole village come to an auction and then keep quiet?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De stilte in de zaal is geen onverschilligheid maar een reddingsactie.",
+      "clue": "Het hele dorp komt, maar niemand biedt, en Anna valt de koper om de hals.",
+      "alternative": "De boerderij is waardeloos of er rust een vloek op. Dan zou Anna de koper niet omhelzen. Geïnspireerd op boerenveilingen uit de jaren dertig; juridisch zou het nu niet zo simpel gaan."
+    }
+  },
+  {
+    "slug": "sneeuw-in-de-lindestraat",
+    "theme": "Crime",
+    "difficulty": "easy",
+    "mood": "mild",
+    "minutes": 8,
+    "familyFriendly": false,
+    "tags": [
+      "crime"
+    ],
+    "open": false,
+    "nl": {
+      "title": "Sneeuw in de Lindestraat",
+      "scenario": "Het heeft de hele nacht gesneeuwd. Twee agenten rijden stapvoets door de Lindestraat. Er is niets gemeld, en op de stoep staan geen sporen. Toch stoppen ze bij nummer 31 en bellen aan. De bewoner doet open in zijn T-shirt. 'Goedemorgen,' zegt de agent. 'Lekker warm hebt u het hier.'",
+      "solution": "Alle daken in de straat waren wit, behalve dat van nummer 31. Op zolder brandden dag en nacht felle lampen boven een illegale wietkwekerij. De warmte trok door het dak, en de sneeuw smolt. De agenten hoefden alleen maar omhoog te kijken.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "Op het dak van nummer 31 lag geen sneeuw."
+        },
+        {
+          "kind": "core",
+          "text": "De sneeuw was gesmolten door de warmte in huis."
+        },
+        {
+          "kind": "core",
+          "text": "Op zolder werd illegaal wiet gekweekt."
+        }
+      ],
+      "hints": [
+        "De agenten kenden de bewoner niet en hadden geen tip gekregen.",
+        "Kijk niet naar de stoep. Waar ligt er na zo'n nacht nog meer sneeuw?",
+        "Wat gebeurt er met sneeuw op een heel warm huis?"
+      ]
+    },
+    "en": {
+      "title": "Snow on Linden Street",
+      "scenario": "It has been snowing all night. Two police officers are driving down Linden Street at walking pace. Nothing has been reported, and there are no tracks on the pavement. Yet they stop at number 31 and ring the bell. The man who answers is wearing a T-shirt. 'Good morning,' says the officer. 'Nice and warm in here.'",
+      "solution": "Every roof in the street was white, except the one at number 31. Up in the attic, bright lamps were burning day and night above an illegal cannabis farm. The heat rose through the roof and melted the snow. All the officers had to do was look up.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "There was no snow on the roof of number 31."
+        },
+        {
+          "kind": "core",
+          "text": "The snow had melted because of the heat inside the house."
+        },
+        {
+          "kind": "core",
+          "text": "Cannabis was being grown illegally in the attic."
+        }
+      ],
+      "hints": [
+        "The officers didn't know the man and hadn't been tipped off.",
+        "Forget the pavement. Where else is there snow after a night like that?",
+        "What happens to snow on a very warm house?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "Niet een spoor in de sneeuw verraadt hem, maar de sneeuw die ontbreekt.",
+      "clue": "De nacht sneeuw, het T-shirt en de opmerking over de warmte.",
+      "alternative": "Sporen naar het huis. Het verhaal sluit die uit. In Nederland kennen veel mensen deze politietruc uit het nieuws, dus sommige groepen zijn snel klaar; voor hen is dit eerder makkelijk dan gemiddeld."
+    }
+  },
+  {
+    "slug": "mijn-zus-is-verdwenen",
+    "theme": "Crime",
+    "difficulty": "medium",
+    "mood": "intense",
+    "minutes": 12,
+    "familyFriendly": false,
+    "tags": [
+      "fear"
+    ],
+    "open": false,
+    "nl": {
+      "title": "'Mijn zus is verdwenen'",
+      "scenario": "'Mijn zus is verdwenen,' zegt een man tegen een privédetective. Hij legt een foto op tafel: ze staat te koken, gefotografeerd door het keukenraam. De detective vindt haar in één middag, gezond en wel. Tegen de man zegt hij dat ze onvindbaar is. Hij geeft al het geld terug en doet zijn deur op slot.",
+      "solution": "De man is haar broer helemaal niet. Hij is een stalker, en zij was voor hem gevlucht. De foto had hij stiekem gemaakt, vanuit de tuin van haar vorige huis. De detective begreep dat hij haar nieuwe adres nooit mocht doorgeven. Hij hield zijn mond, en waarschuwde haar en de politie.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "De man is niet haar broer, maar iemand die haar lastigvalt."
+        },
+        {
+          "kind": "core",
+          "text": "Ze was niet verdwenen, maar voor hem gevlucht."
+        },
+        {
+          "kind": "core",
+          "text": "De detective liegt om haar te beschermen."
+        },
+        {
+          "kind": "detail",
+          "text": "De foto was stiekem genomen, bij haar vorige huis."
+        }
+      ],
+      "hints": [
+        "De detective doet dit niet voor geld.",
+        "Kijk nog eens goed naar die foto. Waar stond de fotograaf?",
+        "De vrouw wil niet gevonden worden. Voor wie verstopt ze zich?"
+      ]
+    },
+    "en": {
+      "title": "'My Sister Is Missing'",
+      "scenario": "'My sister is missing,' a man tells a private detective. He hands him a photo. She's cooking, photographed through the kitchen window. The detective finds her in a single afternoon, alive and well. He tells the man she can't be found. He gives back all the money and locks his door.",
+      "solution": "The man isn't her brother at all. He's a stalker, and she had run away from him. He had taken the photo in secret, from the garden of her old house. The detective realised he must never pass on her new address. He kept quiet, and warned both her and the police.",
+      "facts": [
+        {
+          "kind": "core",
+          "text": "The man isn't her brother, but someone who is harassing her."
+        },
+        {
+          "kind": "core",
+          "text": "She wasn't missing; she had run away from him."
+        },
+        {
+          "kind": "core",
+          "text": "The detective lies to protect her."
+        },
+        {
+          "kind": "detail",
+          "text": "The photo was taken in secret, at her old house."
+        }
+      ],
+      "hints": [
+        "The detective isn't doing this for money.",
+        "Take another look at that photo. Where was the photographer standing?",
+        "The woman doesn't want to be found. Who is she hiding from?"
+      ]
+    },
+    "review": {
+      "status": "edited",
+      "twist": "De bezorgde opdrachtgever is zelf het gevaar.",
+      "clue": "De foto is door het raam genomen, en alleen de man zelf zegt dat hij haar broer is.",
+      "alternative": "Het is wel haar broer en ze hebben ruzie. Dan maak je geen foto door haar raam en doet een detective zijn deur niet op slot. Dat zij gevlucht is raden spelers snel; de foto is het echte bewijs."
+    }
+  }
+]

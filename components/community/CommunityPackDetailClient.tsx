@@ -11,6 +11,7 @@ import { getProfiles } from "@/lib/supabase/profiles";
 import type { StoryPack, PuzzlePreview } from "@/types/puzzle";
 import type { PuzzleVoteTotals, VoteValue } from "@/types/vote";
 import { Badge } from "@/components/ui/Badge";
+import { ReportButton } from "@/components/ReportButton";
 import { RiddleCard } from "@/components/community/RiddleCard";
 
 export function CommunityPackDetailClient({ packId }: { packId: string }) {
@@ -91,6 +92,7 @@ export function CommunityPackDetailClient({ packId }: { packId: string }) {
           ))}
         </div>
       )}
+      {pack.is_published && <div className="text-center"><ReportButton item={{ kind: "pack", target: pack.id }} /></div>}
     </div>
   );
 }
